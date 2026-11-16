@@ -52,8 +52,8 @@
 		"eslint": "^10.14.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-astro": "^3.2.1",
-		"eslint-plugin-mdx": "^3.9.1",
-		"eslint-plugin-svelte": "^3.23.1",
+		"eslint-plugin-mdx": "^3.9.4",
+		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^17.14.0",
 		"prettier": "3.9.10",
 		"prettier-plugin-astro": "^0.14.1",
@@ -67,7 +67,7 @@
 		"remark-preset-lint-recommended": "^7.0.1",
 		"remark-preset-prettier": "^2.0.2",
 		"svelte-sonner": "^1.2.3",
-		"typescript-eslint": "^8.72.1",
+		"typescript-eslint": "^8.72.2",
 		"unist-util-visit": "^5.2.0"
 	}
 }
