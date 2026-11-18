@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import type { Locator, Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { settleFrames } from "./editor";
 import { basePort, frontendRoot } from "./paths";
@@ -72,14 +72,19 @@ export const regionOf = async (pieces: Locator, inset = 2): Promise<Region> => {
 	return { x: left, y: top, width: right - left, height: bottom - top };
 };
 
-export const selectTextAcross = async (first: Locator, last: Locator) =>
-	first.evaluate(
-		(start, end) =>
-			document
-				.getSelection()!
-				.setBaseAndExtent(start, 0, end, end.childNodes.length),
-		await last.elementHandle(),
-	);
+export const selectTextAcross = async (first: Locator, last: Locator) => {
+	const end = await last.elementHandle();
+	await expect
+		.poll(() =>
+			first.evaluate((start, stop) => {
+				const selection = document.getSelection()!;
+				if (selection.isCollapsed || !selection.containsNode(start, true))
+					selection.setBaseAndExtent(start, 0, stop!, stop!.childNodes.length);
+				return !window.__postkit!.view.state.selection.empty;
+			}, end),
+		)
+		.toBe(true);
+};
 
 export const shootRegion = async (page: Page, region: Region, name: string) => {
 	await page.mouse.move(page.viewportSize()!.width - 2, 2);
