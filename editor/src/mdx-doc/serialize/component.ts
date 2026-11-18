@@ -4,6 +4,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import { blocksFrom, BLOCK_TYPES } from "../from-mdast";
 import { childrenOf, contentBlocks } from "../to-mdast";
 import { isComponentBlock } from "../schema";
+import { isTightAlbum } from "./albums";
 import { nodeHash } from "../hash";
 import { alignBlocks } from "./align";
 import { serializeBlock } from "./block";
@@ -119,9 +120,10 @@ const reopened = (
 	markers: Markers,
 ): string | null => {
 	if (!/^\t*$/.test(indent)) return null;
+	const separator = isTightAlbum(node) ? "\n" : "\n\n";
 	const children = childrenOf(node)
 		.map((child) => serializeBlock(child, markers))
-		.join("\n\n");
+		.join(separator);
 	const canonical = `>\n${indentLines(children, "\t")}\n${tag.closing}`;
 	if (!serializeBlock(node, markers).endsWith(canonical)) return null;
 	return `${tag.head}${reopening(tag)}>\n${indentLines(children, `${indent}\t`)}\n${indent}${tag.closing}`;

@@ -4,6 +4,7 @@ import { blockFrom } from "../to-mdast";
 import { isComponentBlock } from "../schema";
 import { tabIndentJsx } from "./indent";
 import { DEFAULT_MARKERS, type Markers } from "./markers";
+import { tightenAlbum } from "./albums";
 
 export const serializeBlock = (
 	node: PmNode,
@@ -14,5 +15,5 @@ export const serializeBlock = (
 		{ type: "root", children: [blockFrom(node)] },
 		markers,
 	).replace(/\n+$/, "");
-	return isComponentBlock(node) ? tabIndentJsx(text) : text;
+	return isComponentBlock(node) ? tabIndentJsx(tightenAlbum(node, text)) : text;
 };
