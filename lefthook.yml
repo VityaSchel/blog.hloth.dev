@@ -6,6 +6,11 @@ pre-commit:
       glob: "*.{js,ts,svelte,astro}"
       run: bunx eslint --cache --fix {staged_files} && bunx prettier --write {staged_files}
       stage_fixed: true
+    - name: editor
+      root: editor/
+      glob: "*.{js,ts,svelte}"
+      run: bunx eslint --cache --fix {staged_files} && bunx prettier --write {staged_files}
+      stage_fixed: true
     - name: shared
       root: shared/
       glob: "*.{js,ts}"
