@@ -1,0 +1,4 @@
+- region "Upload IMG_4513.heic":
+    - text: IMG_4513.heic Encoding video · 1 of 2 · 34 s
+    - progressbar "Upload progress for IMG_4513.heic"
+    - button "Cancel upload of IMG_4513.heic": Cancel

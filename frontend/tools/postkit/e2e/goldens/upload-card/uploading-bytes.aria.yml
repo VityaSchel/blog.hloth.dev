@@ -1,0 +1,4 @@
+- region "Upload IMG_4513.heic":
+    - text: IMG_4513.heic Uploading · 3.2 of 8.1 MB
+    - progressbar "Upload progress for IMG_4513.heic"
+    - button "Cancel upload of IMG_4513.heic": Cancel

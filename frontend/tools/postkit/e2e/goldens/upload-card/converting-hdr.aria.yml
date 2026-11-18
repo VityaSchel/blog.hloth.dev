@@ -1,5 +1,4 @@
-- group "Upload IMG_4512 from the long weekend.jpeg":
-    - text: IMG_4512 from the long weekend.jpeg 69%
-    - progressbar "Upload progress for IMG_4512 from the long weekend.jpeg"
-    - text: HDR · 2 of 3 sizes
-    - button "Cancel upload of IMG_4512 from the long weekend.jpeg"
+- region "Upload IMG_4513.heic":
+    - text: IMG_4513.heic HDR · 1 of 3 sizes · 7 s
+    - progressbar "Upload progress for IMG_4513.heic"
+    - button "Cancel upload of IMG_4513.heic": Cancel

@@ -1,5 +1,7 @@
-- group "Upload IMG_4512 from the long weekend.jpeg":
-    - text: Couldn't upload IMG_4512 fro…eekend.jpeg The dev server stopped responding.
-    - button "Retry"
-    - button "Details"
-    - button "Dismiss IMG_4512 from the long weekend.jpeg"
+- region "Upload IMG_4513.heic":
+    - group "Couldn't upload IMG_4513.heic":
+        - text: Couldn't upload IMG_4513.heic The dev server stopped responding. This card isn't saved, so a reload removes it.
+        - button "Retry"
+        - button "Choose another file"
+        - button "Remove IMG_4513.heic": Remove
+        - button "Details"
