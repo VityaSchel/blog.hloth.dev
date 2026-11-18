@@ -78,12 +78,6 @@ export default contract({
 		"focus-ring: Block source": CURRENT_UI,
 		"viewport-gutter: Insert below": `${CURRENT_UI}; the grip's Insert below button moves in with option B (lane C)`,
 	},
-	knownDefects: {
-		"^C(6|7|10) ":
-			"2026-11-20: found by T1 on 2026-11-02; closing the dialog by Escape, an outside click, Apply or ⌘↵ leaves focus on body, so the ⌘Z that follows reaches the browser and undoes nothing; fix: lane P, ui/SourcePanel.svelte focus return, Phase D",
-		"^C5 ":
-			"2026-11-20: found by T1 on 2026-11-02; in Firefox Shift+Tab from Close source leaves the modal for a page link (the contracts project runs in Firefox only); fix: lane P, ui/SourcePanel.svelte focus trap, Phase D",
-	},
 	na: {
 		C2: "the current UI opens the dialog only from the block menu's Edit source row; no chord opens it (the block-menu contract owns that route)",
 		C8: "the dialog has no disabled control",
