@@ -1,0 +1,5 @@
+# Package Managers
+bun.lock
+
+# Generated
+node_modules/
