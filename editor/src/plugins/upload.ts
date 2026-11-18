@@ -1,11 +1,15 @@
 import {
 	Plugin,
 	PluginKey,
+	Selection,
 	type EditorState,
 	type Transaction,
 } from "prosemirror-state";
 import type { Node as PmNode } from "prosemirror-model";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
+import { mountLiveRegions } from "../media/live-regions";
+import { mapCards } from "../media/card-anchor";
+import { installCardKeys } from "./upload-keys";
 
 export type PlaceholderRender = {
 	dom: () => HTMLElement;
@@ -13,7 +17,11 @@ export type PlaceholderRender = {
 	side?: number;
 };
 
-type Placeholder = PlaceholderRender & { id: number; pos: number };
+type Placeholder = PlaceholderRender & {
+	id: number;
+	pos: number;
+	home?: number;
+};
 
 type Action =
 	| { add: Placeholder[] }
@@ -25,8 +33,14 @@ type Spec = { id: number; placeholder: Placeholder };
 export const uploadKey = new PluginKey<DecorationSet>("uploads");
 let nextId = 1;
 
+const slotDom = (placeholder: Placeholder) => () => {
+	const dom = placeholder.dom();
+	dom.dataset.placeholder = String(placeholder.id);
+	return dom;
+};
+
 const widget = (placeholder: Placeholder) =>
-	Decoration.widget(placeholder.pos, placeholder.dom, {
+	Decoration.widget(placeholder.pos, slotDom(placeholder), {
 		id: placeholder.id,
 		placeholder,
 		key: `upload-${placeholder.id}`,
@@ -58,7 +72,7 @@ export const uploads = () =>
 		state: {
 			init: () => DecorationSet.empty,
 			apply(tr, set) {
-				const mappedSet = set.map(tr.mapping, tr.doc);
+				const mappedSet = mapCards(set, tr, widget);
 				const action = tr.getMeta(uploadKey) as Action | undefined;
 				if (!action) return mappedSet;
 				if ("add" in action)
@@ -70,6 +84,16 @@ export const uploads = () =>
 			},
 		},
 		props: { decorations: (state) => uploadKey.getState(state) },
+		view: (view) => {
+			const unmount = mountLiveRegions(view.dom.parentElement ?? document.body);
+			const removeKeys = installCardKeys(view);
+			return {
+				destroy: () => {
+					removeKeys();
+					unmount();
+				},
+			};
+		},
 	});
 
 export const addPlaceholders = (
@@ -88,6 +112,21 @@ export const addPlaceholders = (
 
 export const placeholderPosition = (state: EditorState, id: number) =>
 	uploadKey.getState(state)?.find(undefined, undefined, byId(id))[0]?.from;
+
+export const focusReturnFrom = (view: EditorView, id: number) => {
+	const pos = placeholderPosition(view.state, id);
+	return () => {
+		const active = document.activeElement;
+		if (pos === undefined || (active && active !== document.body)) return;
+		const { doc } = view.state;
+		const near = Selection.near(
+			doc.resolve(Math.min(pos, doc.content.size)),
+			-1,
+		);
+		view.dispatch(view.state.tr.setSelection(near));
+		view.focus();
+	};
+};
 
 export const pinPlaceholders = (tr: Transaction, pin: number[], at: number) =>
 	pin.length ? tr.setMeta(uploadKey, { pin, at }) : tr;
