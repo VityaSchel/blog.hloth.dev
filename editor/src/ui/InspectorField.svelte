@@ -108,8 +108,11 @@
 				role="dialog"
 				aria-label="Choose emoji"
 				class="w-auto"
-				portalProps={{ disabled: true }}
 				onOpenAutoFocus={(event) => event.preventDefault()}
+				onCloseAutoFocus={(event) => {
+					event.preventDefault();
+					document.getElementById(id)?.focus({ preventScroll: true });
+				}}
 			>
 				<EmojiGrid
 					current={text}
