@@ -79,8 +79,13 @@ export const TEXT_BLOCK = ":is(p, [data-postkit-tight])";
 
 export const hoverBlockStart = async (page: Page, block: Locator) => {
 	await block.scrollIntoViewIfNeeded();
-	await block.hover({ position: { x: 12, y: 6 } });
-	await expect(blockHandle(page)).toBeVisible();
+	let nudge = 0;
+	await expect(async () => {
+		await settleFrames(page);
+		await block.hover({ position: { x: 12 + nudge, y: 6 } });
+		nudge = (nudge + 4) % 12;
+		await expect(blockHandle(page)).toBeVisible({ timeout: 1_000 });
+	}).toPass();
 	await expect.poll(() => handleOwns(block)).toBe(true);
 };
 

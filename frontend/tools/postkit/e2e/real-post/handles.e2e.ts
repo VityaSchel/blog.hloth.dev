@@ -83,10 +83,12 @@ test.describe("real post · block handles", () => {
 		await cheese.scrollIntoViewIfNeeded();
 		const outer = page.locator(".postkit-content > ul", { hasText: "Dairy" });
 		await outer.locator(":scope > li", { hasText: "Dairy" }).hover({
-			position: { x: 12, y: 24 },
+			position: { x: 12, y: 8 },
 		});
+		await settleFrames(page);
 		const parentGrip = (await blockHandle(page).boundingBox())!;
 		await cheese.hover({ position: { x: 12, y: 8 } });
+		await settleFrames(page);
 		const grip = page.getByRole("button", { name: "Block actions" });
 		const box = (await grip.boundingBox())!;
 		expect(box.x - parentGrip.x).toBeGreaterThanOrEqual(24);
