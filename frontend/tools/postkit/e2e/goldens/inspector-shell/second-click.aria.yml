@@ -1,0 +1,27 @@
+- dialog "Image settings":
+    - banner:
+        - heading "Image banner.avif" [level=2]
+        - text: Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - radiogroup "Display as":
+        - text: Display as
+        - radio "Regular image" [checked]
+        - radio "Full-bleed (Panorama)"
+        - radio "Carousel"
+    - group "Source":
+        - text: Source
+        - group "Source":
+            - text: banner.avif 960 × 480 · 31 KB · AVIF
+            - button "Replace"
+            - text: Drop a file here to replace it.
+    - group:
+        - text: Alt text
+        - textbox "Alt text":
+            - /placeholder: Describe what the image shows
+            - text: The selected image
+        - paragraph: Describe what the image shows. Leave empty only for decorative images.
+    - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
+    - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
+# aria-keyshortcuts
+- "Close settings": Escape

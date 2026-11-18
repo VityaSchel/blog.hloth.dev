@@ -1,0 +1,32 @@
+- dialog "Carousel settings":
+    - banner:
+        - heading "Carousel 3 items" [level=2]
+        - text: Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - region "Items":
+        - text: 3 items
+        - grid "Carousel items":
+            - 'row "banner.avif, item 1 of 3, alt: Carousel one banner.avif actions"':
+                - 'gridcell "banner.avif, item 1 of 3, alt: Carousel one"':
+                    - 'button "banner.avif, item 1 of 3, alt: Carousel one"'
+                - gridcell "banner.avif actions":
+                    - button "banner.avif actions"
+            - 'row "banner.avif, item 2 of 3, alt: Carousel two banner.avif actions"':
+                - 'gridcell "banner.avif, item 2 of 3, alt: Carousel two"':
+                    - 'button "banner.avif, item 2 of 3, alt: Carousel two"'
+                - gridcell "banner.avif actions":
+                    - button "banner.avif actions"
+            - 'row "banner.avif, item 3 of 3, alt: Carousel three banner.avif actions"':
+                - 'gridcell "banner.avif, item 3 of 3, alt: Carousel three"':
+                    - 'button "banner.avif, item 3 of 3, alt: Carousel three"'
+                - gridcell "banner.avif actions":
+                    - button "banner.avif actions"
+        - button "Add images or videos…"
+        - button "Split into 3 images"
+        - text: or drop files here
+# aria-keyshortcuts
+- "Close settings": Escape
+- "banner.avif actions": Meta+Slash
+- "banner.avif actions": Meta+Slash
+- "banner.avif actions": Meta+Slash

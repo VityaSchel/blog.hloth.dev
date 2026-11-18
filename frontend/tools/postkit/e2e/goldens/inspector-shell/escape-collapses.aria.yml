@@ -1,0 +1,6 @@
+- region "Image banner.avif":
+    - heading "Image banner.avif" [level=2]
+    - button "Settings ↵"
+    - text: Saved
+# aria-keyshortcuts
+- "Settings ↵": Enter
