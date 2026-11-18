@@ -153,6 +153,7 @@
 	ondragleave={() => (dragover = null)}
 	ondrop={drop}
 	data-asset-upload={upload?.state.phase}
+	data-upload-field={tracked}
 >
 	<AssetItem
 		{labelId}

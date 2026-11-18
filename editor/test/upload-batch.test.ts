@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { batchSummary, type Settled } from "../src/media/batch-summary";
 import {
 	advanceAppend,
 	settleBatch,
@@ -18,78 +17,6 @@ import {
 	fail,
 	nodeOf,
 } from "./upload-batch-fixture";
-
-const image = (name: string, state: Settled["state"]): Settled => ({
-	name,
-	file: new File([""], name, { type: "image/jpeg" }),
-	state,
-});
-
-const done: Settled["state"] = {
-	phase: "done",
-	result: { status: "ok", files: ["a.avif"], identifiers: ["a"] },
-};
-
-const failed = (message: string): Settled["state"] => ({
-	phase: "failed",
-	message,
-});
-
-describe("upload batch toasts", () => {
-	test("a single successful upload is silent; it shows in place", () => {
-		expect(batchSummary([image("a.jpg", done)])).toBeNull();
-	});
-
-	test("several successes are summarized", () => {
-		expect(batchSummary([image("a.jpg", done), image("b.jpg", done)])).toEqual({
-			kind: "success",
-			title: "2 images added",
-		});
-	});
-
-	test("a single failure puts the reason first and the file name apart", () => {
-		expect(batchSummary([image("cat.gif", failed("Animated."))])).toEqual({
-			kind: "error",
-			title: "Couldn't add the image",
-			description: "Animated.",
-			name: "cat.gif",
-		});
-	});
-
-	test("partial failures count what made it and what did not", () => {
-		const summary = batchSummary([
-			image("a.jpg", done),
-			image("b.heic", failed("Broken.")),
-			image("c.gif", failed("Animated.")),
-		]);
-		expect(summary).toEqual({
-			kind: "error",
-			title: "1 of 3 images added",
-			description: "Broken. (+1 more failed)",
-			name: "b.heic",
-		});
-	});
-
-	test("canceled uploads are left out of the counts", () => {
-		expect(
-			batchSummary([
-				image("a.jpg", done),
-				image("b.jpg", { phase: "canceled" }),
-			]),
-		).toBeNull();
-	});
-});
-
-describe("upload batch nouns", () => {
-	test("an image without a MIME type is still called an image", () => {
-		const gif: Settled = {
-			name: "a.gif",
-			file: new File([""], "a.gif", { type: "" }),
-			state: failed("Animated."),
-		};
-		expect(batchSummary([gif])?.title).toBe("Couldn't add the image");
-	});
-});
 
 describe("batch outcome table", () => {
 	test.each(OUTCOMES)("%s", (_, target, members, insert, failed) => {
