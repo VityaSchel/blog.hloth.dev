@@ -1,7 +1,13 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["dist", "dist-new", "tools/alt-gen"],
+	"include": [".astro/types.d.ts", "**/*", "../editor/src/global.d.ts"],
+	"exclude": [
+		"dist",
+		"dist-new",
+		"tools/alt-gen",
+		"playwright-report",
+		"test-results"
+	],
 	"compilerOptions": {
 		"strictNullChecks": true,
 		"types": ["bun"],
@@ -13,6 +19,7 @@
 			"$emoji/*": ["./src/assets/emoji/*"],
 			"$consts": ["./src/lib/consts.ts"],
 			"$lib/*": ["./src/lib/*"],
+			"$editor/*": ["./src/editor/*"],
 			"$ui/*": ["./src/components/ui/*"],
 			"$emoji": ["./src/components/Emoji.svelte"]
 		}
