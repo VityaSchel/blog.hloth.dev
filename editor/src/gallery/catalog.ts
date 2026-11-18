@@ -2,6 +2,8 @@ import type { Story } from "./registry";
 import hintTooltip from "./stories/hint-tooltip.stories";
 import blockGutter from "./stories/block-gutter.stories";
 import blockMenu from "./stories/block-menu.stories";
+import styleList from "./stories/style-list.stories";
+import formList from "./stories/form-list.stories";
 import blockSelection from "./stories/block-selection.stories";
 import insertPalette from "./stories/insert-palette.stories";
 import slashPalette from "./stories/slash-palette.stories";
@@ -16,6 +18,8 @@ import uploadCard from "./stories/upload-card.stories";
 import assetField from "./stories/asset-field.stories";
 import blankCards from "./stories/blank-cards.stories";
 import componentSelection from "./stories/component-selection.stories";
+import carouselStory from "./stories/carousel.stories";
+import carouselItems from "./stories/carousel-items.stories";
 import title from "./stories/title.stories";
 import fieldText from "./stories/field-text.stories";
 import fieldProse from "./stories/field-prose.stories";
@@ -25,6 +29,8 @@ export const catalog: Story[] = [
 	hintTooltip,
 	blockGutter,
 	blockMenu,
+	styleList,
+	formList,
 	blockSelection,
 	insertPalette,
 	slashPalette,
@@ -39,6 +45,8 @@ export const catalog: Story[] = [
 	assetField,
 	blankCards,
 	componentSelection,
+	carouselStory,
+	carouselItems,
 	title,
 	fieldText,
 	fieldProse,
