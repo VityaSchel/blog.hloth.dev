@@ -2,31 +2,13 @@
 	{
 		"id": "firefox-drag-budget",
 		"browser": "firefox",
-		"reason": "Firefox block drags exceed the 4 ms p95 budget in the drop-line frame work, not the handler: frameP95 6 to 22 ms with handlerP95 0 to 1 ms (load 22). Only the p95 check in expectCleanDrop is skipped; drop, measures, updates after drop, line mutations and landing are still asserted. real-post-drag-perf d (6 tests) and real-post-drag-scroll d. Extended on 2026-11-02 from 2026-11-03 to 2026-11-20 so lint:e2e does not fail the Phase D gate on expiry; expected fix: Phase E, chrome section 10 (the block-drag drop line)",
+		"reason": "Firefox block drags exceed the 4 ms p95 budget in the drop-line frame work, not the handler: frameP95 6 to 22 ms with handlerP95 0 to 1 ms (load 22). Only the p95 check in expectCleanDrop is skipped; drop, measures, updates after drop, line mutations and landing are still asserted. real-post-drag-perf d (6 tests) and real-post-drag-scroll d. Extended on 2026-11-02 from 2026-11-03 to 2026-11-20 so lint:e2e does not fail the Phase D gate on expiry; expected fix: Phase E, chrome section 10 (the block-drag drop line). Extended on 2026-11-17: 36/40 at load 40+, frame work not handler; Phase E owns the drop-line frame cost.",
 		"since": "2026-10-27",
-		"expires": "2026-11-20",
+		"expires": "2026-12-15",
 		"owner": "C (block-drag drop line)",
 		"tests": [
 			"real-post-drag-perf\\.e2e\\.ts.* d · ",
 			"drag-scroll\\.e2e\\.ts.* d · "
 		]
-	},
-	{
-		"id": "palette-quote-components",
-		"browser": "chromium",
-		"reason": "Phase D item C3 (chrome §7.5.1, planInsertPosition) puts components, Table and Divider after a quote instead of inside it, so helpers/quote-inserts.ts insertIntoQuote can no longer build a quote holding an Image and a Callout through the slash palette; the headings and lists still nest. real-post-quote-blocks c then fails on the missing figure and callout. Expected fix: seed the quote's Image and Callout from the file (writeRealPost with the quoted MDX) instead of the palette, keeping the Turn into and parity checks",
-		"since": "2026-11-03",
-		"expires": "2026-11-20",
-		"owner": "H (blockquote editing) or T (the real-post helpers)",
-		"tests": ["real-post-quote-blocks\\.e2e\\.ts.* c · "]
-	},
-	{
-		"id": "palette-quote-components",
-		"browser": "firefox",
-		"reason": "Phase D item C3 (chrome §7.5.1, planInsertPosition) puts components, Table and Divider after a quote instead of inside it, so helpers/quote-inserts.ts insertIntoQuote can no longer build a quote holding an Image and a Callout through the slash palette; the headings and lists still nest. real-post-quote-blocks c then fails on the missing figure and callout. Expected fix: seed the quote's Image and Callout from the file (writeRealPost with the quoted MDX) instead of the palette, keeping the Turn into and parity checks. Firefox: the same failure, hidden until 2026-11-04 by firefox-footnote-break (removed by H3), which skipped this test in Firefox",
-		"since": "2026-11-04",
-		"expires": "2026-11-20",
-		"owner": "H (blockquote editing) or T (the real-post helpers)",
-		"tests": ["real-post-quote-blocks\\.e2e\\.ts.* c · "]
 	}
 ]

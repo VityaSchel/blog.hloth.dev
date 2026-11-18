@@ -1,12 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { waitForSaved } from "../helpers/editor";
+import { readRealPost, resetRealPost } from "../helpers/real-post";
 import {
-	readRealPost,
-	resetRealPost,
-	openRealPost,
-} from "../helpers/real-post";
-import {
-	insertIntoQuote,
+	seedQuote,
 	QUOTE_INTRO,
 	quoteMismatches,
 	QUOTED_LINES,
@@ -14,22 +10,15 @@ import {
 } from "../helpers/quote-inserts";
 import { hasText, renderedPost } from "../helpers/rendered";
 import { checkedStyle, turnInto } from "../helpers/turn-into";
-import { quarantineTest } from "../helpers/quarantine";
 
 test.describe("real post · blockquotes", () => {
-	test.beforeEach(async ({ page }) => {
-		await openRealPost(page);
-	});
-
 	test.afterEach(({ page }) => resetRealPost(page));
 
-	test("c · palette headings, lists, images and callouts live in a quote like on the page", async ({
+	test("c · palette headings and lists live in a quote with an Image and a Callout like on the page", async ({
 		page,
 	}) => {
-		quarantineTest(page, "firefox-footnote-break");
-		quarantineTest(page, "palette-quote-components");
 		test.setTimeout(240_000);
-		const quote = await insertIntoQuote(page);
+		const quote = await seedQuote(page);
 		const heading = quote.locator("h2", { hasText: "Quoted heading" });
 		await turnInto(page, heading, "Heading 3");
 		const quotedHeading = quote.locator("h3", { hasText: "Quoted heading" });
@@ -128,7 +117,7 @@ test.describe("real post · blockquotes", () => {
 			.poll(readRealPost)
 			.toMatch(
 				new RegExp(
-					`^## ${QUOTE_INTRO}\\n\\n### Quoted heading\\n\\n> <Callout>\\n>\\s+quoted callout\\n> </Callout>\\n\\n1\\. quoted item\\n\\n(import .*\\n\\n)?> <Image`,
+					`^## ${QUOTE_INTRO}\\n\\n### Quoted heading\\n\\n1\\. quoted item\\n\\n> <Callout>\\n>\\s+quoted callout\\n> </Callout>\\n>[ \\t]*\\n> <Image`,
 					"m",
 				),
 			);

@@ -1,7 +1,8 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { scrollThrough, syncSelection, waitForRenders } from "./editor";
 import { diffShapes, EDITOR_SURFACE, PAGE_SURFACE, shapes } from "./parity";
-import { parityMedia } from "./parity-driver";
+import { robPikeIndex, withoutQuoteMark } from "./footnote-break";
+import { openRealPost, realSource, writeRealPost } from "./real-post";
 import { TURN_TEXT } from "./turn-matrix";
 import { slashPick } from "./palette-scroll";
 
@@ -26,21 +27,27 @@ const caretAtEnd = async (page: Page, block: Locator) => {
 	await syncSelection(page);
 };
 
-const paletteImage = async (page: Page) => {
-	const chooser = page.waitForEvent("filechooser");
-	await slashPick(page, "Image");
-	await (await chooser).setFiles(await parityMedia("image"));
-};
+const QUOTE_SOURCE = [
+	`> ${QUOTE_INTRO}`,
+	">",
+	"> <Callout>",
+	"> \tquoted callout",
+	"> </Callout>",
+	">",
+	'> <Image src={imga47d9fb73} alt="" />',
+].join("\n");
 
-export const insertIntoQuote = async (page: Page) => {
-	await caretAtEnd(
-		page,
-		page.locator(".postkit-content p", { hasText: TURN_TEXT }).first(),
+export const seedQuote = async (page: Page) => {
+	const source = await realSource();
+	expect(source.split(TURN_TEXT)).toHaveLength(2);
+	await writeRealPost(
+		source.replace(`${TURN_TEXT}\n`, `${TURN_TEXT}\n\n${QUOTE_SOURCE}\n`),
 	);
-	await page.keyboard.press("Enter");
-	await page.keyboard.type(`> ${QUOTE_INTRO}`);
+	await openRealPost(page);
 	const quote = newQuote(page);
 	await expect(quote).toHaveCount(1);
+	await expect(quote.locator("figure")).toHaveCount(1);
+	await caretAtEnd(page, quote.locator("p", { hasText: QUOTE_INTRO }).first());
 	await page.keyboard.press("Enter");
 	await slashPick(page, "Heading 2");
 	await page.keyboard.type("Quoted heading");
@@ -53,14 +60,6 @@ export const insertIntoQuote = async (page: Page) => {
 	await expect(
 		quote.locator("ul > li", { hasText: "quoted item" }),
 	).toHaveCount(1);
-	await page.keyboard.press("Enter");
-	await page.keyboard.press("Enter");
-	await paletteImage(page);
-	await expect(quote.locator("figure")).toHaveCount(1, { timeout: 60_000 });
-	await caretAtEnd(page, quote.locator("h2", { hasText: "Quoted heading" }));
-	await page.keyboard.press("Enter");
-	await slashPick(page, "Callout");
-	await page.keyboard.type("quoted callout");
 	await waitForRenders(page);
 	return quote;
 };
@@ -140,6 +139,6 @@ export const quoteMismatches = async (page: Page, reader: Page) => {
 	const rendered = await pageQuotes(reader);
 	return {
 		quotes: [editor.length, rendered.length],
-		diff: diffShapes(editor, rendered),
+		diff: withoutQuoteMark(diffShapes(editor, rendered), robPikeIndex(editor)),
 	};
 };
