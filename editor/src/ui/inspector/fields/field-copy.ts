@@ -66,6 +66,23 @@ const SHARED: Record<string, Copy> = {
 		missing: "Add a URL to render this link",
 	},
 	"Emoji.icon": { placeholder: "Choose an emoji" },
+	"Gallery.caption": {
+		description: "Shown under the gallery.",
+		placeholder: "Optional caption",
+	},
+	"Sketch.src": { description: "A drawing beside the text." },
+	"Sketch.alt": {
+		description: "Describe what the sketch shows.",
+		placeholder: "Describe what the sketch shows",
+	},
+	"Sketch.side": {
+		description: "Left or right of the text. Right when empty.",
+		placeholder: "right",
+	},
+	"Sketch.rotate": {
+		description: "Tilt in degrees, -45 to 45.",
+		placeholder: "4",
+	},
 };
 
 const derived = (prop: PropSpec): Copy =>

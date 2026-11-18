@@ -1,3 +1,5 @@
+import { albumSpecs } from "./album-specs";
+
 type BasePropSpec = { name: string; label: string };
 
 type BooleanFallback = boolean | { not: string };
@@ -178,6 +180,7 @@ export const componentSpecs = [
 		slotTag: "ol",
 		props: [],
 	},
+	...albumSpecs,
 ] satisfies ComponentSpec[];
 
 export const componentSpec = (name: string): ComponentSpec | undefined =>

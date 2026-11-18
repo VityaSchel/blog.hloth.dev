@@ -36,6 +36,10 @@ const BASE: Record<string, (n: number) => string> = {
 		`<Panorama>\n  <Image src={placeholder1} alt="Panorama" />\n</Panorama>`,
 	Attachments: () =>
 		`<Attachments>\n  - [Parity file](https://example.org/file.zip)\n</Attachments>`,
+	Gallery: (n) =>
+		`<Gallery caption="Parity gallery ${n}">\n  <Image src={placeholder1} alt="Gallery one" />\n  <Image src={placeholder1} alt="Gallery two" />\n</Gallery>`,
+	Sketch: (n) =>
+		`<Sketch src={placeholder1} alt="Parity sketch ${n}" side="right" rotate={4} />\n\n---`,
 };
 
 const stringValues = (name: string) =>

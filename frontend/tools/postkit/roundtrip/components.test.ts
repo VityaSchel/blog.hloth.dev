@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import type { Node as PmNode } from "prosemirror-model";
 import { schema } from "blog.hloth.dev-editor/src/mdx-doc/schema";
 import {
 	createBaseline,
@@ -33,6 +34,24 @@ describe("component content rules", () => {
 		expect(() => schema.nodes.carousel.createChecked({}, [])).toThrow();
 	});
 
+	test("a gallery only holds images and videos and keeps its caption prop", () => {
+		expect(() =>
+			schema.nodes.gallery.createChecked({ name: "Gallery" }, [
+				image(),
+				image(),
+			]),
+		).not.toThrow();
+		expect(() =>
+			schema.nodes.gallery.createChecked({}, [paragraph()]),
+		).toThrow();
+		expect(() => schema.nodes.gallery.createChecked({}, [])).toThrow();
+	});
+
+	test("a sketch is an atom block", () => {
+		expect(schema.nodes.sketch.isAtom).toBe(true);
+		expect(schema.nodes.sketch.isBlock).toBe(true);
+	});
+
 	test("a callout may be empty or hold prose", () => {
 		expect(() => schema.nodes.callout.createChecked({}, [])).not.toThrow();
 		expect(() =>
@@ -50,9 +69,16 @@ describe("component content rules", () => {
 	});
 });
 
+const MDX_COMMENT = /^\{\s*\/\*[\s\S]*\*\/\s*\}$/;
+
+const isComment = (node: PmNode) =>
+	node.attrs.mdastType === "mdxFlowExpression" &&
+	MDX_COMMENT.test(String(node.attrs.value));
+
 describe("corpus conversion", () => {
 	const counts = new Map<string, number>();
 	const fallbacks: string[] = [];
+	const opaque: string[] = [];
 	for (const post of posts())
 		docFromBaseline(createBaseline(post.source)).descendants((node) => {
 			counts.set(node.type.name, (counts.get(node.type.name) ?? 0) + 1);
@@ -61,6 +87,8 @@ describe("corpus conversion", () => {
 				/^[A-Z]/.test(String(node.attrs.name))
 			)
 				fallbacks.push(`${post.slug}: ${node.attrs.name}`);
+			if (node.type.name === "unknownBlock" && !isComment(node))
+				opaque.push(`${post.slug}: ${node.attrs.mdastType}`);
 		});
 
 	test("every known component converts to its own node type", () => {
@@ -71,6 +99,8 @@ describe("corpus conversion", () => {
 			"embed",
 			"callout",
 			"carousel",
+			"gallery",
+			"sketch",
 			"panorama",
 			"attachments",
 			"richLink",
@@ -81,7 +111,7 @@ describe("corpus conversion", () => {
 
 	test("only lowercase HTML elements use the generic block", () => {
 		expect(counts.get("jsxBlock") ?? 0).toBeLessThanOrEqual(2);
-		expect(counts.get("unknownBlock") ?? 0).toBeLessThanOrEqual(1);
+		expect(opaque).toEqual([]);
 	});
 });
 

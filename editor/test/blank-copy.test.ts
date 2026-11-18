@@ -23,6 +23,8 @@ const EXPECTED: Record<string, BlankKind | null> = {
 	Carousel: null,
 	Panorama: null,
 	Attachments: "attachments",
+	Gallery: null,
+	Sketch: "image",
 };
 
 describe("blankCopy for every component spec", () => {
