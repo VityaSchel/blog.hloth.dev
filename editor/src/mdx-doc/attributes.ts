@@ -85,7 +85,9 @@ export const withAttribute = (
 	if (input === null)
 		return attributes.filter((attribute) => !matches(attribute));
 	const next: JsxAttribute =
-		input.kind === "boolean" ? { kind: "boolean", name } : { ...input, name };
+		input.kind === "boolean"
+			? { kind: "boolean", name }
+			: { kind: input.kind, name, value: input.value };
 	const index = attributes.findIndex(matches);
 	if (index < 0) return [...attributes, next];
 	return attributes.map((attribute, at) => (at === index ? next : attribute));
