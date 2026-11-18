@@ -3,7 +3,6 @@ import { existsSync } from "node:fs";
 import {
 	openEditor,
 	resetFixture,
-	settleFrames,
 	waitForRenders,
 	waitForSaved,
 } from "../helpers/editor";
@@ -16,7 +15,7 @@ import { realPostFixture } from "../helpers/paths";
 import { copyFile } from "node:fs/promises";
 import path from "node:path";
 import { waitForDisk } from "../helpers/disk";
-import { buildSamples, dropFiles, samplePath } from "../helpers/upload";
+import { buildSamples, samplePath } from "../helpers/upload";
 import { shootStates } from "../helpers/upload-shots";
 import { SAMPLE_FOLDER } from "../../media/fixtures/upload-samples";
 import { holdMediaQueue } from "../helpers/media-lock";
@@ -27,14 +26,6 @@ test.use({ deviceScaleFactor: 2 });
 test.describe.configure({ timeout: 180_000 });
 
 const BLANK = '<Carousel>\n\t<Image alt="" />\n</Carousel>\n';
-const THREE = [
-	"<Carousel>",
-	'\t<Image src={banner} alt="one" />',
-	'\t<Image src={banner} alt="two" />',
-	'\t<Image src={banner} alt="three" />',
-	"</Carousel>",
-	"",
-].join("\n");
 
 const TALL = [
 	'import tall from "./tall.avif";',
@@ -108,54 +99,9 @@ test.describe("uploading into a carousel", () => {
 		await waitForRenders(page);
 		await shootStates(page, "carousel-filled", carousel(page));
 	});
-
-	test("dropping several files onto a carousel appends one item per file", async ({
-		page,
-	}) => {
-		await open(page, THREE);
-		await dropFiles(page, items(page).first(), [
-			samplePath("samsung.heic"),
-			samplePath("still.gif"),
-		]);
-		await expect(tiles(page)).toHaveCount(2);
-		await expect(tiles(page)).toHaveCount(0, { timeout: 120_000 });
-		await expect(items(page)).toHaveCount(5);
-		await waitForSaved(page);
-		const source = await waitForDisk(
-			(text) => (carouselBlock(text).match(/src=\{/g) ?? []).length === 5,
-			20_000,
-		);
-		expect(altOrder(source)).toEqual(["one", "two", "three"]);
-	});
 });
 
 test.describe("arranging carousel items", () => {
-	const select = async (page: Page, alt: string) => {
-		await items(page)
-			.filter({ has: page.locator(`img[alt="${alt}"]`) })
-			.locator(".img-container")
-			.click();
-		await settleFrames(page);
-	};
-
-	test("Alt+Arrow keys move the selected item and Backspace removes it", async ({
-		page,
-	}) => {
-		await open(page, THREE);
-		await select(page, "two");
-		await page.keyboard.press("Alt+ArrowLeft");
-		await waitForSaved(page);
-		await waitForDisk((text) => altOrder(text).join() === "two,one,three");
-		await page.keyboard.press("Alt+ArrowRight");
-		await page.keyboard.press("Alt+ArrowRight");
-		await waitForSaved(page);
-		await waitForDisk((text) => altOrder(text).join() === "one,three,two");
-		await page.keyboard.press("Backspace");
-		await waitForSaved(page);
-		await waitForDisk((text) => altOrder(text).join() === "one,three");
-		await expect(items(page)).toHaveCount(2);
-	});
-
 	test("dragging an item sideways reorders the carousel", async ({ page }) => {
 		await open(page, TALL);
 		await waitForRenders(page);

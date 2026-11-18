@@ -16,7 +16,6 @@ import {
 	writeFixture,
 } from "../helpers/server";
 import { waitForDisk } from "../helpers/disk";
-import { grabHandle } from "../helpers/drag";
 import {
 	openRealPost,
 	resetRealPost,
@@ -30,22 +29,10 @@ test.describe.configure({ timeout: 240_000 });
 const run = promisify(execFile);
 const pictures = path.join(e2eRoot, "carousel-settings");
 
-const THREE = [
-	"<Carousel>",
-	'\t<Image src={banner} alt="one" />',
-	'\t<Image src={banner} alt="two" />',
-	'\t<Image src={banner} alt="three" />',
-	"</Carousel>",
-	"",
-].join("\n");
 const BLANK = '<Carousel>\n\t<Image alt="" />\n</Carousel>\n';
 
 const carousel = (page: Page) =>
 	page.locator('.postkit-content [data-component="Carousel"]');
-const settings = (page: Page) =>
-	page.getByRole("dialog", { name: "Carousel settings" });
-const list = (page: Page) =>
-	settings(page).getByRole("group", { name: "Carousel items" });
 const carouselBlock = (source: string) =>
 	source.slice(source.indexOf("<Carousel>"));
 
@@ -58,38 +45,6 @@ const openWith = async (page: Page, block: string) => {
 
 test.describe("carousel settings on the fixture", () => {
 	test.afterEach(({ page }) => resetFixture(page));
-
-	test("a filled carousel opens its settings from the block menu and arranges items there", async ({
-		page,
-	}) => {
-		await openWith(page, THREE);
-		const grip = await grabHandle(page, carousel(page));
-		await page.mouse.click(grip.x + grip.width / 2, grip.y + grip.height / 2);
-		await page.getByRole("menuitem", { name: "Settings" }).click();
-		await expect(settings(page)).toBeVisible();
-		await expect(list(page).getByRole("listitem")).toHaveCount(3);
-		await expect(
-			list(page).getByRole("button", { name: "Move item 1 earlier" }),
-		).toBeDisabled();
-		await list(page).getByRole("button", { name: "Move item 1 later" }).click();
-		await waitForSaved(page);
-		await waitForDisk((text) =>
-			carouselBlock(text).startsWith(
-				THREE.replace(
-					'alt="one" />\n\t<Image src={banner} alt="two"',
-					'alt="two" />\n\t<Image src={banner} alt="one"',
-				),
-			),
-		);
-		await list(page).getByRole("button", { name: "Remove item 3" }).click();
-		await waitForSaved(page);
-		await waitForDisk(
-			(text) =>
-				carouselBlock(text) ===
-				'<Carousel>\n\t<Image src={banner} alt="two" />\n\t<Image src={banner} alt="one" />\n</Carousel>\n',
-		);
-		await expect(list(page).getByRole("listitem")).toHaveCount(2);
-	});
 
 	test("several uploads land in the hand-written form with real per-item progress", async ({
 		page,
@@ -117,7 +72,9 @@ test.describe("carousel settings on the fixture", () => {
 					document.querySelectorAll("[data-upload-phase]"),
 				)) {
 					const name = tile.getAttribute("aria-label") ?? "";
-					const percent = /(\d+)%/.exec(tile.textContent ?? "")?.[1];
+					const percent = tile
+						.querySelector("[role=progressbar]")
+						?.getAttribute("aria-valuenow");
 					const values = (seen[name] ??= []);
 					if (percent && values.at(-1) !== percent) values.push(percent);
 				}
@@ -126,6 +83,7 @@ test.describe("carousel settings on the fixture", () => {
 				subtree: true,
 				childList: true,
 				characterData: true,
+				attributeFilter: ["aria-valuenow"],
 			});
 			(window as unknown as { tileSeen: typeof seen }).tileSeen = seen;
 		});

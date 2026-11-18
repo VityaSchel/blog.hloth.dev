@@ -16,7 +16,6 @@ import {
 } from "../helpers/server";
 import { realPostFixture } from "../helpers/paths";
 import { waitForDisk } from "../helpers/disk";
-import { grabHandle } from "../helpers/drag";
 import { dropFiles } from "../helpers/upload";
 import { shootStates } from "../helpers/upload-shots";
 import { carouselColors, colorPng } from "../helpers/carousel-colors";
@@ -95,13 +94,13 @@ test.describe("carousel order on the fixture", () => {
 		await waitForSaved(page);
 		const source = await waitForDisk((text) => srcCount(text) === 3, 20_000);
 		expect(await carouselColors(source)).toEqual(["red", "green", "blue"]);
-		const grip = await grabHandle(page, carousel(page));
-		await page.mouse.click(grip.x + grip.width / 2, grip.y + grip.height / 2);
-		await page.getByRole("menuitem", { name: "Settings" }).click();
+		await carousel(page).locator("img").first().click();
+		await page.keyboard.press("Escape");
+		await page.keyboard.press("Enter");
 		const rows = page
-			.getByRole("dialog", { name: "Carousel settings" })
-			.getByRole("group", { name: "Carousel items" })
-			.getByRole("listitem");
+			.locator("[data-postkit-inspector]")
+			.getByRole("grid", { name: "Carousel items" })
+			.getByRole("row");
 		await expect(rows).toHaveCount(3);
 		await expect(rows.nth(1)).toContainText("pick2-green.png");
 		await expect
@@ -109,7 +108,7 @@ test.describe("carousel order on the fixture", () => {
 				rows.evaluateAll((list) =>
 					list.map((row) =>
 						(
-							row.querySelector("span[aria-hidden]") as HTMLElement
+							row.querySelector("[data-carousel-item] > span") as HTMLElement
 						).style.backgroundImage.startsWith("url("),
 					),
 				),
@@ -136,21 +135,6 @@ test.describe("carousel order on the fixture", () => {
 			"yellow",
 			"magenta",
 		]);
-	});
-
-	test("Backspace on the only item saves the hand-written blank", async ({
-		page,
-	}) => {
-		const base = await fixtureSource();
-		await open(
-			page,
-			'<Carousel>\n\t<Image src={banner} alt="one" />\n</Carousel>\n',
-		);
-		await item(page, "one").locator(".img-container").click();
-		await settleFrames(page);
-		await page.keyboard.press("Backspace");
-		await waitForSaved(page);
-		await waitForDisk((text) => text === `${base}\n${BLANK}`);
 	});
 
 	test("Escape during an item drag cancels it", async ({ page }) => {

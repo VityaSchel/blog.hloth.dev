@@ -21,7 +21,7 @@ const item = (page: Page, alt: string) =>
 test.describe("carousel parity after a keyboard reorder", () => {
 	test.afterEach(({ page }) => resetRealPost(page));
 
-	test("Alt+ArrowRight reorders and the page renders the same carousel", async ({
+	test("⇧⌘→ reorders and the page renders the same carousel", async ({
 		page,
 	}) => {
 		const pair =
@@ -37,7 +37,7 @@ test.describe("carousel parity after a keyboard reorder", () => {
 		await waitForRenders(page);
 		await item(page, "tall").locator(".img-container").click();
 		await settleFrames(page);
-		await page.keyboard.press("Alt+ArrowRight");
+		await page.keyboard.press("Shift+ControlOrMeta+ArrowRight");
 		await waitForSaved(page);
 		await expect
 			.poll(() => readRealPost())
