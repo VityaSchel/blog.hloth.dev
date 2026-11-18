@@ -30,17 +30,28 @@ const fetchRoute = async (port: number, route: string) => {
 	return response.text();
 };
 
-const recompileWithWarmHighlighter = async (slug: string) => {
+const WARM_ATTEMPTS = 3;
+
+const recompileWithWarmHighlighter = async (port: number, route: string) => {
+	const slug = route.slice(1);
 	const file = path.join(contentDirectory(slug), "index.mdx");
-	const source = await readFile(file, "utf8");
-	const toggled = source.endsWith("\n\n") ? source.slice(0, -1) : `${source}\n`;
-	await resetPost(slug, toggled);
+	for (let attempt = 1; attempt <= WARM_ATTEMPTS; attempt += 1) {
+		await fetchRoute(port, route);
+		const source = await readFile(file, "utf8");
+		const toggled = source.endsWith("\n\n")
+			? source.slice(0, -1)
+			: `${source}\n`;
+		const { retouches } = await resetPost(slug, toggled);
+		if (!retouches) return;
+	}
+	console.warn(
+		`[e2e] page snapshot ${route}: the content store resynced on each of ${WARM_ATTEMPTS} warm recompiles; code blocks may render with a cold highlighter`,
+	);
 };
 
 export const writePageSnapshot = async (port: number) => {
 	const route = await snapshotPath();
-	await fetchRoute(port, route);
-	await recompileWithWarmHighlighter(route.slice(1));
+	await recompileWithWarmHighlighter(port, route);
 	const html = (await fetchRoute(port, route)).replace(VITE_CLIENT, "");
 	if (!html.includes("article-content"))
 		throw new Error(`[e2e] page snapshot ${route} has no article`);
