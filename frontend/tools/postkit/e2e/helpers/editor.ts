@@ -1,38 +1,16 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { fixtureSlug, writeFixture } from "./server";
 import { dragSelect } from "./input";
+import { loadEditorPage } from "./editor-load";
 
 export type EditorSelection = { type: string; from: number; to: number };
 
-const overlayMessage = (page: Page) =>
-	page.evaluate(
-		() =>
-			document
-				.querySelector("vite-error-overlay")
-				?.shadowRoot?.querySelector(".message")?.textContent ?? null,
-	);
-
-const dismissOverlays = () =>
-	new MutationObserver(() => {
-		for (const overlay of Array.from(
-			document.querySelectorAll("vite-error-overlay"),
-		)) {
-			console.error(
-				"[vite overlay]",
-				overlay.shadowRoot?.textContent?.trim().slice(0, 400),
-			);
-			overlay.remove();
-		}
-	}).observe(document, { childList: true, subtree: true });
-
 export const openEditor = async (page: Page, slug = fixtureSlug) => {
-	await page.addInitScript(dismissOverlays);
-	await page.goto(`/editor/${slug}`);
-	const overlay = await overlayMessage(page);
-	if (overlay) throw new Error(`vite error overlay: ${overlay}`);
-	await expect(page.locator(".postkit-content")).toBeVisible({
-		timeout: 45_000,
-	});
+	await loadEditorPage(
+		page,
+		`/editor/${slug}`,
+		page.locator(".postkit-content"),
+	);
 	await page.evaluate(() => document.fonts.ready);
 	await page.waitForFunction(() => Boolean(window.__postkit));
 };
@@ -63,9 +41,17 @@ export const waitForRenders = async (page: Page) => {
 export const settleFrames = (page: Page) =>
 	page.evaluate(
 		() =>
-			new Promise<void>((resolve) =>
-				requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-			),
+			new Promise<void>((resolve) => {
+				const root = document.documentElement;
+				const frame = (left: number) =>
+					requestAnimationFrame(() =>
+						left > 0 ||
+						(left > -60 && root.hasAttribute("data-postkit-scrolling"))
+							? frame(left - 1)
+							: resolve(),
+					);
+				frame(1);
+			}),
 	);
 
 export const scrollThrough = async (page: Page) => {
