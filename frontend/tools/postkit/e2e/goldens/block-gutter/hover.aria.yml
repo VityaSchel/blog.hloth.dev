@@ -1,8 +1,0 @@
-# .ProseMirror > p:nth-child(3)
-- paragraph: The second paragraph is the one the handle stories hover, and it runs long enough to wrap onto a second line at 720.
-# .ProseMirror > h2
-- heading "A heading to hover" [level=2]
-# [data-postkit-handle]
-- toolbar "Block handle":
-    - button "Insert below"
-    - button "Block actions"

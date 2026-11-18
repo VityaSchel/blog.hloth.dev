@@ -58,12 +58,28 @@ test("the plan fills widths, capture and actions", () => {
 	expect(title.states.find((state) => state.name === "focus")?.ariaOnly).toBe(
 		true,
 	);
+	expect(gutter.states.find((state) => state.name === "rest")?.widths).toEqual([
+		720, 1280,
+	]);
 	expect(
-		gutter.states.every((state) => state.widths.join() === "720,1280"),
-	).toBe(true);
+		gutter.states.find((state) => state.name === "long-heading")?.widths,
+	).toEqual([720]);
 	expect(
-		gutter.states.find((state) => state.name === "hover")?.actions,
-	).toHaveLength(2);
+		gutter.states.find((state) => state.name === "hover-grip")?.actions,
+	).toHaveLength(3);
+});
+
+test("a state can replace the story masks and flatten images instead", () => {
+	const carousel = galleryPlan().find((story) => story.id === "carousel")!;
+	const rest = carousel.states.find((state) => state.name === "default")!;
+	const selected = carousel.states.find(
+		(state) => state.name === "carousel-selected",
+	)!;
+	expect(carousel.masks.length).toBeGreaterThan(0);
+	expect(rest.masks).toEqual([]);
+	expect(rest.flatten).toEqual([".ProseMirror > .postkit-strip img"]);
+	expect(selected.masks).toBeUndefined();
+	expect(selected.flatten).toBeUndefined();
 });
 
 test("expected goldens: an ariaOnly state has only its ARIA file, others both themes per width", () => {

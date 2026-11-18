@@ -1,8 +1,7 @@
-# .ProseMirror > p:nth-child(3)
-- paragraph: The second paragraph is the one the handle stories hover, and it runs long enough to wrap onto a second line at 720.
-# .ProseMirror > h2
-- heading "A heading to hover" [level=2]
 # [data-postkit-handle]
-- toolbar "Block handle":
-    - button "Insert below"
-    - button "Block actions"
+- button "Block actions"
+- text: / inserts a block below · ⇧-click selects through here
+# .postkit-chrome > .postkit-block-target, .ProseMirror > :is(p, h1, h2, ul, ol, pre, [data-component=Callout], .postkit-code):hover, [data-postkit-handle], .postkit-drop-line
+- paragraph: The second paragraph is the one the gutter stories hover, and it runs long enough to wrap onto a second line at 720.
+# aria-keyshortcuts
+- "Block actions": Meta+/
