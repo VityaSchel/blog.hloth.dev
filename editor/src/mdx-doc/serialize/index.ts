@@ -21,6 +21,7 @@ import { markersOf } from "./markers";
 import { keptLayout } from "./moved";
 import { separateList, type Joined } from "./list-join";
 import { orphanedImports, stillMentioned, withoutImports } from "./orphans";
+import { placeImports } from "./import-order";
 
 type Document = {
 	doc: PmNode;
@@ -59,20 +60,25 @@ const missingDeclarations = (
 	};
 	const imports = collect("imports");
 	const definitions = collect("definitions");
-	return { imports, definitions };
+	return { imports, definitions, order: [...needed.imports] };
 };
 
 const IMPORT_TAIL = /(?:^|\n)import\s[^\n]*\n\n$/;
 
 const declarationText = (
 	preamble: string,
-	{ imports, definitions }: ReturnType<typeof missingDeclarations>,
+	missing: ReturnType<typeof missingDeclarations>,
 ) => {
-	const groups = [imports, definitions].filter((lines) => lines.length);
+	const placed = missing.imports.length
+		? placeImports(preamble, missing.imports, missing.order)
+		: null;
+	const head = placed?.preamble ?? preamble;
+	const imports = placed?.imports ?? missing.imports;
+	const groups = [imports, missing.definitions].filter((lines) => lines.length);
 	if (!groups.length) return { preamble, text: "" };
-	const grouped = imports.length > 0 && IMPORT_TAIL.test(preamble);
+	const grouped = !placed && imports.length > 0 && IMPORT_TAIL.test(head);
 	return {
-		preamble: grouped ? preamble.slice(0, -1) : preamble,
+		preamble: grouped ? head.slice(0, -1) : head,
 		text: `${groups.map((lines) => lines.join("\n")).join("\n\n")}\n\n`,
 	};
 };
