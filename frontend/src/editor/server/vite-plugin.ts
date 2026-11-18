@@ -7,7 +7,7 @@ import {
 } from "./reload-classifier";
 import { trashFallback } from "./trash-fallback";
 
-const DATA_STORE_ID = "\0astro:data-layer-content";
+export const DATA_STORE_ID = "\0astro:data-layer-content";
 
 type Sender = { send: (...args: unknown[]) => void };
 

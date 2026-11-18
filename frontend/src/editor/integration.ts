@@ -2,9 +2,17 @@ import type { AstroIntegration } from "astro";
 import { searchForWorkspaceRoot, type UserConfig } from "vite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { contentReloadPlugin } from "./server/vite-plugin";
+import { contentReloadPlugin, DATA_STORE_ID } from "./server/vite-plugin";
 import { contentReloadPageScript } from "./server/page-script";
 import { remarkGlyphRuns } from "./server/remark-glyph-runs";
+import {
+	invalidateContent,
+	keepContentRefresh,
+} from "./server/content-refresh";
+import { sweepStaging } from "./server/staging-sweep";
+import { svelteHashPin } from "./server/svelte-hash";
+import { traceRestarts } from "./server/restart-trace";
+import { dropStaleEvents } from "./server/stale-events";
 import { TRASH_ROOT } from "blog.hloth.dev-editor/src/host/asset-index";
 
 const routes = [
@@ -114,12 +122,23 @@ export const editor = (): AstroIntegration => ({
 			updateConfig({
 				markdown: { remarkPlugins: [remarkGlyphRuns] },
 				vite: {
-					plugins: [contentReloadPlugin(root)],
+					plugins: [contentReloadPlugin(root), svelteHashPin()],
 					server: { fs: { allow: [searchForWorkspaceRoot(root), TRASH_ROOT] } },
 					...isolated(root),
 				},
 			});
 			logger.info("editor available at /editor");
+		},
+		"astro:server:setup": ({ server, refreshContent }) => {
+			void sweepStaging();
+			if (process.env.POSTKIT_E2E !== "1") return;
+			dropStaleEvents(server.watcher);
+			traceRestarts(server);
+			if (!refreshContent) return;
+			keepContentRefresh(async () => {
+				await refreshContent({});
+				invalidateContent(server, DATA_STORE_ID);
+			}, server);
 		},
 	},
 });
