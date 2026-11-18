@@ -46,7 +46,9 @@ export const openForms = async (page: Page, block: Locator) => {
 	await settleFrames(page);
 	let step = 0;
 	const aim = async () => {
-		await image.scrollIntoViewIfNeeded();
+		await block.evaluate((element) =>
+			window.scrollBy(0, element.getBoundingClientRect().top - 120),
+		);
 		const box = (await image.boundingBox())!;
 		step += 1;
 		const top = Math.max(box.y, 0);

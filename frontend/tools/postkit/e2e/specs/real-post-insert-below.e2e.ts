@@ -28,7 +28,8 @@ test.describe("real post · insert below", () => {
 			.locator(".postkit-content blockquote > p", { hasText: QUOTED })
 			.last();
 		await hoverBlockStart(page, quoted);
-		await page.getByRole("button", { name: "Insert below" }).click();
+		await page.getByRole("button", { name: "Block actions" }).click();
+		await page.getByRole("menuitem", { name: "Insert below" }).click();
 		const palette = page.getByRole("dialog", { name: "Insert" });
 		await expect(palette).toBeVisible();
 		await palette.getByRole("option", { name: /Callout/ }).click();

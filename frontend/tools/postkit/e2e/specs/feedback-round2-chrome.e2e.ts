@@ -43,8 +43,9 @@ test.describe("author feedback, second round (chrome)", () => {
 		page,
 	}) => {
 		await placeCaret(page, fox(page));
-		const plus = page.getByRole("button", { name: "Insert below" });
-		await plus.click();
+		const grip = page.getByRole("button", { name: "Block actions" });
+		await grip.click();
+		await page.getByRole("menuitem", { name: "Insert below" }).click();
 		const palette = page.getByRole("dialog", { name: "Insert" });
 		await expect(palette).toBeVisible();
 		await expect(palette.locator("[data-palette-group-heading]")).toHaveText([
@@ -52,7 +53,7 @@ test.describe("author feedback, second round (chrome)", () => {
 			"Blocks",
 			"Text",
 		]);
-		await plus.click();
+		await grip.click();
 		await expect(palette).toHaveCount(0);
 		await page.getByRole("button", { name: "Block actions" }).click();
 		const menu = page.getByRole("menu", { name: "Block actions" });

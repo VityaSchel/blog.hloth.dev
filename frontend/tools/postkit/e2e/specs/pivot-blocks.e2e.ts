@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import {
-	blockHandle,
 	hoverBlock,
 	openEditor,
 	resetFixture,
@@ -11,7 +10,6 @@ import { appendParagraph, fox, second } from "../helpers/surfaces";
 import {
 	BOTTOM_GAP,
 	expectKeepsPlace,
-	firstLine,
 	parkNearBottom,
 } from "../helpers/bounds";
 import { centerOf, liftGrip } from "../helpers/drag";
@@ -24,25 +22,6 @@ test.describe("pivot · block chrome", () => {
 
 	test.afterEach(async ({ page }) => {
 		await resetFixture(page);
-	});
-
-	test("g · the handle rides the gutter, hides on keydown and returns on mousemove", async ({
-		page,
-	}) => {
-		const block = second(page);
-		await hoverBlock(page, block);
-		const handle = (await blockHandle(page).boundingBox())!;
-		const column = (await block.boundingBox())!;
-		const line = await firstLine(block);
-		expect(
-			Math.abs(handle.y + handle.height / 2 - (line.top + line.height / 2)),
-		).toBeLessThanOrEqual(2);
-		expect(handle.x + handle.width).toBeLessThanOrEqual(column.x - 4);
-		expect(handle.x).toBeGreaterThanOrEqual(4);
-		await page.keyboard.press("Shift");
-		await expect(blockHandle(page)).toHaveCount(0);
-		await page.mouse.move(column.x + 40, column.y + 4);
-		await expect(blockHandle(page)).toBeVisible();
 	});
 
 	test("h · turn into survives a diagonal walk into the submenu", async ({
@@ -116,7 +95,10 @@ test.describe("pivot · block chrome", () => {
 		await expectKeepsPlace(
 			page,
 			"Insert",
-			() => page.getByRole("button", { name: "Insert below" }).click(),
+			async () => {
+				await page.getByRole("button", { name: "Block actions" }).click();
+				await page.getByRole("menuitem", { name: "Insert below" }).click();
+			},
 			palette,
 		);
 

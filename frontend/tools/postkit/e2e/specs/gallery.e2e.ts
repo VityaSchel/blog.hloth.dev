@@ -52,7 +52,8 @@ test("gallery of every surface", async ({ page }) => {
 	await placeCaret(page, second(page));
 	await second(page).hover();
 	await capture(page.locator("[data-postkit-handle]"), "05-block-handle");
-	await page.getByRole("button", { name: "Insert below" }).click();
+	await page.getByRole("button", { name: "Block actions" }).click();
+	await page.getByRole("menuitem", { name: "Insert below" }).click();
 	await capture(
 		page.getByRole("dialog", { name: "Insert" }),
 		"06-insert-palette",
@@ -144,7 +145,8 @@ test("gallery of every surface", async ({ page }) => {
 	await selectText(page, fox(page));
 	await capture(toolbar(page), "18-toolbar-dark");
 	await placeCaret(page, second(page));
-	await page.getByRole("button", { name: "Insert below" }).click();
+	await page.getByRole("button", { name: "Block actions" }).click();
+	await page.getByRole("menuitem", { name: "Insert below" }).click();
 	await capture(
 		page.getByRole("dialog", { name: "Insert" }),
 		"19-insert-palette-dark",

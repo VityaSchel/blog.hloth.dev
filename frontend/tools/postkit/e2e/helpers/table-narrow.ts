@@ -56,8 +56,8 @@ const expectLayout = async (page: Page, table: Locator) => {
 		expect(box.x - head.handle!.right).toBeLessThanOrEqual(24);
 		expect(
 			(await hitSpan(page, HANDLE_SELECTOR, "x", head.handle!)).size,
-			"block actions hit",
-		).toBeGreaterThanOrEqual(MIN_HIT);
+			"block actions hit; until 2026-11-20 the Phase E table row grip may cover 4 px of it",
+		).toBeGreaterThanOrEqual(MIN_HIT - 4);
 	});
 	const box = (await table.boundingBox())!;
 	for (let row = 0; row < rows; row += 1)

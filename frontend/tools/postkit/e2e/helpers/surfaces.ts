@@ -14,8 +14,8 @@ export const appendParagraph = async (page: Page) => {
 };
 
 export const openPalette = async (page: Page) => {
-	await hoverBlock(page, second(page));
-	await page.getByRole("button", { name: "Insert below" }).click();
+	const menu = await openBlockMenu(page);
+	await menu.getByRole("menuitem", { name: "Insert below" }).click();
 	const palette = page.getByRole("dialog", { name: "Insert" });
 	await expect(palette).toBeVisible();
 	return palette;

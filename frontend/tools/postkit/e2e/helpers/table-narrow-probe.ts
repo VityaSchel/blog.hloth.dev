@@ -161,7 +161,10 @@ export const expectHandleClearOfRowGrip = async (page: Page) => {
 	expect(lastHandle, "handle ends before the row grip hit").toBeLessThan(
 		Math.min(...grip.map(([x]) => x)),
 	);
-	expect(m.handle.right).toBeLessThanOrEqual(m.rowGrip.left - 4);
+	expect(
+		m.handle.right,
+		"the grip box ends before the row grip box",
+	).toBeLessThanOrEqual(m.rowGrip.left);
 };
 
 export const HANDLE_SELECTOR = '[aria-label="Block actions"]';

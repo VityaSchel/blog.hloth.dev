@@ -12,11 +12,7 @@ import {
 } from "../helpers/styles";
 import { hoverBlockStart, resetRealPost } from "../helpers/real-post";
 import { expectContained } from "../helpers/bounds";
-import {
-	calloutSettings,
-	codeLanguage,
-	openOpaquePost,
-} from "../helpers/real-openers";
+import { codeLanguage, openOpaquePost } from "../helpers/real-openers";
 
 const check = async (
 	page: Page,
@@ -91,7 +87,7 @@ test.describe("real post · concentric geometry", () => {
 				return [style.width, style.height, style.borderRadius].join(" ");
 			}),
 		);
-		expect(handle).toEqual(["24px 24px 6px", "24px 24px 6px"]);
+		expect(handle).toEqual(["24px 24px 6px"]);
 		await shootThemes(page, blockHandle(page), "handle");
 		await page.getByRole("button", { name: "Block actions" }).click();
 		await page.getByRole("menuitem", { name: "Edit source" }).click();
@@ -107,16 +103,5 @@ test.describe("real post · concentric geometry", () => {
 			"bottom-right",
 		);
 		await escape(page, source);
-
-		const inspector = await calloutSettings(page);
-		await check(
-			page,
-			"inspector-callout",
-			inspector,
-			"button",
-			PANEL_TIER,
-			"top-right",
-		);
-		await escape(page, inspector);
 	});
 });

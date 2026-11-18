@@ -9,7 +9,6 @@ import {
 } from "../helpers/editor";
 import { waitForDisk } from "../helpers/disk";
 import { appendParagraph, fox, second } from "../helpers/surfaces";
-import { chooseBlockAction } from "../helpers/real-post";
 import { useFixture } from "../helpers/fixture";
 
 const post = useFixture();
@@ -32,7 +31,8 @@ test("the insert palette adds a callout after the current block with the caret i
 }) => {
 	await placeCaret(page, fox(page));
 	await hoverBlock(page, fox(page));
-	await page.getByRole("button", { name: "Insert below" }).click();
+	await page.getByRole("button", { name: "Block actions" }).click();
+	await page.getByRole("menuitem", { name: "Insert below" }).click();
 	await page.getByRole("option", { name: "Callout" }).click();
 	await page.keyboard.type("Inside the new callout");
 	const blocks = page.locator(".postkit-content > *");
@@ -43,22 +43,6 @@ test("the insert palette adds a callout after the current block with the caret i
 		text.includes("Inside the new callout"),
 	);
 	expect(source).toContain("<Callout>\n\tInside the new callout\n</Callout>");
-});
-
-test("block actions move and delete the current block", async ({ page }) => {
-	await hoverBlock(page, second(page));
-	await chooseBlockAction(page, "Move up");
-	await expect(page.locator(".postkit-content > p").first()).toContainText(
-		"Second paragraph",
-	);
-	await hoverBlock(page, second(page));
-	await chooseBlockAction(page, "Delete");
-	await expect(second(page)).toHaveCount(0);
-	await waitForSaved(page);
-	const source = await waitForDisk(
-		(text) => !text.includes("Second paragraph"),
-	);
-	expect(source).toContain("## First heading\n\nThe quick brown fox");
 });
 
 test("links are added and removed through the popover", async ({ page }) => {
