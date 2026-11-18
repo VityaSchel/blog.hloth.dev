@@ -163,15 +163,15 @@ describe("step ceilings", () => {
 			runPlan(
 				hdrPlan("hung-hdr", [
 					[sh("true")],
-					[sh("sleep 5")],
-					[sh("sleep 1"), sh(`touch ${marker}`)],
+					[sh("sleep 10")],
+					[sh("sleep 4"), sh(`touch ${marker}`)],
 				]),
-				tight,
+				{ ceiling: () => 2_000 },
 			),
 		);
 		expect((error as StepCeilingHit).step).toBe("1360 px");
-		expect(existsSync(marker)).toBe(false);
-	});
+		expect(await Bun.sleep(3_000).then(() => existsSync(marker))).toBe(false);
+	}, 20_000);
 
 	test("each video step gets its own ceiling", async () => {
 		const steps: string[] = [];
