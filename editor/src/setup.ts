@@ -28,6 +28,7 @@ import { headingIds } from "./chrome/sections";
 import { emptyLineHint } from "./plugins/placeholder";
 import { emojiTrigger } from "./plugins/emoji-trigger";
 import { tableScrollGutter } from "./plugins/table-gutter";
+import { focusSelection } from "./plugins/focus-selection";
 
 const editorKeymap = {
 	...keymapFor("text", platform),
@@ -36,6 +37,7 @@ const editorKeymap = {
 };
 
 export const editorPlugins = (): Plugin[] => [
+	focusSelection(),
 	emojiTrigger(),
 	blockMarkGuard(),
 	selectionGuard(),
