@@ -9,6 +9,11 @@ export const controlViolations = (input: InvariantInput): Violation[] => {
 			element.textContent?.trim().slice(0, 32);
 		return `${element.tagName.toLowerCase()}${slot ? `[data-slot=${slot}]` : ""}${label ? ` "${label}"` : ""}`;
 	};
+	const opaque = (element: Element) => {
+		for (let node: Element | null = element; node; node = node.parentElement)
+			if (getComputedStyle(node).opacity === "0") return false;
+		return true;
+	};
 	const inRegion = (element: Element) => {
 		const rect = element.getBoundingClientRect();
 		return (
@@ -18,6 +23,7 @@ export const controlViolations = (input: InvariantInput): Violation[] => {
 			rect.height > 1 &&
 			Boolean(element.closest(input.roots)) &&
 			getComputedStyle(element).visibility !== "hidden" &&
+			opaque(element) &&
 			!element.closest("[aria-hidden=true],[inert]")
 		);
 	};
