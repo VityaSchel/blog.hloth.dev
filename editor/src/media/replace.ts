@@ -1,0 +1,143 @@
+import { NodeSelection } from "prosemirror-state";
+import type { EditorView } from "prosemirror-view";
+import { specForNode } from "../mdx-doc/schema";
+import {
+	hasAttribute,
+	jsxAttributes,
+	withAttribute,
+	type JsxAttribute,
+} from "../mdx-doc/attributes";
+import { UPLOAD_META } from "../save/transport";
+import {
+	addPlaceholders,
+	placeholderPosition,
+	removePlaceholder,
+} from "../plugins/upload";
+import { carouselAround, carouselEnd, isBlankItem } from "./carousel";
+import { uploadCard } from "./card-dom";
+import { rememberUpload } from "./client";
+import { queueUploads } from "./queue";
+import { forgetUpload, startUpload } from "./uploads.svelte";
+import type { UploadSuccess } from "./protocol";
+
+export type AssetRequest = { files: File[]; propName: string };
+
+let host: ((request: AssetRequest) => string | null) | null = null;
+let hosted: EditorView | null = null;
+
+export const selectedAssetElement = () => {
+	const selection = hosted?.state.selection;
+	if (!hosted || !(selection instanceof NodeSelection)) return null;
+	const dom = hosted.nodeDOM(selection.from);
+	return dom instanceof Element ? dom : null;
+};
+
+export const requestAssetUpload = (request: AssetRequest) =>
+	host?.(request) ?? null;
+
+const assetFirst = (
+	attributes: JsxAttribute[],
+	name: string,
+	value: string,
+): JsxAttribute[] =>
+	hasAttribute(attributes, name)
+		? withAttribute(attributes, name, { kind: "expression", value })
+		: [{ kind: "expression", name, value }, ...attributes];
+
+const replacedAttributes = (
+	view: EditorView,
+	pos: number,
+	propName: string,
+	result: UploadSuccess,
+) => {
+	const node = view.state.doc.nodeAt(pos);
+	const prop =
+		node &&
+		specForNode(node.type.name)?.props.find(
+			(candidate) => candidate.name === propName,
+		);
+	if (!node || prop?.kind !== "asset") return null;
+	const { identifiers } = result;
+	let attributes = assetFirst(
+		jsxAttributes(node),
+		prop.name,
+		identifiers[prop.variant ?? 0] ?? identifiers[0],
+	);
+	if (prop.companion && identifiers[1])
+		attributes = withAttribute(attributes, prop.companion, {
+			kind: "expression",
+			value: identifiers[1],
+		});
+	return { node, attributes };
+};
+
+const replaceFirst = (
+	view: EditorView,
+	slug: string,
+	file: File,
+	propName: string,
+	after: number,
+	layout: "block" | "tile",
+) => {
+	let placeholder = -1;
+	const dismiss = () => {
+		removePlaceholder(view, placeholder);
+		forgetUpload(upload.id);
+	};
+	const upload = startUpload(
+		slug,
+		file,
+		(result, settled) => {
+			rememberUpload(result, file);
+			const end = placeholderPosition(view.state, placeholder);
+			removePlaceholder(view, placeholder);
+			forgetUpload(settled.id);
+			const before =
+				end === undefined ? null : view.state.doc.resolve(end).nodeBefore;
+			if (end === undefined || !before) return;
+			const pos = end - before.nodeSize;
+			const replaced = replacedAttributes(view, pos, propName, result);
+			const tr = view.state.tr;
+			const { selection } = view.state;
+			if (replaced)
+				tr.setNodeMarkup(pos, undefined, {
+					...replaced.node.attrs,
+					attributes: replaced.attributes,
+				});
+			if (selection instanceof NodeSelection && selection.from === pos)
+				tr.setSelection(NodeSelection.create(tr.doc, pos));
+			view.dispatch(tr.setMeta(UPLOAD_META, result.files[0]));
+		},
+		undefined,
+		dismiss,
+	);
+	[placeholder] = addPlaceholders(view, after, [
+		{
+			...uploadCard(upload.id, layout, dismiss),
+			side: -1,
+		},
+	]);
+	return upload.id;
+};
+
+export const hostAssetUploads = (view: EditorView, slug: string) => {
+	hosted = view;
+	host = ({ files, propName }) => {
+		const { selection } = view.state;
+		if (!(selection instanceof NodeSelection) || !files.length) return null;
+		const after = selection.to;
+		const carousel = carouselAround(view.state.doc, selection.from);
+		if (carousel && isBlankItem(selection.node))
+			return (
+				queueUploads(view, slug, files, carouselEnd(carousel))[0]?.id ?? null
+			);
+		const layout = carousel ? "tile" : "block";
+		const id = replaceFirst(view, slug, files[0], propName, after, layout);
+		if (files.length > 1) queueUploads(view, slug, files.slice(1), after);
+		return id;
+	};
+	return () => {
+		host = null;
+		hosted = null;
+	};
+};
