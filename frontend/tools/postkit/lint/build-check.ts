@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 import { e2eRoutesLeaked, editorPathsIn } from "./build-routes";
 
@@ -35,6 +35,7 @@ for (const leak of routes)
 const paths = editorPathsIn(ROOT);
 for (const file of paths) console.error(`${file}: editor route in the build`);
 if (offenders.length || routes.length || paths.length) process.exit(1);
+rmSync(ROOT, { recursive: true, force: true });
 console.log(
-	`build-check: no editor code, editor routes, gallery or e2e reset route in ${ROOT}`,
+	`build-check: no editor code, editor routes, gallery or e2e reset route in ${ROOT} (removed after the check)`,
 );

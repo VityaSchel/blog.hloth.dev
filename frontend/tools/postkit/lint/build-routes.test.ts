@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { e2eRoutesLeaked, editorPathsIn } from "./build-routes";
@@ -31,20 +31,24 @@ test("the gallery route is mounted in dev and never in a build", () => {
 
 test("editor paths in a build output are reported", () => {
 	const root = mkdtempSync(path.join(tmpdir(), "postkit-build-check-"));
-	mkdirSync(path.join(root, "_editor/e2e"), { recursive: true });
-	writeFileSync(path.join(root, "_editor/e2e/reset"), "");
-	mkdirSync(path.join(root, "_editor/gallery"), { recursive: true });
-	writeFileSync(path.join(root, "_editor/gallery/tooltip"), "");
-	writeFileSync(path.join(root, "index.html"), "");
-	expect(
-		editorPathsIn(root)
-			.map((file) => path.relative(root, file))
-			.sort(),
-	).toEqual([
-		"_editor",
-		"_editor/e2e",
-		"_editor/e2e/reset",
-		"_editor/gallery",
-		"_editor/gallery/tooltip",
-	]);
+	try {
+		mkdirSync(path.join(root, "_editor/e2e"), { recursive: true });
+		writeFileSync(path.join(root, "_editor/e2e/reset"), "");
+		mkdirSync(path.join(root, "_editor/gallery"), { recursive: true });
+		writeFileSync(path.join(root, "_editor/gallery/tooltip"), "");
+		writeFileSync(path.join(root, "index.html"), "");
+		expect(
+			editorPathsIn(root)
+				.map((file) => path.relative(root, file))
+				.sort(),
+		).toEqual([
+			"_editor",
+			"_editor/e2e",
+			"_editor/e2e/reset",
+			"_editor/gallery",
+			"_editor/gallery/tooltip",
+		]);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });
