@@ -1,6 +1,6 @@
 import type { Story } from "../registry";
 
-const PHASE_D =
+const PHASE_E =
 	"current UI; the conflict dialog of panels lane P uses 16 px dialog padding, the 12 px radius and the 2 px ring on its buttons";
 
 const props = {
@@ -18,9 +18,9 @@ export default {
 	view: () => import("../../ui/StatusBar.svelte"),
 	capture: ["[role=alertdialog]"],
 	waive: {
-		"surface-radius": PHASE_D,
-		"surface-padding": PHASE_D,
-		"focus-ring: Keep mine": PHASE_D,
+		"surface-radius": PHASE_E,
+		"surface-padding": PHASE_E,
+		"focus-ring: Keep mine": PHASE_E,
 	},
 	states: {
 		open: { props },

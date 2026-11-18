@@ -2,7 +2,7 @@ import type { Action, Story } from "../registry";
 
 const OPENING = ".ProseMirror > p:first-of-type";
 const SHELL =
-	"current UI; the toolbar draws its own box inside a bare popover wrapper, the Phase D toolbar shell (panels lane P) is one surface";
+	"current UI; the toolbar draws its own box inside a bare popover wrapper, the Phase E toolbar shell (panels lane P) is one surface";
 const TOOLBAR = "[role=toolbar]:not([aria-label='Block handle'])";
 
 const select = (text: string): Action[] => [

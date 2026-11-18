@@ -1,8 +1,8 @@
 import type { Action, Story } from "../registry";
 
 const OPENING = ".ProseMirror > p:first-of-type";
-const PHASE_D =
-	"current UI; the Phase D link editor (panels lane P) uses the 12 px surface radius, 12 px padding and the 2 px ring, and drops the bare toolbar wrapper";
+const PHASE_E =
+	"current UI; the Phase E link editor (panels lane P) uses the 12 px surface radius, 12 px padding and the 2 px ring, and drops the bare toolbar wrapper";
 const POPOVER = "[role=dialog][aria-label=Link]";
 
 const open = (text: string): Action[] => [
@@ -20,9 +20,9 @@ export default {
 	fixture: "components",
 	capture: [OPENING, POPOVER],
 	waive: {
-		"surface-radius": PHASE_D,
-		"surface-padding": PHASE_D,
-		"focus-ring: Link URL": PHASE_D,
+		"surface-radius": PHASE_E,
+		"surface-padding": PHASE_E,
+		"focus-ring: Link URL": PHASE_E,
 	},
 	states: {
 		empty: { actions: open("opening paragraph"), widths: [720, 1280] },
