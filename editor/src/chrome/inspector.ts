@@ -56,6 +56,8 @@ export const inspectorAnchor = (
 export const closeOnEscape = (view: EditorView, close: () => void) => {
 	const onkeydown = (event: KeyboardEvent) => {
 		if (event.key !== "Escape" || event.isComposing) return;
+		const target = event.target instanceof Element ? event.target : null;
+		if (target?.closest("[data-postkit-view]")) return;
 		event.preventDefault();
 		event.stopImmediatePropagation();
 		close();
