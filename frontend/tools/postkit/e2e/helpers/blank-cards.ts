@@ -119,11 +119,19 @@ export const leaveSettings = async (page: Page, placeholder: Placeholder) => {
 	await settleFrames(page);
 };
 
-export const BLANK_CARD_KEYS =
-	"2026-11-20: found by H1 on 2026-11-03; a palette insert of a blank Embed or Rich link opens settings at once with focus in the URL field (host.inspect(pos, true)) instead of selecting the blank card (content 2.5, chrome 7); fix: lane C item C4";
-
-export const knownDefect = (reason: string, on = new Date()) =>
-	on.toISOString().slice(0, 10) <= reason.slice(0, 10);
+export const leaveItemList = async (page: Page) => {
+	const panel = page.locator("[data-postkit-inspector]");
+	const focusedIn = () =>
+		panel.evaluateAll((roots) =>
+			roots.some((root) => root.contains(document.activeElement)),
+		);
+	await expect
+		.poll(focusedIn, "the first Esc goes back to the list")
+		.toBe(true);
+	await page.keyboard.press("Escape");
+	await expect.poll(focusedIn, "the second Esc closes the panel").toBe(false);
+	await settleFrames(page);
+};
 
 export const escapeKnown = (placeholder: Placeholder) =>
 	placeholder.field === "url";

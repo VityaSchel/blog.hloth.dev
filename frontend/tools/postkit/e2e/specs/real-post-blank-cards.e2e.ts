@@ -21,6 +21,7 @@ import {
 	expectSettings,
 	gapCursorInside,
 	hintVisibility,
+	leaveItemList,
 	leaveSettings,
 	selectByBody,
 	selectedOn,
@@ -113,6 +114,12 @@ for (const width of [720, 1280, 1600] as const)
 						await page.keyboard.press(MOD_ENTER);
 						await expectSettings(page, target);
 						await leaveSettings(page, target);
+						if (target.kind === "carousel") {
+							await leaveItemList(page);
+							await caretAtParagraphEnd(page, `Before ${target.name} block.`);
+							await page.keyboard.press(key);
+							await syncSelection(page);
+						}
 						expect(await selectedOn(target.locate(page)), label).toBe(true);
 						await expectMainAction(page, target, () =>
 							page.keyboard.press("Enter"),

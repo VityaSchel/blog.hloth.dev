@@ -10,10 +10,8 @@ import {
 } from "../helpers/real-post";
 import { PLACEHOLDERS } from "../helpers/placeholders";
 import {
-	BLANK_CARD_KEYS,
 	cardOf,
 	centerBlank,
-	knownDefect,
 	selectByBody,
 	selectedOn,
 } from "../helpers/blank-cards";
@@ -57,7 +55,6 @@ test("b6 · a link typed in the card applies on Escape", async ({ page }) => {
 test("b7 · /embed inserts a selected blank card: Enter focuses its input and Mod-Enter opens settings", async ({
 	page,
 }) => {
-	test.fail(knownDefect(BLANK_CARD_KEYS), BLANK_CARD_KEYS);
 	await writeRealPost(`${(await realSource()).trimEnd()}\n\n${ANCHOR}\n`);
 	await openRealPost(page);
 	await caretAtParagraphEnd(page, ANCHOR);
