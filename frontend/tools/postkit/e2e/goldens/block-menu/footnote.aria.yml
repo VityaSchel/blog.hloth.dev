@@ -1,0 +1,14 @@
+# [data-postkit-handle]
+- button "Block actions" [expanded]
+- text: ⇧-click selects through here
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Go to reference"
+# [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Go to reference"
+# [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Go to reference"
+# aria-keyshortcuts
+- "Block actions": Meta+/

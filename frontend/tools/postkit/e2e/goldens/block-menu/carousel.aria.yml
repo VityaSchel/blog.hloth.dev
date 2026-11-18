@@ -1,0 +1,53 @@
+# [data-postkit-handle]
+- button "Block actions" [expanded]
+- text: / inserts a block below · ⇧-click selects through here
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Carousel"
+    - menuitem "Settings"
+    - menuitem "Add images or videos…"
+    - menuitem "Insert above"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"
+# [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Carousel"
+    - menuitem "Settings"
+    - menuitem "Add images or videos…"
+    - menuitem "Insert above"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"
+# [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Carousel"
+    - menuitem "Settings"
+    - menuitem "Add images or videos…"
+    - menuitem "Insert above"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"
+# aria-keyshortcuts
+- "Block actions": Meta+/
+- "Insert below    /": /
+- "Insert above    ⇧/": Shift+/
+- "Duplicate    ⌘D": Meta+D
+- "Move up    ⇧⌘↑": Shift+Meta+ArrowUp
+- "Move down    ⇧⌘↓": Shift+Meta+ArrowDown
+- "Delete    ⌫": Backspace Delete
