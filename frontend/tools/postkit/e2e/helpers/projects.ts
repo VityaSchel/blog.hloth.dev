@@ -111,6 +111,7 @@ export const suiteProjects = ({ tmp, live, probe }: Options): Projects => [
 	{
 		name: "real-post",
 		testDir: "./real-post",
+		testIgnore: SCRATCH,
 		fullyParallel: true,
 		use: engineUse("firefox"),
 	},
@@ -118,6 +119,7 @@ export const suiteProjects = ({ tmp, live, probe }: Options): Projects => [
 	{
 		name: "serial",
 		testDir: "./serial",
+		testIgnore: SCRATCH,
 		workers: 1,
 		dependencies: SERIAL_AFTER,
 		use: engineUse("firefox"),
