@@ -35,7 +35,7 @@
 					aria-label={entry.label}
 					aria-disabled={entry.reason !== null}
 					aria-describedby={entry.reason ? reasonId : undefined}
-					class="flex min-h-8 w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent"
+					class="flex min-h-8 w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent"
 					onmousedown={(event) => event.preventDefault()}
 					onclick={() => pick(entry)}
 				>
