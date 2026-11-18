@@ -144,18 +144,11 @@
 			{/if}
 		</Item.Content>
 		<Item.Actions>
-			{#if stage}
-				<AssetAction
-					action="cancel"
-					disabled={!oncancel}
-					onclick={() => oncancel?.()}
-				/>
-			{:else}
-				<AssetAction
-					action={empty ? "choose" : "replace"}
-					onclick={() => onchoose?.()}
-				/>
-			{/if}
+			<AssetAction
+				action={stage ? "cancel" : empty ? "choose" : "replace"}
+				disabled={stage ? !oncancel : false}
+				onclick={() => (stage ? oncancel?.() : onchoose?.())}
+			/>
 		</Item.Actions>
 		{#if stage}
 			<Progress
