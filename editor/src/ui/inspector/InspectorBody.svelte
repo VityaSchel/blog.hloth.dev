@@ -8,7 +8,6 @@
 	import FootnoteField from "../FootnoteField.svelte";
 	import ContentField from "../ContentField.svelte";
 	import DisplayAsField from "../DisplayAsField.svelte";
-	import CarouselItems from "../CarouselItems.svelte";
 	import PropFields from "./PropFields.svelte";
 	import { settingsViewFor } from "./settings-views";
 
@@ -41,9 +40,6 @@
 		{/key}
 	{:else}
 		<DisplayAsField {view} {version} pos={target.pos} />
-		{#if target.node.attrs.name === "Carousel"}
-			<CarouselItems {view} {version} pos={target.pos} {slug} />
-		{/if}
 		<PropFields {view} {version} {target} {slug} />
 		{#if missingContent(target.node)}
 			<ContentField {view} pos={target.pos} {onclose} />
