@@ -35,3 +35,25 @@ export const undoTypedAfter = async (
 	}
 	return false;
 };
+
+export const leaveComponent = (page: Page) =>
+	page.evaluate(() => {
+		const view = window.__postkit!.view;
+		const { selection, doc } = view.state;
+		if ((selection.toJSON() as { type: string }).type !== "node") return;
+		const base = Object.getPrototypeOf(selection.constructor) as {
+			near: (position: unknown) => typeof selection;
+		};
+		view.dispatch(
+			view.state.tr.setSelection(base.near(doc.resolve(selection.to))),
+		);
+	});
+
+export const restAtStart = (page: Page) =>
+	page.evaluate(() => {
+		const view = window.__postkit!.view;
+		const base = Object.getPrototypeOf(view.state.selection.constructor) as {
+			atStart: (doc: unknown) => typeof view.state.selection;
+		};
+		view.dispatch(view.state.tr.setSelection(base.atStart(view.state.doc)));
+	});

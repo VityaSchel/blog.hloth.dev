@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { componentSpecs } from "blog.hloth.dev-shared/src/component-specs";
 import type { Point } from "./components";
-import { hashAfterFrame, undoTypedAfter } from "./typed-after";
+import { hashAfterFrame, leaveComponent, undoTypedAfter } from "./typed-after";
 
 const INLINE_ROOT = ".postkit-content .postkit-component-inline";
 
@@ -75,14 +75,14 @@ const spotsIn = (root: Locator, plan: Plan): Promise<Point[]> =>
 			const edgeSpots = () => [
 				...along(box.width).flatMap((dx) =>
 					depths.flatMap((depth) => [
-						{ x: box.left + dx, y: box.top + depth },
-						{ x: box.left + dx, y: box.bottom - depth },
+						{ x: box.left + dx, y: Math.ceil(box.top + depth) },
+						{ x: box.left + dx, y: Math.floor(box.bottom - depth) },
 					]),
 				),
 				...along(box.height).flatMap((dy) =>
 					depths.flatMap((depth) => [
-						{ x: box.left + depth, y: box.top + dy },
-						{ x: box.right - depth, y: box.top + dy },
+						{ x: Math.ceil(box.left + depth), y: box.top + dy },
+						{ x: Math.floor(box.right - depth), y: box.top + dy },
 					]),
 				),
 			];
@@ -151,6 +151,7 @@ export const typeOnSpots = async (page: Page, spots: Point[], hash: string) => {
 	const edits: string[] = [];
 	for (const spot of spots) {
 		if (await overlaid(page, spot)) continue;
+		await leaveComponent(page);
 		await page.mouse.click(spot.x, spot.y);
 		await page.keyboard.type("x");
 		if ((await hashAfterFrame(page)) === hash) continue;

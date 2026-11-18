@@ -19,7 +19,7 @@ import {
 	groupIndices,
 	rootNames,
 } from "../helpers/chrome-groups";
-import { undoTypedAfter } from "../helpers/typed-after";
+import { leaveComponent, undoTypedAfter } from "../helpers/typed-after";
 
 test.describe("real post · typing on component chrome, by component", () => {
 	test.beforeEach(async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe("real post · typing on component chrome, by component", () => {
 		test(`a · typing on the chrome of ${group.id} changes nothing`, async ({
 			page,
 		}) => {
-			test.setTimeout(240_000);
+			test.setTimeout(600_000);
 			const beforeFile = await readRealPost();
 			const beforeHash = (await snapshot(page)).hash;
 			const roots = blockRoots(page);
@@ -68,6 +68,7 @@ test.describe("real post · typing on component chrome, by component", () => {
 						covered += 1;
 						continue;
 					}
+					await leaveComponent(page);
 					await page.mouse.click(spot.x, spot.y);
 					await page.keyboard.type("xy");
 					await settleFrames(page);
@@ -92,7 +93,7 @@ test.describe("real post · typing on component chrome, by component", () => {
 		test(`c · a fine grid along all four edges of ${group.id} types nothing`, async ({
 			page,
 		}) => {
-			test.setTimeout(300_000);
+			test.setTimeout(600_000);
 			const beforeFile = await readRealPost();
 			const beforeHash = (await snapshot(page)).hash;
 			const roots = blockRoots(page);

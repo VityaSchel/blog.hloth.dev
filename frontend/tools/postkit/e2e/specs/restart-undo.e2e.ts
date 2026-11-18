@@ -13,6 +13,7 @@ import {
 import { waitForDisk } from "../helpers/disk";
 import { figures, mediaResponse, uploadVia } from "../helpers/upload";
 import { makeUploads } from "../helpers/upload-real";
+import { leaveComponent } from "../helpers/typed-after";
 import { fixtureDirectory } from "../helpers/server";
 import { restartServer } from "../helpers/server-restart";
 import {
@@ -76,8 +77,10 @@ const deleteRestartUndo = async (
 	const added = await readdir(fixtureDirectory);
 	const uploaded = added.filter((entry) => !original.includes(entry));
 	console.log(`uploaded ${uploaded.join(",")} toasts ${await toasts(page)}`);
-	await page.keyboard.press("Escape");
-	await page.keyboard.press("ArrowDown");
+	await leaveComponent(page);
+	await figures(page)
+		.filter({ has: page.locator(`img[src*="${primary.split(".")[0]}"]`) })
+		.click();
 	expect(await selectedNodes(page)).toMatchObject([{ type: "image" }]);
 	await page.keyboard.press("Backspace");
 	await waitForSaved(page);

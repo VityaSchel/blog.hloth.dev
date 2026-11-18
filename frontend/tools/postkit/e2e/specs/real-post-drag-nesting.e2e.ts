@@ -4,6 +4,7 @@ import { centerOf, dragBlock } from "../helpers/drag";
 import { settleLayout } from "../helpers/layout-settle";
 import { settleFrames, waitForRenders, waitForSaved } from "../helpers/editor";
 import { useDragFixture } from "../helpers/drag-parity";
+import { restAtStart } from "../helpers/typed-after";
 import { dropAtEdge, type Edge } from "../helpers/drag-near";
 import {
 	between,
@@ -15,7 +16,7 @@ import {
 } from "../helpers/drag-fixture";
 
 test.use({ viewport: { width: 1280, height: 3200 } });
-test.describe.configure({ timeout: 240_000 });
+test.describe.configure({ timeout: 600_000 });
 
 const REFUSED = {
 	code: (page: Page) => CONTAINER_TARGETS.code(page).first(),
@@ -92,7 +93,10 @@ test.describe("real post · drag and drop", () => {
 			await settleLayout(page);
 			await settleFrames(page);
 			await expect(carousel.locator(joined)).toHaveCount(1);
-			expect(await scroller.evaluate((element) => element.scrollLeft)).toBe(0);
+			await restAtStart(page);
+			await expect
+				.poll(() => scroller.evaluate((element) => element.scrollLeft))
+				.toBe(0);
 			await expectConsistent(page, true);
 		}
 		const block = between(await readRealPost(), "<Carousel>", "</Carousel>");

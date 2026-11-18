@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
-import { waitForSaved } from "./editor";
+import { settleFrames, waitForSaved } from "./editor";
+import { restAtStart } from "./typed-after";
 import { readRealPost } from "./real-post";
 import {
 	centerOf,
@@ -137,6 +138,8 @@ const dropOnto = async (
 		expected ||
 		(!inside && beside.hosts.some(([start, end]) => aim >= start && aim < end));
 	const parsed = await reparsedMatches(page);
+	await restAtStart(page);
+	await settleFrames(page);
 	const { fresh } = await renderMismatches(page, known, true);
 	const ok =
 		Boolean(seen) &&
