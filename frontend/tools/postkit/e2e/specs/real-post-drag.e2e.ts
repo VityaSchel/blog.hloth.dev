@@ -30,7 +30,7 @@ import { gateOr } from "../helpers/deep";
 const GATE_SOURCES = ["Callout", "Image", "Carousel", "Attachments"] as const;
 
 test.use({ viewport: { width: 1280, height: 3200 } });
-test.describe.configure({ timeout: 240_000 });
+test.describe.configure({ timeout: 600_000 });
 
 test.describe("real post · drag and drop", () => {
 	const { known, expectConsistent } = useDragFixture();

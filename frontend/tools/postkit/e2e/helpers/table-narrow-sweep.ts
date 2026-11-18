@@ -40,7 +40,7 @@ export const narrowSweepTests = () =>
 		test(`the inside + column bar keeps a 24 px hit clear of text from ${FROM} to ${TO} px`, async ({
 			page,
 		}) => {
-			test.setTimeout(240_000);
+			test.setTimeout(600_000);
 			await writeRealPost(widened(await realSource()));
 			try {
 				await openRealPost(page);

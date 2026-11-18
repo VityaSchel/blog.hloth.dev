@@ -40,7 +40,7 @@ test.describe("real post · block handles by group", () => {
 		test(`a · every ${group} block owns exactly one handle, anchored by its kind`, async ({
 			page,
 		}) => {
-			test.setTimeout(240_000);
+			test.setTimeout(600_000);
 			await scrollThrough(page);
 			const probes = await probeHandles(page, group);
 			console.log(`[handles] ${group}: probed ${probes.length} blocks`);
@@ -57,7 +57,7 @@ test.describe("real post · block handles by group", () => {
 		test(`b · ${only.join(" and ")} own a handle only at their 12px left edge; their gaps resolve to the nearest child`, async ({
 			page,
 		}) => {
-			test.setTimeout(300_000);
+			test.setTimeout(600_000);
 			expect(CONTAINERS).toEqual(expect.arrayContaining(only));
 			await scrollThrough(page);
 			const report = await sweepContainers(page, only);

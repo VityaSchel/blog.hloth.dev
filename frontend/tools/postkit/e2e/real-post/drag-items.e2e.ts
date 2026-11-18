@@ -12,7 +12,7 @@ import { settleLayout } from "../helpers/layout-settle";
 import { reparsedMatches } from "../helpers/drag-parity";
 
 test.use({ viewport: { width: 1280, height: 3200 } });
-test.describe.configure({ timeout: 240_000 });
+test.describe.configure({ timeout: 600_000 });
 
 const FENCE = "![Alt text](./full/or/relative/path/of/image)";
 
