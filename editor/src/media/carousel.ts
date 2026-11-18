@@ -123,3 +123,6 @@ export const moveItemOut = (
 	const tr = state.tr.delete(from, from + item.nodeSize).insert(landing, item);
 	return tr.setSelection(NodeSelection.create(tr.doc, landing));
 };
+
+export const blankItemsAt = (doc: PmNode, at: number) =>
+	carouselAround(doc, at)?.node.children.filter(isBlankItem).length ?? 0;

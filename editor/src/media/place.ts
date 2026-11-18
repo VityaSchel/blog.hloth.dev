@@ -1,4 +1,8 @@
-import type { EditorState, Transaction } from "prosemirror-state";
+import {
+	NodeSelection,
+	type EditorState,
+	type Transaction,
+} from "prosemirror-state";
 import { closeHistory } from "prosemirror-history";
 import { Fragment, Slice, type Node as PmNode } from "prosemirror-model";
 import { dropPoint } from "prosemirror-transform";
@@ -11,6 +15,7 @@ import {
 	itemPositions,
 } from "./carousel";
 import type { UploadSuccess } from "./protocol";
+import type { UploadState } from "./machine";
 
 export const assetKind = (files: string[]) =>
 	files[0]?.endsWith(".webm") ? "Video" : "Image";
@@ -82,6 +87,16 @@ export const placeUpload = (
 	return fillBlank(state, at, node, blank) ?? insertBlock(state, at, node).tr;
 };
 
+export const placeSelected = (
+	state: EditorState,
+	at: number,
+	result: Pick<UploadSuccess, "files" | "identifiers">,
+): Transaction => {
+	const node = assetNode(result);
+	const { tr, end } = insertBlock(state, at, node);
+	return tr.setSelection(NodeSelection.create(tr.doc, end - node.nodeSize));
+};
+
 export const placeCarousel = (
 	state: EditorState,
 	at: number,
@@ -103,3 +118,8 @@ export const dispatchPlacement = (
 	view.dispatch(closeHistory(tr));
 	view.dispatch(closeHistory(view.state.tr));
 };
+
+export const settledNoun = (state: UploadState) =>
+	state.phase === "done" && assetKind(state.result.files) === "Video"
+		? "video"
+		: "image";

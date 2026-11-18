@@ -10,6 +10,7 @@ import {
 import { UPLOAD_META } from "../save/transport";
 import {
 	addPlaceholders,
+	focusReturnFrom,
 	placeholderPosition,
 	removePlaceholder,
 } from "../plugins/upload";
@@ -17,8 +18,10 @@ import { carouselAround, carouselEnd, isBlankItem } from "./carousel";
 import { uploadCard } from "./card-dom";
 import { rememberUpload } from "./client";
 import { queueUploads } from "./queue";
+import { isBlankImage } from "./blank-batch";
 import { forgetUpload, startUpload } from "./uploads.svelte";
 import type { UploadSuccess } from "./protocol";
+import { markLanding } from "./landing";
 
 export type AssetRequest = { files: File[]; propName: string };
 
@@ -81,8 +84,10 @@ const replaceFirst = (
 ) => {
 	let placeholder = -1;
 	const dismiss = () => {
+		const returnFocus = focusReturnFrom(view, placeholder);
 		removePlaceholder(view, placeholder);
 		forgetUpload(upload.id);
+		returnFocus();
 	};
 	const upload = startUpload(
 		slug,
@@ -107,6 +112,7 @@ const replaceFirst = (
 			if (selection instanceof NodeSelection && selection.from === pos)
 				tr.setSelection(NodeSelection.create(tr.doc, pos));
 			view.dispatch(tr.setMeta(UPLOAD_META, result.files[0]));
+			markLanding([settled.id], view, tr);
 		},
 		undefined,
 		dismiss,
@@ -130,6 +136,10 @@ export const hostAssetUploads = (view: EditorView, slug: string) => {
 		if (carousel && isBlankItem(selection.node))
 			return (
 				queueUploads(view, slug, files, carouselEnd(carousel))[0]?.id ?? null
+			);
+		if (!carousel && files.length > 1 && isBlankImage(selection.node))
+			return (
+				queueUploads(view, slug, files, after, "blank-image")[0]?.id ?? null
 			);
 		const layout = carousel ? "tile" : "block";
 		const id = replaceFirst(view, slug, files[0], propName, after, layout);
