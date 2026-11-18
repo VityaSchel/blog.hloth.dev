@@ -5,6 +5,7 @@ import { history, redo, undo } from "prosemirror-history";
 import { toggleMark } from "prosemirror-commands";
 import { InputRule, inputRules, undoInputRule } from "prosemirror-inputrules";
 import { titleSegments } from "blog.hloth.dev-shared/src/title-formatter";
+import { titlePlaceholder } from "./title-placeholder";
 
 export const titleSchema = new Schema({
 	nodes: { doc: { content: "text*" }, text: {} },
@@ -81,6 +82,7 @@ export const titleState = (title: string, onSubmit: () => boolean) =>
 		doc: titleDoc(title),
 		plugins: [
 			history(),
+			titlePlaceholder(),
 			inputRules({ rules: [emphasisRule] }),
 			keymap({
 				"Mod-i": toggleEmphasis,

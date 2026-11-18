@@ -52,6 +52,26 @@ h1.ProseMirror {
 	outline: none;
 }
 
+.postkit-title:focus-within h1.ProseMirror {
+	display: block;
+	-webkit-line-clamp: unset;
+	overflow: visible;
+}
+
+h1.ProseMirror[data-placeholder] {
+	position: relative;
+}
+
+h1.ProseMirror[data-placeholder]::before {
+	content: attr(data-placeholder);
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	color: var(--muted-foreground);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
 .postkit-banner-field {
 	position: relative;
 }
