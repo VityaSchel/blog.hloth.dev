@@ -1,0 +1,22 @@
+# [data-postkit-handle]
+- toolbar "Block handle":
+    - button "Insert below"
+    - button "Block actions" [expanded]
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Turn into" [expanded]
+    - menu "Turn into":
+        - group:
+            - menuitemradio "Paragraph" [checked]
+            - menuitemradio "Heading 1"
+            - menuitemradio "Heading 2"
+            - menuitemradio "Heading 3"
+            - menuitemradio "Bullet list"
+            - menuitemradio "Numbered list"
+            - menuitemradio "Quote"
+            - menuitemradio "Code block"
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"

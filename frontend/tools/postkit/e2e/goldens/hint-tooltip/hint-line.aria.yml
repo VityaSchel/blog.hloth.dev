@@ -1,0 +1,4 @@
+- button "Link"
+- text: Select text first
+# aria-keyshortcuts
+- "Link": Meta+K

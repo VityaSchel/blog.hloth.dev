@@ -1,0 +1,12 @@
+- dialog "Insert":
+    - group:
+        - group
+        - combobox "Search blocks and media" [expanded]: ta
+    - listbox "Blocks":
+        - group "Text":
+            - text: Text
+            - option "Table" [selected]: 3 × 3, header row
+        - group "Blocks":
+            - text: Blocks
+            - option "Attachments": Links behind the paywall
+    - text: ↑↓ Navigate ↵ Insert Esc Close

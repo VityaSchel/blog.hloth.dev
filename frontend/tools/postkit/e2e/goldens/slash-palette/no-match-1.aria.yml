@@ -1,0 +1,8 @@
+# .ProseMirror > p:nth-child(3)
+- paragraph: /tax
+# body:has([data-postkit-palette=slash]) [data-postkit-palette=slash], body:not(:has([data-postkit-palette=slash])) .ProseMirror > p:nth-child(3)
+- dialog "Insert":
+    - listbox "Blocks":
+        - paragraph: No blocks match “tax”
+    - text: Esc Close
+    - status: No blocks match “tax”
