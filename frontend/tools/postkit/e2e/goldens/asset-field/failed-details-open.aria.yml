@@ -1,0 +1,10 @@
+- group "Image file":
+    - text: f0a77f269fae089b.avif 1600 × 1000 · 412 KB · AVIF
+    - button "Replace"
+    - text: Drop a file here to replace it.
+    - alert:
+        - text: Couldn't upload IMG_4512.heic The dev server stopped responding.
+        - button "Retry"
+        - button "Choose another file"
+        - button "Details" [expanded]
+        - text: The dev server stopped responding. GET /_editor/media?job=upload-1-1&after=4 · no answer for 60 s

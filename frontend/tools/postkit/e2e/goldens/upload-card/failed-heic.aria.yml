@@ -1,0 +1,4 @@
+- group "Upload IMG_4513.heic":
+    - text: Couldn't read IMG_4513.heic macOS couldn't read this file. Export it as JPEG and try again.
+    - button "Details"
+    - button "Dismiss IMG_4513.heic"

@@ -1,0 +1,6 @@
+- group "Embed, empty":
+    - text: Embed Paste a YouTube, Spotify, X or other link.
+    - textbox "Embed link":
+        - /placeholder: https://youtube.com/watch?v=…
+        - text: https://youtu.be/dQw4w9WgXcQ
+    - button "Embed"

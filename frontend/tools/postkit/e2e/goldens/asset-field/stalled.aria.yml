@@ -1,0 +1,5 @@
+- group "Image file":
+    - text: IMG_4512.heic No word from the dev server for 20 s · 24 s
+    - button "Cancel" [disabled]
+    - progressbar "Image upload"
+    - text: Drop a file here to replace it.

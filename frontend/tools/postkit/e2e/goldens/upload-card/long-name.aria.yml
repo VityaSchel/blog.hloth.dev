@@ -1,0 +1,5 @@
+- group "Upload IMG_4512 a very long file name from the long weekend in the mountains.jpeg":
+    - text: IMG_4512 a very long file name from the long weekend in the mountains.jpeg 15%
+    - progressbar "Upload progress for IMG_4512 a very long file name from the long weekend in the mountains.jpeg"
+    - text: Waiting to convert
+    - button "Cancel upload of IMG_4512 a very long file name from the long weekend in the mountains.jpeg"

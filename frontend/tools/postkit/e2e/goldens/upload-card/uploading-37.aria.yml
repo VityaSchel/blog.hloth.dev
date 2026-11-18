@@ -1,0 +1,5 @@
+- group "Upload IMG_4512 from the long weekend.jpeg":
+    - text: IMG_4512 from the long weekend.jpeg 6%
+    - progressbar "Upload progress for IMG_4512 from the long weekend.jpeg"
+    - text: Uploading · 3.1 of 7.7 MB
+    - button "Cancel upload of IMG_4512 from the long weekend.jpeg"

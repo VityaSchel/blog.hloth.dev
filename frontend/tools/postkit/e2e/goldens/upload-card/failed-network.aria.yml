@@ -1,0 +1,5 @@
+- group "Upload IMG_4512 from the long weekend.jpeg":
+    - text: Couldn't upload IMG_4512 fro…eekend.jpeg The dev server stopped responding.
+    - button "Retry"
+    - button "Details"
+    - button "Dismiss IMG_4512 from the long weekend.jpeg"

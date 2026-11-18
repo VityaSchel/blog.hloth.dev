@@ -1,0 +1,5 @@
+- group "Video, empty":
+    - text: Video Drop a video here, or choose a file. It's encoded to WebM and HEVC.
+    - button "Choose video…"
+# aria-keyshortcuts
+- "Choose video…": Enter Meta+Enter

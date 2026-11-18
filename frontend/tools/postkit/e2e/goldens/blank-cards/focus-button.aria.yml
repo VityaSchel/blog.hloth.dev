@@ -1,0 +1,5 @@
+- group "Image, empty":
+    - text: Image Drop images here, or choose files. Two or more become a carousel.
+    - button "Choose images…"
+# aria-keyshortcuts
+- "Choose images…": Enter Meta+Enter
