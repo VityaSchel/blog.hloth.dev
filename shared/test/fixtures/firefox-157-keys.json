@@ -1,0 +1,766 @@
+{
+	"firefox": "157.0.1",
+	"platform": "macos",
+	"locale": "en-US",
+	"sources": [
+		"browser/omni.ja chrome/browser/content/browser/browser.xhtml <key> elements",
+		"browser/omni.ja localization/en-US/browser/browserSets.ftl and screenshots.ftl",
+		"omni.ja localization/en-US/toolkit/global/textActions.ftl",
+		"browser/omni.ja modules/DevToolsStartup.sys.mjs (isMac modifiers accel,alt)",
+		"browser/omni.ja localization/en-US/devtools/startup/key-shortcuts.ftl",
+		"decisions.md §4.2 for chords bound outside the keyset"
+	],
+	"keys": [
+		{
+			"chord": "Mod-n",
+			"id": "key_newNavigator",
+			"reserved": true,
+			"source": "browser",
+			"command": "cmd_newNavigator"
+		},
+		{
+			"chord": "Mod-t",
+			"id": "key_newNavigatorTab",
+			"reserved": true,
+			"source": "browser",
+			"command": "cmd_newNavigatorTabNoEvent"
+		},
+		{
+			"chord": "Mod-l",
+			"id": "focusURLBar",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:OpenLocation"
+		},
+		{
+			"chord": "Mod-k",
+			"id": "key_search",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Search"
+		},
+		{
+			"chord": "Alt-Mod-f",
+			"id": "key_search2",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Search"
+		},
+		{
+			"chord": "Mod-j",
+			"id": "key_openDownloads",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Downloads"
+		},
+		{
+			"chord": "Shift-Mod-a",
+			"id": "key_openAddons",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Addons"
+		},
+		{
+			"chord": "Mod-o",
+			"id": "openFileKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:OpenFile"
+		},
+		{
+			"chord": "Mod-s",
+			"id": "key_savePage",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:SavePage"
+		},
+		{
+			"chord": "Mod-p",
+			"id": "printKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_print"
+		},
+		{
+			"chord": "Mod-w",
+			"id": "key_close",
+			"reserved": true,
+			"source": "browser",
+			"command": "cmd_close"
+		},
+		{
+			"chord": "Shift-Mod-w",
+			"id": "key_closeWindow",
+			"reserved": true,
+			"source": "browser",
+			"command": "cmd_closeWindow"
+		},
+		{
+			"chord": "Ctrl-m",
+			"id": "key_toggleMute",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_toggleMute"
+		},
+		{
+			"chord": "Mod-z",
+			"id": "key_undo",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Shift-Mod-z",
+			"id": "key_redo",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Mod-x",
+			"id": "key_cut",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Mod-c",
+			"id": "key_copy",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Mod-v",
+			"id": "key_paste",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Delete",
+			"id": "key_delete",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_delete"
+		},
+		{
+			"chord": "Mod-a",
+			"id": "key_selectAll",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Backspace",
+			"id": "cmd_handleBackspace",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_handleBackspace"
+		},
+		{
+			"chord": "Shift-Backspace",
+			"id": "cmd_handleShiftBackspace",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_handleShiftBackspace"
+		},
+		{
+			"chord": "Mod-ArrowLeft",
+			"id": "goBackKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Back"
+		},
+		{
+			"chord": "Mod-ArrowRight",
+			"id": "goForwardKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Forward"
+		},
+		{
+			"chord": "Mod-[",
+			"id": "goBackKb2",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Back"
+		},
+		{
+			"chord": "Mod-]",
+			"id": "goForwardKb2",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Forward"
+		},
+		{
+			"chord": "Alt-Home",
+			"id": "goHome",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "F5",
+			"id": "key_reload2",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Reload"
+		},
+		{
+			"chord": "Mod-y",
+			"id": "showAllHistoryKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:ShowAllHistory"
+		},
+		{
+			"chord": "Ctrl-Mod-f",
+			"id": "key_enterFullScreen",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:FullScreen"
+		},
+		{
+			"chord": "Shift-Mod-f",
+			"id": "key_enterFullScreen_old",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:FullScreen"
+		},
+		{
+			"chord": "F11",
+			"id": "key_enterFullScreen_compat",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:FullScreen"
+		},
+		{
+			"chord": "Ctrl-Mod-f",
+			"id": "key_exitFullScreen",
+			"reserved": true,
+			"source": "browser",
+			"command": "View:FullScreen",
+			"note": "disabled until needed"
+		},
+		{
+			"chord": "Shift-Mod-f",
+			"id": "key_exitFullScreen_old",
+			"reserved": true,
+			"source": "browser",
+			"command": "View:FullScreen",
+			"note": "disabled until needed"
+		},
+		{
+			"chord": "F11",
+			"id": "key_exitFullScreen_compat",
+			"reserved": true,
+			"source": "browser",
+			"command": "View:FullScreen",
+			"note": "disabled until needed"
+		},
+		{
+			"chord": "Alt-Mod-r",
+			"id": "key_toggleReaderMode",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:ReaderView",
+			"note": "disabled until needed"
+		},
+		{
+			"chord": "Alt-Shift-Mod-]",
+			"id": "key_togglePictureInPicture",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:PictureInPicture"
+		},
+		{
+			"chord": "Alt-Shift-Mod-}",
+			"id": "picture-in-picture-toggle-shortcut-mac-alt",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:PictureInPicture"
+		},
+		{
+			"chord": "Mod-r",
+			"id": "key_reload",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Reload"
+		},
+		{
+			"chord": "Shift-Mod-r",
+			"id": "key_reload_skip_cache",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:ReloadSkipCache"
+		},
+		{
+			"chord": "Shift-Escape",
+			"id": "key_aboutProcesses",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:AboutProcesses"
+		},
+		{
+			"chord": "Mod-u",
+			"id": "key_viewSource",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:PageSource"
+		},
+		{
+			"chord": "Alt-Mod-u",
+			"id": "key_viewSourceSafari",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:PageSource"
+		},
+		{
+			"chord": "Mod-i",
+			"id": "key_viewInfo",
+			"reserved": false,
+			"source": "browser",
+			"command": "View:PageInfo"
+		},
+		{
+			"chord": "Mod-f",
+			"id": "key_find",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_find"
+		},
+		{
+			"chord": "Mod-g",
+			"id": "key_findAgain",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_findAgain"
+		},
+		{
+			"chord": "Shift-Mod-g",
+			"id": "key_findPrevious",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_findPrevious"
+		},
+		{
+			"chord": "Mod-e",
+			"id": "key_findSelection",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_findSelection"
+		},
+		{
+			"chord": "F3",
+			"id": "key_findAgain2",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_findAgain"
+		},
+		{
+			"chord": "Shift-F3",
+			"id": "key_findPrevious2",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_findPrevious"
+		},
+		{
+			"chord": "Mod-d",
+			"id": "addBookmarkAsKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:AddBookmarkAs"
+		},
+		{
+			"chord": "Shift-Mod-d",
+			"id": "bookmarkAllTabsKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Shift-Mod-o",
+			"id": "manBookmarkKb",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:ShowAllBookmarks"
+		},
+		{
+			"chord": "Mod-b",
+			"id": "viewBookmarksSidebarKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Shift-Mod-b",
+			"id": "viewBookmarksToolbarKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Escape",
+			"id": "key_stop",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Stop"
+		},
+		{
+			"chord": "Mod-.",
+			"id": "key_stop_mac",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Stop"
+		},
+		{
+			"chord": "Ctrl-x",
+			"id": "viewGenaiChatSidebarKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Ctrl-u",
+			"id": "viewOpenTabsSidebarKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Ctrl-z",
+			"id": "toggleSidebarKb",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Shift-Mod-h",
+			"id": "key_gotoHistory",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod--",
+			"id": "key_fullZoomReduce",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_fullZoomReduce"
+		},
+		{
+			"chord": "Mod-_",
+			"id": "full-zoom-reduce-shortcut-alt-a",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_fullZoomReduce"
+		},
+		{
+			"chord": "Mod-+",
+			"id": "key_fullZoomEnlarge",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_fullZoomEnlarge"
+		},
+		{
+			"chord": "Mod-=",
+			"id": "full-zoom-enlarge-shortcut-alt",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_fullZoomEnlarge"
+		},
+		{
+			"chord": "Mod-0",
+			"id": "key_fullZoomReset",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_fullZoomReset"
+		},
+		{
+			"chord": "Ctrl-Shift-Tab",
+			"id": "key_showAllTabs",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Shift-Mod-x",
+			"id": "key_switchTextDirection",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_switchTextDirection"
+		},
+		{
+			"chord": "Shift-Mod-p",
+			"id": "key_privatebrowsing",
+			"reserved": true,
+			"source": "browser",
+			"command": "Tools:PrivateBrowsing"
+		},
+		{
+			"chord": "Shift-Mod-s",
+			"id": "key_screenshot",
+			"reserved": false,
+			"source": "browser",
+			"command": "Browser:Screenshot"
+		},
+		{
+			"chord": "Shift-Mod-Delete",
+			"id": "key_sanitize",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Sanitize"
+		},
+		{
+			"chord": "Shift-Mod-Backspace",
+			"id": "key_sanitize_mac",
+			"reserved": false,
+			"source": "browser",
+			"command": "Tools:Sanitize"
+		},
+		{
+			"chord": "Mod-q",
+			"id": "key_quitApplication",
+			"reserved": true,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Shift-Mod-t",
+			"id": "key_restoreLastClosedTabOrWindowOrSession",
+			"reserved": false,
+			"source": "browser",
+			"command": "History:RestoreLastClosedTabOrWindowOrSession"
+		},
+		{
+			"chord": "Shift-Mod-n",
+			"id": "key_undoCloseWindow",
+			"reserved": false,
+			"source": "browser",
+			"command": "History:UndoCloseWindow"
+		},
+		{
+			"chord": "Mod-1",
+			"id": "key_selectTab1",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-2",
+			"id": "key_selectTab2",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-3",
+			"id": "key_selectTab3",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-4",
+			"id": "key_selectTab4",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-5",
+			"id": "key_selectTab5",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-6",
+			"id": "key_selectTab6",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-7",
+			"id": "key_selectTab7",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-8",
+			"id": "key_selectTab8",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-9",
+			"id": "key_selectLastTab",
+			"reserved": false,
+			"source": "browser"
+		},
+		{
+			"chord": "Mod-m",
+			"id": "key_minimizeWindow",
+			"reserved": false,
+			"source": "browser",
+			"command": "cmd_minimizeWindow",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Mod-,",
+			"id": "key_preferencesCmdMac",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Mod-h",
+			"id": "key_hideThisAppCmdMac",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Alt-Mod-h",
+			"id": "key_hideOtherAppsCmdMac",
+			"reserved": false,
+			"source": "browser",
+			"note": "internal text action"
+		},
+		{
+			"chord": "Alt-Mod-i",
+			"id": "devtools.toggleToolbox",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "F12",
+			"id": "devtools.toggleToolboxF12",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Shift-Mod-i",
+			"id": "devtools.browserToolbox",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-Mod-j",
+			"id": "devtools.browserConsole",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-m",
+			"id": "devtools.responsiveDesignMode",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-c",
+			"id": "devtools.inspector",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-k",
+			"id": "devtools.webconsole",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-z",
+			"id": "devtools.jsdebugger",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-e",
+			"id": "devtools.netmonitor",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-F7",
+			"id": "devtools.styleeditor",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-F5",
+			"id": "devtools.performance",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-F9",
+			"id": "devtools.storage",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Alt-Mod-w",
+			"id": "devtools.dom",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-F12",
+			"id": "devtools.accessibility",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Shift-Mod-c",
+			"id": "devtools.inspectorMac",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Ctrl-Shift-5",
+			"id": "devtools.javascriptTracingToggle",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Ctrl-Shift-1",
+			"id": "devtools.profilerStartStop",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Ctrl-Shift-2",
+			"id": "devtools.profilerCapture",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Ctrl-Alt-Shift-1",
+			"id": "devtools.profilerStartStopAlternate",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "Ctrl-Alt-Shift-2",
+			"id": "devtools.profilerCaptureAlternate",
+			"reserved": false,
+			"source": "devtools"
+		},
+		{
+			"chord": "F7",
+			"id": "caretBrowsing",
+			"reserved": false,
+			"source": "outside-keyset",
+			"note": "toolkit caret browsing (nsXBLWindowKeyHandler), decisions §4.2"
+		},
+		{
+			"chord": "Alt-Mod-ArrowLeft",
+			"id": "tabbrowser.previousTab",
+			"reserved": false,
+			"source": "outside-keyset",
+			"note": "tabbrowser keydown handler, decisions §4.2"
+		},
+		{
+			"chord": "Alt-Mod-ArrowRight",
+			"id": "tabbrowser.nextTab",
+			"reserved": false,
+			"source": "outside-keyset",
+			"note": "tabbrowser keydown handler, decisions §4.2"
+		},
+		{
+			"chord": "Ctrl-Tab",
+			"id": "tabbrowser.ctrlTab",
+			"reserved": false,
+			"source": "outside-keyset",
+			"note": "tabbrowser keydown handler"
+		}
+	]
+}
