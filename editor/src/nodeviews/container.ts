@@ -18,7 +18,7 @@ import {
 	setStringAttributes,
 	SLOT_MARKER,
 } from "./adopt";
-import { createSlot, pinScrollStart } from "./slot";
+import { createSlot, pinScrollStart, type ScrollPin } from "./slot";
 import { fitsOneLine } from "../mdx-doc/line";
 import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
@@ -32,13 +32,14 @@ const POINTER_EVENTS = new Set([
 ]);
 
 const PASSTHROUGH = new Set(["drop", "dragover", "dragenter"]);
+const SCROLLERS = new Set(["Carousel", "Panorama"]);
 
 export class ContainerView implements NodeView {
 	dom: HTMLElement;
 	contentDOM?: HTMLElement;
 	private generation = 0;
 	private plain: boolean;
-	private scrollPin?: MutationObserver;
+	private scrollPin?: ScrollPin;
 	private blank: BlankCard;
 
 	constructor(
@@ -57,7 +58,8 @@ export class ContainerView implements NodeView {
 		this.dom.dataset.component = name;
 		this.contentDOM = createSlot(this.dom, spec, this.plain);
 		this.dom.classList.toggle("postkit-strip", name === "Carousel");
-		this.scrollPin = this.contentDOM && pinScrollStart(this.contentDOM);
+		if (this.contentDOM && SCROLLERS.has(name))
+			this.scrollPin = pinScrollStart(this.contentDOM);
 		this.blank = new BlankCard(this.dom, view, getPos);
 		this.markOneLine();
 		if (this.plain) this.applyPlain();
