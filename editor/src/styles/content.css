@@ -47,18 +47,31 @@
 
 .postkit-content
 	blockquote
-	p:not(:has(cite)):has(
-		> .postkit-footnote-ref + br.ProseMirror-trailingBreak:last-child
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child):has(
+		> .postkit-footnote-ref:nth-last-child(2),
+		> :is(strong, em):nth-last-child(2) > .postkit-footnote-ref:last-child,
+		> :is(strong, em):nth-last-child(2)
+			> :is(strong, em):last-child
+			> .postkit-footnote-ref:last-child
 	)::after {
 	content: none;
 }
 
 .postkit-content
 	blockquote
-	p:not(:has(cite))
-	> .postkit-footnote-ref:has(
-		+ br.ProseMirror-trailingBreak:last-child
-	)::after {
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> .postkit-footnote-ref:nth-last-child(2)::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> .postkit-footnote-ref:last-child::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> :is(strong, em):last-child
+	> .postkit-footnote-ref:last-child::after {
 	content: "”";
 	position: relative;
 	top: 11.625px;
@@ -67,6 +80,21 @@
 	line-height: 1.15;
 	vertical-align: bottom;
 	pointer-events: none;
+}
+
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> .postkit-footnote-ref:last-child::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> :is(strong, em):last-child
+	> .postkit-footnote-ref:last-child::after {
+	font-style: italic;
+	font-weight: 500;
 }
 
 .postkit-content .postkit-paragraph-fragment,
