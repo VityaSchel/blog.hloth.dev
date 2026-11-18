@@ -55,25 +55,14 @@
 	display: none;
 }
 
-.ProseMirror .postkit-component.is-selected,
-.ProseMirror .postkit-inline.is-selected,
-.ProseMirror .postkit-opaque.is-selected {
-	outline: 2px solid var(--ring);
-	outline-offset: 4px;
-}
-
-.ProseMirror .postkit-component.full-bleed.is-selected:not(.is-blank),
-.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank),
-.ProseMirror .carousel-items .postkit-component.is-selected:not(.is-blank) {
+.ProseMirror .postkit-component.panorama.is-selected:not(.is-blank),
+.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank) {
 	position: relative;
 	outline: none;
 }
 
-.ProseMirror .postkit-component.full-bleed.is-selected:not(.is-blank)::after,
-.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank)::after,
-.ProseMirror
-	.carousel-items
-	.postkit-component.is-selected:not(.is-blank)::after {
+.ProseMirror .postkit-component.panorama.is-selected:not(.is-blank)::after,
+.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank)::after {
 	content: "";
 	position: absolute;
 	inset-block: 0;
@@ -84,17 +73,11 @@
 	z-index: 3;
 }
 
-.ProseMirror
-	.carousel-items
-	.postkit-component.is-selected:not(.is-blank)::after {
-	inset-inline: 0;
-	border-radius: 8px;
-}
-
 .postkit-content {
 	font-variant-ligatures: inherit;
 	font-feature-settings: inherit;
 	white-space: pre-wrap;
+	white-space-collapse: preserve-spaces;
 }
 
 .postkit-content .ProseMirror-gapcursor:after {
@@ -187,13 +170,4 @@
 	background: var(--ring);
 	color: var(--background);
 	font: 600 10px/15px var(--font-text);
-}
-
-.ProseMirror
-	[data-component="Carousel"]:not(:hover):not(:has(.is-selected))
-	.full-bleed.carousel-items
-	> .postkit-component:has(+ .postkit-carousel-add-slot) {
-	--full-bleed-width: calc(100cqw - calc(var(--full-bleed-padding) * 2));
-	--item-width: calc(500px * var(--aspect-ratio));
-	padding-right: calc(var(--full-bleed-width) - var(--item-width));
 }
