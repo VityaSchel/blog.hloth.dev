@@ -2,7 +2,7 @@ import type { Action, Story } from "../registry";
 
 const TITLE = ".postkit-title [aria-label=Title]";
 const LONG =
-	"A title long enough to wrap onto a second and then a third line while the author keeps typing it";
+	"A title long enough to wrap onto a second, a third and then a fourth line while the author keeps typing it, past the three lines the site shows, so the clamp would cut it";
 
 const TOOLBAR = "[data-slot=popover-content][role=presentation]";
 
@@ -20,10 +20,6 @@ export default {
 	group: "content",
 	fixture: "small",
 	capture: [".postkit-title"],
-	waive: {
-		"viewport-gutter: Insert below":
-			"current UI; the Phase D gutter (option B, chrome lane C) puts the grip 10 px from the edge",
-	},
 	states: {
 		default: { actions: [{ scroll: ".postkit-title" }] },
 		focus: {
@@ -44,6 +40,15 @@ export default {
 		},
 		"long-focused": {
 			actions: [...clear, { type: LONG }, { scroll: ".postkit-title" }],
+			widths: [720, 1280],
+		},
+		long: {
+			actions: [
+				...clear,
+				{ type: LONG },
+				{ click: ".ProseMirror > p:last-child" },
+				{ scroll: ".postkit-title" },
+			],
 			widths: [720, 1280],
 		},
 	},
