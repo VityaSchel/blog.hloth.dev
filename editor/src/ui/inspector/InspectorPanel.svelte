@@ -21,9 +21,11 @@
 		focusInto,
 		frameTicks,
 		measurePlacement,
+		onNarrowed,
 		trackInset,
 	} from "./inspector-frame.svelte";
 	import { panelKeydown, peekKeydown, selectTarget } from "./inspector-keys";
+	import { focusTracker, keepAcrossRetarget } from "./inspector-carry";
 
 	type Props = {
 		view: EditorView;
@@ -50,7 +52,8 @@
 	const ticks = frameTicks(view);
 	const titleId = `postkit-inspector-title-${Math.random().toString(36).slice(2, 8)}`;
 	const closeHint = regionHint();
-	let expanded = $state(false);
+	const tracker = focusTracker(() => !closing && requestChrome(view, "reveal"));
+	let expanded = $state(tracker.carry?.expanded ?? false);
 	let closing = false;
 	let panel = $state<HTMLElement | null>(null);
 	let panelHeight = $state(0);
@@ -73,15 +76,17 @@
 	const nested = $derived(shell.nested);
 	const Icon = $derived(inspectorIcon(target.spec.name, target.node.type.name));
 
-	const expand = async () => {
+	const reveal = async (field: string | null) => {
 		expanded = true;
 		await tick();
 		requestAnimationFrame(
-			() => panel && focusInto(panel, target.node, element, sheet),
+			() => panel && focusInto(panel, target.node, element, sheet, field),
 		);
 	};
+	const expand = () => reveal(null);
 
 	const backToBlock = () => {
+		tracker.forget();
 		selectTarget(view, target.pos);
 		requestChrome(view, "reveal");
 	};
@@ -98,6 +103,9 @@
 	$effect(() => {
 		if (focus) untrack(expand);
 	});
+	const reopen = () => (expanded = true);
+	onNarrowed(() => placement.form, reopen);
+	keepAcrossRetarget(tracker, () => ({ expanded, closing, panel }), reveal);
 
 	$effect(() => {
 		const root = panel;
@@ -105,12 +113,6 @@
 	});
 
 	const onkeydown = panelKeydown(() => shell.back(), leave, backToBlock);
-	const onfocusout = (event: FocusEvent) => {
-		const next = event.relatedTarget;
-		const root = event.currentTarget as HTMLElement;
-		if (!closing && next instanceof Node && !root.contains(next))
-			requestChrome(view, "reveal");
-	};
 	const onpeekkey = peekKeydown(backToBlock);
 </script>
 
@@ -155,7 +157,8 @@
 				class="fixed z-(--postkit-z-panel) flex flex-col overflow-hidden rounded-xl bg-popover text-chrome-sm text-postkit-ink shadow-(--postkit-elevation) ring-1 ring-border"
 				style="left: {placement.left}px; top: {placement.top}px; width: {placement.width}px; max-height: {placement.maxHeight}px"
 				{onkeydown}
-				{onfocusout}
+				onfocusin={tracker.focusin}
+				onfocusout={tracker.focusout}
 			>
 				{@render content("side")}
 			</div>
@@ -173,7 +176,8 @@
 			escapeKeydownBehavior="ignore"
 			class="overflow-hidden"
 			{onkeydown}
-			{onfocusout}
+			onfocusin={tracker.focusin}
+			onfocusout={tracker.focusout}
 		>
 			{@render content("sheet")}
 		</Sheet.Content>

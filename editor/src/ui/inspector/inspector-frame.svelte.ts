@@ -73,6 +73,7 @@ export const focusInto = (
 	node: PmNode,
 	block: HTMLElement | null,
 	sheet: boolean,
+	keep: string | null = null,
 ) => {
 	const win = root.ownerDocument.defaultView;
 	if (sheet && block && win) {
@@ -83,11 +84,28 @@ export const focusInto = (
 		});
 		if (delta) win.scrollBy({ top: delta, behavior: "instant" });
 	}
+	const kept = keep ? root.ownerDocument.getElementById(keep) : null;
+	if (kept && root.contains(kept)) return kept.focus({ preventScroll: true });
 	const body =
 		root.querySelector<HTMLElement>("[data-slot=inspector-body]") ?? root;
+	const enabled = (control: HTMLElement | null | undefined) =>
+		control && control.getAttribute("aria-disabled") !== "true"
+			? control
+			: undefined;
 	const field =
-		fieldToFocus(body, node) ??
-		focusablesIn(body).find((control) => control !== body) ??
+		enabled(fieldToFocus(body, node)) ??
+		focusablesIn(body).find(
+			(control) => control !== body && enabled(control),
+		) ??
 		focusablesIn(root).find((control) => control !== root);
 	field?.focus({ preventScroll: true });
+};
+
+export const onNarrowed = (form: () => string, narrowed: () => void) => {
+	let last: string | null = null;
+	$effect(() => {
+		const next = form();
+		if (last === "side" && next === "sheet") narrowed();
+		last = next;
+	});
 };
