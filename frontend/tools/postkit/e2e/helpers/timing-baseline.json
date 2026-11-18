@@ -1,0 +1,534 @@
+{
+	"measuredAt": "2026-10-26",
+	"host": "macOS, 16 GB RAM, Apple silicon, other agent sessions running (load average in runs.*.loadAtStart)",
+	"sets": {
+		"probe": "specs/worker-probe.e2e.ts, 16 tests x 3 open-type-save cycles on drafts/w<k>-e2e (E2E_PROBE=1); probe and probeB are repeats, pooled for the server decision",
+		"legacy": "the 10 complaint specs plus smoke and firefox-selection-paint on per-worker slugs (E2E_ISOLATE=1)"
+	},
+	"rule": {
+		"servers": "two servers when the 4-worker render p95 exceeds 2x the 1-worker p95 in either engine",
+		"firefoxWorkers": "4 when the largest drop in vm_stat available memory during a 4-worker Firefox run, server included, divided by 4 stays within the guard's 1.2 GB per worker, else 3; summed RSS is reported but counts pages shared between Firefox processes more than once",
+		"contentionFactor": "median per-test ratio of 4-worker to 1-worker time on the same passed legacy tests",
+		"firefoxFactor": "median per-test ratio of Firefox to Chromium time on the same passed legacy tests at 4 workers",
+		"projectedGate": "01-testing §10.5 minutes with the measured factors in place of 1.25 and 1.15"
+	},
+	"decision": {
+		"servers": 2,
+		"firefoxWorkers": 4,
+		"contentionFactor": {
+			"chromium": 1.6,
+			"firefox": 1.15
+		},
+		"firefoxFactor": 1.21,
+		"replaces": {
+			"contentionFactor": 1.25,
+			"firefoxFactor": 1.15
+		},
+		"projectedGateMin": {
+			"assumed": 22.7,
+			"measured": 23.6
+		}
+	},
+	"servers": [
+		{
+			"engine": "chromium",
+			"runs": 4,
+			"renderP95w1Ms": 74,
+			"renderP95w4Ms": 139,
+			"ratio": 1.88,
+			"readyP95w1Ms": 989,
+			"readyP95w4Ms": 4202,
+			"foreignWatchEvents": 0
+		},
+		{
+			"engine": "firefox",
+			"runs": 4,
+			"renderP95w1Ms": 22,
+			"renderP95w4Ms": 62,
+			"ratio": 2.82,
+			"readyP95w1Ms": 2284,
+			"readyP95w4Ms": 3543,
+			"foreignWatchEvents": 0
+		}
+	],
+	"contention": [
+		{
+			"engine": "chromium",
+			"legacy": {
+				"pairs": 131,
+				"medianRatio": 1.6,
+				"sumRatio": 1.31
+			},
+			"probe": {
+				"pairs": 16,
+				"medianRatio": 2.38,
+				"sumRatio": 2.34
+			}
+		},
+		{
+			"engine": "firefox",
+			"legacy": {
+				"pairs": 129,
+				"medianRatio": 1.15,
+				"sumRatio": 1.13
+			},
+			"probe": {
+				"pairs": 16,
+				"medianRatio": 1.65,
+				"sumRatio": 1.54
+			}
+		}
+	],
+	"firefoxFactor": [
+		{
+			"workers": 1,
+			"legacy": {
+				"pairs": 129,
+				"medianRatio": 1.47,
+				"sumRatio": 1.4
+			},
+			"probe": {
+				"pairs": 16,
+				"medianRatio": 1.83,
+				"sumRatio": 1.9
+			}
+		},
+		{
+			"workers": 4,
+			"legacy": {
+				"pairs": 129,
+				"medianRatio": 1.21,
+				"sumRatio": 1.21
+			},
+			"probe": {
+				"pairs": 16,
+				"medianRatio": 1.22,
+				"sumRatio": 1.24
+			}
+		}
+	],
+	"memory": {
+		"gbPerWorkerBudget": 1.2,
+		"reservedGb": 3,
+		"at4Workers": [
+			{
+				"engine": "chromium",
+				"runs": 3,
+				"rssPerWorkerGb": 1.04,
+				"availableDropPerWorkerGb": 1.02,
+				"peakMb": {
+					"browser": 2282,
+					"server": 1966,
+					"worker": 1274,
+					"other": 108
+				}
+			},
+			{
+				"engine": "firefox",
+				"runs": 3,
+				"rssPerWorkerGb": 1.58,
+				"availableDropPerWorkerGb": 1.09,
+				"peakMb": {
+					"browser": 4938,
+					"server": 1528,
+					"worker": 1030,
+					"other": 210
+				}
+			}
+		]
+	},
+	"firefoxWall": {
+		"w1S": 1056.7,
+		"w3S": 640.5,
+		"w4S": 580.9
+	},
+	"runs": {
+		"probeB-firefox-w4": {
+			"startedAt": "2026-10-26T01:04:29.710Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 4,
+			"wallS": 43.6,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 9508,
+			"passedP95Ms": 12218,
+			"availableGbAtStart": 6.9,
+			"loadAtStart": 6.6,
+			"peakTotalMb": 7590,
+			"peakMb": {
+				"browser": 5630,
+				"server": 1108,
+				"worker": 1382,
+				"other": 2
+			},
+			"minAvailableGb": 3.17,
+			"perWorkerGb": 1.58,
+			"availableDropGb": 3.72,
+			"probe": {
+				"renderP50Ms": 15,
+				"renderP95Ms": 55,
+				"renders": 96,
+				"readyP95Ms": 3543,
+				"saveP95Ms": 1317,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"legacy-chromium-w1": {
+			"startedAt": "2026-10-25T23:56:59.329Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 1,
+			"wallS": 744.4,
+			"statuses": {
+				"passed": 131
+			},
+			"passedMeanMs": 5616,
+			"passedP95Ms": 14258,
+			"availableGbAtStart": 4.5,
+			"loadAtStart": 20,
+			"peakTotalMb": 2299,
+			"peakMb": {
+				"browser": 848,
+				"server": 1308,
+				"worker": 480,
+				"other": 210
+			},
+			"minAvailableGb": 1.96,
+			"perWorkerGb": 0.97,
+			"availableDropGb": 2.57
+		},
+		"legacy-firefox-w3": {
+			"startedAt": "2026-10-26T00:51:14.542Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 3,
+			"wallS": 640.5,
+			"statuses": {
+				"passed": 129,
+				"skipped": 2
+			},
+			"passedMeanMs": 9081,
+			"passedP95Ms": 15847,
+			"availableGbAtStart": 7,
+			"loadAtStart": 5.2,
+			"peakTotalMb": 6555,
+			"peakMb": {
+				"browser": 4169,
+				"server": 1629,
+				"worker": 934,
+				"other": 192
+			},
+			"minAvailableGb": 2.85,
+			"perWorkerGb": 1.6,
+			"availableDropGb": 4.11
+		},
+		"probe-chromium-w4": {
+			"startedAt": "2026-10-26T00:28:06.187Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 4,
+			"wallS": 35.2,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 8045,
+			"passedP95Ms": 9406,
+			"availableGbAtStart": 6.5,
+			"loadAtStart": 7.3,
+			"peakTotalMb": 5613,
+			"peakMb": {
+				"browser": 2481,
+				"server": 1360,
+				"worker": 2135,
+				"other": 2
+			},
+			"minAvailableGb": 4.58,
+			"perWorkerGb": 1.04,
+			"availableDropGb": 1.89,
+			"probe": {
+				"renderP50Ms": 28,
+				"renderP95Ms": 122,
+				"renders": 96,
+				"readyP95Ms": 4114,
+				"saveP95Ms": 1088,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"probeB-chromium-w1": {
+			"startedAt": "2026-10-26T01:05:21.374Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 1,
+			"wallS": 52.1,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 3123,
+			"passedP95Ms": 3301,
+			"availableGbAtStart": 7.9,
+			"loadAtStart": 12.6,
+			"peakTotalMb": 2465,
+			"peakMb": {
+				"browser": 683,
+				"server": 1205,
+				"worker": 606,
+				"other": 2
+			},
+			"minAvailableGb": 5.2,
+			"perWorkerGb": 1.23,
+			"availableDropGb": 2.68,
+			"probe": {
+				"renderP50Ms": 27,
+				"renderP95Ms": 75,
+				"renders": 96,
+				"readyP95Ms": 906,
+				"saveP95Ms": 542,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"probe-firefox-w1": {
+			"startedAt": "2026-10-25T23:54:59.047Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 1,
+			"wallS": 111.5,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 6509,
+			"passedP95Ms": 12353,
+			"availableGbAtStart": 5,
+			"loadAtStart": 11.2,
+			"peakTotalMb": 2689,
+			"peakMb": {
+				"browser": 1510,
+				"server": 983,
+				"worker": 455,
+				"other": 2
+			},
+			"minAvailableGb": 2.54,
+			"perWorkerGb": 1.67,
+			"availableDropGb": 2.43,
+			"probe": {
+				"renderP50Ms": 9,
+				"renderP95Ms": 32,
+				"renders": 96,
+				"readyP95Ms": 2641,
+				"saveP95Ms": 1147,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"legacy-firefox-w4": {
+			"startedAt": "2026-10-26T00:37:22.817Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 4,
+			"wallS": 580.9,
+			"statuses": {
+				"passed": 129,
+				"skipped": 2
+			},
+			"passedMeanMs": 8936,
+			"passedP95Ms": 14792,
+			"availableGbAtStart": 7.3,
+			"loadAtStart": 8.9,
+			"peakTotalMb": 7067,
+			"peakMb": {
+				"browser": 4938,
+				"server": 1528,
+				"worker": 1030,
+				"other": 210
+			},
+			"minAvailableGb": 3.12,
+			"perWorkerGb": 1.35,
+			"availableDropGb": 4.16
+		},
+		"probe-chromium-w1": {
+			"startedAt": "2026-10-25T23:53:51.029Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 1,
+			"wallS": 57.1,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 3432,
+			"passedP95Ms": 4226,
+			"availableGbAtStart": 3.5,
+			"loadAtStart": 6.6,
+			"peakTotalMb": 2094,
+			"peakMb": {
+				"browser": 665,
+				"server": 1016,
+				"worker": 581,
+				"other": 2
+			},
+			"minAvailableGb": 2.84,
+			"perWorkerGb": 1.05,
+			"availableDropGb": 0.66,
+			"probe": {
+				"renderP50Ms": 27,
+				"renderP95Ms": 74,
+				"renders": 96,
+				"readyP95Ms": 1070,
+				"saveP95Ms": 549,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"probeB-chromium-w4": {
+			"startedAt": "2026-10-26T01:06:20.758Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 4,
+			"wallS": 34.9,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 7881,
+			"passedP95Ms": 9022,
+			"availableGbAtStart": 7.1,
+			"loadAtStart": 10.2,
+			"peakTotalMb": 5553,
+			"peakMb": {
+				"browser": 2453,
+				"server": 1436,
+				"worker": 2085,
+				"other": 2
+			},
+			"minAvailableGb": 4.63,
+			"perWorkerGb": 1.01,
+			"availableDropGb": 2.52,
+			"probe": {
+				"renderP50Ms": 29,
+				"renderP95Ms": 150,
+				"renders": 96,
+				"readyP95Ms": 4202,
+				"saveP95Ms": 789,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"probe-firefox-w4": {
+			"startedAt": "2026-10-26T00:28:51.666Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 4,
+			"wallS": 45.4,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 10002,
+			"passedP95Ms": 12555,
+			"availableGbAtStart": 7.7,
+			"loadAtStart": 14.8,
+			"peakTotalMb": 7383,
+			"peakMb": {
+				"browser": 5377,
+				"server": 1169,
+				"worker": 1315,
+				"other": 2
+			},
+			"minAvailableGb": 3.35,
+			"perWorkerGb": 1.52,
+			"availableDropGb": 4.37,
+			"probe": {
+				"renderP50Ms": 13,
+				"renderP95Ms": 91,
+				"renders": 96,
+				"readyP95Ms": 3508,
+				"saveP95Ms": 1173,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"probeB-firefox-w1": {
+			"startedAt": "2026-10-26T01:03:01.425Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 1,
+			"wallS": 78.5,
+			"statuses": {
+				"passed": 16
+			},
+			"passedMeanMs": 4619,
+			"passedP95Ms": 5221,
+			"availableGbAtStart": 6.9,
+			"loadAtStart": 6.4,
+			"peakTotalMb": 3591,
+			"peakMb": {
+				"browser": 1879,
+				"server": 1164,
+				"worker": 566,
+				"other": 2
+			},
+			"minAvailableGb": 5.22,
+			"perWorkerGb": 2.37,
+			"availableDropGb": 1.63,
+			"probe": {
+				"renderP50Ms": 6,
+				"renderP95Ms": 14,
+				"renders": 96,
+				"readyP95Ms": 1196,
+				"saveP95Ms": 542,
+				"foreignWatchEvents": 0,
+				"extraNavigations": 0
+			}
+		},
+		"legacy-chromium-w4": {
+			"startedAt": "2026-10-26T00:29:45.644Z",
+			"status": "passed",
+			"engine": "chromium",
+			"workers": 4,
+			"wallS": 447,
+			"statuses": {
+				"passed": 131
+			},
+			"passedMeanMs": 7367,
+			"passedP95Ms": 12663,
+			"availableGbAtStart": 7.4,
+			"loadAtStart": 19.5,
+			"peakTotalMb": 5334,
+			"peakMb": {
+				"browser": 2282,
+				"server": 1966,
+				"worker": 1274,
+				"other": 108
+			},
+			"minAvailableGb": 3.3,
+			"perWorkerGb": 0.82,
+			"availableDropGb": 4.07
+		},
+		"legacy-firefox-w1": {
+			"startedAt": "2026-10-26T00:09:43.473Z",
+			"status": "passed",
+			"engine": "firefox",
+			"workers": 1,
+			"wallS": 1056.7,
+			"statuses": {
+				"passed": 129,
+				"skipped": 2
+			},
+			"passedMeanMs": 7891,
+			"passedP95Ms": 14374,
+			"availableGbAtStart": 4,
+			"loadAtStart": 32.3,
+			"peakTotalMb": 2956,
+			"peakMb": {
+				"browser": 1619,
+				"server": 1087,
+				"worker": 378,
+				"other": 108
+			},
+			"minAvailableGb": 2.49,
+			"perWorkerGb": 1.83,
+			"availableDropGb": 1.52
+		}
+	}
+}

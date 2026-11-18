@@ -1,0 +1,182 @@
+[
+	{
+		"label": "phaseC",
+		"startedAt": "2026-11-02T19:35:34.642Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 3196.5,
+		"guard": {
+			"available": 5.03277587890625,
+			"load": 13.0908203125
+		},
+		"memory": {
+			"peakTotalMb": 3643,
+			"minAvailableGb": 2.31
+		},
+		"projects": {
+			"gallery": {
+				"engine": "chromium",
+				"tests": 46,
+				"statuses": {
+					"passed": 46
+				},
+				"sumS": 61.5,
+				"wallS": 61.9
+			},
+			"views-firefox": {
+				"engine": "firefox",
+				"tests": 5,
+				"statuses": {
+					"passed": 5
+				},
+				"sumS": 10.3,
+				"wallS": 11.5
+			},
+			"real-post": {
+				"engine": "firefox",
+				"tests": 61,
+				"statuses": {
+					"passed": 61
+				},
+				"sumS": 376.7,
+				"wallS": 378.3
+			},
+			"legacy": {
+				"engine": "chromium",
+				"tests": 499,
+				"statuses": {
+					"passed": 497,
+					"failed": 1,
+					"skipped": 1
+				},
+				"sumS": 2682.3,
+				"wallS": 2697.9
+			},
+			"serial": {
+				"engine": "firefox",
+				"tests": 3,
+				"statuses": {
+					"passed": 3
+				},
+				"sumS": 16.3,
+				"wallS": 17.2
+			}
+		}
+	},
+	{
+		"label": "phaseC",
+		"startedAt": "2026-11-02T20:29:00.656Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 22.1,
+		"guard": {
+			"available": 5.563079833984375,
+			"load": 11.98681640625
+		},
+		"memory": {
+			"peakTotalMb": 2272,
+			"minAvailableGb": 4.3
+		},
+		"projects": {
+			"restart": {
+				"engine": "chromium",
+				"tests": 2,
+				"statuses": {
+					"passed": 2
+				},
+				"sumS": 20.1,
+				"wallS": 20.2
+			}
+		}
+	},
+	{
+		"label": "e5-verify",
+		"startedAt": "2026-11-02T20:32:58.504Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 3249.1,
+		"guard": {
+			"available": 5.55181884765625,
+			"load": 8.0341796875
+		},
+		"memory": {
+			"peakTotalMb": 4134,
+			"minAvailableGb": 2.53
+		},
+		"projects": {
+			"gallery": {
+				"engine": "chromium",
+				"tests": 46,
+				"statuses": {
+					"passed": 46
+				},
+				"sumS": 56.9,
+				"wallS": 57.3
+			},
+			"views-firefox": {
+				"engine": "firefox",
+				"tests": 5,
+				"statuses": {
+					"passed": 5
+				},
+				"sumS": 8.5,
+				"wallS": 9.1
+			},
+			"real-post": {
+				"engine": "firefox",
+				"tests": 61,
+				"statuses": {
+					"passed": 61
+				},
+				"sumS": 415.2,
+				"wallS": 416.6
+			},
+			"legacy": {
+				"engine": "chromium",
+				"tests": 499,
+				"statuses": {
+					"passed": 497,
+					"failed": 1,
+					"skipped": 1
+				},
+				"sumS": 2695.2,
+				"wallS": 2711.2
+			},
+			"serial": {
+				"engine": "firefox",
+				"tests": 3,
+				"statuses": {
+					"passed": 3
+				},
+				"sumS": 35.7,
+				"wallS": 36.8
+			}
+		}
+	},
+	{
+		"label": "e5-verify",
+		"startedAt": "2026-11-02T21:27:17.712Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 22.1,
+		"guard": {
+			"available": 5.7103118896484375,
+			"load": 11.31201171875
+		},
+		"memory": {
+			"peakTotalMb": 2313,
+			"minAvailableGb": 4.02
+		},
+		"projects": {
+			"restart": {
+				"engine": "chromium",
+				"tests": 2,
+				"statuses": {
+					"passed": 2
+				},
+				"sumS": 20,
+				"wallS": 20.1
+			}
+		}
+	}
+]
