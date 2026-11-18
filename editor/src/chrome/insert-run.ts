@@ -11,6 +11,7 @@ import { selectBlock } from "./blocks";
 import { insertEmoji } from "./component-commands";
 import { planInsertPosition, type InsertOrigin } from "./insert-plan";
 import type { Insertable, Placement } from "./insertables";
+import { QUERY_TIME } from "../plugins/trigger-state";
 
 export type BlockRow = Extract<Insertable, { kind: "block" }>;
 
@@ -19,8 +20,13 @@ const dropSlash = (tr: Transaction, origin: InsertOrigin) => {
 	return tr;
 };
 
-const caretInto = (tr: Transaction, at: number, node: PmNode, edit = false) => {
-	if (edit || node.isAtom) {
+const caretInto = (
+	tr: Transaction,
+	at: number,
+	node: PmNode,
+	select = false,
+) => {
+	if (select || node.isAtom) {
 		if (node.isTextblock || NodeSelection.isSelectable(node))
 			return tr.setSelection(selectBlock(tr.doc, at, node));
 		return tr.setSelection(Selection.near(tr.doc.resolve(at + node.nodeSize)));
@@ -33,14 +39,15 @@ export const placeNode = (
 	origin: InsertOrigin,
 	node: PmNode,
 	placement: Placement,
-	edit = false,
+	select = false,
 ) => {
 	const plan = planInsertPosition(view.state, origin, node.type, placement);
 	if (!plan) return null;
 	const tr = dropSlash(view.state.tr, origin);
+	if (origin.slash) tr.setTime(QUERY_TIME);
 	const at = tr.mapping.map(plan.from, -1);
 	tr.replaceWith(at, Math.max(at, tr.mapping.map(plan.to, 1)), node);
-	view.dispatch(caretInto(tr, at, node, edit).scrollIntoView());
+	view.dispatch(caretInto(tr, at, node, select).scrollIntoView());
 	return at;
 };
 
@@ -48,7 +55,7 @@ export const insertRow = (
 	view: EditorView,
 	row: BlockRow,
 	origin: InsertOrigin,
-) => placeNode(view, origin, row.create(), row.placement, row.edit);
+) => placeNode(view, origin, row.create(), row.placement, row.select);
 
 const caretAtOrigin = (view: EditorView, origin: InsertOrigin) => {
 	const tr = dropSlash(view.state.tr, origin);

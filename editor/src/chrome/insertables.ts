@@ -34,7 +34,7 @@ export type Insertable = {
 			kind: "block";
 			placement: Placement;
 			create: () => PmNode;
-			edit?: boolean;
+			select?: boolean;
 	  }
 );
 

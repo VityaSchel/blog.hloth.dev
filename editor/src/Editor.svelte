@@ -13,12 +13,14 @@
 	import { ingestFiles, mediaDrop } from "./media-drop";
 	import { installDropGuard } from "./plugins/drop-guard";
 	import { DEFER_CHROME, deferredChrome } from "./plugins/after-paint";
+	import { joinQuery } from "./plugins/trigger-state";
 	import { insertionPoint } from "./chrome/blocks";
 	import { exposeDebug } from "./debug";
 	import { bindEditorEvents } from "./lifecycle";
 	import { flushDrafts } from "./ui/inspector/fields/field-draft.svelte";
 	import { installFocusRegions } from "./ui/regions/focus-regions";
 	import { installSecondClick } from "./ui/inspector/second-click";
+	import { installStrayUndo } from "./stray-undo";
 	import Chrome from "./ui/Chrome.svelte";
 	import StatusBar from "./ui/StatusBar.svelte";
 	import Header from "./header/Header.svelte";
@@ -96,8 +98,9 @@
 			nodeViews: nodeViews(queue),
 			markViews: markViews(queue),
 			dispatchTransaction(transaction) {
-				const { state, transactions } =
-					instance.state.applyTransaction(transaction);
+				const { state, transactions } = instance.state.applyTransaction(
+					joinQuery(instance.state, transaction),
+				);
 				instance.updateState(state);
 				if (transaction.getMeta(DEFER_CHROME)) chrome.defer();
 				else version += 1;
@@ -119,6 +122,7 @@
 		const removeDropGuard = installDropGuard(host);
 		const removeRegions = installFocusRegions(instance);
 		const removeSecondClick = installSecondClick(instance);
+		const removeStrayUndo = installStrayUndo(instance);
 		const detach = bindEditorEvents(instance.dom, {
 			focus: (value) => (focused = value),
 			drag: (value) => (dragging = value),
@@ -138,6 +142,7 @@
 			removeDropGuard();
 			removeRegions();
 			removeSecondClick();
+			removeStrayUndo();
 			detach();
 			watcher.close();
 			instance.destroy();

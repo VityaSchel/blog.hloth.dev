@@ -37,7 +37,7 @@ const component = (
 	name: string,
 	[icon, label, description]: Row,
 	keywords: string[],
-	edit = false,
+	select = false,
 ): Insertable => ({
 	kind: "block",
 	id: name[0].toLowerCase() + name.slice(1),
@@ -48,7 +48,7 @@ const component = (
 	keywords,
 	placement: "top",
 	create: componentNodeOf(name),
-	edit,
+	select,
 });
 
 export const mediaRows: Insertable[] = [

@@ -124,6 +124,13 @@ export const syncSlashRequest = (
 export const triggerRun = (state: EditorState, name: TriggerName) =>
 	triggerKey.getState(state)?.[name] ?? null;
 
+export const QUERY_TIME = 1;
+
+export const joinQuery = (state: EditorState, tr: Transaction) =>
+	tr.docChanged && triggerRun(state, "slash")?.mode === "open"
+		? tr.setTime(QUERY_TIME)
+		: tr;
+
 export const activeEmojiQuery = (state: EditorState) =>
 	triggerKey.getState(state)?.picker ?? null;
 
