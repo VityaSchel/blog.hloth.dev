@@ -17,6 +17,7 @@ const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
 /** @type { import("eslint").Linter.Config[] } */
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	{ ignores: ["tools/postkit/e2e/specs/tmp-*"] },
 	{
 		files: ["**/*.js", "**/*.mjs"],
 		...js.configs.recommended,
