@@ -1,0 +1,156 @@
+import type { RootContent } from "mdast";
+import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
+import type { Node as PmNode } from "prosemirror-model";
+import { blocksFrom, BLOCK_TYPES } from "../from-mdast";
+import { childrenOf, contentBlocks } from "../to-mdast";
+import { isComponentBlock } from "../schema";
+import { nodeHash } from "../hash";
+import { alignBlocks } from "./align";
+import { serializeBlock } from "./block";
+import { span } from "./edits";
+import { openingOf, reopening, type Opening } from "./opening";
+import { spliceLine } from "./line";
+import { fitsOneLine, lineElement, type LineBlock } from "../line";
+import { indentFollowing, indentLines, lineIndent } from "./indent";
+import { markersOf, type Markers } from "./markers";
+import { spliceTextBlock } from "./text-splice";
+import { separateList, type Joined } from "./list-join";
+
+const ownIndent = (source: string, offset: number): string | null => {
+	const indent = lineIndent(source, offset);
+	return /^[\t ]*$/.test(indent) ? indent : null;
+};
+
+const childIndent = (
+	source: string,
+	children: RootContent[],
+	parentStart: number,
+): string => {
+	if (!children.length) return `${ownIndent(source, parentStart) ?? ""}\t`;
+	for (const child of children) {
+		const indent = ownIndent(source, span(child).start);
+		if (indent) return indent;
+	}
+	return "";
+};
+
+const BLANK_LINE = /\n[\t ]*\n/;
+
+const tightSiblings = (source: string, children: RootContent[]) =>
+	children.every(
+		(child, index) =>
+			index === 0 ||
+			!BLANK_LINE.test(
+				source.slice(span(children[index - 1]).end, span(child).start),
+			),
+	);
+
+const childrenText = (
+	node: PmNode,
+	mdast: MdxJsxFlowElement,
+	source: string,
+	openEnd: number,
+	closeStart: number,
+	markers: Markers,
+): string => {
+	const serialize = (child: PmNode) => serializeBlock(child, markers);
+	const current = contentBlocks(node);
+	const originalNodes = blocksFrom(mdast.children, { source });
+	let before: Joined | null = null;
+	const separated = (child: PmNode, text: string, own = "") => {
+		const joined = separateList(before, { node: child, text, indent: own });
+		before = { node: child, text: joined, indent: own };
+		return joined;
+	};
+	if (mdast.children.some((child) => !BLOCK_TYPES.has(child.type))) {
+		const unchanged =
+			current.length === originalNodes.length &&
+			current.every(
+				(child, index) => nodeHash(child) === nodeHash(originalNodes[index]),
+			);
+		if (unchanged) return source.slice(openEnd, closeStart);
+		return current
+			.map((child) => separated(child, serialize(child)))
+			.join("\n\n");
+	}
+	const originals = mdast.children;
+	const pairs = alignBlocks(current, originalNodes);
+	const ends = [openEnd, ...originals.map((child) => span(child).end)];
+	const parentStart = span(mdast).start;
+	const indent = childIndent(source, originals, parentStart);
+	const tight = tightSiblings(source, originals);
+	const parts = current.map((child, index) => {
+		const joined =
+			index > 0 &&
+			tight &&
+			isComponentBlock(child) &&
+			isComponentBlock(current[index - 1]);
+		const lead = index ? (joined ? "\n" : "\n\n") : "\n";
+		const pair = pairs[index];
+		if (!pair)
+			return lead + indentLines(separated(child, serialize(child)), indent);
+		const original = originals[pair.index];
+		const { start, end } = span(original);
+		const own = ownIndent(source, start) ?? indent;
+		const gap =
+			(index === 0) === (pair.index === 0)
+				? source.slice(ends[pair.index], start)
+				: lead + own;
+		if (pair.kind === "same")
+			return gap + separated(child, source.slice(start, end), own);
+		const spliced = spliceNode(child, original, source, markers);
+		return (
+			gap +
+			(spliced
+				? separated(child, spliced, own)
+				: indentFollowing(separated(child, serialize(child)), own))
+		);
+	});
+	const closingGap = originals.length
+		? source.slice(ends[ends.length - 1], closeStart)
+		: `\n${ownIndent(source, parentStart) ?? ""}`;
+	return parts.join("") + closingGap;
+};
+
+const reopened = (
+	node: PmNode,
+	tag: Opening,
+	indent: string,
+	markers: Markers,
+): string | null => {
+	if (!/^\t*$/.test(indent)) return null;
+	const children = childrenOf(node)
+		.map((child) => serializeBlock(child, markers))
+		.join("\n\n");
+	const canonical = `>\n${indentLines(children, "\t")}\n${tag.closing}`;
+	if (!serializeBlock(node, markers).endsWith(canonical)) return null;
+	return `${tag.head}${reopening(tag)}>\n${indentLines(children, `${indent}\t`)}\n${indent}${tag.closing}`;
+};
+
+export const spliceNode = (
+	node: PmNode,
+	mdast: RootContent,
+	source: string,
+	fallback?: Markers,
+): string | null => {
+	const element = lineElement(mdast);
+	if (node.isTextblock && !element) return spliceTextBlock(node, mdast, source);
+	if (!isComponentBlock(node)) return null;
+	const markers = markersOf([mdast], source, fallback);
+	if (element)
+		return spliceLine(node, mdast as LineBlock, element, source, markers);
+	if (mdast.type !== "mdxJsxFlowElement" || fitsOneLine(node)) return null;
+	const tag = openingOf(node, mdast, source);
+	if (!tag) return null;
+	const { head, gap, selfClosing, openEnd, closeStart, closing } = tag;
+	if (node.content.size === 0) {
+		if (selfClosing) return `${head}${gap}/>`;
+		if (mdast.children.length === 0)
+			return `${head}${gap}>${source.slice(openEnd, closeStart)}${closing}`;
+		return `${head}${gap || " "}/>`;
+	}
+	if (selfClosing)
+		return reopened(node, tag, lineIndent(source, tag.start), markers);
+	const inner = childrenText(node, mdast, source, openEnd, closeStart, markers);
+	return `${head}${gap}>${inner}${closing}`;
+};

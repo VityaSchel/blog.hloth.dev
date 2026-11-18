@@ -1,0 +1,52 @@
+import { describe, expect, test } from "bun:test";
+import type { Node as PmNode } from "prosemirror-model";
+import { Transform } from "prosemirror-transform";
+import { serializeDoc } from "../src/mdx-doc/serialize";
+import { loaded, textPos, typeAfter } from "./doc-fixture";
+
+const deleteAfter = (doc: PmNode, needle: string, count: number) => {
+	const at = textPos(doc, needle) + needle.length;
+	return new Transform(doc).delete(at, at + count).doc;
+};
+
+const edited = (source: string, edit: (doc: PmNode) => PmNode) => {
+	const { baseline, doc } = loaded(source);
+	return serializeDoc(edit(doc), baseline);
+};
+
+describe("a text-only edit rewrites only the changed characters", () => {
+	test.each([
+		[`<Callout icon="shock">_one_ echo *two*</Callout>\n`, "ec"],
+		[`_one_ echo *two* and __three__ **four**\n`, "ec"],
+		[`<Callout icon="shock">snake_case and 2*3 hotel</Callout>\n`, "ho"],
+		[`snake_case and 2*3 hotel\n`, "ho"],
+		[`## <Attachments>test</Attachments>\n`, "te"],
+		[
+			`<Callout icon="smarty">\n\tThrtant *information*.\n\tsecond line\n</Callout>\n`,
+			"sec",
+		],
+		[`Some \\_escaped\\_ text\n`, "esc"],
+	])("%p", (source, needle) => {
+		const next = edited(source, (doc) => typeAfter(doc, needle, "Z"));
+		const at = source.lastIndexOf(needle) + needle.length;
+		expect(next).toBe(`${source.slice(0, at)}Z${source.slice(at)}`);
+	});
+
+	test("typed markup characters are escaped", () => {
+		expect(
+			edited(`Plain text\n`, (doc) => typeAfter(doc, "Plain", " *a*")),
+		).toBe(`Plain \\*a\\* text\n`);
+	});
+
+	test("a deletion keeps the other markers", () => {
+		expect(
+			edited(`_one_ echo *two*\n`, (doc) => deleteAfter(doc, "ec", 1)),
+		).toBe(`_one_ eco *two*\n`);
+	});
+
+	test("typing inside emphasis stays inside the source markers", () => {
+		expect(edited(`*a*a and _b_\n`, (doc) => typeAfter(doc, "a", "a"))).toBe(
+			`*aa*a and _b_\n`,
+		);
+	});
+});
