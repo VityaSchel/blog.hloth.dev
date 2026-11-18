@@ -8,7 +8,7 @@ import { mountView, type MountedView } from "./mount-view";
 import { blankCopy, type BlankCopy } from "./states";
 import { dropHint } from "./blank-drop";
 import { applyUrl, runAction } from "./blank-actions";
-import { registerCard, selectAt } from "./blank-registry";
+import { openSettings, registerCard, selectAt } from "./blank-registry";
 
 type CardExports = {
 	setSelected: (selected: boolean) => void;
@@ -59,6 +59,7 @@ export class BlankCard {
 				onaction: this.at((pos) => runAction(this.view, pos, copy)),
 				onurl: (url: string, settings: boolean) =>
 					this.at((pos) => applyUrl(this.view, pos, copy, url, settings))(),
+				onsettings: this.at((pos) => openSettings(this.view, pos)),
 				onleave: this.at((pos) => selectAt(this.view, pos)),
 			},
 			{ className: "postkit-blank-view" },

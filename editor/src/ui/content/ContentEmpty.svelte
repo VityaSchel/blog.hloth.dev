@@ -27,6 +27,7 @@
 		invalid?: boolean;
 		onaction?: () => void;
 		onurl?: (url: string, settings: boolean) => void;
+		onsettings?: () => void;
 		onleave?: () => void;
 	};
 	const {
@@ -39,6 +40,7 @@
 		invalid = false,
 		onaction,
 		onurl,
+		onsettings,
 		onleave,
 	}: Props = $props();
 
@@ -66,6 +68,7 @@
 
 	const apply = (settings: boolean) => {
 		if (link) return onurl?.(link, settings);
+		if (settings && !value.trim()) return onsettings?.();
 		shown = true;
 		input?.focus();
 	};
