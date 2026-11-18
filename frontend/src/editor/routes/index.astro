@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "$layouts/BaseLayout.astro";
+
+const drafts = await getCollection("drafts");
+const published = await getCollection("blog");
+const groups = [
+	{ label: "Drafts", collection: "drafts", entries: drafts },
+	{ label: "Published", collection: "blog", entries: published },
+];
+---
+
+<BaseLayout title="Editor" description="Post editor">
+	<main class="mx-auto flex w-full max-w-[680px] flex-col gap-8 py-12">
+		{
+			groups.map((group) => (
+				<section class="flex flex-col gap-3">
+					<h2 class="text-xl font-semibold">{group.label}</h2>
+					<ul class="flex flex-col gap-1">
+						{group.entries.map((entry) => (
+							<li>
+								<a
+									class="underline underline-offset-4"
+									href={`/editor/${group.collection}/${entry.id}`}
+								>
+									{entry.data.title ?? entry.id}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</main>
+</BaseLayout>

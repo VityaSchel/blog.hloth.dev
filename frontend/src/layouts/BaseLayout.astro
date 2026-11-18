@@ -6,6 +6,7 @@ import CustomToaster from "$components/CustomToaster.svelte";
 import { SITE_DESCRIPTION, SITE_TITLE } from "$consts";
 
 type Props = {
+	clientRouter?: boolean;
 	title?: string;
 	description?: string;
 	activeCategory?: string;
@@ -22,6 +23,7 @@ type Props = {
 };
 
 let {
+	clientRouter = true,
 	title = SITE_TITLE,
 	description = SITE_DESCRIPTION,
 	activeCategory,
@@ -34,7 +36,7 @@ let {
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead {title} {description} {image} {locale} {article} />
+		<BaseHead {clientRouter} {title} {description} {image} {locale} {article} />
 	</head>
 	<body>
 		<CustomToaster client:idle />

@@ -11,6 +11,7 @@ import { ClientRouter } from "astro:transitions";
 import { getImage } from "astro:assets";
 
 type Props = {
+	clientRouter?: boolean;
 	title: string;
 	description: string;
 	image?: {
@@ -28,6 +29,7 @@ type Props = {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const {
+	clientRouter = true,
 	title,
 	description,
 	locale,
@@ -139,9 +141,15 @@ const banner = await getImage({
 	)
 }
 
-<ClientRouter />
-<LoadingIndicator
-	color="var(--theme-switch-night)"
-	threshold={false}
-	animationDuration={250}
-/>
+{
+	clientRouter && (
+		<>
+			<ClientRouter />
+			<LoadingIndicator
+				color="var(--theme-switch-night)"
+				threshold={false}
+				animationDuration={250}
+			/>
+		</>
+	)
+}

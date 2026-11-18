@@ -1,0 +1,14 @@
+---
+type Props = { name: string; editable: boolean };
+const { name, editable } = Astro.props;
+---
+
+{
+	editable ? (
+		<div data-postkit={name} style="display: contents">
+			<slot />
+		</div>
+	) : (
+		<slot />
+	)
+}

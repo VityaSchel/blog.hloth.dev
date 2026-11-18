@@ -13,11 +13,13 @@ import PostDate from "$components/post/PostDate.astro";
 import PostReactions from "$components/post/PostReactions.svelte";
 import PostTitle from "$components/post/PostTitle.astro";
 import ReadTime from "$components/post/ReadTime.astro";
+import EditableSlot from "$layouts/EditableSlot.astro";
 
 type Props = (
 	CollectionEntry<"drafts">["data"] | CollectionEntry<"blog">["data"]
 ) & {
 	id: string;
+	editable?: boolean;
 	mb?: boolean;
 	nextPost?: ComponentProps<typeof AppBar>["next"];
 	headings?: MarkdownHeading[];
@@ -25,6 +27,7 @@ type Props = (
 
 const {
 	id,
+	editable = false,
 	title,
 	excerpt,
 	banner,
@@ -41,6 +44,7 @@ const {
 ---
 
 <BaseLayout
+	clientRouter={!editable}
 	{title}
 	description={excerpt}
 	image={banner && bannerAlt ? { src: banner, alt: bannerAlt } : undefined}
@@ -56,30 +60,39 @@ const {
 				class="flex flex-col gap-8 self-stretch md:max-w-[50%] md:flex-[50%]"
 			>
 				<div class="flex items-center gap-5">
-					{category !== undefined && <Category category={category} />}
-					{readTime !== undefined && <ReadTime value={readTime} />}
+					<EditableSlot name="category" {editable}>
+						{category !== undefined && <Category category={category} />}
+					</EditableSlot>
+					<EditableSlot name="readTime" {editable}>
+						{readTime !== undefined && <ReadTime value={readTime} />}
+					</EditableSlot>
 					<slot name="about-top" />
 				</div>
-				{title !== undefined && <PostTitle title={title} />}
+				<EditableSlot name="title" {editable}>
+					{title !== undefined && <PostTitle title={title} />}
+				</EditableSlot>
 				<Me />
 			</div>
 			{
-				banner !== undefined && (
+				(banner !== undefined || editable) && (
 					<div
 						class="banner-clip relative mb-8 w-full overflow-clip md:mb-0
 							md:w-auto md:max-w-[40%] md:flex-[40%]"
 					>
-						{bannerAlt ? (
-							<LazyImage
-								src={banner}
-								alt={bannerAlt}
-								priority
-								banner
-								width={1625}
-							/>
-						) : (
-							<span>Alt is required</span>
-						)}
+						<EditableSlot name="banner" {editable}>
+							{banner !== undefined &&
+								(bannerAlt ? (
+									<LazyImage
+										src={banner}
+										alt={bannerAlt}
+										priority
+										banner
+										width={1625}
+									/>
+								) : (
+									<span>Alt is required</span>
+								))}
+						</EditableSlot>
 					</div>
 				)
 			}
@@ -98,28 +111,35 @@ const {
 				)
 			}
 			<div class="test w-full">
-				<div class="article-content w-full break-words">
-					<slot />
-				</div>
+				{
+					editable && (
+						<div class="article-content w-full" data-postkit="excerpt" />
+					)
+				}
+				<slot name="content">
+					<div class="article-content w-full break-words">
+						<slot />
+					</div>
+				</slot>
 			</div>
 		</div>
 		{
-			createdAt !== undefined && (
+			(createdAt !== undefined || editable) && (
 				<div class="flex w-full justify-center">
 					<div class="flex w-full max-w-[680px] flex-col">
-						<div
-							class:list={[
-								`flex w-full flex-col justify-between gap-2 md:flex-row
-								md:items-center`,
-								mb ? "my-8" : "mt-8",
-							]}
-						>
-							<PostDate date={createdAt}>Published at:</PostDate>
-							{updatedAt !== undefined && (
-								<PostDate date={updatedAt}>Updated at:</PostDate>
-							)}
+						<div class:list={[mb ? "my-8" : "mt-8"]}>
+							<EditableSlot name="dates" {editable}>
+								<div class="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center">
+									{createdAt !== undefined && (
+										<PostDate date={createdAt}>Published at:</PostDate>
+									)}
+									{updatedAt !== undefined && (
+										<PostDate date={updatedAt}>Updated at:</PostDate>
+									)}
+								</div>
+							</EditableSlot>
 						</div>
-						<PostReactions postId={id} client:visible />
+						{!editable && <PostReactions postId={id} client:visible />}
 					</div>
 				</div>
 			)
