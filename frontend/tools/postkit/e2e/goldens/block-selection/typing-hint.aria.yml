@@ -1,8 +1,17 @@
-# .postkit-block-selection > .postkit-block-piece, [data-postkit-typing-hint]
+# .postkit-block-selection > .postkit-block-piece
 
+# .postkit-block-selection > .postkit-marquee-piece
+# (none)
+# [data-postkit-typing-hint]
+
+# [role=menu][aria-label='Block actions']
+# (none)
+# .postkit-drop-line
+# (none)
 # [data-postkit-handle]
-- toolbar "Block handle":
-    - button "Insert below"
-    - button "Block actions, 2 blocks selected": "2"
+- button "Block actions, 2 blocks selected": "2"
+- text: / inserts a block below · ⇧-click selects through here
 # [data-postkit-announcer]
 - status: Press Enter to edit, or Escape to go back to text
+# aria-keyshortcuts
+- "Block actions, 2 blocks selected": Meta+/
