@@ -1,0 +1,95 @@
+import { NodeSelection } from "prosemirror-state";
+import type { EditorView } from "prosemirror-view";
+import { commitAttributes, targetAttributes } from "../../chrome/mark-anchor";
+import {
+	carouselAround,
+	moveItemOut,
+	type CarouselRef,
+} from "../../media/carousel";
+import { withAttribute } from "../../mdx-doc/attributes";
+import { chromeKey } from "../../plugins/chrome-key";
+import {
+	flushDrafts,
+	type HistoryHost,
+} from "../inspector/fields/field-draft.svelte";
+import { requestFocus } from "./carousel-focus";
+import { followItem, itemAnchor, removeAt, selectItem } from "./carousel-list";
+
+const releaseFields = (root: HTMLElement | null | undefined) => {
+	flushDrafts();
+	const active = root?.ownerDocument.activeElement;
+	if (active instanceof HTMLElement && root?.contains(active)) active.blur();
+};
+
+export type ItemPlace = {
+	carousel: CarouselRef | null;
+	index: number;
+	root?: HTMLElement;
+};
+
+export const itemActions = (
+	view: EditorView,
+	place: () => ItemPlace,
+	leave: () => void = () => undefined,
+) => ({
+	go(delta: number) {
+		const { carousel, index } = place();
+		const next = index + delta;
+		if (!carousel || next < 0 || next >= carousel.node.childCount) return false;
+		flushDrafts();
+		leave();
+		const tr = selectItem(view.state, carousel, next);
+		if (tr) view.dispatch(tr.scrollIntoView());
+		return true;
+	},
+	toCarousel() {
+		const { carousel, index } = place();
+		if (!carousel) return;
+		flushDrafts();
+		leave();
+		requestFocus({ kind: "row", index });
+		const { state } = view;
+		view.dispatch(
+			state.tr
+				.setSelection(NodeSelection.create(state.doc, carousel.pos))
+				.setMeta(chromeKey, "reveal"),
+		);
+	},
+	moveOut() {
+		releaseFields(place().root);
+		leave();
+		const { carousel, index } = place();
+		if (!carousel) return;
+		const tr = moveItemOut(view.state, carousel, index);
+		if (tr) view.dispatch(tr.scrollIntoView());
+	},
+	remove() {
+		releaseFields(place().root);
+		leave();
+		const { carousel, index } = place();
+		if (!carousel) return;
+		view.dispatch(removeAt(view.state, carousel, index));
+		view.focus();
+	},
+});
+
+export const itemAlt = (view: EditorView, pos: number, index: number) => {
+	const at = carouselAround(view.state.doc, pos);
+	let anchor = at && itemAnchor(at, index);
+	const follow = () => {
+		const around = carouselAround(view.state.doc, pos);
+		anchor = anchor && followItem(around, index, anchor);
+		return anchor !== null;
+	};
+	const commit = (value: string, host: HistoryHost = view) => {
+		if (!follow()) return false;
+		const attributes = targetAttributes(view, { pos });
+		commitAttributes(
+			host as EditorView,
+			{ pos },
+			withAttribute(attributes, "alt", { kind: "string", value }),
+		);
+		return true;
+	};
+	return { follow, commit };
+};
