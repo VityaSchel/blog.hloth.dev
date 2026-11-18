@@ -64,7 +64,7 @@
 	<Dialog.Content
 		class="gap-3 p-4 sm:max-w-[480px]"
 		showCloseButton={false}
-		onkeydown={primary}
+		onkeydowncapture={primary}
 		onCloseAutoFocus={returnFocus}
 		data-postkit-error-details
 	>
