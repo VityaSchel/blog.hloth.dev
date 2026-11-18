@@ -16,11 +16,20 @@ export const contractFile = (name: string) =>
 
 export const hasContract = (name: string) => existsSync(contractFile(name));
 
+const contractSources = (name: string) => {
+	if (!hasContract(name)) return "";
+	const folder = path.join(CONTRACTS, name);
+	const parts = existsSync(folder)
+		? readdirSync(folder, { recursive: true, encoding: "utf8" })
+				.filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
+				.map((file) => readFileSync(path.join(folder, file), "utf8"))
+		: [];
+	return [readFileSync(contractFile(name), "utf8"), ...parts].join("\n");
+};
+
 export const contractExpectedFiles = (name: string) => {
 	if (!existsSync(CONTRACTS_EXPECTED)) return [];
-	const source = hasContract(name)
-		? readFileSync(contractFile(name), "utf8")
-		: "";
+	const source = contractSources(name);
 	return readdirSync(CONTRACTS_EXPECTED)
 		.filter(
 			(file) =>
