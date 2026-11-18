@@ -15,6 +15,7 @@ import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.js";
 import { remarkStyledHrs } from "./src/plugins/remark-styled-hrs.js";
 import rehypeExternalLinks from "rehype-external-links";
 import serviceWorker from "./src/plugins/astro-sw.js";
+import { editor } from "./src/editor/integration.ts";
 import { CODE_THEMES } from "blog.hloth.dev-shared/src/code-themes";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url)) + "/";
@@ -24,6 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url)) + "/";
 export default defineConfig({
 	prefetch: true,
 	compressHTML: true,
+	devToolbar: { enabled: !process.env.POSTKIT_E2E },
 	site: "https://blog.hloth.dev",
 	experimental: {
 		contentIntellisense: true,
@@ -34,6 +36,7 @@ export default defineConfig({
 		serviceWorker({
 			path: path.resolve(path.join(__dirname, "src/sw.ts")),
 		}),
+		editor(),
 	],
 	outDir: "dist-new",
 	output: "static",
