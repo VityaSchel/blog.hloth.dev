@@ -2,8 +2,6 @@ import type { Action, Story, StoryState } from "../registry";
 
 const TOAST = "[data-sonner-toast]";
 const PILL = ".postkit-status";
-const SONNER_RADIUS =
-	"2026-11-02: sonner.svelte (system lane S) sets --border-radius 10px; the Phase D toast uses the 12 px --radius-xl tier";
 
 const SHOWN: Action[] = [
 	{ gone: `${TOAST}[data-removed=true]` },
@@ -25,7 +23,6 @@ export default {
 	group: "panels",
 	view: () => import("../../ui/feedback/ToastRowsView.svelte"),
 	capture: [TOAST, PILL],
-	waive: { "surface-radius: li": SONNER_RADIUS },
 	states: {
 		"save-retrying": rows(["save-retrying"], { pill: "Retrying" }),
 		"save-offline": rows(["save-offline"], { pill: "Server offline" }),
