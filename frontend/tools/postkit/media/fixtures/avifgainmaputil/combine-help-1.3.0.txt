@@ -1,0 +1,67 @@
+
+       
+       usage: avifgainmaputil combine base_image alternate_image output_image.avif 
+       [--downscaling DOWNSCALING] [--qgain-map QGAIN-MAP] 
+       [--depth-gain-map {8, 10, 12}] [--yuv-gain-map {444, 422, 420, 400}] 
+       [--max-headroom MAX-HEADROOM] [--cicp-base CICP-BASE] 
+       [--cicp-alternate CICP-ALTERNATE] [--clli-base CLLI-BASE] 
+       [--clli-alternate CLLI-ALTERNATE] [-s SPEED] [-q QCOLOR] 
+       [--qalpha QALPHA] [--grid GRID] [-y {444, 422, 420, 400}] 
+       [-d {0, 8, 10, 12}] [--ignore-profile] [-h]
+
+Create an AVIF image with a gain map from a base image and an alternate image.
+
+
+arguments:
+  base_image        The base image, that will be shown by viewers that don't 
+                    support gain maps
+  alternate_image   The alternate image, the result of fully applying the gain 
+                    map
+  output_image.avif
+                    
+  --downscaling DOWNSCALING
+                    Downscaling factor for the gain map (Default: 1)
+  --qgain-map QGAIN-MAP
+                    Quality for the gain map (0-100, where 100 is lossless) (Default: 60)
+  --depth-gain-map {8, 10, 12}
+                    Output depth for the gain map (Default: 8)
+  --yuv-gain-map {444, 422, 420, 400}
+                    Output format for the gain map (Default: 444)
+  --max-headroom MAX-HEADROOM
+                    Maximum value for the base image HDR headroom and alternate 
+                    image HDR headroom. Overrides the default headroom values 
+                    computed from the image's content if they are larger than 
+                    this maximum. Use 0 for no maximum. E.g. assuming one of the 
+                    two images is SDR and the other is HDR, the full HDR image 
+                    (i.e. without tone mapping to SDR using the gain map) will 
+                    be shown for displays with at least this amount of HDR 
+                    headroom. (Default: 4.0)
+  --cicp-base CICP-BASE
+                    Set or override the CICP values for the base image, 
+                    expressed as P/T/M where P = color primaries, T = transfer 
+                    characteristics, M = matrix coefficients.
+  --cicp-alternate CICP-ALTERNATE
+                    Set or override the CICP values for the alternate image, 
+                    expressed as P/T/M  where P = color primaries, T = transfer 
+                    characteristics, M = matrix coefficients.
+  --clli-base CLLI-BASE
+                    Override content light level information of the base image, 
+                    expressed as:  MaxCLL,MaxPALL.
+  --clli-alternate CLLI-ALTERNATE
+                    Override content light level information of the alternate 
+                    image, expressed as:  MaxCLL,MaxPALL.
+  -s SPEED, --speed SPEED
+                    Encoder speed (0-10, slowest-fastest) (Default: 6)
+  -q QCOLOR, --qcolor QCOLOR
+                    Quality for color (0-100, where 100 is lossless) (Default: 60)
+  --qalpha QALPHA   Quality for alpha (0-100, where 100 is lossless) (Default: 100)
+  --grid GRID       Encode a grid AVIF with M cols and N rows, expressed as MxN (Default: 1x1)
+  -y {444, 422, 420, 400}, --yuv {444, 422, 420, 400}
+                    Output YUV format for avif (default = automatic)
+  -d {0, 8, 10, 12}, --depth {0, 8, 10, 12}
+                    Output depth (0 = automatic)
+  --ignore-profile  If the input file contains an embedded color profile, ignore 
+                    it (no-op if absent) (Default: false)
+  -h, --help        Shows this help message
+
+
