@@ -33,7 +33,7 @@ const STEPS: TurnStep[] = [
 	{ pick: "Quote", css: "blockquote > p", line: `> ${TURN_TEXT}` },
 	{ pick: "Paragraph", css: "p", line: TURN_TEXT },
 	{ pick: "Heading 2", css: "h2", line: `## ${TURN_TEXT}` },
-	{ pick: "Bullet list", css: "ul > li", line: `- ${TURN_TEXT}` },
+	{ pick: "Bulleted list", css: "ul > li", line: `- ${TURN_TEXT}` },
 	{ pick: "Numbered list", css: "ol > li", line: `1. ${TURN_TEXT}` },
 	{ pick: "Paragraph", css: "p", line: TURN_TEXT },
 ];

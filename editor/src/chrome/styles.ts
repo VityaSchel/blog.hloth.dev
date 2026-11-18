@@ -54,7 +54,7 @@ const heading = (depth: number): TextStyle =>
 export const textStyles: TextStyle[] = [
 	style("Paragraph", Pilcrow, { kind: "paragraph" }, "⌘⌥0"),
 	...[1, 2, 3, 4, 5, 6].map(heading),
-	style("Bullet list", List, { kind: "list", ordered: false }),
+	style("Bulleted list", List, { kind: "list", ordered: false }),
 	style("Numbered list", ListOrdered, { kind: "list", ordered: true }),
 	style("Quote", TextQuote, { kind: "quote" }),
 	style("Code block", SquareCode, { kind: "code" }),

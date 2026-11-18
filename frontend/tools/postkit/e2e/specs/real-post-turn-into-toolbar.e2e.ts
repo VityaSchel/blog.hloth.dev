@@ -25,7 +25,7 @@ import { gateOr } from "../helpers/deep";
 const TOOLBAR_STEPS: TurnStep[] = [
 	{ pick: "Heading 3", css: "h3", line: `### ${TURN_TEXT}` },
 	{ pick: "Quote", css: "blockquote > p", line: `> ${TURN_TEXT}` },
-	{ pick: "Bullet list", css: "ul > li", line: `- ${TURN_TEXT}` },
+	{ pick: "Bulleted list", css: "ul > li", line: `- ${TURN_TEXT}` },
 	{ pick: "Numbered list", css: "ol > li", line: `1. ${TURN_TEXT}` },
 	{ pick: "Paragraph", css: "p", line: TURN_TEXT },
 	{ pick: "Code block", css: "pre", line: "```\n" + TURN_TEXT + "\n```" },
