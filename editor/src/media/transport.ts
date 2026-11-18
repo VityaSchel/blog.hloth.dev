@@ -46,7 +46,7 @@ export const sendFile = (
 		request.onload = () =>
 			resolve(answer(request.responseText, request.status));
 		request.onerror = () =>
-			resolve({ status: "error", message: NETWORK_MESSAGE });
+			resolve({ status: "error", message: NETWORK_MESSAGE, lost: true });
 		request.onabort = () =>
 			resolve({ status: "error", message: "Upload canceled.", canceled: true });
 	});
@@ -56,11 +56,13 @@ export const sendFile = (
 };
 
 const RETRY_MS = 400;
+const GONE = 404;
 
 export const watchJob = async (
 	job: string,
 	onStatus: (status: JobStatus) => void,
 	signal: AbortSignal,
+	onGone: () => void = () => {},
 ) => {
 	let after = -1;
 	while (!signal.aborted) {
@@ -70,6 +72,7 @@ export const watchJob = async (
 				{ signal },
 			);
 			if (!response.ok) {
+				if (response.status === GONE) onGone();
 				await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
 				continue;
 			}

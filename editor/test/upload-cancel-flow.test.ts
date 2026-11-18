@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, mock, test } from "bun:test";
 import type { JobStatus } from "../src/media/protocol";
 
 mock.module("../src/media/batch-members", () => ({
+	dismissFailure: () => {},
 	joinBatch: () => {},
 	leaveBatch: () => {},
 	recordInBatch: () => {},

@@ -5,6 +5,7 @@ import { JOBS_KEY } from "../src/media/job-store";
 import { statusText } from "../src/media/card";
 
 mock.module("../src/media/batch-members", () => ({
+	dismissFailure: () => {},
 	joinBatch: () => {},
 	leaveBatch: () => {},
 	recordInBatch: () => {},
@@ -101,7 +102,9 @@ describe("the upload queue", () => {
 		const picked = file("again.png");
 		const upload = startUpload("post", picked, () => {});
 		const [first] = FakeRequest.sent;
-		first.onerror?.();
+		first.status = 500;
+		first.responseText = "Internal Server Error";
+		first.onload?.();
 		await tick();
 		expect(uploadOf(upload.id)!.state.phase).toBe("failed");
 		retryUpload(upload.id);

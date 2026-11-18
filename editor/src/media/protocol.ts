@@ -42,6 +42,7 @@ export type UploadFailure = {
 	canceled?: boolean;
 	retry?: boolean;
 	http?: number;
+	lost?: boolean;
 };
 
 export type UploadResponse = UploadSuccess | UploadFailure;
