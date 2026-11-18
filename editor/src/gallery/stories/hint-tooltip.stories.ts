@@ -7,11 +7,16 @@ export default {
 	id: "hint-tooltip",
 	kind: "view",
 	group: "chrome",
-	view: () => import("../../ui/primitives/ToolButton.svelte"),
+	view: () => import("../HintTooltipView.svelte"),
 	states: {
+		label: { props: { label: "More actions" }, actions: HOVER },
 		"label-kbd": { props: { command: "mark.bold" }, actions: HOVER },
 		"hint-line": {
 			props: { command: "mark.link", hint: "Select text first" },
+			actions: HOVER,
+		},
+		"with-sequence": {
+			props: { label: "Insert above", keys: "Escape Shift-/" },
 			actions: HOVER,
 		},
 		"disabled-reason": {
