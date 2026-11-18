@@ -11,6 +11,12 @@ import {
 } from "../helpers/undo-rows";
 import type { ContractFixture } from "../helpers/contract-types";
 import { press } from "./keys";
+import { quarantineEntries, quarantineTest } from "../helpers/quarantine";
+
+const heldBy = (title: string) =>
+	quarantineEntries().find((entry) =>
+		entry.tests?.some((pattern) => new RegExp(pattern).test(title)),
+	)?.id;
 
 const FIXTURES: Record<ContractFixture, FixtureName> = {
 	blocks: "blocks",
@@ -67,6 +73,9 @@ for (const entry of loaded) {
 		});
 	if (entry.state === "rows")
 		for (const row of entry.rows)
-			test(`undo-restores · ${entry.file} · ${row.name}`, ({ page }) =>
-				restores(page, row));
+			test(`undo-restores · ${entry.file} · ${row.name}`, ({ page }) => {
+				const held = heldBy(`undo-restores · ${entry.file} · ${row.name}`);
+				if (held) quarantineTest(page, held);
+				return restores(page, row);
+			});
 }
