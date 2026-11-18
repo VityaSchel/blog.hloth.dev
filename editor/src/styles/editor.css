@@ -1,0 +1,199 @@
+@import "./placeholder.css";
+
+.postkit-host {
+	display: contents;
+}
+
+.ProseMirror {
+	outline: none;
+}
+
+.ProseMirror img:not(.full-bleed img) {
+	backdrop-filter: none !important;
+}
+
+.ProseMirror [data-island],
+.ProseMirror astro-slot {
+	display: contents;
+}
+
+.ProseMirror .postkit-component [contenteditable="false"],
+.ProseMirror .postkit-inline,
+.ProseMirror .postkit-component-inline > :not(:last-child) {
+	white-space: normal;
+}
+
+.ProseMirror .postkit-component.is-pending {
+	min-height: 4rem;
+	border-radius: 8px;
+	background: linear-gradient(
+		100deg,
+		light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06)) 40%,
+		light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12)) 50%,
+		light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06)) 60%
+	);
+	background-size: 200% 100%;
+	animation: postkit-shimmer 1.2s linear infinite;
+}
+
+@keyframes postkit-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+.ProseMirror .postkit-placeholder-hint::before {
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	pointer-events: none;
+	user-select: none;
+	color: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.65));
+}
+
+.ProseMirror .postkit-component figcaption:empty {
+	display: none;
+}
+
+.ProseMirror .postkit-component.is-selected,
+.ProseMirror .postkit-inline.is-selected,
+.ProseMirror .postkit-opaque.is-selected {
+	outline: 2px solid var(--ring);
+	outline-offset: 4px;
+}
+
+.ProseMirror .postkit-component.full-bleed.is-selected:not(.is-blank),
+.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank),
+.ProseMirror .carousel-items .postkit-component.is-selected:not(.is-blank) {
+	position: relative;
+	outline: none;
+}
+
+.ProseMirror .postkit-component.full-bleed.is-selected:not(.is-blank)::after,
+.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank)::after,
+.ProseMirror
+	.carousel-items
+	.postkit-component.is-selected:not(.is-blank)::after {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline: max(var(--m, 1.5rem), calc(50cqw - var(--w, 680px) / 2));
+	border: 2px solid var(--ring);
+	border-radius: 12px;
+	pointer-events: none;
+	z-index: 3;
+}
+
+.ProseMirror
+	.carousel-items
+	.postkit-component.is-selected:not(.is-blank)::after {
+	inset-inline: 0;
+	border-radius: 8px;
+}
+
+.postkit-content {
+	font-variant-ligatures: inherit;
+	font-feature-settings: inherit;
+	white-space: pre-wrap;
+}
+
+.postkit-content .ProseMirror-gapcursor:after {
+	border-top-color: currentColor;
+}
+
+.postkit-dropcursor {
+	background-color: var(--ring);
+}
+
+.ProseMirror .postkit-component.is-failed::before {
+	content: attr(data-component) " could not render: " attr(data-error);
+	display: block;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid color-mix(in oklab, red 40%, transparent);
+	border-radius: 8px;
+	font-family: ui-monospace, monospace;
+	font-size: 0.8rem;
+}
+
+.ProseMirror figcaption > p {
+	margin: 0;
+}
+
+.ProseMirror
+	:is(.postkit-component, .postkit-component-inline)
+	[contenteditable="false"] {
+	user-select: none;
+}
+
+.postkit-content .postkit-code-chip {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: var(--postkit-z-content);
+	opacity: 0;
+	transition: opacity 120ms;
+	user-select: none;
+}
+
+.postkit-content .postkit-code:hover .postkit-code-chip,
+.postkit-content .postkit-code:focus-within .postkit-code-chip,
+.postkit-content .postkit-code-chip:has([data-state="open"]) {
+	opacity: 1;
+}
+
+.postkit-content .postkit-code-lang {
+	border-radius: 4px;
+	background: light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.35));
+	font-family: var(--font-text);
+	line-height: 1.25;
+	text-transform: none;
+}
+
+.ProseMirror .postkit-opaque {
+	margin: 1rem 0;
+	padding: 0.6rem 0.85rem;
+	border: 1px dashed light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.3));
+	border-radius: 8px;
+	color: light-dark(rgb(0 0 0 / 0.6), rgb(255 255 255 / 0.65));
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	white-space: pre-wrap;
+	user-select: none;
+}
+
+:is(.ProseMirror, .postkit-title) ::selection {
+	background: var(--postkit-selection);
+}
+
+.ProseMirror.postkit-block-selecting ::selection,
+.ProseMirror-hideselection ::selection,
+:root.postkit-marquee ::selection {
+	background-color: transparent;
+	color: inherit;
+}
+
+:root.postkit-marquee {
+	user-select: none;
+}
+
+[data-postkit-handle] [data-count]::after {
+	content: attr(data-count);
+	position: absolute;
+	top: -5px;
+	right: -6px;
+	min-width: 15px;
+	padding: 0 3px;
+	border-radius: 999px;
+	background: var(--ring);
+	color: var(--background);
+	font: 600 10px/15px var(--font-text);
+}
+
+.ProseMirror
+	[data-component="Carousel"]:not(:hover):not(:has(.is-selected))
+	.full-bleed.carousel-items
+	> .postkit-component:has(+ .postkit-carousel-add-slot) {
+	--full-bleed-width: calc(100cqw - calc(var(--full-bleed-padding) * 2));
+	--item-width: calc(500px * var(--aspect-ratio));
+	padding-right: calc(var(--full-bleed-width) - var(--item-width));
+}

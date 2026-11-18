@@ -1,0 +1,46 @@
+.ProseMirror .postkit-component.is-blank {
+	display: block;
+	box-sizing: border-box;
+	margin-block: 1rem;
+	padding: 0;
+	border-radius: var(--radius-lg, 8px);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.ProseMirror
+	.postkit-component.is-blank
+	> [data-postkit-slot]:is(
+		:empty,
+		:has(> p:only-child > br.ProseMirror-trailingBreak:only-child)
+	) {
+	display: none;
+}
+
+.ProseMirror .postkit-blank-view {
+	display: block;
+	user-select: none;
+}
+
+.ProseMirror .full-bleed.carousel-items > .postkit-component.is-blank {
+	width: 320px;
+	max-width: calc(100cqw - 2 * var(--full-bleed-padding, 1.5rem));
+	margin-block: 0;
+}
+
+.ProseMirror
+	.full-bleed.carousel-items
+	> .postkit-component.is-blank.is-selected {
+	outline-offset: -2px;
+}
+
+.ProseMirror
+	.full-bleed.carousel-items
+	> .postkit-component.is-blank:first-child {
+	margin-inline-start: var(--postkit-shift, 0px);
+}
+
+.ProseMirror [data-component="Panorama"] .is-blank {
+	margin-inline: calc(var(--m, 1.5rem) + var(--postkit-shift, 0px))
+		calc(var(--m, 1.5rem) - var(--postkit-shift, 0px));
+}
