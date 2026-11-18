@@ -2,6 +2,9 @@ export const MENU_OFFSET = 4;
 export const MENU_PADDING = 12;
 export const MENU_CAP = 360;
 
+export const snappedOffset = (bottom: number) =>
+	MENU_OFFSET + Math.ceil(bottom) - bottom;
+
 export type Box = { left: number; top: number; right: number; bottom: number };
 export type Size = { width: number; height: number };
 

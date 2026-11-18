@@ -4,6 +4,7 @@ import {
 	MENU_CAP,
 	MENU_OFFSET,
 	MENU_PADDING,
+	snappedOffset,
 	type Box,
 } from "../src/chrome/menu-position";
 
@@ -116,4 +117,14 @@ describe("menu placement · across 808 (N1)", () => {
 			expect(placed.x + MENU.width).toBe(width - MENU_PADDING);
 		}
 	});
+});
+
+describe("menu placement · snapped offset", () => {
+	for (const bottom of [450, 450.21875, 450.5, 450.99])
+		test(`a grip bottom at ${bottom} puts the menu on a whole pixel at least ${MENU_OFFSET} px below`, () => {
+			const top = bottom + snappedOffset(bottom);
+			expect(Number.isInteger(top)).toBe(true);
+			expect(top - bottom).toBeGreaterThanOrEqual(MENU_OFFSET);
+			expect(top - bottom).toBeLessThan(MENU_OFFSET + 1);
+		});
 });
