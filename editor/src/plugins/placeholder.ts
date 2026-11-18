@@ -2,6 +2,7 @@ import { Plugin, type EditorState } from "prosemirror-state";
 import { Decoration, DecorationSet } from "prosemirror-view";
 import { isComponentBlock, schema } from "../mdx-doc/schema";
 import { selectionHighlightKey } from "./selection-highlight";
+import { splitOfferSpec } from "../nodeviews/split-offer";
 
 const HINT = "Type '/' for commands";
 
@@ -30,6 +31,7 @@ const hintFor = (state: EditorState) => {
 
 export const emptyLineHint = () =>
 	new Plugin({
+		...splitOfferSpec(),
 		props: {
 			decorations: (state) => {
 				const hint = hintFor(state);
