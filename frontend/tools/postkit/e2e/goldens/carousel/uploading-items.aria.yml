@@ -1,0 +1,18 @@
+# .ProseMirror > .postkit-strip
+- figure:
+    - img "Carousel one"
+- figure:
+    - img "Carousel two"
+- figure:
+    - img "Carousel three"
+- region "Upload IMG_4514.avif":
+    - text: IMG_4514.avif Waiting to convert
+    - progressbar "Upload progress for IMG_4514.avif"
+    - button "Cancel upload of IMG_4514.avif": Cancel
+# [data-postkit-peek], [data-postkit-inspector]
+- region "Carousel 3 items":
+    - heading "Carousel 3 items" [level=2]
+    - button "Settings ↵"
+    - text: Saved
+# aria-keyshortcuts
+- "Settings ↵": Enter

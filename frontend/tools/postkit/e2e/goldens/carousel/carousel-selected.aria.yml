@@ -1,0 +1,14 @@
+# .ProseMirror > .postkit-strip
+- figure:
+    - img "Carousel one"
+- figure:
+    - img "Carousel two"
+- figure:
+    - img "Carousel three"
+# [data-postkit-peek], [data-postkit-inspector]
+- region "Carousel 3 items":
+    - heading "Carousel 3 items" [level=2]
+    - button "Settings ↵"
+    - text: Saved
+# aria-keyshortcuts
+- "Settings ↵": Enter

@@ -1,0 +1,37 @@
+# .ProseMirror > .postkit-strip
+- figure:
+    - img "Carousel one"
+- figure:
+    - img "Carousel two"
+- figure:
+    - img "Carousel three"
+# [data-postkit-peek], [data-postkit-inspector]
+- dialog "Image settings":
+    - banner:
+        - button "Carousel"
+        - heading "Item 3 of 3 banner.avif" [level=2]
+        - button "Previous item"
+        - button "Next item" [disabled]
+        - text: Last item Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - group "Source":
+        - text: Source
+        - group "Source":
+            - text: banner.avif 960 × 480 · 31 KB · AVIF
+            - button "Replace"
+            - text: Drop a file here to replace it.
+    - group:
+        - text: Alt text
+        - textbox "Alt text":
+            - /placeholder: Describe what the image shows
+            - text: Carousel three
+        - paragraph: Describe what the image shows. Leave empty only for decorative images.
+    - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
+    - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
+    - button "Move out of carousel"
+    - button "Remove from carousel"
+# aria-keyshortcuts
+- "Previous item": Alt+Meta+ArrowUp
+- "Next item": Alt+Meta+ArrowDown
+- "Close settings": Escape
