@@ -37,6 +37,21 @@
 		commit();
 		onclose();
 		view.focus();
+		requestAnimationFrame(() => view.focus());
+	};
+
+	const TABBABLE =
+		"button:not([disabled]), textarea:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])";
+	const trap = (event: KeyboardEvent) => {
+		if (event.key !== "Tab") return;
+		const root = event.currentTarget as HTMLElement;
+		const items = Array.from(
+			root.querySelectorAll<HTMLElement>(TABBABLE),
+		).filter((item) => item.getClientRects().length > 0);
+		const edge = event.shiftKey ? items[0] : items.at(-1);
+		if (!edge || document.activeElement !== edge) return;
+		event.preventDefault();
+		(event.shiftKey ? items.at(-1) : items[0])?.focus();
 	};
 
 	const keydown = (event: KeyboardEvent) => {
@@ -57,6 +72,7 @@
 			area?.focus();
 		}}
 		onCloseAutoFocus={(event) => event.preventDefault()}
+		onkeydowncapture={trap}
 	>
 		<PanelHeader title="Source" closeLabel="Close source" onclose={close} />
 		<Textarea
