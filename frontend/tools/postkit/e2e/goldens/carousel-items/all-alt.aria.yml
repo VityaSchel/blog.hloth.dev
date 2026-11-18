@@ -1,0 +1,25 @@
+- region "Items":
+    - text: 3 items
+    - grid "Carousel items":
+        - 'row "IMG_4512.avif, item 1 of 3, alt: Photo 1 IMG_4512.avif actions"':
+            - 'gridcell "IMG_4512.avif, item 1 of 3, alt: Photo 1"':
+                - 'button "IMG_4512.avif, item 1 of 3, alt: Photo 1"'
+            - gridcell "IMG_4512.avif actions":
+                - button "IMG_4512.avif actions"
+        - 'row "banner-hdr.avif, item 2 of 3, alt: Photo 2 banner-hdr.avif actions"':
+            - 'gridcell "banner-hdr.avif, item 2 of 3, alt: Photo 2"':
+                - 'button "banner-hdr.avif, item 2 of 3, alt: Photo 2"'
+            - gridcell "banner-hdr.avif actions":
+                - button "banner-hdr.avif actions"
+        - 'row "IMG_4513.avif, item 3 of 3, alt: Photo 3 IMG_4513.avif actions"':
+            - 'gridcell "IMG_4513.avif, item 3 of 3, alt: Photo 3"':
+                - 'button "IMG_4513.avif, item 3 of 3, alt: Photo 3"'
+            - gridcell "IMG_4513.avif actions":
+                - button "IMG_4513.avif actions"
+    - button "Add images or videos…"
+    - button "Split into 3 images"
+    - text: or drop files here
+# aria-keyshortcuts
+- "IMG_4512.avif actions": Meta+Slash
+- "banner-hdr.avif actions": Meta+Slash
+- "IMG_4513.avif actions": Meta+Slash
