@@ -27,7 +27,7 @@ export type UploadState =
 	| { phase: "waiting"; ahead: number }
 	| Working
 	| { phase: "stalled"; from: Working }
-	| { phase: "canceling"; from: Working }
+	| { phase: "canceling"; from: Working; slow?: true }
 	| { phase: "done"; result: UploadSuccess }
 	| {
 			phase: "failed";
@@ -47,7 +47,8 @@ export type UploadEvent =
 	| { type: "job"; status: JobStatus }
 	| { type: "response"; response: UploadResponse }
 	| { type: "network"; message?: string }
-	| { type: "cancel" };
+	| { type: "cancel" }
+	| { type: "slow" };
 
 const TERMINAL = new Set(["done", "failed", "canceled"]);
 
@@ -115,10 +116,11 @@ const whileCanceling = (
 	state: Extract<UploadState, { phase: "canceling" }>,
 	event: UploadEvent,
 ): UploadState => {
+	if (event.type === "slow") return { ...state, slow: true };
 	if (event.type === "job")
 		return TERMINAL.has(event.status.phase)
 			? { phase: "canceled" }
-			: { phase: "canceling", from: fromJob(state.from, event.status) };
+			: { ...state, from: fromJob(state.from, event.status) };
 	return ENDING.has(event.type) ? { phase: "canceled" } : state;
 };
 
