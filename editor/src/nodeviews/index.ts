@@ -1,5 +1,6 @@
 import type { NodeViewConstructor } from "prosemirror-view";
 import { ContainerView } from "./container";
+import { GalleryView } from "./gallery";
 import { CodeBlockView } from "./code.svelte";
 import { InlineComponentView } from "./inline";
 import { OpaqueView } from "./opaque";
@@ -27,6 +28,8 @@ export const nodeViews = (
 	};
 	for (const name of componentNames.keys())
 		views[name] = schema.nodes[name].isInline ? inline : block;
+	views.gallery = (node, view, getPos) =>
+		new GalleryView(node, view, getPos, queue);
 	return views;
 };
 
