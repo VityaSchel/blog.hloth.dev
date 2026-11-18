@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	import { type VariantProps, tv } from "tailwind-variants";
+	import type { VariantProps } from "tailwind-variants";
+	import { tv } from "../../../tv.js";
 
 	export const toggleVariants = tv({
 		base: "group/toggle inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-chrome-sm font-medium whitespace-nowrap text-postkit-ink outline-none select-none hover:bg-postkit-hover focus-ring aria-pressed:bg-postkit-on aria-pressed:inset-ring aria-pressed:inset-ring-ring data-[state=on]:bg-postkit-on data-[state=on]:inset-ring data-[state=on]:inset-ring-ring disabled:opacity-50 disabled:hover:bg-transparent aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

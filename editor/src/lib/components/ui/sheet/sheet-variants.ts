@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "../../../tv.js";
 
 export const sheetContentClass = tv({
 	base: "fixed flex flex-col bg-popover text-chrome-sm text-postkit-ink shadow-(--postkit-elevation) ring-1 ring-border outline-none ease-[cubic-bezier(0.2,0.8,0.2,1)] data-closed:animate-out data-closed:duration-(--postkit-motion-fast-out) data-closed:fade-out-0 data-open:animate-in data-open:duration-(--postkit-motion-slow) data-open:fade-in-0 motion-reduce:data-closed:slide-out-to-bottom-0 motion-reduce:data-open:slide-in-from-bottom-0",

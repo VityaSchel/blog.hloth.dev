@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	import { tv, type VariantProps } from "tailwind-variants";
+	import type { VariantProps } from "tailwind-variants";
+	import { tv } from "../../../tv.js";
 
 	export const itemVariants = tv({
 		base: "group/item flex w-full items-center rounded-md border border-transparent text-chrome-sm text-postkit-ink outline-none focus-ring data-dragging:bg-postkit-block-selected [a]:hover:bg-postkit-hover",

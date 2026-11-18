@@ -1,7 +1,13 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 
-export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+export const twMergeConfig = {
+	extend: { theme: { text: ["chrome-xs", "chrome-sm", "chrome-md"] } },
+};
+
+const merge = extendTailwindMerge(twMergeConfig);
+
+export const cn = (...inputs: ClassValue[]) => merge(clsx(inputs));
 
 export type WithoutChild<T> = T extends { child?: unknown }
 	? Omit<T, "child">

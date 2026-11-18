@@ -1,5 +1,6 @@
 <script lang="ts" module>
-	import { tv, type VariantProps } from "tailwind-variants";
+	import type { VariantProps } from "tailwind-variants";
+	import { tv } from "../../../tv.js";
 
 	export const itemMediaVariants = tv({
 		base: "flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:pointer-events-none",
