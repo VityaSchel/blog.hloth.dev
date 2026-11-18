@@ -29,6 +29,7 @@ const insertImage = async (page: Page, file: string) => {
 	const gap = page.locator(".ProseMirror p", {
 		hasText: "Paragraph after the anchor.",
 	});
+	await gap.scrollIntoViewIfNeeded();
 	await dropFiles(page, gap, [file]);
 	const stored = await uploadedFile(response);
 	await expect(figures(page)).toHaveCount(1);
