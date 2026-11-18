@@ -1,0 +1,12 @@
+# [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
+- menu "Turn into":
+    - group:
+        - menuitemradio "Regular image" [disabled]
+        - text: A regular image holds one image; this carousel has 3 items
+        - menuitemradio "Full-bleed (Panorama)" [disabled]
+        - text: A panorama holds one image; this carousel has 3 items
+        - menuitemradio "Carousel" [checked]
+    - group
+    - menuitem "Split into 3 images"
+# [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
+

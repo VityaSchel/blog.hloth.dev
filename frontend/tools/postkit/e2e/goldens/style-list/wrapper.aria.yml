@@ -1,0 +1,45 @@
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Quote" [expanded]
+    - menu "Turn into":
+        - group:
+            - menuitemradio "Quote" [checked]
+            - menuitemradio "Paragraphs"
+    - menuitem "Insert above"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"
+# [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
+- menu "Turn into":
+    - group:
+        - menuitemradio "Quote" [checked]
+        - menuitemradio "Paragraphs"
+# [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Quote" [expanded]
+    - menu "Turn into":
+        - group:
+            - menuitemradio "Quote" [checked]
+            - menuitemradio "Paragraphs"
+    - menuitem "Insert above"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete"
+# aria-keyshortcuts
+- "Insert below    /": /
+- "Quote    ⇧⌘9": Shift+Meta+9
+- "Insert above    ⇧/": Shift+/
+- "Duplicate    ⌘D": Meta+D
+- "Move up    ⇧⌘↑": Shift+Meta+ArrowUp
+- "Move down    ⇧⌘↓": Shift+Meta+ArrowDown
+- "Delete    ⌫": Backspace Delete

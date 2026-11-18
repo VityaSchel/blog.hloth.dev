@@ -1,0 +1,81 @@
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - text: 2 blocks
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Paragraph" [expanded]
+    - menu "Turn into":
+        - group:
+            - menuitemradio "Paragraph" [checked]
+            - menuitemradio "Heading 1"
+            - menuitemradio "Heading 2"
+            - menuitemradio "Heading 3"
+            - menuitemradio "Heading 4"
+            - menuitemradio "Heading 5"
+            - menuitemradio "Heading 6"
+            - menuitemradio "Bulleted list"
+            - menuitemradio "Numbered list"
+            - menuitemradio "Quote"
+            - menuitemradio "Code block"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete 2 blocks"
+# [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
+- menu "Turn into":
+    - group:
+        - menuitemradio "Paragraph" [checked]
+        - menuitemradio "Heading 1"
+        - menuitemradio "Heading 2"
+        - menuitemradio "Heading 3"
+        - menuitemradio "Heading 4"
+        - menuitemradio "Heading 5"
+        - menuitemradio "Heading 6"
+        - menuitemradio "Bulleted list"
+        - menuitemradio "Numbered list"
+        - menuitemradio "Quote"
+        - menuitemradio "Code block"
+# [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - text: 2 blocks
+    - menuitem "Insert below"
+    - group
+    - menuitem "Turn into Paragraph" [expanded]
+    - menu "Turn into":
+        - group:
+            - menuitemradio "Paragraph" [checked]
+            - menuitemradio "Heading 1"
+            - menuitemradio "Heading 2"
+            - menuitemradio "Heading 3"
+            - menuitemradio "Heading 4"
+            - menuitemradio "Heading 5"
+            - menuitemradio "Heading 6"
+            - menuitemradio "Bulleted list"
+            - menuitemradio "Numbered list"
+            - menuitemradio "Quote"
+            - menuitemradio "Code block"
+    - group
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - group
+    - menuitem "Delete 2 blocks"
+# aria-keyshortcuts
+- "Insert below    /": /
+- "Paragraph    ⌥⌘0": Alt+Meta+0
+- "Heading 1    ⌥⌘1": Alt+Meta+1
+- "Heading 2    ⌥⌘2": Alt+Meta+2
+- "Heading 3    ⌥⌘3": Alt+Meta+3
+- "Heading 4    ⌥⌘4": Alt+Meta+4
+- "Heading 5    ⌥⌘5": Alt+Meta+5
+- "Heading 6    ⌥⌘6": Alt+Meta+6
+- "Bulleted list    ⇧⌘8": Shift+Meta+8
+- "Numbered list    ⇧⌘7": Shift+Meta+7
+- "Quote    ⇧⌘9": Shift+Meta+9
+- "Code block    ⇧⌘E": Shift+Meta+E
+- "Duplicate    ⌘D": Meta+D
+- "Move up    ⇧⌘↑": Shift+Meta+ArrowUp
+- "Move down    ⇧⌘↓": Shift+Meta+ArrowDown
+- "Delete 2 blocks    ⌫": Backspace Delete
