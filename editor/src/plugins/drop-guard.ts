@@ -6,9 +6,15 @@ export const dropsIntoFootnotes = (view: EditorView, event: DragEvent) => {
 	return at !== null && isInFootnotes(view.state.doc, at.pos);
 };
 
+const OWN_PANELS = "[data-postkit-inspector]";
+
 export const installDropGuard = (root: HTMLElement) => {
-	const outside = (event: DragEvent) =>
-		!(event.target instanceof Node && root.contains(event.target));
+	const outside = ({ target }: DragEvent) => {
+		if (!(target instanceof Node)) return true;
+		if (root.contains(target)) return false;
+		const element = target instanceof Element ? target : target.parentElement;
+		return !element?.closest(OWN_PANELS);
+	};
 	const dragover = (event: DragEvent) => {
 		if (!outside(event)) return;
 		event.preventDefault();
