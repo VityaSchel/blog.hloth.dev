@@ -1,0 +1,46 @@
+import type { Story } from "./registry";
+import hintTooltip from "./stories/hint-tooltip.stories";
+import blockGutter from "./stories/block-gutter.stories";
+import blockMenu from "./stories/block-menu.stories";
+import blockSelection from "./stories/block-selection.stories";
+import insertPalette from "./stories/insert-palette.stories";
+import slashPalette from "./stories/slash-palette.stories";
+import formattingToolbar from "./stories/formatting-toolbar.stories";
+import linkEditor from "./stories/link-editor.stories";
+import inspectorShell from "./stories/inspector-shell.stories";
+import sourceDialog from "./stories/source-dialog.stories";
+import statusPill from "./stories/status-pill.stories";
+import conflictDialog from "./stories/conflict-dialog.stories";
+import toast from "./stories/toast.stories";
+import uploadCard from "./stories/upload-card.stories";
+import assetField from "./stories/asset-field.stories";
+import blankCards from "./stories/blank-cards.stories";
+import componentSelection from "./stories/component-selection.stories";
+import title from "./stories/title.stories";
+import fieldText from "./stories/field-text.stories";
+import fieldProse from "./stories/field-prose.stories";
+import fieldSwitch from "./stories/field-switch.stories";
+
+export const catalog: Story[] = [
+	hintTooltip,
+	blockGutter,
+	blockMenu,
+	blockSelection,
+	insertPalette,
+	slashPalette,
+	formattingToolbar,
+	linkEditor,
+	inspectorShell,
+	sourceDialog,
+	statusPill,
+	conflictDialog,
+	toast,
+	uploadCard,
+	assetField,
+	blankCards,
+	componentSelection,
+	title,
+	fieldText,
+	fieldProse,
+	fieldSwitch,
+];
