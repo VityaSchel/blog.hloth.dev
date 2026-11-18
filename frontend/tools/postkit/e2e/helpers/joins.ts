@@ -54,9 +54,10 @@ export const joinRuns = (
 };
 
 export const caretAtWordEdge = async (page: Page, run: JoinRun) => {
-	if (await page.getByRole("dialog").count()) {
-		await page.keyboard.press("Escape");
-		await expect(page.getByRole("dialog")).toHaveCount(0);
+	const panel = page.getByRole("dialog");
+	if (await panel.count()) {
+		await panel.getByRole("button", { name: "Close settings" }).click();
+		await expect(panel).toHaveCount(0);
 	}
 	const target = page
 		.locator(`.postkit-content [data-component="${run.component}"]`, {

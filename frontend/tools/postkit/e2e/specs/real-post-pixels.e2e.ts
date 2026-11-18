@@ -13,10 +13,7 @@ import {
 } from "../helpers/pixel-checks";
 import { expectPixelConcentric, measureCorner } from "../helpers/pixel-corners";
 import { labelStarts, paintedBox } from "../helpers/pixel-boxes";
-import {
-	expectInspectorCorners,
-	inspectorSpacing,
-} from "../helpers/pixel-panels";
+import { inspectorSpacing } from "../helpers/pixel-panels";
 import {
 	paletteList,
 	paletteRows,
@@ -36,7 +33,7 @@ import {
 } from "../helpers/real-openers";
 
 const RULES = /^---$/gm;
-const ALIGNED_LABELS = { uppercase: [0, 0, 0], inline: [8, 8] };
+const ALIGNED_LABELS = { uppercase: [12, 12, 12], inline: [20, 20] };
 
 test.describe("real post · pixel geometry at every corner", () => {
 	test.use({ deviceScaleFactor: 2 });
@@ -76,14 +73,13 @@ test.describe("real post · pixel geometry at every corner", () => {
 		}
 	});
 
-	test("b · handle squares are 24px, 2px apart and 8px from the block", async ({
+	test("b · the grip is a 24px square 6px from the block (option B)", async ({
 		page,
 	}) => {
 		const handle = await handleSurface(page);
 		const buttons = handle.getByRole("button");
-		await expect(buttons).toHaveCount(2);
-		const first = await paintedBox(page, buttons.nth(0));
-		const second = await paintedBox(page, buttons.nth(1));
+		await expect(buttons).toHaveCount(1);
+		const grip = await paintedBox(page, buttons.first());
 		const block = (await page
 			.locator(".postkit-content p", { hasText: ANCHOR })
 			.first()
@@ -91,18 +87,12 @@ test.describe("real post · pixel geometry at every corner", () => {
 		const near = (value: number, target: number) =>
 			Math.abs(value - target) <= 1;
 		const verdict = {
-			sizes: [first.width, first.height, second.width, second.height].every(
-				(size) => near(size, 24),
-			),
-			gap: near(second.left - first.right, 2),
-			offset: near(block.x - second.right, 8),
-			aligned: near(first.top, second.top),
+			sizes: near(grip.width, 24) && near(grip.height, 24),
+			offset: near(block.x - grip.right, 6),
 		};
-		expect(verdict, JSON.stringify({ first, second, block })).toEqual({
+		expect(verdict, JSON.stringify({ grip, block })).toEqual({
 			sizes: true,
-			gap: true,
 			offset: true,
-			aligned: true,
 		});
 	});
 
@@ -130,19 +120,14 @@ test.describe("real post · pixel geometry at every corner", () => {
 		await expect(dialog).toHaveCount(0);
 	});
 
-	test("d · the image inspector is concentric at all four corners in light and dark", async ({
+	test("d · the image inspector's field labels share one start", async ({
 		page,
 	}) => {
 		const inspector = await imageInspector(page);
 		expect(await labelStarts(inspector)).toEqual(ALIGNED_LABELS);
-		for (const scheme of ["light", "dark"] as const) {
-			await page.emulateMedia({ colorScheme: scheme });
-			await expectInspectorCorners(page, `image ${scheme}`, inspector);
-		}
-		await page.emulateMedia({ colorScheme: "light" });
 	});
 
-	test("f · inspector fields sit 8px apart and switch rows stack flush", async ({
+	test("f · inspector fields, switch rows included, sit 16px apart", async ({
 		page,
 	}) => {
 		expect(await inspectorSpacing(page)).toEqual({

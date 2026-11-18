@@ -9,6 +9,7 @@ import {
 } from "./image-forms";
 import { expectFormParity, openRenderable, PLAIN, wrap } from "./image-chain";
 import { eachTheme } from "./visual-shots";
+import { openSettings } from "./inspector";
 
 export const displayAs = (page: Page) =>
 	page.getByRole("radiogroup", { name: "Display as" });
@@ -41,10 +42,9 @@ export const inspectorChain = async (
 				: editorBlock(page, host, 0).locator('[data-component="Image"]');
 		host = form;
 		await figure.scrollIntoViewIfNeeded();
-		await figure.click({ position: { x: 40, y: 40 } });
-		await expect(
-			page.getByRole("dialog", { name: "Image settings" }),
-		).toBeVisible();
+		await openSettings(page, figure, "Image settings", {
+			position: { x: 40, y: 40 },
+		});
 		await displayAsRadio(page, form).click();
 		await expectFile(page, original.replace(PLAIN, wrap(form, PLAIN)));
 		await expect(displayAsRadio(page, form)).toHaveAttribute(

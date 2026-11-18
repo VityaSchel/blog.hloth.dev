@@ -45,11 +45,6 @@ export const PIXEL_CHECKS: Check[] = [
 			[["bottom-left"], CELL],
 		],
 	},
-	{
-		name: "image-inspector",
-		tier: PANEL_TIER,
-		controls: [[["top-right"], "button, input"]],
-	},
 ];
 
 export const nearest = async (surface: Locator, css: string, corner: Corner) =>

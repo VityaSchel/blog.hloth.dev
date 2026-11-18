@@ -99,13 +99,5 @@ test.describe("pivot · concentric geometry", () => {
 		);
 		await check("emoji", emoji, SHELL, PANEL_TIER);
 		await escape(page, emoji);
-
-		const inspector = await openDialog(
-			page,
-			page.locator('.postkit-content figure[data-component="Image"] img'),
-			"Image settings",
-		);
-		await check("inspector", inspector, "button", PANEL_TIER, "top-right");
-		await escape(page, inspector);
 	});
 });

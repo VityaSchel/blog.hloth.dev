@@ -127,7 +127,10 @@ test.describe("pivot · panels", () => {
 		await expectKeepsPlace(
 			page,
 			"Image settings",
-			() => clickVisible(page, image),
+			async () => {
+				await clickVisible(page, image);
+				await page.keyboard.press("Enter");
+			},
 			page.getByRole("dialog", { name: "Image settings" }),
 		);
 	});

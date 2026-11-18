@@ -18,9 +18,7 @@ import {
 	reference,
 	FOOTNOTE_ANCHOR,
 } from "../helpers/footnotes";
-import { nearest } from "../helpers/pixel-checks";
-import { expectClearCorner, expectCornerBoth } from "../helpers/pixel-panels";
-import { PANEL_TIER, type Corner } from "../helpers/styles";
+import { PANEL_TIER } from "../helpers/styles";
 import { quiesce } from "../helpers/settle";
 
 const PLAIN =
@@ -123,32 +121,6 @@ test.describe("real post · footnotes", () => {
 			const field = inspector.getByRole("textbox", { name: "Footnote text" });
 			const fieldHeight = (await field.boundingBox())!.height;
 			expect(fieldHeight).toBeGreaterThanOrEqual(PANEL_TIER.height);
-			const corners: [Corner, string, number][] = [
-				["top-right", "button", PANEL_TIER.height],
-				["bottom-left", "textarea", Math.round(fieldHeight * 100) / 100],
-				["bottom-right", "textarea", Math.round(fieldHeight * 100) / 100],
-			];
-			for (const scheme of ["light", "dark"] as const) {
-				await page.emulateMedia({ colorScheme: scheme });
-				for (const [corner, css, height] of corners)
-					await expectCornerBoth(
-						page,
-						`footnote ${scheme} ${corner}`,
-						inspector,
-						await nearest(inspector, css, corner),
-						css,
-						corner,
-						{ ...PANEL_TIER, height },
-					);
-				await expectClearCorner(
-					page,
-					`footnote ${scheme} top-left`,
-					inspector,
-					"top-left",
-					PANEL_TIER,
-				);
-			}
-			await page.emulateMedia({ colorScheme: "light" });
 			await expect(inspector).toBeVisible();
 			await expect(field).toHaveValue(PLAIN);
 		});

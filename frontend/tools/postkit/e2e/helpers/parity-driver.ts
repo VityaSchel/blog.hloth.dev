@@ -88,6 +88,17 @@ export const openInspector = async (
 	return inspector;
 };
 
+const selectedIdentifier = (page: Page, name: string) =>
+	page.evaluate((name) => {
+		const { selection } = window.__postkit!.view.state;
+		const { node } = selection as { node?: { attrs: { attributes?: [] } } };
+		const attributes = (node?.attrs.attributes ?? []) as {
+			name?: string;
+			value?: string;
+		}[];
+		return attributes.find((entry) => entry.name === name)?.value ?? null;
+	}, name);
+
 const applyStep = async (page: Page, inspector: Locator, step: ParityStep) => {
 	if (step.kind === "text") {
 		const field = inspector.getByLabel(step.label, { exact: true });
@@ -106,14 +117,21 @@ const applyStep = async (page: Page, inspector: Locator, step: ParityStep) => {
 		await grid.getByRole("option", { name: step.code, exact: true }).click();
 		await expect(grid).toBeHidden();
 	} else {
-		const group = inspector.getByRole("group", { name: step.label });
-		const before = await group.locator("code").textContent();
+		const group = inspector
+			.getByRole("group", { name: step.label, exact: true })
+			.and(inspector.locator("[data-asset-field]"));
+		const labelled = (await group.getAttribute("aria-labelledby")) ?? "";
+		const name = labelled.replace(/^postkit-field-|-label$/g, "");
+		const before = await selectedIdentifier(page, name);
 		const chooser = page.waitForEvent("filechooser");
 		await group
 			.getByRole("button", { name: /^(Replace|Upload|Choose file…)$/ })
 			.click();
 		await (await chooser).setFiles(await parityMedia(step.file));
-		await expect(group.locator("code")).not.toHaveText(before ?? "", {
+		await expect
+			.poll(() => selectedIdentifier(page, name), { timeout: 60_000 })
+			.not.toBe(before);
+		await expect(group).toHaveAttribute("data-asset-state", "filled", {
 			timeout: 60_000,
 		});
 	}

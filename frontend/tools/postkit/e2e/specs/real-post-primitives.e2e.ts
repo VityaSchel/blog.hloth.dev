@@ -68,9 +68,9 @@ test.describe("real post · shadcn primitives", () => {
 		await page.keyboard.press("ArrowRight");
 		await settleFrames(page);
 		await hoverText(page, ANCHOR);
-		const handle = page.getByRole("toolbar", { name: "Block handle" });
+		const handle = page.locator("[data-postkit-handle]");
 		await expect(handle).toBeVisible();
-		await expect(handle).toHaveAttribute("data-toolbar-root", "");
+		await expect(handle.getByRole("button")).toHaveCount(1);
 		const date = page.locator(".postkit-date time").first();
 		await date.hover();
 		const tip = page.locator('[data-slot="tooltip-content"]');
@@ -152,8 +152,10 @@ test.describe("real post · shadcn primitives", () => {
 		await expect(inspector).toBeVisible();
 		const selected = await selectionOf(page);
 		expect(selected).toMatchObject({ type: "node", node: "embed" });
-		for (const opener of ["click", "Enter"]) {
+		for (const opener of ["second click", "Enter"]) {
 			if (opener === "Enter") await page.keyboard.press("Enter");
+			else
+				await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 			await expect(inspector).toBeVisible();
 			await page.keyboard.press("Escape");
 			await expect(inspector).toHaveCount(0);

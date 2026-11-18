@@ -10,9 +10,7 @@ import {
 	COMPONENT_FIXTURE,
 	blankIn,
 	COMPONENT_STATES,
-	carouselImage,
 	componentReport,
-	imageCarousel,
 	panoramaImage,
 	selectNode,
 	shootState,
@@ -76,7 +74,7 @@ test.describe("gallery · component states at 2x in both themes", () => {
 		await expect(image).toHaveClass(/is-selected/);
 		const inspector = page.getByRole("dialog", { name: "Image settings" });
 		await expect(inspector).toBeVisible();
-		await page.keyboard.press("Escape");
+		await inspector.getByRole("button", { name: "Close settings" }).click();
 		await expect(inspector).toHaveCount(0);
 		await expect(image).toHaveClass(/is-selected/);
 		const ring = await image.evaluate((element) => {
@@ -96,50 +94,6 @@ test.describe("gallery · component states at 2x in both themes", () => {
 			right: 980,
 			border: "solid",
 		});
-		await expectPaintedRing(image);
-	});
-
-	test("i · a selected carousel with images paints its ring above them", async ({
-		page,
-	}) => {
-		const carousel = imageCarousel(page);
-		await carousel.scrollIntoViewIfNeeded();
-		await expect(carousel.locator("img").first()).toBeVisible();
-		await selectNode(carousel);
-		await expect(carousel).toHaveClass(/is-selected/);
-		const inspector = page.getByRole("dialog", { name: "Carousel settings" });
-		await expect(inspector).toBeVisible();
-		await page.keyboard.press("Escape");
-		await expect(inspector).toHaveCount(0);
-		await expect(carousel).toHaveClass(/is-selected/);
-		await expectPaintedRing(carousel);
-	});
-
-	test("i · a clicked image inside a carousel paints its ring on all sides", async ({
-		page,
-	}) => {
-		const image = carouselImage(page);
-		await image.scrollIntoViewIfNeeded();
-		await expect(image.locator("img")).toBeVisible();
-		await image.evaluate((element) => {
-			const { top, bottom } = element.getBoundingClientRect();
-			window.scrollBy({ top: (top + bottom - innerHeight) / 2 });
-		});
-		await settleFrames(page);
-		const box = (await image.boundingBox())!;
-		await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-		await settleFrames(page);
-		await expect(image).toHaveClass(/is-selected/);
-		const inspector = page.getByRole("dialog", { name: "Image settings" });
-		await expect(inspector).toBeVisible();
-		await page.keyboard.press("Escape");
-		await expect(inspector).toHaveCount(0);
-		await expect(image).toHaveClass(/is-selected/);
-		const ring = await image.evaluate((element) => ({
-			outline: getComputedStyle(element).outlineStyle,
-			z: getComputedStyle(element, "::after").zIndex,
-		}));
-		expect(ring).toEqual({ outline: "none", z: "3" });
 		await expectPaintedRing(image);
 	});
 

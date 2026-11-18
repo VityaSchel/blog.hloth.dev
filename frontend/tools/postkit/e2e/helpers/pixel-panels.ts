@@ -131,7 +131,8 @@ const embedInspector = async (page: Page) => {
 
 const panelRows = (panel: Locator) =>
 	panel.evaluate((element) => {
-		const rows = Array.from(element.children).filter(
+		const body = element.querySelector("[data-slot=inspector-body]") ?? element;
+		const rows = Array.from(body.children).filter(
 			(child) => child.getBoundingClientRect().height > 0,
 		);
 		const toggle = (row: Element) =>
@@ -141,10 +142,9 @@ const panelRows = (panel: Locator) =>
 		return rows.slice(1).map((row, index) => {
 			const above = rows[index].getBoundingClientRect();
 			const box = row.getBoundingClientRect();
-			const paired = Boolean(toggle(row) && toggle(rows[index]));
 			return {
 				gap: Math.round((box.top - above.bottom) * 2) / 2,
-				expected: paired ? 0 : 8,
+				expected: 16,
 				height: toggle(row) ? Math.round(box.height) : 32,
 			};
 		});

@@ -112,6 +112,7 @@ for (const size of VIEWPORTS) {
 				);
 				await park(image, vertical);
 				await clickVisible(page, image);
+				await page.keyboard.press("Enter");
 				const inspector = page.getByRole("dialog", { name: "Image settings" });
 				await expect(inspector).toBeVisible();
 				await expectContained(inspector, `inspector ${where}`);

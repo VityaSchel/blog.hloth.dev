@@ -16,6 +16,7 @@ import {
 	openToolbarMenu,
 	showSlowSave,
 } from "./surfaces";
+import { openSettings } from "./inspector";
 
 export const ANCHOR = "Itatur? Quiatae";
 export const OPAQUE = "{/* postkit-geometry-probe */}";
@@ -63,7 +64,8 @@ export const handleMenu = async (page: Page) => {
 
 export const palette = async (page: Page) => {
 	await hoverText(page, ANCHOR);
-	await page.getByRole("button", { name: "Insert below" }).click();
+	await page.getByRole("button", { name: "Block actions" }).click();
+	await page.getByRole("menuitem", { name: "Insert below" }).click();
 	const dialog = page.getByRole("dialog", { name: "Insert" });
 	await expect(dialog).toBeVisible();
 	return dialog;
@@ -74,7 +76,7 @@ const callout = (page: Page) =>
 
 export const calloutSettings = async (page: Page) => {
 	await callout(page).scrollIntoViewIfNeeded();
-	return openDialog(
+	return openSettings(
 		page,
 		callout(page).locator("> span").first(),
 		"Callout settings",
@@ -95,7 +97,7 @@ export const imageInspector = async (page: Page) => {
 	await figure.scrollIntoViewIfNeeded();
 	const picture = figure.locator(".img-container");
 	await expect(picture).toBeVisible({ timeout: 15_000 });
-	return openDialog(page, picture, "Image settings");
+	return openSettings(page, picture, "Image settings");
 };
 
 export const handleSubmenu = async (page: Page) => {
