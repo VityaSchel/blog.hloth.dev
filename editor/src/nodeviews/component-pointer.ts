@@ -1,0 +1,22 @@
+import { NodeSelection } from "prosemirror-state";
+import type { EditorView } from "prosemirror-view";
+import { requestChrome } from "../plugins/chrome";
+import { shiftExtends } from "../plugins/block-selection-extend";
+
+export const selectOnPointer = (
+	view: EditorView,
+	event: Event,
+	pos: number | undefined,
+	blank: boolean,
+) => {
+	if (shiftExtends(view, event, pos)) return true;
+	event.preventDefault();
+	if (pos === undefined) return true;
+	view.focus();
+	const { state } = view;
+	const selection = NodeSelection.create(state.doc, pos);
+	const again = state.selection.eq(selection);
+	view.dispatch(state.tr.setSelection(selection));
+	if (again) requestChrome(view, blank ? "inspect" : "reveal");
+	return true;
+};
