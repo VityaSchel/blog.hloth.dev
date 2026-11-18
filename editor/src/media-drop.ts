@@ -4,11 +4,11 @@ import { blockDropPoint } from "./insert";
 import { componentNodeName, schema } from "./mdx-doc/schema";
 import { queueUploads } from "./media/queue";
 import { carouselAround, carouselAt, carouselEnd } from "./media/carousel";
-import { carouselKeys } from "./media/carousel-chrome";
 import { hostAssetUploads } from "./media/replace";
 import { carouselDrag } from "./media/carousel-drag";
 import { naturalOrder } from "./media/client";
 import { cancelOrphanJobs } from "./media/uploads.svelte";
+import { dropsIntoFootnotes } from "./plugins/drop-guard";
 
 const filesFrom = (transfer: DataTransfer | null): File[] =>
 	transfer ? naturalOrder(transfer.files) : [];
@@ -46,18 +46,20 @@ export const mediaDrop = (slug: string) =>
 			};
 		},
 		props: {
-			handleKeyDown: carouselKeys,
-			handleDrop(view, event) {
-				const files = filesFrom(event.dataTransfer);
-				if (!files.length) return false;
-				event.preventDefault();
-				const hit = view.posAtCoords({
-					left: event.clientX,
-					top: event.clientY,
-				});
-				const at = hit?.pos ?? view.state.selection.from;
-				ingestFiles(view, slug, files, landingPoint(view, at, hit?.inside));
-				return true;
+			handleDOMEvents: {
+				drop(view, event) {
+					const files = filesFrom(event.dataTransfer);
+					if (!files.length || view.dragging) return false;
+					event.preventDefault();
+					if (dropsIntoFootnotes(view, event)) return true;
+					const hit = view.posAtCoords({
+						left: event.clientX,
+						top: event.clientY,
+					});
+					const at = hit?.pos ?? view.state.selection.from;
+					ingestFiles(view, slug, files, landingPoint(view, at, hit?.inside));
+					return true;
+				},
 			},
 			handlePaste(view, event) {
 				const files = filesFrom(event.clipboardData);

@@ -21,7 +21,8 @@ import {
 import type { Node as PmNode } from "prosemirror-model";
 import { isComponentBlock, schema } from "../mdx-doc/schema";
 import { markedTextblock } from "./component-lock";
-import { deleteSelectedItem } from "../media/carousel";
+import { keymapFor } from "../commands/registry";
+import { platform } from "../commands/platform";
 import {
 	caretAtEdge,
 	collapseTextSelection,
@@ -113,7 +114,16 @@ const leaveSlot =
 		return true;
 	};
 
-export const structuralKeys: Record<string, Command> = {
+const withCarouselItemKeys = (keys: Record<string, Command>) => {
+	const merged = { ...keys };
+	for (const [chord, run] of Object.entries(
+		keymapFor("carousel-item", platform),
+	))
+		merged[chord] = merged[chord] ? chainCommands(run, merged[chord]) : run;
+	return merged;
+};
+
+export const structuralKeys: Record<string, Command> = withCarouselItemKeys({
 	Escape: chainCommands(nodeEscape, collapseTextSelection, selectCaretBlock),
 	"Mod-a": selectAllStep,
 	"Mod-/": openBlockMenu,
@@ -129,7 +139,6 @@ export const structuralKeys: Record<string, Command> = {
 	),
 	"Shift-Tab": chainCommands(liftListItem(schema.nodes.listItem), keepTab),
 	Backspace: chainCommands(
-		deleteSelectedItem,
 		deleteSelection,
 		selectComponentBeside(-1),
 		leaveSlot(-1),
@@ -137,11 +146,10 @@ export const structuralKeys: Record<string, Command> = {
 		selectNodeBackward,
 	),
 	Delete: chainCommands(
-		deleteSelectedItem,
 		deleteSelection,
 		selectComponentBeside(1),
 		leaveSlot(1),
 		joinForward,
 		selectNodeForward,
 	),
-};
+});

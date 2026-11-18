@@ -73,7 +73,7 @@ describe("carousel items", () => {
 		expect(carouselAround(state.doc, carousel.pos)).toBeNull();
 	});
 
-	test("Backspace on the only selected item leaves the hand-written blank", () => {
+	test("Backspace on the only selected item deletes the carousel (panels 12)", () => {
 		const { state, baseline } = load(
 			'<Carousel>\n\t<Image src={one} alt="a" />\n</Carousel>\n',
 		);
@@ -84,8 +84,7 @@ describe("carousel items", () => {
 		);
 		let next = selected;
 		structuralKeys.Backspace(selected, (tr) => (next = selected.apply(tr)));
-		expect(serializeDoc(next.doc, baseline)).toEndWith(
-			'\n\n<Carousel>\n\t<Image alt="" />\n</Carousel>\n',
-		);
+		expect(carouselPos(next)).toBe(-1);
+		expect(serializeDoc(next.doc, baseline)).not.toContain("<Carousel");
 	});
 });
