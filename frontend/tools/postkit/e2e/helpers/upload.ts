@@ -45,7 +45,7 @@ export const uploadCards = (page: Page) =>
 	page.locator(".postkit-content [data-upload-slot] [data-upload-phase]");
 
 export const uploadCard = (page: Page, name: string) =>
-	page.getByRole("group", { name: `Upload ${name}` });
+	page.getByRole("region", { name: `Upload ${name}` });
 
 export const figures = (page: Page) =>
 	page.locator('.postkit-content figure[data-component="Image"]');
@@ -127,12 +127,8 @@ export type ToastBox = {
 export const toastBox = (toast: Locator): Promise<ToastBox> =>
 	toast.evaluate((element) => {
 		const rect = element.getBoundingClientRect();
-		const text = element.querySelector<HTMLElement>(
-			"[data-postkit-toast-text]",
-		);
-		const name = element.querySelector<HTMLElement>(
-			"[data-postkit-toast-name]",
-		);
+		const text = element.querySelector<HTMLElement>("[data-description]");
+		const name = element.querySelector<HTMLElement>("[data-title]");
 		return {
 			left: rect.left,
 			right: rect.right,
@@ -143,8 +139,12 @@ export const toastBox = (toast: Locator): Promise<ToastBox> =>
 			reasonShown:
 				!!text &&
 				text.getBoundingClientRect().height > 0 &&
-				text.scrollWidth <= text.clientWidth + 1,
-			nameTruncated: !!name && name.scrollWidth > name.clientWidth,
+				text.scrollWidth <= text.clientWidth + 1 &&
+				text.scrollHeight <= text.clientHeight + 1,
+			nameTruncated:
+				!!name &&
+				(name.textContent?.includes("…") ||
+					name.scrollWidth > name.clientWidth),
 		};
 	});
 

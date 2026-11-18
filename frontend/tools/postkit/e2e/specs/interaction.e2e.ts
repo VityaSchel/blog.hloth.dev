@@ -75,12 +75,12 @@ test("a dropped file shows a placeholder where it will land and the asset replac
 	const target = second(page);
 	await dropFile(page, target, "photo.png");
 	await expect(
-		page.getByRole("group", { name: "Upload photo.png" }),
+		page.getByRole("region", { name: "Upload photo.png" }),
 	).toBeVisible();
 	await typeAtFixtureEnd(page, " meanwhile");
 	release();
 	await expect(
-		page.getByRole("group", { name: "Upload photo.png" }),
+		page.getByRole("region", { name: "Upload photo.png" }),
 	).toHaveCount(0);
 	await expect(
 		page.locator('.postkit-content figure[data-component="Image"]'),

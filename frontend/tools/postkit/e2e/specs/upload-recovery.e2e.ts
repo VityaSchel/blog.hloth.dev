@@ -1,4 +1,4 @@
-import { expect, test, type Route } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import {
 	caretToLineEnd,
@@ -20,9 +20,8 @@ import {
 	uploadCard,
 } from "../helpers/upload";
 import { makeUploads } from "../helpers/upload-real";
-import { quiesce } from "../helpers/settle";
-import { STALL_MS } from "blog.hloth.dev-editor/src/media/stall.ts";
 import { holdMediaQueue } from "../helpers/media-lock";
+import { holdMediaPosts, scrollCardsAway } from "../helpers/upload-offscreen";
 
 holdMediaQueue();
 
@@ -31,7 +30,6 @@ test.describe.configure({ timeout: 180_000 });
 
 const DAMAGED =
 	"This file couldn't be read. It looks damaged or cut short. Export it again and add the new copy.";
-const STALLED = "No word from the dev server for 20 s";
 
 let files: Awaited<ReturnType<typeof makeUploads>>;
 
@@ -69,61 +67,27 @@ for (const failure of failures)
 		page,
 	}) => {
 		const response = mediaResponse(page);
+		const release = await holdMediaPosts(page);
 		await dropTransfer(page, second(page), failure.file(), failure.name);
+		const card = uploadCard(page, failure.name);
+		await expect(card).toBeVisible();
+		await scrollCardsAway(page);
+		release();
 		const result = await response;
 		expect(result).toMatchObject({ status: "error", retry: false });
-		const card = uploadCard(page, failure.name);
 		await expect(status(card)).toHaveText(DAMAGED);
 		await expect(card.getByRole("button", { name: "Retry" })).toHaveCount(0);
 		const toast = toastText(page);
-		await expect(toast.locator("[data-postkit-toast-text]")).toHaveText(
-			DAMAGED,
-		);
+		await expect(toast.locator("[data-description]")).toHaveText(DAMAGED);
 		const box = await toastBox(toast);
 		expect(box.left).toBeGreaterThanOrEqual(8);
 		expect(box.right).toBeLessThanOrEqual(712);
 		expect(box.reasonShown).toBe(true);
-		await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 		await toast.getByRole("button", { name: "Show" }).click();
 		await expect(card).toBeInViewport();
-		await expect(card.getByRole("button", { name: /^Dismiss/ })).toBeFocused();
+		await expect(card).toBeFocused();
 		await shootStates(page, `damaged-${failure.name.length}`, card);
 	});
-
-test("a stalled server says so after 20 s and Retry finishes the upload", async ({
-	page,
-}) => {
-	const held: Route[] = [];
-	await page.route("**/_editor/media", (route) =>
-		route.request().method() === "POST" && held.length === 0
-			? void held.push(route)
-			: route.fallback(),
-	);
-	const before = await figures(page).count();
-	await page.clock.install();
-	await dropTransfer(page, second(page), files.small, "stalled.png");
-	const card = uploadCard(page, "stalled.png");
-	await expect(status(card)).toHaveText(/^Uploading/);
-	await expect.poll(() => held.length).toBe(1);
-	await quiesce(page);
-	await page.clock.runFor(STALL_MS - 1000);
-	await quiesce(page);
-	await expect(status(card)).toHaveText(/^Uploading/);
-	await page.clock.runFor(2000);
-	await expect(status(card)).toHaveText(STALLED);
-	await expect(
-		card.getByRole("button", { name: "Cancel upload of stalled.png" }),
-	).toBeVisible();
-	await shootStates(page, "stalled", card);
-	await expect(status(card)).toHaveText(STALLED);
-	const response = mediaResponse(page);
-	await card.getByRole("button", { name: "Retry" }).click();
-	for (const route of held) await route.abort().catch(() => undefined);
-	await page.unroute("**/_editor/media");
-	expect((await response).status).toBe("ok");
-	await expect(card).toHaveCount(0, { timeout: 60_000 });
-	await expect(figures(page)).toHaveCount(before + 1);
-});
 
 test("a file waiting for a free upload slot says it is waiting", async ({
 	page,

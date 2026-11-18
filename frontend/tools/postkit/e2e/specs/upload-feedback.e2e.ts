@@ -4,14 +4,14 @@ import { frontendRoot } from "../helpers/paths";
 import { openEditor, resetFixture, waitForRenders } from "../helpers/editor";
 import { second } from "../helpers/surfaces";
 import { converting, mockMedia } from "../helpers/upload-mock";
-import { SHOT_DIRECTORY, shootStates } from "../helpers/upload-shots";
+import { SHOT_DIRECTORY } from "../helpers/upload-shots";
+import { scrollCardsAway } from "../helpers/upload-offscreen";
 import {
 	figures,
 	imageSettings,
 	openImageSettings,
 	overlaps,
 	toastBox,
-	toastText,
 	uploadCard,
 } from "../helpers/upload";
 
@@ -45,6 +45,7 @@ const failBatch = async (
 		clientY: box.y + 10,
 	});
 	await expect.poll(() => media.pending().length).toBe(names.length);
+	await scrollCardsAway(page);
 	names.forEach(() => media.respond({ status: "error", message: reason }));
 };
 
@@ -55,19 +56,21 @@ for (const width of [720, 1280])
 		await page.setViewportSize({ width, height: 900 });
 		const media = await mockMedia(page);
 		const long = `IMG_${"9".repeat(60)}_final_export_from_lightroom.heic`;
-		const reason = `Conversion failed: ${"avifenc reported an unexpected error ".repeat(6)}`;
+		const reason = `The converter said: ${"avifenc reported an unexpected error ".repeat(6)}`;
 		await failBatch(page, media, [long, "second.heic"], reason);
 		await expect(page.locator("[data-upload-phase]")).toHaveCount(2);
-		const toast = toastText(page);
-		await expect(toast).toContainText("0 of 2 images added");
-		await expect(toast.locator("[data-postkit-toast-text]")).toHaveAttribute(
-			"title",
-			`${reason} (+1 more failed)`,
+		const rows = page
+			.locator("[data-sonner-toast]")
+			.filter({ hasText: "Couldn't convert" });
+		await expect(rows).toHaveCount(2);
+		const toast = rows.filter({ hasText: "IMG_9" });
+		await rows.and(page.locator("[data-front=true]")).hover();
+		await expect(toast.locator("[data-description]")).toContainText(
+			"The converter said:",
 		);
-		await expect(toast.locator("[data-postkit-toast-name]")).toHaveAttribute(
-			"title",
-			long,
-		);
+		await expect
+			.poll(async () => (await toastBox(toast)).reasonShown)
+			.toBe(true);
 		const box = await toastBox(toast);
 		expect(box.width).toBeGreaterThan(200);
 		expect(box.height).toBeGreaterThan(40);
@@ -112,10 +115,21 @@ test("the asset field shows the replacement's progress and can cancel it", async
 	await expect(card).toBeVisible();
 	await expect(row.getByRole("progressbar")).toHaveAttribute(
 		"aria-valuenow",
-		"56",
+		"60",
 	);
-	await expect(card).toContainText("56%");
-	await shootStates(page, "asset-field", dialog);
+	await expect(card.getByRole("progressbar")).toHaveAttribute(
+		"aria-valuenow",
+		"60",
+	);
+	for (const colorScheme of ["light", "dark"] as const) {
+		await page.emulateMedia({ colorScheme });
+		await dialog.screenshot({
+			path: path.join(SHOT_DIRECTORY, `asset-field-1280-${colorScheme}.png`),
+			animations: "disabled",
+			caret: "hide",
+		});
+	}
+	await page.emulateMedia({ colorScheme: "light" });
 	await row.getByRole("button", { name: /Cancel upload/ }).click();
 	await expect(row).toHaveCount(0);
 	await expect(uploadCard(page, "favicon-96x96.png")).toHaveCount(0);

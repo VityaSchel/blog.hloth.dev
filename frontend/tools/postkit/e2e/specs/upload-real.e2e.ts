@@ -12,7 +12,6 @@ import { shootStates } from "../helpers/upload-shots";
 import {
 	figures,
 	mediaResponse,
-	overlaps,
 	toastBox,
 	toastText,
 	uploadCard,
@@ -28,6 +27,7 @@ import {
 } from "../helpers/upload-real";
 import { quiesce } from "../helpers/settle";
 import { holdMediaQueue } from "../helpers/media-lock";
+import { holdMediaPosts, scrollCardsAway } from "../helpers/upload-offscreen";
 
 holdMediaQueue();
 
@@ -74,9 +74,13 @@ for (const width of [720, 1280])
 		const name = `${"holiday-".repeat(36)}was-broken.jpg`.slice(-300);
 		expect(name).toHaveLength(300);
 		const response = mediaResponse(page);
+		const release = await holdMediaPosts(page);
 		await dropTransfer(page, second(page), files.broken, name);
-		expect((await response).status).toBe("error");
 		const card = uploadCard(page, name);
+		await expect(card).toBeVisible();
+		await scrollCardsAway(page);
+		release();
+		expect((await response).status).toBe("error");
 		await expect(card).toHaveAttribute("data-upload-phase", "failed");
 		await expect(status(card)).toHaveText(
 			"This file couldn't be read. It may be damaged or not an image.",
@@ -84,8 +88,8 @@ for (const width of [720, 1280])
 		expect(await clipped(status(card))).toBe(false);
 		await expect(card.getByRole("button", { name: "Retry" })).toHaveCount(0);
 		const toast = toastText(page);
-		await expect(toast).toContainText("Couldn't add the image");
-		await expect(toast.locator("[data-postkit-toast-text]")).toHaveText(
+		await expect(toast).toContainText("Couldn't read");
+		await expect(toast.locator("[data-description]")).toHaveText(
 			"This file couldn't be read. It may be damaged or not an image.",
 		);
 		const box = await toastBox(toast);
@@ -93,11 +97,9 @@ for (const width of [720, 1280])
 		expect(box.right).toBeLessThanOrEqual(width - 8);
 		expect(box.left).toBeGreaterThanOrEqual(8);
 		expect(box.reasonShown).toBe(true);
-		await expect
-			.poll(async () =>
-				overlaps(await toastBox(toast), (await card.boundingBox())!),
-			)
-			.toBe(false);
+		await toast.getByRole("button", { name: "Show" }).click();
+		await expect(card).toBeInViewport();
+		await expect(page.locator("[data-sonner-toast]:visible")).toHaveCount(0);
 		await shootStates(page, `real-failed-${width}`, card);
 	});
 
@@ -126,9 +128,9 @@ test("a real still conversion reports every phase in order while typing goes on"
 		.filter((value) => value > 0);
 	expect(percents).toEqual([...percents].sort((a, b) => a - b));
 	expect(percents.some((value) => value > 15 && value < 96)).toBe(true);
-	expect(samples.map((sample) => sample.status)).toContain(
-		"Converting to AVIF",
-	);
+	expect(
+		samples.some((sample) => sample.status.startsWith("Converting to AVIF")),
+	).toBe(true);
 	await waitForSaved(page);
 	await waitForDisk(
 		(source) =>

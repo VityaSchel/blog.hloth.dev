@@ -58,7 +58,10 @@ export const recordCard = (page: Page, name: string) =>
 			if (!card) return;
 			const sample = {
 				phase: card.getAttribute("data-upload-phase") ?? "",
-				percent: /(\d+)%/.exec(card.textContent ?? "")?.[1] ?? "",
+				percent:
+					card
+						.querySelector("[role=progressbar]")
+						?.getAttribute("aria-valuenow") ?? "",
 				status: card.querySelector("[data-upload-status]")?.textContent ?? "",
 			};
 			const last = samples.at(-1);

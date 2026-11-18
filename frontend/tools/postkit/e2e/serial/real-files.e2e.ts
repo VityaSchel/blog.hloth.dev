@@ -115,6 +115,6 @@ test("r · a text file renamed .heic fails with one plain cause inside the card"
 	await page.keyboard.press("Escape");
 	await expect(details).toHaveCount(0);
 	expect(await created()).toEqual([]);
-	await card.getByRole("button", { name: `Dismiss ${TEXT_HEIC}` }).click();
+	await card.getByRole("button", { name: `Remove ${TEXT_HEIC}` }).click();
 	await expect(card).toHaveCount(0);
 });
