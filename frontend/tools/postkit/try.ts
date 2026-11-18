@@ -1,12 +1,15 @@
 import { parseArgs } from "node:util";
 import { cleanTryRoots } from "./e2e/helpers/try-clean";
-import { newTryRoot } from "./e2e/helpers/try-root";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { newTryRoot, readMarker, tryPostFile } from "./e2e/helpers/try-root";
 import { startTry } from "./e2e/helpers/try-session";
 
 const { values } = parseArgs({
 	options: {
 		port: { type: "string" },
 		clean: { type: "boolean", default: false },
+		resume: { type: "string" },
 		quiet: { type: "boolean", default: false },
 	},
 });
@@ -26,13 +29,28 @@ const fail = (error: unknown): never => {
 	process.exit(1);
 };
 
-const port = values.port === undefined ? undefined : Number(values.port);
-const root = newTryRoot();
+const resume = values.resume === undefined ? null : path.resolve(values.resume);
+if (resume && !existsSync(tryPostFile(resume)))
+	fail(
+		`--resume ${resume}: not a postkit:try copy (no ${tryPostFile(resume)})`,
+	);
+const port =
+	values.port === undefined
+		? resume
+			? readMarker(resume)?.port
+			: undefined
+		: Number(values.port);
+const root = resume ?? newTryRoot();
 const startup = new AbortController();
-console.log("postkit:try: copying the project and the fixture posts…");
+console.log(
+	resume
+		? `postkit:try: restarting the server on ${root}…`
+		: "postkit:try: copying the project and the fixture posts…",
+);
 const starting = startTry({
 	port,
 	root,
+	resume: Boolean(resume),
 	echo: !values.quiet,
 	signal: startup.signal,
 });
@@ -68,5 +86,6 @@ Postkit try session (nothing here touches src/content)
   Server log               ${session.log}
 
 Open the editor URL in Firefox at about 700 px wide. Ctrl-C stops the server
-and keeps the copy; \`bun run postkit:try --clean\` deletes old copies.
+and keeps the copy; \`bun run postkit:try -- --resume ${root}\` starts it again
+on the same copy and port; \`bun run postkit:try --clean\` deletes old copies.
 `);

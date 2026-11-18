@@ -28,6 +28,7 @@ export type TryOptions = {
 	echo?: boolean;
 	timeoutMs?: number;
 	signal?: AbortSignal;
+	resume?: boolean;
 };
 
 export const startTry = async (
@@ -40,7 +41,7 @@ export const startTry = async (
 	const marker = { pid: process.pid, port, started: new Date().toISOString() };
 	await writeMarker(root, marker);
 	signal?.throwIfAborted();
-	await prepareTryRoot(root);
+	if (!options.resume) await prepareTryRoot(root);
 	const { env, originals } = await tryEnv(root);
 	const log = path.join(root, "astro.log");
 	const origin = `http://127.0.0.1:${port}`;
