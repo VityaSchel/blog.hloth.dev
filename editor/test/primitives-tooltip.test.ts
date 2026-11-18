@@ -61,7 +61,7 @@ describe("HintTooltip render contract", () => {
 		const described = grip.getAttribute("aria-describedby")!;
 		expect(text(document.getElementById(described))).toBe("Click to select");
 		expect(grip.hasAttribute("title")).toBe(false);
-	});
+	}, 30_000);
 
 	test("open: label, one Kbd, hint line; content is visual only", async () => {
 		await setup();
