@@ -13,6 +13,7 @@ import type { WatchMessage } from "blog.hloth.dev-editor/src/api";
 export const prerender = false;
 
 const SETTLE_MS = 120;
+const POLL_MS = 1_000;
 
 export const GET: APIRoute = async ({ url, request }) => {
 	const slug = url.searchParams.get("slug");
@@ -61,10 +62,12 @@ export const GET: APIRoute = async ({ url, request }) => {
 				clearTimeout(timer);
 				timer = setTimeout(check, SETTLE_MS);
 			});
+			const poll = setInterval(check, POLL_MS);
 
 			const stop = () => {
 				closed = true;
 				clearTimeout(timer);
+				clearInterval(poll);
 				watcher.close();
 			};
 			const end = () => {
