@@ -21,10 +21,6 @@ export default {
 	group: "chrome",
 	fixture: "small",
 	capture: [PALETTE],
-	waive: {
-		"viewport-gutter: Insert below":
-			"2026-11-20: the block handle under the palette still has today's + button 3 px from the edge; option B removes it (lane C item C2, plan §5)",
-	},
 	states: {
 		open: { actions: open, widths: [720, 1280] },
 		"hover-row": { actions: [...open, { hover: ROW("video") }] },

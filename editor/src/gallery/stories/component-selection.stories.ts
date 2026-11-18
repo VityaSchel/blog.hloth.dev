@@ -7,9 +7,6 @@ const BELOW_IMAGE =
 	'.ProseMirror > p:text-is("The paragraph before the carousel.")';
 const BELOW_STRIP = '.ProseMirror > p:text-is("The closing paragraph.")';
 
-const GUTTER =
-	"2026-11-20: the block handle's Insert below button sits 3 px from the viewport edge at 720 (chrome lane C, option B gutter, plan section 5)";
-
 const settled = (selected: string, below: string): Action[] => [
 	{ wait: `${selected}.is-selected` },
 	{ scroll: below },
@@ -23,7 +20,6 @@ export default {
 	capture: [
 		`${IMAGE}.is-selected, ${STRIP}:is(.is-selected, :has(> .is-selected))`,
 	],
-	waive: { "viewport-gutter: Insert below": GUTTER },
 	states: {
 		image: {
 			actions: [

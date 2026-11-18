@@ -150,10 +150,6 @@ export default contract({
 	],
 	widths: [720, 1280],
 	persist: { action: "⇧⌘↑ moves two up" },
-	waive: {
-		"viewport-gutter: Insert below":
-			"2026-11-20: today's handle still has the + button 3 px from the edge; option B removes it (lane C item C2, plan §5)",
-	},
 	na: {
 		C5: "block mode has no items to rove: ↑ / ↓ step and ⇧↑ / ⇧↓ extend the selection, pressed as actions and in the steps",
 		C6: "block mode is the editor's own selection, not a popup: the step 'Esc then Esc returns the caret' checks where Esc puts the caret and that typing works at once",

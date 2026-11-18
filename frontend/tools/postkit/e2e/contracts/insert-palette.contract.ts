@@ -54,10 +54,6 @@ export default contract({
 	outside: { x: 600, y: 600 },
 	presses: ["block.insertAbove"],
 	widths: [720, 1280],
-	waive: {
-		"viewport-gutter: Insert below":
-			"2026-11-20: the block handle under the palette still has today's + button 3 px from the edge; option B removes it (lane C item C2, plan §5)",
-	},
 	na: {
 		C3: "the rows show the text-style chords (⌥⌘1 to ⌥⌘6, ⇧⌘7 to ⇧⌘9, ⇧⌘E) as a reference for typing, and the footer shows key hints; none of them acts inside the palette, whose own keys are pressed in C5, C6 and the steps",
 		C8: "the palette has no disabled rows",
