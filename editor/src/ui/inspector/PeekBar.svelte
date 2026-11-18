@@ -83,7 +83,7 @@
 		onclick={onexpand}
 	>
 		Settings
-		<Kbd class="h-4 min-w-4 px-0.5">↵</Kbd>
+		<Kbd class="h-4 min-w-4 bg-transparent px-0.5">↵</Kbd>
 	</Button>
 	{@render split?.()}
 	{@render status?.()}
