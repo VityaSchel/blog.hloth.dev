@@ -13,6 +13,13 @@ export const storyUrl = (id: string, state: string, theme: Theme) =>
 	`/_editor/gallery/${id}?state=${encodeURIComponent(state)}&theme=${theme}&delay=0&freeze=1`;
 
 const clocked = new WeakSet<Page>();
+const held = new WeakSet<Page>();
+
+export const holdMouse = (page: Page) => held.add(page);
+
+export const releaseMouse = async (page: Page) => {
+	if (held.delete(page)) await page.mouse.up();
+};
 
 export const openStory = async (
 	page: Page,
@@ -20,11 +27,21 @@ export const openStory = async (
 	state: string,
 	theme: Theme,
 ) => {
-	if (!clocked.has(page)) await page.clock.install({ time: GALLERY_TIME });
+	await releaseMouse(page);
+	if (!clocked.has(page)) {
+		await page.clock.install({ time: GALLERY_TIME });
+		await page.clock.setFixedTime(GALLERY_TIME);
+	}
 	clocked.add(page);
 	await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
 	await page.goto(storyUrl(id, state, theme));
 	await page.waitForFunction(() => window.__gallery?.mounted() === true);
+};
+
+export const tickClock = async (page: Page, ms: number) => {
+	const now = await page.evaluate(() => Date.now());
+	await page.clock.setFixedTime(now + ms);
+	await page.clock.runFor(ms);
 };
 
 export const resize = (page: Page, width: Width) =>

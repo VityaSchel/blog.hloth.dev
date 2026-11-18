@@ -28,11 +28,16 @@ const stale = Object.keys(approved.files).filter(
 for (const problem of problems) console.error(`lint:goldens: ${problem}`);
 for (const relative of stale)
 	console.warn(`lint:goldens: approved.json lists ${relative}, which is gone`);
-const waivers = plan.flatMap((story) =>
-	Object.entries(story.waive).map(
+const waivers = plan.flatMap((story) => [
+	...Object.entries(story.waive).map(
 		([rule, reason]) => `${story.id} ${rule}: ${reason}`,
 	),
-);
+	...story.states.flatMap((state) =>
+		Object.entries(state.waive ?? {}).map(
+			([rule, reason]) => `${story.id}/${state.name} ${rule}: ${reason}`,
+		),
+	),
+]);
 for (const waiver of waivers) console.log(`lint:goldens: waived ${waiver}`);
 const shares = ariaOnlyShare(plan)
 	.filter((entry) => entry.states)

@@ -15,10 +15,21 @@ export type HostCall =
 	| { save: "offline" | "conflict" }
 	| { watch: "diverge" };
 
+type Point = { x: number; y: number };
+
+export type Drag = {
+	from: string;
+	at?: Point;
+	to: string;
+	toAt?: Point;
+	hold?: boolean;
+};
+
 export type Action =
 	| { hover: string }
 	| { click: string; at?: { x: number; y: number } }
 	| { dblclick: string }
+	| { contextmenu: string; at?: { x: number; y: number } }
 	| { focus: string }
 	| { press: string }
 	| { command: string }
@@ -26,9 +37,11 @@ export type Action =
 	| { wait: string }
 	| { scroll: string }
 	| { gone: string }
+	| { decoded: string }
 	| { tick: number }
-	| { select: { in: string; text: string } }
+	| { select: { in: string; text: string; collapse?: "end" } }
 	| { choose: { click: string; files: { name: string; from: string }[] } }
+	| { drag: Drag }
 	| HostCall;
 
 export type StoryState = {
@@ -36,6 +49,9 @@ export type StoryState = {
 	actions?: Action[];
 	ariaOnly?: boolean;
 	widths?: Width[];
+	masks?: string[];
+	flatten?: string[];
+	waive?: Record<string, string>;
 };
 
 type StoryBase = {
@@ -67,6 +83,9 @@ export type PlannedState = {
 	ariaOnly: boolean;
 	widths: Width[];
 	actions: Action[];
+	masks?: string[];
+	flatten?: string[];
+	waive?: Record<string, string>;
 };
 
 export type PlannedStory = {
@@ -105,6 +124,9 @@ export const planStory = (entry: Story): PlannedStory => ({
 		ariaOnly: state.ariaOnly === true,
 		widths: state.widths ?? entry.widths ?? DEFAULT_WIDTHS,
 		actions: state.actions ?? [],
+		...(state.masks ? { masks: state.masks } : {}),
+		...(state.waive ? { waive: state.waive } : {}),
+		...(state.flatten ? { flatten: state.flatten } : {}),
 	})),
 });
 

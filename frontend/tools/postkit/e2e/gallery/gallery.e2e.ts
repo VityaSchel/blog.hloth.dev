@@ -19,6 +19,7 @@ import {
 } from "../helpers/gallery-page";
 import {
 	checkAria,
+	flatStyle,
 	pixelsSkipped,
 	recordApproval,
 	screenshotPath,
@@ -42,12 +43,10 @@ const shoot = async (
 ) => {
 	const label = `${story.id}/${state.name} at ${combo.width} ${combo.theme}`;
 	const box = await captureBox(page, story.capture);
-	const excused = await expectInvariants(
-		page,
-		story.capture,
-		label,
-		story.waive,
-	);
+	const excused = await expectInvariants(page, story.capture, label, {
+		...story.waive,
+		...state.waive,
+	});
 	for (const violation of excused)
 		info.annotations.push({
 			type: "waived",
@@ -72,7 +71,10 @@ const shoot = async (
 	];
 	await expect.soft(page).toHaveScreenshot(segments, {
 		clip: clipOf(box, combo.width),
-		mask: story.masks.map((selector) => page.locator(selector)),
+		mask: (state.masks ?? story.masks).map((selector) =>
+			page.locator(selector),
+		),
+		stylePath: flatStyle(info, state.flatten),
 		maxDiffPixelRatio: story.maxDiffPixelRatio,
 	});
 	recordApproval(info, screenshotPath(info, segments));

@@ -1,5 +1,5 @@
 import { expect, type Page, type TestInfo } from "@playwright/test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { GOLDENS, goldenState, relativeGolden } from "./goldens";
@@ -19,13 +19,19 @@ const shortcutsOf = (page: Page, selectors: string[]) =>
 		selectors.join(","),
 	);
 
+const snapshotOf = async (page: Page, selector: string) => {
+	const target = page.locator(selector);
+	if (!(await target.count())) return "# (none)";
+	return (await target.first().ariaSnapshot())
+		.split("\n")
+		.map((line) => line.replace(/^ +/, (indent) => indent + indent))
+		.join("\n");
+};
+
 export const ariaOf = async (page: Page, selectors: string[]) => {
 	const parts: string[] = [];
 	for (const selector of selectors) {
-		const snapshot = (await page.locator(selector).first().ariaSnapshot())
-			.split("\n")
-			.map((line) => line.replace(/^ +/, (indent) => indent + indent))
-			.join("\n");
+		const snapshot = await snapshotOf(page, selector);
 		parts.push(selectors.length > 1 ? `# ${selector}\n${snapshot}` : snapshot);
 	}
 	const shortcuts = await shortcutsOf(page, selectors);
@@ -90,3 +96,13 @@ export const recordApproval = (info: TestInfo, file: string) => {
 
 export const ariaFile = (id: string, state: string) =>
 	path.join(GOLDENS, id, `${state}.aria.yml`);
+
+const FLAT =
+	"{ object-position: -99999px 0 !important; background: #ff00ff !important; }";
+
+export const flatStyle = (info: TestInfo, images: string[] | undefined) => {
+	if (!images?.length) return undefined;
+	const file = info.outputPath("flatten.css");
+	writeFileSync(file, `${images.join(",")} ${FLAT}\n`);
+	return file;
+};
