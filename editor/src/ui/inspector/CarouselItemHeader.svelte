@@ -1,0 +1,164 @@
+<script lang="ts" module>
+	let latest = 0;
+</script>
+
+<script lang="ts">
+	import { onMount, untrack } from "svelte";
+	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
+	import ChevronUpIcon from "@lucide/svelte/icons/chevron-up";
+	import { Button } from "../../lib/components/ui/button/index.js";
+	import ToolButton from "../primitives/ToolButton.svelte";
+	import type { SettingsViewProps } from "./settings-views";
+	import { inspectorShell } from "./shell-context.svelte";
+	import PropFields from "./PropFields.svelte";
+	import ProseField from "./fields/ProseField.svelte";
+	import { fieldCopy } from "./fields/field-copy";
+	import type { HistoryHost } from "./fields/field-draft.svelte";
+	import { carouselAround } from "../../media/carousel";
+	import { renderedMedia } from "../../media/media-meta";
+	import { uploadedName } from "../../media/client";
+	import { matchesEntry } from "../../commands/run";
+	import {
+		hasAlt,
+		itemRows,
+		itemTitle,
+		missingAlt,
+	} from "../content/carousel-list";
+	import { focusAfterShell, takeFocus } from "../content/carousel-focus";
+	import { itemActions, itemAlt } from "../content/carousel-item";
+
+	const { view, version, target, slug }: SettingsViewProps = $props();
+
+	const ALT = "postkit-field-alt";
+	const shell = inspectorShell();
+	const own = untrack(() => target);
+	const mounted = ++latest;
+
+	const carousel = $derived(
+		(void version, carouselAround(view.state.doc, own.pos)),
+	);
+	const index = untrack(() => view.state.doc.resolve(own.pos).index());
+	const writer = untrack(() => itemAlt(view, own.pos, index));
+	let root = $state<HTMLElement>();
+	const count = $derived(carousel?.node.childCount ?? 1);
+	const rows = $derived(carousel ? itemRows(carousel) : []);
+	const others = $derived(
+		missingAlt(rows) - (rows[index] && !hasAlt(rows[index]) ? 1 : 0),
+	);
+	const altProp = $derived(own.spec.props.find((prop) => prop.name === "alt"));
+	const copy = $derived(altProp && fieldCopy(own.spec.name, altProp));
+	const alt = $derived(rows[index]?.alt ?? "");
+	const name = $derived.by(() => {
+		void version;
+		const element = view.nodeDOM(own.pos);
+		const file = renderedMedia(element instanceof HTMLElement ? element : null);
+		const src = rows[index]?.src;
+		return (
+			(src ? uploadedName(src) : null) ?? file.file ?? rows[index]?.name ?? null
+		);
+	});
+	const before = $derived(own.spec.props.filter((prop) => prop.name === "src"));
+	const after = $derived(
+		own.spec.props.filter(
+			(prop) => !["src", "srcHvc1", "alt"].includes(prop.name),
+		),
+	);
+
+	let leaving = false;
+	const { go, toCarousel, moveOut, remove } = itemActions(
+		view,
+		() => ({ carousel: carouselAround(view.state.doc, own.pos), index, root }),
+		() => (leaving = true),
+	);
+	const commitAlt = (value: string, host?: HistoryHost) => {
+		if (mounted === latest && !leaving) writer.commit(value, host);
+	};
+	const onkeydown = (event: KeyboardEvent) => {
+		const delta = matchesEntry(event, "carousel.itemPrev")
+			? -1
+			: matchesEntry(event, "carousel.itemNext")
+				? 1
+				: 0;
+		if (!delta) return;
+		event.preventDefault();
+		go(delta);
+	};
+
+	onMount(() => {
+		const asked = takeFocus("field");
+		if (asked) focusAfterShell(() => document.getElementById(asked.id));
+	});
+
+	$effect(() => {
+		void version;
+		untrack(writer.follow);
+	});
+
+	$effect(() => {
+		if (!shell || !carousel) return;
+		return shell.nest({
+			title: itemTitle(index, count),
+			instance: name ?? undefined,
+			backLabel: "Carousel",
+			back: toCarousel,
+			controls,
+		});
+	});
+</script>
+
+{#snippet controls()}
+	<ToolButton
+		id="postkit-carousel-previous"
+		command="carousel.itemPrev"
+		scope="carousel-list"
+		icon={ChevronUpIcon}
+		size="icon-xs"
+		disabledReason={index === 0 ? "First item" : undefined}
+		onclick={() => go(-1)}
+	/>
+	<ToolButton
+		id="postkit-carousel-next"
+		command="carousel.itemNext"
+		scope="carousel-list"
+		icon={ChevronDownIcon}
+		size="icon-xs"
+		disabledReason={index === count - 1 ? "Last item" : undefined}
+		onclick={() => go(1)}
+	/>
+{/snippet}
+
+<div
+	bind:this={root}
+	class="flex flex-col gap-4"
+	data-carousel-item-view
+	role="none"
+	{onkeydown}
+>
+	<PropFields {view} {version} target={own} {slug} props={before} />
+	{#if copy}
+		<ProseField
+			id={ALT}
+			label={copy.label}
+			value={alt}
+			description={others
+				? `${others} more without alt. ↵ goes to the next item.`
+				: copy.description}
+			placeholder={copy.placeholder}
+			history={() => view}
+			oncommit={commitAlt}
+			onnext={() => go(1)}
+		/>
+	{/if}
+	<PropFields {view} {version} target={own} {slug} props={after} />
+	<div class="flex flex-wrap gap-2">
+		<Button variant="ghost" size="xs" onclick={moveOut}
+			>Move out of carousel</Button
+		>
+		<Button
+			variant="ghost"
+			size="xs"
+			class="text-destructive hover:text-destructive"
+			onclick={remove}>Remove from carousel</Button
+		>
+	</div>
+</div>
