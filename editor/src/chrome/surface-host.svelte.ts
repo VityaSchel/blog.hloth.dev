@@ -7,10 +7,12 @@ import {
 	isBlockSurface,
 	reduceSurface,
 	targetPos,
+	type Anchor,
 	type BlockSurface,
 	type Origin,
 	type Surface,
 	type SurfaceEvent,
+	type Target,
 } from "./surfaces";
 
 export const surfaceHost = (
@@ -70,5 +72,7 @@ export const surfaceHost = (
 			origin: Origin,
 			above = false,
 		) => open(blockSurface(kind, pos, origin, "grip", above)),
+		openMenu: (target: Target, origin: Origin, anchor: Anchor = "grip") =>
+			open({ kind: "menu", target, origin, anchor }),
 	};
 };

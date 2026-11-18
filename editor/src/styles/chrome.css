@@ -1,21 +1,24 @@
 .postkit-frame {
-	--postkit-target: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+	container: postkit-frame / inline-size;
 	position: relative;
 	width: 100%;
+	overflow-x: clip;
 }
 
-@media (width < 808px) {
-	.postkit-frame {
-		overflow-x: clip;
-	}
+.postkit-frame .postkit-content {
+	--m: 3rem;
+	--postkit-shift: 0px;
+	margin-left: var(--postkit-shift);
+}
 
+@container postkit-frame (width < 48rem) {
 	.postkit-frame .postkit-content {
+		--m: 1.5rem;
 		--postkit-shift: round(
 			up,
 			max(0px, 40px - max(var(--m), 50cqw - var(--w) / 2)),
 			1px
 		);
-		margin-left: var(--postkit-shift);
 	}
 
 	.postkit-frame .postkit-content > .full-bleed {
@@ -62,8 +65,12 @@
 .postkit-chrome > .postkit-block-target {
 	position: absolute;
 	border-radius: 6px;
-	background: var(--postkit-target);
+	background: var(--postkit-block-preview);
 	pointer-events: none;
+}
+
+.postkit-chrome > .postkit-block-target[data-dragging] {
+	background: var(--postkit-block-selected);
 }
 
 li[data-sonner-toast].cn-toast[data-styled="true"] {
@@ -75,10 +82,6 @@ li[data-sonner-toast].cn-toast[data-styled="true"] {
 li[data-sonner-toast].cn-toast [data-content] {
 	flex: 1 1 0%;
 	min-width: 0;
-}
-
-ol[data-sonner-toaster]:not(.toaster) {
-	display: none;
 }
 
 .postkit-chrome > .postkit-drop-line {
@@ -112,16 +115,6 @@ ol[data-sonner-toaster]:not(.toaster) {
 	inset: -2px -3px -2px -10px;
 }
 
-.postkit-chrome [data-postkit-handle] [data-postkit-hit] {
-	position: relative;
-}
-
-.postkit-chrome [data-postkit-handle] [data-postkit-hit]::before {
-	content: "";
-	position: absolute;
-	inset: 0 -5px;
-}
-
 .postkit-chrome > .postkit-table-grip[data-axis="column"]::before {
 	inset: -10px -2px -2px;
 }
@@ -152,7 +145,7 @@ ol[data-sonner-toaster]:not(.toaster) {
 
 .postkit-chrome > .postkit-table-extend {
 	opacity: 0.6;
-	background: var(--postkit-target);
+	background: var(--postkit-hover);
 	touch-action: none;
 	cursor: row-resize;
 }
@@ -174,7 +167,7 @@ ol[data-sonner-toaster]:not(.toaster) {
 	position: absolute;
 	box-sizing: border-box;
 	border: 1px dashed var(--ring);
-	background: var(--postkit-target);
+	background: var(--postkit-hover);
 	pointer-events: none;
 }
 

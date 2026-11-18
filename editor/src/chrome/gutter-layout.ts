@@ -26,6 +26,7 @@ export type GutterLayout = {
 export const GRIP_SIZE = 24;
 export const HIT_SIZE = 32;
 export const GRIP_GAP = 6;
+export const GRIP_EDGE_MIN = 8;
 export const BUTTON_GAP = 2;
 export const SITE_COLUMN = 680;
 export const SITE_WIDE_FROM = 768;

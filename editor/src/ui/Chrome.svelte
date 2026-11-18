@@ -1,9 +1,10 @@
 <script lang="ts">
 	import type { EditorView } from "prosemirror-view";
+	import { untrack } from "svelte";
 	import SelectionToolbar from "./SelectionToolbar.svelte";
-	import BlockHandle from "./BlockHandle.svelte";
+	import BlockGutter from "./block/BlockGutter.svelte";
 	import InsertPalette from "./insert/InsertPalette.svelte";
-	import Inspector from "./Inspector.svelte";
+	import InspectorPanel from "./inspector/InspectorPanel.svelte";
 	import SourcePanel from "./SourcePanel.svelte";
 	import EmojiPopover from "./EmojiPopover.svelte";
 	import SelectionAnnouncer from "./block/SelectionAnnouncer.svelte";
@@ -48,9 +49,16 @@
 	);
 	const liveSlash = () =>
 		chrome.slash === null ? null : slashOrigin(view, chrome.slash);
+	$effect(() => {
+		if (dragging) untrack(host.closeBlock);
+	});
 	const sourcePos = $derived(
 		chrome.surface?.kind === "source" ? chrome.surface.pos : null,
 	);
+	let inspected = $state<typeof chrome.inspectorTarget>(null);
+	$effect.pre(() => {
+		if (chrome.inspectorTarget) inspected = chrome.inspectorTarget;
+	});
 </script>
 
 <div class="postkit-chrome">
@@ -66,13 +74,17 @@
 		/>
 	{/if}
 	{#if !chrome.text && !dragging}
-		<BlockHandle
+		<BlockGutter
 			{view}
+			{version}
 			hover={chrome.hover}
 			{layout}
+			{slug}
 			pinned={host.pinned}
-			surface={host.block?.kind ?? null}
-			onopen={(kind, pos) => host.openBlock(kind, pos, "grip")}
+			block={host.block}
+			onmenu={(pos, keyboard) =>
+				chrome.openMenu(pos, keyboard ? "hotkey" : "grip")}
+			oninsert={(pos, above) => host.openBlock("insert", pos, "grip", above)}
 			onclose={host.closeBlock}
 			onedit={edit}
 			onsource={host.source}
@@ -88,7 +100,6 @@
 			query={chrome.slashText}
 			onpicking={() =>
 				(held = { anchor: chrome.slashRect!, origin: liveSlash()! })}
-			onedit={edit}
 			{onupload}
 			onclose={() => {
 				held = null;
@@ -104,17 +115,16 @@
 			anchor={gripRect(view, insertAt)}
 			origin={() => ({ pos: insertAt.pos, above: host.block?.above })}
 			above={host.block?.above}
-			onedit={edit}
 			{onupload}
 			onclose={host.closeBlock}
 		/>
 	{/if}
-	{#if chrome.inspectorTarget}
-		<Inspector
+	{#if chrome.inspectorTarget && inspected}
+		<InspectorPanel
 			{view}
 			{version}
 			{layout}
-			target={chrome.inspectorTarget}
+			target={inspected}
 			focus={chrome.surface?.kind === "inspector" && chrome.surface.focus}
 			{slug}
 			{frameWidth}

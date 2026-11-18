@@ -1,30 +1,27 @@
-import { Plugin, PluginKey, type EditorState } from "prosemirror-state";
+import { Plugin, type EditorState } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { schema } from "../mdx-doc/schema";
 import { tableKeyDown } from "../chrome/table-keys";
 import { definitionAround } from "../footnotes";
-import { filterInsertables } from "../chrome/palette";
-import { SLASH_MISSES } from "./trigger-specs";
+import { contextMenu } from "./context-menu";
+import {
+	chromeKey,
+	type ChromeRequest,
+	type ContextRequest,
+	type SlashRequest,
+} from "./chrome-key";
 
-type SlashRequest = { slash: number; hit?: number };
-
-type ChromeRequest =
-	| "link"
-	| "emoji"
-	| "block"
-	| "inspect"
-	| "reveal"
-	| "insert-below"
-	| "insert-above"
-	| SlashRequest
-	| null;
-
-export const chromeKey = new PluginKey<ChromeRequest>("chromeRequest");
+export { chromeKey, type SlashRequest } from "./chrome-key";
 
 export const isSlashRequest = (
 	request: ChromeRequest,
 ): request is SlashRequest =>
 	typeof request === "object" && request !== null && "slash" in request;
+
+export const isContextRequest = (
+	request: ChromeRequest,
+): request is ContextRequest =>
+	typeof request === "object" && request !== null && "context" in request;
 
 export const slashQuery = (state: EditorState, at: number): string | null => {
 	const { selection } = state;
@@ -39,15 +36,17 @@ export const slashQuery = (state: EditorState, at: number): string | null => {
 	return $head.parent.textBetween($at.parentOffset + 1, $head.parentOffset);
 };
 
-const followSlash = (
+export type SlashFollow = (
 	query: string | null,
 	slash: number,
 	lastHit: number,
-): SlashRequest | null => {
-	if (query === null || /^\s/.test(query)) return null;
-	if (filterInsertables(query).length) return { slash, hit: query.length };
-	if (/\s/.test(query) || query.length - lastHit > SLASH_MISSES) return null;
-	return { slash, hit: lastHit };
+) => SlashRequest | null;
+
+let followSlash: SlashFollow = (query, slash) =>
+	query === null || /^\s/.test(query) ? null : { slash, hit: query.length };
+
+export const followSlashWith = (follow: SlashFollow) => {
+	followSlash = follow;
 };
 
 export const chromeRequests = () =>
@@ -67,6 +66,8 @@ export const chromeRequests = () =>
 			},
 		},
 		props: { handleDOMEvents: { keydown: tableKeyDown } },
+		view: (view) =>
+			contextMenu(view, (context) => requestChrome(view, { context })),
 	});
 
 export const requestChrome = (view: EditorView, request: ChromeRequest) => {

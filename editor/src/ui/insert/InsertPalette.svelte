@@ -16,7 +16,7 @@
 		slashKeys,
 	} from "./palette-keys";
 	import { runInsertable } from "./palette-run";
-	import { refocusEditor } from "../../chrome/menu-placement";
+	import { holdFocus, refocusEditor } from "../../chrome/menu-placement";
 	import { ignoreOpenTrigger } from "../../chrome/pointer-track";
 	import { frameMeasurable, type Rect } from "../../chrome/geometry";
 	import { listCap, listKey } from "../../chrome/palette-list";
@@ -34,7 +34,6 @@
 		query?: string;
 		above?: boolean;
 		onpicking?: () => void;
-		onedit: (pos: number) => void;
 		onupload?: (files: File[]) => void;
 		onclose: () => void;
 	};
@@ -47,11 +46,10 @@
 		query: slashQuery = "",
 		above = false,
 		onpicking,
-		onedit,
 		onupload,
 		onclose,
 	}: Props = $props();
-	const handlers = $derived({ onedit, onupload });
+	const handlers = $derived({ onupload });
 
 	let marker = $state<HTMLElement>();
 	let content = $state<HTMLElement | null>(null);
@@ -83,7 +81,7 @@
 	);
 
 	$effect(() => {
-		if (!slash) input?.focus({ preventScroll: true });
+		if (!slash && input) return holdFocus(input);
 	});
 	$effect(() => revealActive(list, activeId, palette.keyed));
 	$effect(() =>

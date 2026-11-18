@@ -14,6 +14,7 @@ import { handleCenter } from "./line-center";
 import { boxOf, outsideSlot, slottedAround } from "./slot-box";
 import { draggableHost, pointsElsewhere } from "./hover-targets";
 import type { Point } from "./pointer-track";
+import { GRIP_EDGE_MIN, GRIP_GAP } from "./gutter-layout";
 
 export type HoverAnchor = {
 	pos: number;
@@ -25,7 +26,6 @@ export type HoverAnchor = {
 };
 
 export const GUTTER = 80;
-const HANDLE_GAP = 8;
 const TABLE_CLEARANCE = 12;
 
 type Coords = { pos: number; inside: number };
@@ -194,6 +194,6 @@ export const gutterLeft = (
 	anchor: HoverAnchor,
 ) =>
 	Math.max(
-		3 - frameBox(view).left,
-		anchor.gutter - HANDLE_GAP - width - handleClearance(anchor.node),
+		GRIP_EDGE_MIN - frameBox(view).left,
+		anchor.gutter - GRIP_GAP - width - handleClearance(anchor.node),
 	);

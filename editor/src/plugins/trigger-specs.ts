@@ -2,6 +2,7 @@ import type { EditorState } from "prosemirror-state";
 import { schema } from "../mdx-doc/schema";
 import { definitionAround } from "../footnotes";
 import { filterEmoji, filterInsertables, fuzzyOnly } from "../chrome/palette";
+import { followSlashWith } from "./chrome";
 
 export type TriggerName = "slash" | "emoji";
 
@@ -36,6 +37,13 @@ const misses = (query: string, matches: (query: string) => boolean) =>
 const slashMatches = (query: string) => filterInsertables(query).length > 0;
 
 const emojiMatches = (query: string) => filterEmoji(query).length > 0;
+
+followSlashWith((query, slash, lastHit) => {
+	if (query === null || /^\s/.test(query)) return null;
+	if (slashMatches(query)) return { slash, hit: query.length };
+	if (/\s/.test(query) || query.length - lastHit > SLASH_MISSES) return null;
+	return { slash, hit: lastHit };
+});
 
 export const slashAccepts = (query: string) => {
 	if (/^\s/.test(query) || query.includes(OBJECT)) return false;
