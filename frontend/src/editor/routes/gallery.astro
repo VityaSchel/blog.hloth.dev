@@ -1,0 +1,38 @@
+---
+import BaseLayout from "$layouts/BaseLayout.astro";
+import PostPageLayout from "$layouts/PostPageLayout.astro";
+import Gallery from "blog.hloth.dev-editor/src/gallery/Gallery.svelte";
+import { findStory } from "blog.hloth.dev-editor/src/gallery/registry";
+import { loadFixture } from "blog.hloth.dev-editor/src/gallery/fixtures";
+import "$ui/content";
+
+export const prerender = false;
+
+const id = Astro.params.story || undefined;
+const entry = id ? findStory(id) : undefined;
+const scene = entry?.kind === "scene" ? await loadFixture(entry.fixture) : null;
+const slug =
+	entry?.kind === "scene"
+		? `drafts/gallery-${entry.fixture}`
+		: "drafts/gallery";
+const title = typeof scene?.fields.title === "string" ? scene.fields.title : "";
+---
+
+{
+	scene ? (
+		<PostPageLayout mb editable id={slug} title={title} locale="en">
+			<Gallery
+				client:only="svelte"
+				slot="content"
+				story={id}
+				{slug}
+				doc={scene.doc}
+				frontmatter={scene.frontmatter}
+			/>
+		</PostPageLayout>
+	) : (
+		<BaseLayout title="Gallery" description="Postkit component gallery">
+			<Gallery client:only="svelte" story={id} />
+		</BaseLayout>
+	)
+}
