@@ -9,7 +9,7 @@ if (import.meta.hot) {
 		location.pathname.startsWith("/editor") ? new Promise(() => {}) : undefined,
 	);
 	import.meta.hot.on(${JSON.stringify(CONTENT_CHANGED_EVENT)}, () => {
-		if (location.pathname.startsWith("/editor")) return;
+		if (/^[/]_?editor([/]|$)/.test(location.pathname)) return;
 		clearTimeout(timer);
 		timer = setTimeout(() => location.reload(), ${RELOAD_DEBOUNCE_MS});
 	});
