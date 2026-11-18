@@ -4,8 +4,9 @@ import path from "node:path";
 import { probeTool } from "../media/toolchain";
 import { hdrPairStatus } from "../media/hdr/pair";
 import {
-	fingerprintChanges,
-	recordFingerprint,
+	contentVerdict,
+	realContentGuard,
+	rootSlugs,
 } from "./helpers/content-fingerprint";
 import { assertDisk, workerGuard } from "./helpers/resources";
 import { clearLocks } from "./helpers/media-lock";
@@ -61,10 +62,12 @@ export default async function globalSetup(config: FullConfig) {
 	await probeToolchain();
 	await mkdir(baseRoot, { recursive: true });
 	await clearLocks();
-	await recordFingerprint();
+	await realContentGuard.record();
 	const originals = snapshotOriginals();
 	const servers = await startServers(config.workers);
 	const ports = servers.map((server) => server.port);
+	const roots = servers.map((server) => server.root);
+	const setupSlugs = await rootSlugs(roots);
 	try {
 		await warmUp(config, ports);
 		await writePageSnapshot(ports[0]);
@@ -88,11 +91,14 @@ export default async function globalSetup(config: FullConfig) {
 			path.join(frontendRoot, "test-results/convert-shots"),
 		])
 			await rm(shots, { recursive: true, force: true });
-		const touched = await fingerprintChanges();
-		if (touched.length)
-			throw new Error(
-				`src/content changed during the run: ${touched.join(", ")}`,
-			);
+		const { info, error } = contentVerdict(
+			await realContentGuard.changes([
+				...setupSlugs,
+				...(await rootSlugs(roots)),
+			]),
+		);
+		if (info) console.log(info);
+		if (error) throw new Error(error);
 		const written = originalsWrites(originals);
 		if (!written.length) return;
 		if (process.env.E2E_GATE === "1") throw new Error(originalsError(written));

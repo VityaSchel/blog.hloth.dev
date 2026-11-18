@@ -6,7 +6,8 @@ import {
 	waitForRenders,
 	waitForSaved,
 } from "../helpers/editor";
-import { fingerprintChanges } from "../helpers/content-fingerprint";
+import { realContentGuard, rootSlugs } from "../helpers/content-fingerprint";
+import { e2eRoot } from "../helpers/paths";
 import { dropFile, dragSelect, interceptUploads } from "../helpers/input";
 import { typeAtFixtureEnd, waitForDisk } from "../helpers/disk";
 import { metrics, perfSession } from "../helpers/perf";
@@ -77,7 +78,8 @@ test("the real content repository is never touched", async ({ page }) => {
 	await page.keyboard.type(" Touch.");
 	await waitForSaved(page);
 	await post.reset(page);
-	expect(await fingerprintChanges()).toEqual([]);
+	const changes = await realContentGuard.changes(await rootSlugs([e2eRoot]));
+	expect(changes.guarded).toEqual([]);
 });
 
 test("typing reaches the file on disk", async ({ page }) => {
