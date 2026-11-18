@@ -9,7 +9,7 @@ import {
 } from "../helpers/editor";
 import { fixtureSource } from "../helpers/server";
 import { grabHandle, liftGrip } from "../helpers/drag";
-import { openSubmenu, viewFocused } from "../helpers/surfaces";
+import { viewFocused } from "../helpers/surfaces";
 import {
 	MOD,
 	blockState,
@@ -90,7 +90,7 @@ for (const width of [720, 1280])
 			await expectDisk(page, source);
 		});
 
-		test("grip Turn into on paragraph, list and Callout leaves the list and Callout bytes alone", async ({
+		test("grip Turn into on paragraph, list and Callout is disabled with a reason and changes nothing", async ({
 			page,
 		}) => {
 			const source = await fixtureSource();
@@ -103,13 +103,16 @@ for (const width of [720, 1280])
 			await expect(
 				page.getByRole("menu", { name: "Block actions" }),
 			).toBeVisible();
-			const submenu = await openSubmenu(page);
-			await submenu.getByRole("menuitemradio", { name: /Heading 3/ }).click();
-			const turned = source.replace(SECOND, `### ${SECOND}`);
-			await expectDisk(page, turned);
-			expect(turned).toContain("- item one\n- item two");
-			expect(turned).toContain(CALLOUT);
-			expect(await viewFocused(page)).toBe(true);
+			const turn = page.getByRole("menuitem", { name: /Turn into/ });
+			await expect(turn).toHaveAttribute("aria-disabled", "true");
+			await expect(turn).toHaveAccessibleDescription(
+				/Mixed blocks can't share a style/,
+			);
+			await turn.click({ force: true });
+			await expect(page.getByRole("menu", { name: "Turn into" })).toHaveCount(
+				0,
+			);
+			await expectDisk(page, source);
 		});
 
 		test("dragging the grip of a two-block selection moves both blocks byte for byte", async ({

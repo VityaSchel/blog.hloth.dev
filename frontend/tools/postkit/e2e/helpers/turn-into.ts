@@ -44,7 +44,7 @@ const CHECKED = '[role="menuitemradio"][aria-checked="true"]';
 const checkedLabel = async (menu: Locator) => {
 	const checked = menu.locator(CHECKED);
 	await expect(checked).toHaveCount(1);
-	return (await checked.innerText()).replace(/⌘[\s\S]*$/, "").trim();
+	return (await checked.innerText()).replace(/[⌥⇧⌃⌘][\s\S]*$/, "").trim();
 };
 
 export const checkedStyle = async (page: Page, block: Locator) => {

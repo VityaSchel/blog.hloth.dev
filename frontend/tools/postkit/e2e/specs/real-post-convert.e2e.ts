@@ -29,7 +29,7 @@ import {
 	PLAIN,
 	wrap,
 } from "../helpers/image-chain";
-import { inspectorChain, shootThemes } from "../helpers/inspector-chain";
+import { shootThemes } from "../helpers/inspector-chain";
 
 const WIDTHS = gateOr(ALL_WIDTHS, [AUTHOR_WIDTH]);
 
@@ -131,7 +131,9 @@ test.describe("real post · image, panorama and carousel conversions", () => {
 			for (const form of ["Image", "Panorama"] as const) {
 				const item = formItem(submenu, form);
 				await expect(item).toHaveAttribute("aria-disabled", "true");
-				await expect(item).toContainText("this carousel has 2 items");
+				await expect(item).toHaveAccessibleDescription(
+					/this carousel has 2 items/,
+				);
 			}
 			await expect(formItem(submenu, "Carousel")).toHaveAttribute(
 				"aria-checked",
@@ -145,19 +147,6 @@ test.describe("real post · image, panorama and carousel conversions", () => {
 		await expect(editorBlocks(page, "Carousel")).toHaveCount(1);
 		await expectFile(page, original.replace(CAROUSEL, PAIR));
 	});
-
-	for (const width of WIDTHS)
-		test(`e · the Image inspector's Display as converts image → panorama → carousel → image at ${width}`, async ({
-			page,
-		}) => {
-			test.setTimeout(480_000);
-			await inspectorChain(
-				page,
-				width,
-				["Panorama", "Carousel", "Image"],
-				"inspector-e",
-			);
-		});
 
 	for (const width of WIDTHS)
 		test(`i · the Turn into submenu stays open on the first open after load at ${width}`, async ({

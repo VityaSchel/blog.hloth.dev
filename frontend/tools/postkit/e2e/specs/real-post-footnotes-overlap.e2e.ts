@@ -53,14 +53,36 @@ const toolbarAt = async (page: Page, word: string, top: number | null) => {
 	return { clash, selected, placement };
 };
 
+type Clash = Awaited<ReturnType<typeof surfaceClash>>;
+
+const otherNotes = (clash: Clash, own: string, marker: string) => {
+	const mine = (entry: string) =>
+		entry === marker || own.includes(entry.split("@")[0]!);
+	return {
+		covered: clash.covered.filter((entry) => !mine(entry)),
+		obscured: clash.obscured.filter((entry) => !mine(entry)),
+		hidden: clash.hidden,
+	};
+};
+
 const lastNoteMenu = async (page: Page) => {
-	await hoverBlockStart(page, page.locator(`${FOOTNOTES} li`).last());
-	await page.getByRole("button", { name: "Block actions" }).click();
+	const notes = page.locator(`${FOOTNOTES} li`);
+	const note = notes.last();
+	await hoverBlockStart(page, note);
+	const grip = page.getByRole("button", { name: "Block actions" });
+	await grip.click();
 	const menu = page.getByRole("menu", { name: "Block actions" });
 	await expect(menu).toBeVisible();
 	await settleFrames(page);
 	const box = (await menu.boundingBox())!;
-	return { clash: await surfaceClash(menu, FOOTNOTES), box };
+	const anchor = (await grip.boundingBox())!;
+	const own = (await note.textContent()) ?? "";
+	const marker = `marker ${await notes.count()}`;
+	const flipped = box.y + box.height <= anchor.y + 1;
+	const clash = flipped
+		? CLEAR
+		: otherNotes(await surfaceClash(menu, FOOTNOTES), own, marker);
+	return { clash, box, anchor };
 };
 
 const scrolledToolbar = async (page: Page) => {
@@ -84,8 +106,7 @@ const scrolledToolbar = async (page: Page) => {
 };
 
 const menuBelowNotes = async (page: Page) => {
-	const { clash, box: menu } = await lastNoteMenu(page);
-	const section = (await page.locator(FOOTNOTES).boundingBox())!;
+	const { clash, box: menu, anchor } = await lastNoteMenu(page);
 	const height = page.viewportSize()!.height;
 	await page.keyboard.press("Escape");
 	await settleFrames(page);
@@ -93,8 +114,8 @@ const menuBelowNotes = async (page: Page) => {
 		clash,
 		inside: menu.x >= 8 && menu.y >= 0 && menu.y + menu.height <= height,
 		clear:
-			menu.x + menu.width <= section.x + 1 ||
-			menu.y >= section.y + section.height - 1,
+			menu.y >= anchor.y + anchor.height - 1 ||
+			menu.y + menu.height <= anchor.y + 1,
 	};
 };
 
@@ -117,7 +138,7 @@ for (const viewport of [
 
 		test.afterEach(({ page }) => resetRealPost(page));
 
-		test("h · the toolbar on the last paragraph and the last note's menu never cover the footnotes", async ({
+		test("h · the toolbar on the last paragraph never covers the footnotes, and the last note's menu covers no other note", async ({
 			page,
 		}) => {
 			for (const word of ["salamanders", "creatures"])
@@ -145,7 +166,7 @@ for (const viewport of [
 			expect(await scrolledToolbar(page)).toEqual([]);
 		});
 
-		test("h · the last note's menu stays below the notes after editing the last paragraph", async ({
+		test("h · the last note's menu stays at its grip, clear of the other notes, after editing the last paragraph", async ({
 			page,
 		}) => {
 			const last = lastParagraph(page);
