@@ -1,0 +1,6 @@
+- group:
+    - text: Service
+    - textbox "Service" [disabled]:
+        - /placeholder: Detected from the URL
+        - text: spotify
+    - paragraph: Shown on the load button. Detected from the URL when empty.

@@ -1,0 +1,5 @@
+- group:
+    - text: URL
+    - textbox "URL" [invalid]:
+        - /placeholder: https://youtube.com/watch?v=…
+    - alert: Add a URL to render this embed

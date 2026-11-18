@@ -1,0 +1,9 @@
+# [data-sonner-toast]
+- listitem:
+    - button "Close toast"
+    - text: Couldn't upload IMG_4512.heic The dev server stopped responding.
+    - button "Retry"
+    - button "Show"
+    - button "Details"
+# .postkit-status
+- text: Saved

@@ -1,0 +1,7 @@
+# [data-sonner-toast]
+- listitem:
+    - button "Close toast"
+    - text: Image added IMG_4512.heic
+    - button "Show"
+# .postkit-status
+- text: Saved

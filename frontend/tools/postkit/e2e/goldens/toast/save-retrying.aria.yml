@@ -1,0 +1,7 @@
+# [data-sonner-toast]
+- listitem:
+    - button "Close toast"
+    - text: Couldn't save, retrying Your edits are kept in this tab.
+    - button "Details"
+# .postkit-status
+- text: Retrying

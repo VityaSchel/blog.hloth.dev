@@ -1,0 +1,5 @@
+- alertdialog "File changed on disk":
+    - heading "File changed on disk" [level=2]
+    - text: This file changed on disk while you were editing. Load the disk version, or keep yours and overwrite it.
+    - button "Keep mine"
+    - button "Load from disk"

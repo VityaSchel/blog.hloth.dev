@@ -1,0 +1,5 @@
+- group:
+    - text: Alt text
+    - textbox "Alt text":
+        - /placeholder: Describe what the image shows
+    - paragraph: Empty alt hides this image from screen readers.
