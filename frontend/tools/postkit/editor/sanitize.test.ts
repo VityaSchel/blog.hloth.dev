@@ -5,7 +5,7 @@ const fragment = `<figure data-astro-source-file="/x/Image.astro" data-astro-sou
 <script type="module" src="/x?astro&type=script"></script>
 <style>figcaption{color:red}</style>
 <a href="/big.avif" target="_blank" class="img-container"><img class="ph backdrop-blur-2xl" src="/i.avif"></a>
-<astro-island uid="abc" component-url="/Paywall.svelte" component-export="default" renderer-url="/svelte.js" client="visible" opts="{}" props="{}" ssr await-children><!--[--><ol><astro-slot><span data-pm-slot="true"></span></astro-slot></ol><!--]--><template data-astro-template>fallback</template><!--astro:end--></astro-island>
+<astro-island uid="abc" component-url="/Paywall.svelte" component-export="default" renderer-url="/svelte.js" client="visible" opts="{}" props="{}" ssr await-children before-hydration-url="/hydration.js" server-render-time="1.2"><!--[--><ol><astro-slot><span data-pm-slot="true"></span></astro-slot></ol><!--]--><template data-astro-template>fallback</template><!--astro:end--></astro-island>
 </figure>`;
 
 describe("rendered fragments are made static", () => {

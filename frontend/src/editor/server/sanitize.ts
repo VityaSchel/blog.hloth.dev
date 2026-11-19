@@ -29,6 +29,8 @@ const HYDRATION_ATTRIBUTES = [
 	"ssr",
 	"uid",
 	"await-children",
+	"before-hydration-url",
+	"server-render-time",
 ];
 
 export const sanitizeFragment = (html: string): string => {
