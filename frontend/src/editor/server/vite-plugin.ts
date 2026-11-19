@@ -2,6 +2,7 @@ import type { Plugin, ViteDevServer } from "vite";
 import {
 	PENDING_WINDOW_MS,
 	classifyReload,
+	invalidatedAt,
 	isContentPath,
 	type HmrPayload,
 } from "./reload-classifier";
@@ -19,9 +20,10 @@ export const contentReloadPlugin = (root: string): Plugin => {
 		target.send = (...args: unknown[]) => {
 			const payload = args[0] as HmrPayload | undefined;
 			if (payload?.type !== "full-reload") return original(...args);
-			const module = server.moduleGraph.getModuleById(DATA_STORE_ID);
+			const module =
+				server.environments.ssr.moduleGraph.getModuleById(DATA_STORE_ID);
 			const replaced = classifyReload(payload, {
-				dataStoreInvalidatedAt: module?.lastInvalidationTimestamp,
+				dataStoreInvalidatedAt: invalidatedAt(module),
 				pendingContentUntil,
 				now: Date.now(),
 			});
@@ -46,8 +48,6 @@ export const contentReloadPlugin = (root: string): Plugin => {
 		configureServer(server) {
 			server.middlewares.use(trashFallback);
 			install(server, server.ws as Sender);
-			if ((server.hot as unknown) !== (server.ws as unknown))
-				install(server, server.hot as Sender);
 		},
 	};
 };

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
 	CONTENT_CHANGED_EVENT,
 	classifyReload,
+	invalidatedAt,
 	isContentPath,
 } from "$editor/server/reload-classifier";
 
@@ -20,6 +21,39 @@ describe("content paths", () => {
 		expect(isContentPath("/repo", "/repo/src/editor/Editor.svelte")).toBe(
 			false,
 		);
+	});
+});
+
+describe("data-store invalidation time", () => {
+	test("an HMR invalidation counts, as Astro 7 marks the store with isHmr", () => {
+		expect(
+			invalidatedAt({ lastHMRTimestamp: now, lastInvalidationTimestamp: 0 }),
+		).toBe(now);
+	});
+
+	test("the later of the HMR and plain invalidation wins", () => {
+		expect(
+			invalidatedAt({
+				lastHMRTimestamp: now - 900,
+				lastInvalidationTimestamp: now - 10,
+			}),
+		).toBe(now - 10);
+	});
+
+	test("a store module that is not loaded yet has no time", () => {
+		expect(invalidatedAt(undefined)).toBeUndefined();
+	});
+
+	test("an HMR-marked store turns the next full reload into the custom event", () => {
+		const replaced = classifyReload(fullReload, {
+			dataStoreInvalidatedAt: invalidatedAt({
+				lastHMRTimestamp: now - 30,
+				lastInvalidationTimestamp: 0,
+			}),
+			pendingContentUntil: 0,
+			now,
+		});
+		expect(replaced.event).toBe(CONTENT_CHANGED_EVENT);
 	});
 });
 
