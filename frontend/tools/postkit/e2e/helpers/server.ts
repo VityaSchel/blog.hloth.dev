@@ -95,7 +95,9 @@ const waitFor = async (url: string, timeoutMs: number, child: ChildProcess) => {
 		if (ended !== null)
 			throw new Error(`astro dev exited (${ended}) before ${url} was ready`);
 		try {
-			const response = await fetch(url);
+			const response = await fetch(url, {
+				signal: AbortSignal.timeout(10_000),
+			});
 			if (response.ok) return Date.now() - started;
 			last = `HTTP ${response.status}`;
 		} catch (error) {
