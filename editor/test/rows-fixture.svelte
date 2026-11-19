@@ -15,7 +15,10 @@
 
 <DropdownMenu.Root open>
 	<DropdownMenu.Trigger>Block</DropdownMenu.Trigger>
-	<DropdownMenu.Content aria-label="Block actions">
+	<DropdownMenu.Content
+		aria-label="Block actions"
+		onOpenAutoFocus={(event) => event.preventDefault()}
+	>
 		<DropdownMenu.Sub open>
 			<DropdownMenu.SubTrigger id="turn-into">
 				<MenuRow label="Turn into" value="Heading 2" submenu />
