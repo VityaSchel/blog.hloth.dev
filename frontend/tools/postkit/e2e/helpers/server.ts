@@ -18,6 +18,7 @@ import { copyRealPost, realBaseSlug, realSource } from "./real-post";
 import { resetPost } from "./content-sync";
 import { writePageMirror } from "./page-source";
 import { writeContractPosts } from "./contract-fixtures";
+import { copyPreviews } from "./previews";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -56,6 +57,7 @@ export const resetContent = async () => {
 		force: true,
 	});
 	await mkdir(path.join(e2eFrontend, "src/content/blog"), { recursive: true });
+	await copyPreviews(path.join(e2eFrontend, "src/content"));
 	await writeSeedPosts();
 	await writeGalleryPosts();
 };

@@ -5,6 +5,7 @@ import path from "node:path";
 import { fixturesRoot, realPostFixture, repoRoot } from "./paths";
 import { syncRoot } from "./root-sync";
 import { copyChanged } from "./disk-copy";
+import { copyPreviews } from "./previews";
 import {
 	CONTRACT_FIXTURES,
 	contractSource,
@@ -67,6 +68,7 @@ const banner = { "banner.avif": path.join(realPostFixture, "banner.avif") };
 export const writeTryPosts = async (root: string) => {
 	await rm(tryContent(root), { recursive: true, force: true });
 	await mkdir(tryContent(root, "blog"), { recursive: true });
+	await copyPreviews(tryContent(root));
 	const real = await readFile(path.join(realPostFixture, "index.mdx"), "utf8");
 	await writePost(root, REAL_POST_SLUG, real, await realMedia());
 	const post = await readFile(path.join(fixturesRoot, "post.mdx"), "utf8");
