@@ -33,6 +33,10 @@ export default defineConfig(
 		files: config.files || ["**/*.astro"],
 	})),
 	{
+		files: ["src/editor/routes/**"],
+		rules: { "astro/no-prerender-export-outside-pages": "off" },
+	},
+	{
 		languageOptions: {
 			globals: { ...globals.browser, ...globals.node },
 		},
