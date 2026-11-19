@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { settleFrames } from "./editor";
 import type { RawImage } from "./visual-diff";
 import { VISUAL_HEIGHT, VISUAL_SCALE, type BlockBox } from "./visual-shots";
@@ -27,7 +27,7 @@ const region = async (
 ): Promise<RawImage> => {
 	const width = page.viewportSize()!.width * VISUAL_SCALE;
 	const height = (bottom - top) * VISUAL_SCALE;
-	const parts: sharp.OverlayOptions[] = [];
+	const parts: OverlayOptions[] = [];
 	for (let at = top; at < bottom; at += VISUAL_HEIGHT)
 		parts.push({
 			input: await viewportShot(page, at, bottom - at),
