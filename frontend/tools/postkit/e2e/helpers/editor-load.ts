@@ -56,6 +56,19 @@ const settleLoadEvent = (page: Page) =>
 			),
 		);
 
+const SUPERSEDED = /NS_BINDING_ABORTED|ERR_ABORTED/;
+
+const reloadOnce = async (page: Page) => {
+	try {
+		await page.reload({ waitUntil: "commit", timeout: LOAD_TIMEOUT_MS });
+	} catch (error) {
+		if (!SUPERSEDED.test(String(error))) throw error;
+		await page.waitForLoadState("domcontentloaded", {
+			timeout: LOAD_TIMEOUT_MS,
+		});
+	}
+};
+
 const gotoReloadingDroppedModules = async (
 	page: Page,
 	url: string,
@@ -82,7 +95,7 @@ const gotoReloadingDroppedModules = async (
 		console.warn(`[e2e] ${cause}; reloading once`);
 		allowReload();
 		page.off("requestfailed", onFailed);
-		await page.reload({ waitUntil: "commit", timeout: LOAD_TIMEOUT_MS });
+		await reloadOnce(page);
 		return true;
 	} finally {
 		page.off("requestfailed", onFailed);
