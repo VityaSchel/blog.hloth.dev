@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { createShikiHighlighter } from "@astrojs/markdown-remark";
+import { createShikiHighlighter } from "@astrojs/markdown-remark/shiki";
 import { CODE_THEMES } from "blog.hloth.dev-shared/src/code-themes";
 import type { Element, Root, RootContent } from "hast";
 import type {
