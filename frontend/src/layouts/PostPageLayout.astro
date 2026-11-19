@@ -129,7 +129,10 @@ const {
 					<div class="flex w-full max-w-[680px] flex-col">
 						<div class:list={[mb ? "my-8" : "mt-8"]}>
 							<EditableSlot name="dates" {editable}>
-								<div class="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center">
+								<div
+									class="flex w-full flex-col justify-between gap-2 md:flex-row
+										md:items-center"
+								>
 									{createdAt !== undefined && (
 										<PostDate date={createdAt}>Published at:</PostDate>
 									)}
