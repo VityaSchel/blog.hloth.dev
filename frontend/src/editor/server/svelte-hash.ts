@@ -8,7 +8,6 @@ type SvelteOptions = {
 	root: string;
 	emitCss?: boolean;
 	compilerOptions: {
-		hmr?: boolean;
 		cssHash?: (input: CssHashInput) => string;
 	};
 };
@@ -44,15 +43,18 @@ export const pinnedCssHash =
 	({ filename = "" }: CssHashInput) =>
 		`s-${safeBase64Hash(rootRelative(root, filename, cwd))}`;
 
+const svelteOptions = (plugins: readonly Plugin[]) =>
+	plugins
+		.filter(({ name }) => name.startsWith("vite-plugin-svelte"))
+		.map((plugin) => (plugin as SveltePlugin).api?.options)
+		.find(Boolean);
+
 export const svelteHashPin = (): Plugin => ({
 	name: "postkit-svelte-hash-pin",
 	enforce: "post",
 	configResolved(config) {
-		const svelte = config.plugins.find(
-			(plugin) => plugin.name === "vite-plugin-svelte",
-		) as SveltePlugin | undefined;
-		const options = svelte?.api?.options;
-		if (!options?.emitCss || options.compilerOptions.hmr) return;
+		const options = svelteOptions(config.plugins);
+		if (!options?.emitCss) return;
 		options.compilerOptions.cssHash = pinnedCssHash(options.root);
 	},
 });

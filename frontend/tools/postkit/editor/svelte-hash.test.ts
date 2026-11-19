@@ -31,7 +31,7 @@ describe("svelte css hash pin", () => {
 		);
 	});
 
-	const resolve = (hmr: boolean) => {
+	const resolve = (hmr: boolean, owner = "vite-plugin-svelte") => {
 		const options = {
 			root: ROOT,
 			emitCss: true,
@@ -40,18 +40,27 @@ describe("svelte css hash pin", () => {
 				cssHash?: (input: { filename?: string }) => string;
 			},
 		};
-		const svelte = { name: "vite-plugin-svelte", api: { options } };
+		const marker = { name: "vite-plugin-svelte" };
+		const svelte = { name: owner, api: { options } };
 		const pin = svelteHashPin() as unknown as {
 			configResolved: (config: ResolvedConfig) => void;
 		};
-		pin.configResolved({ plugins: [svelte, pin] } as never);
+		pin.configResolved({ plugins: [marker, svelte, pin] } as never);
 		return options.compilerOptions;
 	};
 
-	test("pins the hash only once a server has switched svelte's hmr off", () => {
-		expect(resolve(true).cssHash).toBeUndefined();
-		expect(resolve(false).cssHash?.({ filename: `${ROOT}/${FILE}` })).toBe(
-			"s-ZYr5VnV7nFKb",
-		);
+	test("finds the options on vite-plugin-svelte 7's config plugin", () => {
+		expect(
+			resolve(false, "vite-plugin-svelte:config").cssHash?.({
+				filename: `${ROOT}/${FILE}`,
+			}),
+		).toBe("s-ZYr5VnV7nFKb");
+	});
+
+	test("pins the hash with svelte's hmr on or off", () => {
+		for (const hmr of [true, false])
+			expect(resolve(hmr).cssHash?.({ filename: `${ROOT}/${FILE}` })).toBe(
+				"s-ZYr5VnV7nFKb",
+			);
 	});
 });
