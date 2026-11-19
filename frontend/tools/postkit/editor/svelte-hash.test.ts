@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { Plugin, ResolvedConfig } from "vite";
+import type { ResolvedConfig } from "vite";
 import {
 	pinnedCssHash,
 	rootRelative,
@@ -41,7 +41,7 @@ describe("svelte css hash pin", () => {
 			},
 		};
 		const svelte = { name: "vite-plugin-svelte", api: { options } };
-		const pin = svelteHashPin() as Plugin & {
+		const pin = svelteHashPin() as unknown as {
 			configResolved: (config: ResolvedConfig) => void;
 		};
 		pin.configResolved({ plugins: [svelte, pin] } as never);
