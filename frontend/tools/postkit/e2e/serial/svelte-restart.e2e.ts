@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { e2eFrontend, e2ePort } from "../helpers/paths";
 import { realSlug } from "../helpers/real-post";
@@ -9,7 +9,6 @@ test.describe.configure({ mode: "serial", timeout: 300_000 });
 const SCOPED = /(s-[\w-]{12}|svelte-[a-z0-9]+)/;
 const base = () => `http://127.0.0.1:${e2ePort()}`;
 const CONFIG = () => path.join(e2eFrontend, "astro.config.mjs");
-const SYNCED = () => path.join(e2eFrontend, ".astro/types.d.ts");
 
 const EMBED = {
 	key: "embed",
@@ -41,15 +40,21 @@ const styledHash = async () => {
 	)?.[1];
 };
 
-const syncedAt = () => stat(SYNCED()).then((info) => info.mtimeMs);
+const hmrClosed = () =>
+	new Promise<() => Promise<void>>((resolve, reject) => {
+		const socket = new WebSocket(`ws://127.0.0.1:${e2ePort()}/`, "vite-hmr");
+		const closed = new Promise<void>((done) =>
+			socket.addEventListener("close", () => done()),
+		);
+		socket.addEventListener("open", () => resolve(() => closed));
+		socket.addEventListener("error", () => reject(new Error("no HMR socket")));
+	});
 
 test("an in-process dev server restart keeps rendered Svelte markup and its styles on one scope class", async () => {
 	expect(await renderedHash()).toBe(await styledHash());
-	const before = await syncedAt();
+	const restarted = await hmrClosed();
 	await writeFile(CONFIG(), await readFile(CONFIG(), "utf8"));
-	await expect
-		.poll(syncedAt, { timeout: 180_000, intervals: [1_000] })
-		.toBeGreaterThan(before);
+	await restarted();
 	await expect
 		.poll(() => renderedHash().catch(() => undefined), {
 			timeout: 120_000,
