@@ -1,6 +1,7 @@
 import type { AstroIntegration } from "astro";
 import { searchForWorkspaceRoot, type UserConfig } from "vite";
 import { isUnifiedProcessor } from "@astrojs/markdown-remark";
+import { lstatSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { contentReloadPlugin, DATA_STORE_ID } from "./server/vite-plugin";
@@ -88,17 +89,25 @@ const clientDependencies = [
 
 const workspacePackages = ["blog.hloth.dev-editor", "blog.hloth.dev-shared"];
 
+const linkedContent = (root: string) => {
+	try {
+		return lstatSync(path.join(root, "src/content")).isSymbolicLink();
+	} catch {
+		return false;
+	}
+};
+
+const keepLinks: UserConfig = {
+	resolve: { preserveSymlinks: true },
+	optimizeDeps: { include: clientDependencies, exclude: workspacePackages },
+};
+
 const isolated = (root: string): UserConfig =>
 	process.env.POSTKIT_E2E || process.env.POSTKIT_TRY === "1"
-		? {
-				cacheDir: path.join(root, ".vite-cache"),
-				resolve: { preserveSymlinks: true },
-				optimizeDeps: {
-					include: clientDependencies,
-					exclude: workspacePackages,
-				},
-			}
-		: { optimizeDeps: { include: clientDependencies } };
+		? { cacheDir: path.join(root, ".vite-cache"), ...keepLinks }
+		: linkedContent(root)
+			? keepLinks
+			: { optimizeDeps: { include: clientDependencies } };
 
 export const editor = (): AstroIntegration => ({
 	name: "postkit-editor",
