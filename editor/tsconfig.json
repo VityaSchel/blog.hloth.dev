@@ -16,9 +16,8 @@
 		"skipLibCheck": true,
 		"allowJs": true,
 		"strict": true,
-		"baseUrl": ".",
 		"paths": {
-			"$lib/*": ["src/lib/*"]
+			"$lib/*": ["./src/lib/*"]
 		}
 	},
 	"include": ["src/**/*", "test/**/*", "*.js"]
