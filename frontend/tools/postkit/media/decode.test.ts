@@ -32,7 +32,7 @@ describe("output decode check", () => {
 		}
 	});
 
-	test("a 10-bit AVIF fails the site's transform but passes when served as is", async () => {
+	test("a 10-bit AVIF decodes through the site's transform and as served", async () => {
 		const directory = await mkdtemp(path.join(tmpdir(), "postkit-decode-"));
 		try {
 			const png = path.join(directory, "deep.png");
@@ -47,9 +47,7 @@ describe("output decode check", () => {
 				png,
 			]);
 			await runOrThrow(["avifenc", "-d", "10", "-s", "8", png, avif]);
-			expect(
-				String(await assertDecodes([avif]).catch((e: unknown) => e)),
-			).toContain("output does not decode");
+			await assertDecodes([avif]);
 			await assertDecodes([avif], true);
 		} finally {
 			await rm(directory, { recursive: true, force: true });
