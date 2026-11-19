@@ -2,7 +2,14 @@ import { load } from "js-yaml";
 
 type FrontmatterFields = Record<string, unknown>;
 
+const hasDocument = (raw: string) =>
+	raw.split("\n").some((line) => {
+		const trimmed = line.trim();
+		return trimmed !== "" && !trimmed.startsWith("#");
+	});
+
 export const readFrontmatter = (raw: string): FrontmatterFields => {
+	if (!hasDocument(raw)) return {};
 	const parsed = load(raw);
 	return parsed && typeof parsed === "object"
 		? (parsed as FrontmatterFields)
