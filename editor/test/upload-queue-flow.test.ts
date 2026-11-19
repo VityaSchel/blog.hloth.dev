@@ -53,9 +53,8 @@ afterAll(() => {
 	globalThis.XMLHttpRequest = original.xhr;
 });
 
-const { retryUpload, startUpload, uploadOf } = await import(
-	"../src/media/uploads.svelte"
-);
+const { retryUpload, startUpload, uploadOf } =
+	await import("../src/media/uploads.svelte");
 
 const file = (name: string) => new File(["x"], name, { type: "image/png" });
 const stored = () =>

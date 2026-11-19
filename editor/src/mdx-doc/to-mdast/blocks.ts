@@ -67,17 +67,13 @@ export const blockFrom = (node: PmNode): RootContent => {
 			return {
 				type: "table",
 				align: node.attrs.align,
-				children: rowsOf(node).map(
-					(row): TableRow => ({
-						type: "tableRow",
-						children: childrenOf(row).map(
-							(cell): TableCell => ({
-								type: "tableCell",
-								children: phrasingFrom(childrenOf(cell)),
-							}),
-						),
-					}),
-				),
+				children: rowsOf(node).map((row): TableRow => ({
+					type: "tableRow",
+					children: childrenOf(row).map((cell): TableCell => ({
+						type: "tableCell",
+						children: phrasingFrom(childrenOf(cell)),
+					})),
+				})),
 			};
 		case "footnoteDefinition":
 			return {

@@ -12,9 +12,8 @@ const {
 	resolveDocument,
 	writeDocument,
 } = await import("../src/host/documents");
-const { galleryAssets, galleryFixture } = await import(
-	"../src/host/gallery-documents"
-);
+const { galleryAssets, galleryFixture } =
+	await import("../src/host/gallery-documents");
 const { resolveAsset } = await import("../src/host/asset-trash");
 const { importBindings } = await import("../src/host/bindings");
 const { fixtureFile } = await import("../src/gallery/fixtures");

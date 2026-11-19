@@ -31,7 +31,7 @@ export const specForNode = (nodeName: string): ComponentSpec | undefined =>
 export const hasSettings = (spec: ComponentSpec | null | undefined) =>
 	Boolean(
 		spec &&
-			(spec.props.length || spec === footnoteSpec || spec.name === "Carousel"),
+		(spec.props.length || spec === footnoteSpec || spec.name === "Carousel"),
 	);
 
 const attrsFor = (spec: ComponentSpec) => ({

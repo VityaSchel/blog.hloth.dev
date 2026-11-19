@@ -11,10 +11,10 @@ const distance = ({ line }: DropGap, x: number, y: number) =>
 const captures = ({ box }: DropGap, x: number, y: number) =>
 	Boolean(
 		box &&
-			x >= box.left &&
-			x <= box.right &&
-			y >= box.top + EDGE &&
-			y <= box.bottom - EDGE,
+		x >= box.left &&
+		x <= box.right &&
+		y >= box.top + EDGE &&
+		y <= box.bottom - EDGE,
 	);
 
 export const pickGap = (gaps: DropGap[], x: number, y: number) => {

@@ -57,9 +57,8 @@ afterAll(() => {
 	globalThis.XMLHttpRequest = original.xhr;
 });
 
-const { cancelUpload, startUpload, uploadOf } = await import(
-	"../src/media/uploads.svelte"
-);
+const { cancelUpload, startUpload, uploadOf } =
+	await import("../src/media/uploads.svelte");
 
 const answerPoll = async (phase: JobStatus["phase"], revision: number) => {
 	await Bun.sleep(0);

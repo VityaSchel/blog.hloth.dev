@@ -66,7 +66,7 @@ export const allBlocks = (doc: PmNode): BlockRange | null => {
 
 export const blocksIn = (doc: PmNode, { from, to }: BlockRange) => {
 	const blocks: { pos: number; node: PmNode }[] = [];
-	for (let pos = from; pos < to; ) {
+	for (let pos = from; pos < to;) {
 		const node = doc.nodeAt(pos);
 		if (!node) break;
 		blocks.push({ pos, node });

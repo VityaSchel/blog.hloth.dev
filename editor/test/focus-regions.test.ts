@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import "./dom";
 
-const { FocusRegions, regionStep } = await import(
-	"../src/ui/regions/focus-regions"
-);
+const { FocusRegions, regionStep } =
+	await import("../src/ui/regions/focus-regions");
 const { entryById } = await import("../src/commands/registry");
 const { chordKeys, formatKeys } = await import("../src/ui/primitives/shortcut");
 const { regionHint } = await import("../src/ui/regions/region-hint");

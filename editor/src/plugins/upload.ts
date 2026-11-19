@@ -24,9 +24,7 @@ type Placeholder = PlaceholderRender & {
 };
 
 type Action =
-	| { add: Placeholder[] }
-	| { remove: number }
-	| { pin: number[]; at: number };
+	{ add: Placeholder[] } | { remove: number } | { pin: number[]; at: number };
 
 type Spec = { id: number; placeholder: Placeholder };
 

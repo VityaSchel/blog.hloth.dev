@@ -14,13 +14,7 @@ import {
 } from "./transport";
 
 export type SaveState =
-	| "idle"
-	| "saving"
-	| "saved"
-	| "conflict"
-	| "diverged"
-	| "error"
-	| "offline";
+	"idle" | "saving" | "saved" | "conflict" | "diverged" | "error" | "offline";
 
 type SaveLogOptions = {
 	slug: string;

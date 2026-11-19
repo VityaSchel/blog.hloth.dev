@@ -9,9 +9,8 @@ import { carouselAt, itemPositions } from "../src/media/carousel";
 import { moveAt } from "../src/ui/content/carousel-list";
 import { withAttribute, jsxAttributes } from "../src/mdx-doc/attributes";
 
-const { itemActions, itemAlt } = await import(
-	"../src/ui/content/carousel-item"
-);
+const { itemActions, itemAlt } =
+	await import("../src/ui/content/carousel-item");
 
 const TWO =
 	'<Carousel>\n\t<Image src={one} alt="First slide" />\n\t<Image src={one} alt="Second slide" />\n</Carousel>\n';

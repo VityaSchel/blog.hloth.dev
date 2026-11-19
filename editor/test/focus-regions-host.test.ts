@@ -4,9 +4,8 @@ import { EditorState, NodeSelection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import { figureDoc } from "./doc-fixture";
 
-const { FocusRegions, firstField, installFocusRegions } = await import(
-	"../src/ui/regions/focus-regions"
-);
+const { FocusRegions, firstField, installFocusRegions } =
+	await import("../src/ui/regions/focus-regions");
 
 const cleanups: (() => void)[] = [];
 afterEach(() => {

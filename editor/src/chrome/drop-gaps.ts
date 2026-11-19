@@ -41,9 +41,9 @@ const inRow = (boxes: (DOMRect | null)[]) => {
 	);
 	return Boolean(
 		first &&
-			second &&
-			second.left >= first.right - 1 &&
-			second.top < first.bottom - 1,
+		second &&
+		second.left >= first.right - 1 &&
+		second.top < first.bottom - 1,
 	);
 };
 

@@ -1,8 +1,7 @@
 import type { EditorView } from "prosemirror-view";
 
 export type BlockFeedback =
-	| { kind: "hint"; pos: number }
-	| { kind: "deleted"; count: number };
+	{ kind: "hint"; pos: number } | { kind: "deleted"; count: number };
 
 type Listener = (feedback: BlockFeedback) => void;
 

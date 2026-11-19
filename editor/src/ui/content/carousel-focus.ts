@@ -1,6 +1,5 @@
 export type FocusRequest =
-	| { kind: "row"; index: number }
-	| { kind: "field"; id: string };
+	{ kind: "row"; index: number } | { kind: "field"; id: string };
 
 const KEEP_MS = 600;
 

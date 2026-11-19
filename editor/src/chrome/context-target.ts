@@ -9,9 +9,7 @@ export type ContextHit = {
 };
 
 export type ContextDecision =
-	| { kind: "native" }
-	| { kind: "table" }
-	| { kind: "menu"; pos: number };
+	{ kind: "native" } | { kind: "table" } | { kind: "menu"; pos: number };
 
 const NATIVE: ContextDecision = { kind: "native" };
 

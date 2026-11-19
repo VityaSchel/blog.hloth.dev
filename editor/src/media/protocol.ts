@@ -14,11 +14,7 @@ export type ConversionProgress =
 	| { phase: "finishing" };
 
 export type JobPhase =
-	| "queued"
-	| ConversionProgress["phase"]
-	| "done"
-	| "failed"
-	| "canceled";
+	"queued" | ConversionProgress["phase"] | "done" | "failed" | "canceled";
 
 export type JobStatus = {
 	id: string;

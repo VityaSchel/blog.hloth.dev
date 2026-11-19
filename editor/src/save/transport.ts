@@ -5,8 +5,7 @@ export const UPLOAD_META = "postkit-upload";
 export const clientId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 export type SaveResponse =
-	| SaveResult
-	| { status: "unreachable"; message: string };
+	SaveResult | { status: "unreachable"; message: string };
 
 const KEEPALIVE_LIMIT_BYTES = 60_000;
 

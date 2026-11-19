@@ -27,7 +27,7 @@ const at = (doc: PmNode, text: string) => textPos(doc, text);
 const labels = (doc: PmNode, range: { from: number; to: number } | null) => {
 	if (!range) return null;
 	const names: string[] = [];
-	for (let pos = range.from; pos < range.to; ) {
+	for (let pos = range.from; pos < range.to;) {
 		const node = doc.nodeAt(pos)!;
 		names.push(`${node.type.name}:${node.textContent.slice(0, 12)}`);
 		pos += node.nodeSize;

@@ -8,10 +8,7 @@ import { schema } from "../mdx-doc/schema";
 import { isWrapper } from "./block-scope";
 
 export type WrapperKey =
-	| "bulletList"
-	| "orderedList"
-	| "blockquote"
-	| "paragraphs";
+	"bulletList" | "orderedList" | "blockquote" | "paragraphs";
 
 const { list, listItem } = schema.nodes;
 

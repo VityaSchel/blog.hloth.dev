@@ -99,9 +99,8 @@ export const typeBelow = (host: Host, text: string) => {
 	host.dispatch(host.state.tr.insert(end, paragraph(text)));
 };
 
-export const draftModule = await import(
-	"../src/ui/inspector/fields/field-draft.svelte"
-);
+export const draftModule =
+	await import("../src/ui/inspector/fields/field-draft.svelte");
 
 type Options = Partial<Parameters<typeof draftModule.createFieldDraft>[0]>;
 

@@ -11,12 +11,7 @@ export const stepLabel = (
 export const PAGE = 6;
 
 export type ListKey =
-	| "next"
-	| "previous"
-	| "first"
-	| "last"
-	| "pageDown"
-	| "pageUp";
+	"next" | "previous" | "first" | "last" | "pageDown" | "pageUp";
 
 const KEYS: Record<string, ListKey> = {
 	ArrowDown: "next",

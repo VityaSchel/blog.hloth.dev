@@ -33,9 +33,7 @@ export const emojiClick = () =>
 			init: () => null,
 			apply: (tr, target) => {
 				const meta = tr.getMeta(emojiTargetKey) as
-					| EmojiTarget
-					| null
-					| undefined;
+					EmojiTarget | null | undefined;
 				return meta === undefined ? mapped(target, tr) : meta;
 			},
 		},

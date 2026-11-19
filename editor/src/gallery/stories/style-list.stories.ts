@@ -31,10 +31,9 @@ const listed = (block: string): Action[] => [
 const range = (from: string, block: string, steps = 1): Action[] => [
 	{ click: from },
 	{ press: "Escape" },
-	...Array.from(
-		{ length: steps },
-		(): Action => ({ command: "block.extendDown" }),
-	),
+	...Array.from({ length: steps }, (): Action => ({
+		command: "block.extendDown",
+	})),
 	...open(block),
 ];
 
