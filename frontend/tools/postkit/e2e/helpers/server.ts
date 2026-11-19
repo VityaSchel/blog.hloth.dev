@@ -127,15 +127,12 @@ export const startServer = async (): Promise<{
 		],
 		{
 			cwd: e2eFrontend,
-			stdio: ["ignore", "pipe", "pipe"],
+			stdio: ["ignore", process.env.E2E_SERVER_LOG ? "pipe" : "ignore", "pipe"],
 			env: { ...process.env, POSTKIT_E2E: "1", POSTKIT_E2E_ROOT: e2eRoot },
 		},
 	);
 	child.stderr?.on("data", (chunk) => process.stderr.write(`[astro] ${chunk}`));
-	if (process.env.E2E_SERVER_LOG)
-		child.stdout?.on("data", (chunk) =>
-			process.stdout.write(`[astro] ${chunk}`),
-		);
+	child.stdout?.on("data", (chunk) => process.stdout.write(`[astro] ${chunk}`));
 	try {
 		for (const route of ["", `editor/${fixtureSlug}`])
 			await waitFor(`http://127.0.0.1:${port}/${route}`, 90_000, child);
