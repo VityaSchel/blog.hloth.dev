@@ -1,8 +1,15 @@
 import { realpath, stat } from "node:fs/promises";
 import path from "node:path";
-import type { ViteDevServer } from "vite";
+import {
+	isRunnableDevEnvironment,
+	type EnvironmentModuleGraph,
+	type EnvironmentModuleNode,
+	type ViteDevServer,
+} from "vite";
+import { invalidatedAt } from "./reload-classifier";
 
 type Refresh = () => Promise<void>;
+type Pick = (graph: EnvironmentModuleGraph) => EnvironmentModuleNode[];
 
 const ASSET_IMPORTS = "content-assets.mjs";
 
@@ -16,19 +23,40 @@ export const keepContentRefresh = (refresh: Refresh, server: ViteDevServer) => {
 	holder.__postkitContentServer = server;
 };
 
+const byFiles =
+	(files: string[]): Pick =>
+	(graph) =>
+		files.flatMap((file) => [...(graph.getModulesByFile(file) ?? [])]);
+
+const dropModules = (server: ViteDevServer, pick: Pick) => {
+	const timestamp = Date.now();
+	for (const environment of Object.values(server.environments)) {
+		const graph = environment.moduleGraph;
+		const modules = pick(graph);
+		for (const module of modules)
+			graph.invalidateModule(module, undefined, timestamp, true);
+		if (!isRunnableDevEnvironment(environment)) continue;
+		const evaluated = environment.runner.evaluatedModules;
+		for (const { id } of modules) {
+			const node = id ? evaluated.getModuleById(id) : undefined;
+			if (node) evaluated.invalidateModule(node);
+		}
+	}
+};
+
 export const invalidateDocument = async (file: string) => {
-	const graph = holder.__postkitContentServer?.environments.ssr.moduleGraph;
-	if (!graph) return { modules: 0, stale: 0 };
+	const server = holder.__postkitContentServer;
+	if (!server) return { modules: 0, stale: 0 };
 	const written = (await stat(file)).mtimeMs;
-	const names = new Set([file, await realpath(file).catch(() => file)]);
-	const modules = [...names].flatMap((name) => [
-		...(graph.getModulesByFile(name) ?? []),
+	const pick = byFiles([
+		...new Set([file, await realpath(file).catch(() => file)]),
 	]);
+	const modules = pick(server.environments.ssr.moduleGraph);
 	const stale = modules.filter(
 		(module) =>
-			module.transformResult && module.lastInvalidationTimestamp < written,
+			module.transformResult && (invalidatedAt(module) ?? 0) < written,
 	).length;
-	for (const module of modules) graph.invalidateModule(module);
+	dropModules(server, pick);
 	return { modules: modules.length, stale };
 };
 
@@ -40,10 +68,9 @@ export const invalidateContent = (
 	server: ViteDevServer,
 	dataStoreId: string,
 ) => {
-	const graph = server.moduleGraph;
-	const store = graph.getModuleById(dataStoreId);
-	if (store) graph.invalidateModule(store);
 	const assets = path.join(server.config.root, ".astro", ASSET_IMPORTS);
-	for (const module of graph.getModulesByFile(assets) ?? [])
-		graph.invalidateModule(module);
+	dropModules(server, (graph) => {
+		const store = graph.getModuleById(dataStoreId);
+		return [...(store ? [store] : []), ...byFiles([assets])(graph)];
+	});
 };
