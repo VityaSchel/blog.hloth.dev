@@ -1,4 +1,4 @@
 import { createTV } from "tailwind-variants";
-import { twMergeConfig } from "./utils";
+import { mergeClasses } from "./utils";
 
-export const tv = createTV({ twMergeConfig });
+export const tv = createTV({ twMerge: mergeClasses });
