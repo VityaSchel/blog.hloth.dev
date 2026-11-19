@@ -115,7 +115,7 @@ export const editor = (): AstroIntegration => ({
 			const root = fileURLToPath(config.root).replace(/\/$/, "");
 			for (const route of editorRoutes(command)) injectRoute(route);
 			addMiddleware({
-				entrypoint: "./src/editor/server/middleware.ts",
+				entrypoint: new URL("./src/editor/server/middleware.ts", config.root),
 				order: "post",
 			});
 			injectScript("page", contentReloadPageScript);
