@@ -53,6 +53,7 @@ export const startTry = async (
 			String(port),
 			"--host",
 			"127.0.0.1",
+			"--ignore-lock",
 		]),
 		cwd: path.join(root, "frontend"),
 		env,

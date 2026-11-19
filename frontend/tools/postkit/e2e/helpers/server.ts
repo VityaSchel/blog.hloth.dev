@@ -123,6 +123,7 @@ export const startServer = async (): Promise<{
 			String(port),
 			"--host",
 			"127.0.0.1",
+			"--ignore-lock",
 		],
 		{
 			cwd: e2eFrontend,
