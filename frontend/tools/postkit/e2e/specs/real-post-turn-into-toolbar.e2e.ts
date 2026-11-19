@@ -63,7 +63,9 @@ test.describe("real post · turn into", () => {
 		await waitForSaved(page);
 		const before = fences(await readRealPost());
 		await selectAcross(page, quote, turnBlock(page, "p"));
-		await (await openToolbarMenu(page, "Text style"))
+		await (
+			await openToolbarMenu(page, "Text style")
+		)
 			.getByRole("menuitemradio", { name: "Code block" })
 			.click();
 		const code = turnBlock(page, "pre", XERUM);

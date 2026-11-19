@@ -136,8 +136,7 @@ export const pressStep = (page: Page, step: string) =>
 export const lastClipboard = (page: Page) =>
 	page.evaluate(() => {
 		const debug = window.__postkit as
-			| { lastClipboard?: () => Record<string, string> | null }
-			| undefined;
+			{ lastClipboard?: () => Record<string, string> | null } | undefined;
 		if (!debug?.lastClipboard)
 			throw new Error("__postkit.lastClipboard() is not exposed by the editor");
 		return debug.lastClipboard();

@@ -58,7 +58,7 @@ export const spans = (
 ) =>
 	Boolean(
 		line &&
-			box &&
-			line.left >= box.x - 1 &&
-			line.right <= box.x + box.width + 1,
+		box &&
+		line.left >= box.x - 1 &&
+		line.right <= box.x + box.width + 1,
 	);

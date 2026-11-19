@@ -23,8 +23,7 @@ const storedDigest = async (slug: string) => {
 	const [collection, id] = slug.split("/") as ["drafts", string];
 	const { getEntry } = await import("astro:content");
 	const entry = (await getEntry(collection, id)?.catch(() => undefined)) as
-		| { digest?: string }
-		| undefined;
+		{ digest?: string } | undefined;
 	return entry?.digest;
 };
 

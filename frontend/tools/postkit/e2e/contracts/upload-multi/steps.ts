@@ -109,7 +109,7 @@ export const oneFails = async ({ page, readDisk }: ContractContext) => {
 			inside: Boolean(element.closest(".carousel-items")),
 			after: Boolean(
 				strip.compareDocumentPosition(element) &
-					Node.DOCUMENT_POSITION_FOLLOWING,
+				Node.DOCUMENT_POSITION_FOLLOWING,
 			),
 		};
 	});

@@ -14,7 +14,7 @@ export const blockState = (page: Page): Promise<BlockState> =>
 		const { type } = selection.toJSON() as { type: string };
 		const texts: string[] = [];
 		if (type === "block")
-			for (let pos = selection.from; pos < selection.to; ) {
+			for (let pos = selection.from; pos < selection.to;) {
 				const node = doc.nodeAt(pos)!;
 				texts.push(node.textContent.trim().slice(0, 24));
 				pos += node.nodeSize;

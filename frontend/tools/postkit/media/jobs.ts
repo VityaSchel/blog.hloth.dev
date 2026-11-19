@@ -2,11 +2,7 @@ import { Canceled } from "./cancel";
 import type { IngestProgress } from "./progress";
 
 export type JobPhase =
-	| "queued"
-	| IngestProgress["phase"]
-	| "done"
-	| "failed"
-	| "canceled";
+	"queued" | IngestProgress["phase"] | "done" | "failed" | "canceled";
 
 export type JobSnapshot = {
 	id: string;

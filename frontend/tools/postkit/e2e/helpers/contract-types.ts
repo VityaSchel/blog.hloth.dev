@@ -26,8 +26,7 @@ export type Lane = "C" | "M" | "P" | "H" | "T";
 export type Role = Parameters<Page["getByRole"]>[0];
 
 export type Target =
-	| { role: Role; name: string | RegExp }
-	| { selector: string };
+	{ role: Role; name: string | RegExp } | { selector: string };
 
 export type Opener = (page: Page, at?: string) => Promise<unknown>;
 

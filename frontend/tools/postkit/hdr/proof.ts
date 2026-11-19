@@ -9,9 +9,8 @@ import { bannerPost, contentPost, verifyProof } from "./proof-verify";
 process.env.POSTKIT_E2E_ROOT ??= fileURLToPath(
 	new URL("../../../node_modules/.cache/postkit-hdr-root", import.meta.url),
 );
-const { bannerSource, e2eFrontend, syncRoot } = await import(
-	"../e2e/helpers/server"
-);
+const { bannerSource, e2eFrontend, syncRoot } =
+	await import("../e2e/helpers/server");
 
 const frontmatter = (title: string, banner: string) => `---
 title: "${title}"

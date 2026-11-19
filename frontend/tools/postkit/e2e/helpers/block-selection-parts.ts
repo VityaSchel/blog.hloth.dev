@@ -23,7 +23,7 @@ export const pieceInsets = (page: Page): Promise<PieceInset[]> =>
 		const { view } = window.__postkit!;
 		const { selection, doc } = view.state;
 		const blocks: Element[] = [];
-		for (let pos = selection.from; pos < selection.to; ) {
+		for (let pos = selection.from; pos < selection.to;) {
 			blocks.push(view.nodeDOM(pos) as Element);
 			pos += doc.nodeAt(pos)!.nodeSize;
 		}

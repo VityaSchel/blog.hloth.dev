@@ -91,9 +91,11 @@ export const planContract = (spec: Contract): PlannedTest[] => [
 	...CHECK_IDS.flatMap((check) =>
 		spec.na?.[check] ? [] : declared(spec)[check],
 	),
-	...Object.keys(spec.steps ?? {}).map(
-		(name): PlannedTest => ({ check: "step", name, kind: "step" }),
-	),
+	...Object.keys(spec.steps ?? {}).map((name): PlannedTest => ({
+		check: "step",
+		name,
+		kind: "step",
+	})),
 ];
 
 export const testTitle = (spec: Contract, test: PlannedTest) =>

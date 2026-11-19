@@ -119,7 +119,7 @@ export const blockBoxes = (page: Page, root: string): Promise<BlockBox[]> =>
 					height: boxes.length ? bottom - top : 0,
 					editorOnly: Boolean(
 						element.matches(".postkit-placeholder, .postkit-opaque") ||
-							element.querySelector(".postkit-placeholder, .postkit-opaque"),
+						element.querySelector(".postkit-placeholder, .postkit-opaque"),
 					),
 				};
 			})
