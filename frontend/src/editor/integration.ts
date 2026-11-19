@@ -1,5 +1,6 @@
 import type { AstroIntegration } from "astro";
 import { searchForWorkspaceRoot, type UserConfig } from "vite";
+import { isUnifiedProcessor } from "@astrojs/markdown-remark";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { contentReloadPlugin, DATA_STORE_ID } from "./server/vite-plugin";
@@ -112,6 +113,11 @@ export const editor = (): AstroIntegration => ({
 			updateConfig,
 		}) => {
 			if (command !== "dev") return;
+			const { processor } = config.markdown;
+			if (!processor || !isUnifiedProcessor(processor))
+				throw new Error(
+					"postkit needs markdown.processor: unified() for glyph runs",
+				);
 			const root = fileURLToPath(config.root).replace(/\/$/, "");
 			for (const route of editorRoutes(command)) injectRoute(route);
 			addMiddleware({
