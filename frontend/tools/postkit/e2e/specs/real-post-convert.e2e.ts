@@ -124,6 +124,7 @@ test.describe("real post · image, panorama and carousel conversions", () => {
 		const original = await realSource();
 		await writeRealPost(original.replace(CAROUSEL, PAIR));
 		await page.reload();
+		await page.waitForFunction(() => Boolean(window.__postkit));
 		await waitForRenders(page);
 		for (const width of WIDTHS) {
 			await page.setViewportSize({ width, height: 900 });
