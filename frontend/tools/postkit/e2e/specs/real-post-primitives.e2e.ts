@@ -157,6 +157,7 @@ test.describe("real post · shadcn primitives", () => {
 			else
 				await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 			await expect(inspector).toBeVisible();
+			await expect(inspector.locator(":focus"), opener).toHaveCount(1);
 			await page.keyboard.press("Escape");
 			await expect(inspector).toHaveCount(0);
 			await settleFrames(page);
