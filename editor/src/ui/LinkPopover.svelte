@@ -47,7 +47,6 @@
 
 	const apply = (next: string) => {
 		setLink(next.trim())(view.state, view.dispatch);
-		view.focus();
 		onOpenChange(false);
 	};
 </script>
