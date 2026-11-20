@@ -4,8 +4,14 @@ import { settleFrames } from "./editor";
 import type { RawImage } from "./visual-diff";
 import { VISUAL_HEIGHT, VISUAL_SCALE, type BlockBox } from "./visual-shots";
 
+const scrollWhole = (y: number) => {
+	window.scrollTo(0, y);
+	if (!Number.isInteger(window.scrollY))
+		window.scrollTo(0, Math.floor(window.scrollY));
+};
+
 const viewportShot = async (page: Page, top: number, height: number) => {
-	await page.evaluate((y) => window.scrollTo(0, y), top);
+	await page.evaluate(scrollWhole, top);
 	await settleFrames(page);
 	const offset = top - (await page.evaluate(() => window.scrollY));
 	return page.screenshot({
