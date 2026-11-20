@@ -50,7 +50,7 @@ test.describe("pivot · header", () => {
 		await expectContained(banner, "Banner settings");
 		await escape(page, banner);
 
-		await page.getByRole("button", { name: "Category" }).click();
+		await page.getByRole("combobox", { name: "Category" }).click();
 		const options = page.getByRole("listbox");
 		await expect(options).toBeVisible();
 		const metrics = await itemMetrics(options, '[role="option"]');

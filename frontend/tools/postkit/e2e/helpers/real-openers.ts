@@ -134,7 +134,7 @@ export const codeLanguage = async (page: Page) => {
 	await code.hover();
 	return openListbox(
 		page,
-		code.getByRole("button", { name: "Code block language" }),
+		code.getByRole("combobox", { name: "Code block language" }),
 	);
 };
 
