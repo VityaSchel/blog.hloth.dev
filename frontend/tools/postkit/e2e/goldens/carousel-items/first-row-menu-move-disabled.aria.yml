@@ -24,7 +24,7 @@
     - menuitem "Move up" [disabled]
     - menuitem "Move down"
     - menuitem "Edit settings"
-    - group
+    - separator
     - menuitem "Remove"
 # aria-keyshortcuts
 - "IMG_4512.avif actions": Meta+Slash

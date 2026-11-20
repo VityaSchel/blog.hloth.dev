@@ -7,7 +7,7 @@
 # [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
 - menu "Block actions":
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Regular image" [expanded]
     - menu "Turn into":
         - group:
@@ -17,11 +17,11 @@
     - menuitem "Settings"
     - menuitem "Add caption"
     - menuitem "Insert above"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete"
 # aria-keyshortcuts
 - "Insert below    /": /

@@ -8,14 +8,14 @@
 - menu "Block actions":
     - text: 2 blocks
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into" [disabled]: Turn into Mixed
     - text: Mixed blocks can't share a style
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete 2 blocks"
 # .postkit-drop-line
 # (none)

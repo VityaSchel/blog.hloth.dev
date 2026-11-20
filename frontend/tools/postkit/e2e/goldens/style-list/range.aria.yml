@@ -2,7 +2,7 @@
 - menu "Block actions":
     - text: 2 blocks
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Paragraph" [expanded]
     - menu "Turn into":
         - group:
@@ -17,11 +17,11 @@
             - menuitemradio "Numbered list"
             - menuitemradio "Quote"
             - menuitemradio "Code block"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete 2 blocks"
 # [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
 - menu "Turn into":
@@ -41,7 +41,7 @@
 - menu "Block actions":
     - text: 2 blocks
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Paragraph" [expanded]
     - menu "Turn into":
         - group:
@@ -56,11 +56,11 @@
             - menuitemradio "Numbered list"
             - menuitemradio "Quote"
             - menuitemradio "Code block"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete 2 blocks"
 # aria-keyshortcuts
 - "Insert below    /": /

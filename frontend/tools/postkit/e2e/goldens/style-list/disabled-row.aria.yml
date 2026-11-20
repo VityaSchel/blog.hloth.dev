@@ -1,7 +1,7 @@
 # [role=menu][aria-label='Block actions']
 - menu "Block actions":
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Bulleted list" [expanded]
     - menu "Turn into":
         - group:
@@ -18,12 +18,12 @@
             - menuitemradio "Code block" [disabled]
             - text: A list item can't become a code block; turn the list into paragraphs first
     - menuitem "Insert above"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down" [disabled]
     - text: Already last
-    - group
+    - separator
     - menuitem "Delete"
 # [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
 - menu "Turn into":

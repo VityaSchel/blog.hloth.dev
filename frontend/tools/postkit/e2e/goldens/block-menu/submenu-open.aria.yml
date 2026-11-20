@@ -4,7 +4,7 @@
 # [role=menu][aria-label='Block actions']
 - menu "Block actions":
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Paragraph" [expanded]
     - menu "Turn into":
         - group:
@@ -20,11 +20,11 @@
             - menuitemradio "Quote"
             - menuitemradio "Code block"
     - menuitem "Insert above"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete"
 # [role=menu][aria-label='Turn into'], body:not(:has([role=menu][aria-label='Turn into'])) [role=menu][aria-label='Block actions']
 - menu "Turn into":
@@ -43,7 +43,7 @@
 # [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
 - menu "Block actions":
     - menuitem "Insert below"
-    - group
+    - separator
     - menuitem "Turn into Paragraph" [expanded]
     - menu "Turn into":
         - group:
@@ -59,11 +59,11 @@
             - menuitemradio "Quote"
             - menuitemradio "Code block"
     - menuitem "Insert above"
-    - group
+    - separator
     - menuitem "Duplicate"
     - menuitem "Move up"
     - menuitem "Move down"
-    - group
+    - separator
     - menuitem "Delete"
 # aria-keyshortcuts
 - "Block actions": Meta+/
