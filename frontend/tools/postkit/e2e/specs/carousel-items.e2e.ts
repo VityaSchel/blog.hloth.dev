@@ -19,6 +19,7 @@ import { buildSamples, samplePath } from "../helpers/upload";
 import { shootStates } from "../helpers/upload-shots";
 import { SAMPLE_FOLDER } from "../../media/fixtures/upload-samples";
 import { holdMediaQueue } from "../helpers/media-lock";
+import { armChooser } from "../helpers/file-chooser";
 
 holdMediaQueue();
 
@@ -79,7 +80,7 @@ test.describe("uploading into a carousel", () => {
 		const add = carousel(page).getByRole("button", { name: "Choose files…" });
 		await expect(add).toBeVisible();
 		await shootStates(page, "carousel-empty", carousel(page));
-		const chooser = page.waitForEvent("filechooser");
+		const { picked: chooser } = await armChooser(page);
 		await add.click();
 		const picker = await chooser;
 		expect(picker.isMultiple()).toBe(true);

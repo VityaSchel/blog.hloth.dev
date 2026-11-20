@@ -7,6 +7,7 @@ import type {
 	ContractContext,
 	DisabledItem,
 } from "./contract-types";
+import { armChooser } from "./file-chooser";
 
 const tokens = (accept: string) =>
 	accept
@@ -17,7 +18,7 @@ const tokens = (accept: string) =>
 
 export const expectChooser = async ({ page, spec }: ContractContext) => {
 	const chooser = spec.open.chooser!;
-	const opened = page.waitForEvent("filechooser");
+	const { picked: opened } = await armChooser(page);
 	await spec.open.mouse!(page);
 	const picker = await opened;
 	expect(picker.isMultiple(), "the file picker takes several files").toBe(

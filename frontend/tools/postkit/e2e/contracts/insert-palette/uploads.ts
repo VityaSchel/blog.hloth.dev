@@ -4,6 +4,7 @@ import { expect, type Page } from "@playwright/test";
 import { frontendRoot } from "../../helpers/paths";
 import { mockMedia } from "../../helpers/upload-mock";
 import { choose } from "./page";
+import { armChooser } from "../../helpers/file-chooser";
 
 const PNG = readFileSync(path.join(frontendRoot, "public/favicon-96x96.png"));
 const PICKED = ["IMG_10", "a", "IMG_2"];
@@ -12,7 +13,7 @@ const stemOf = (name: string) => name.replace(/\.[^.]+$/, "");
 
 export const pickThree = async (page: Page, label: "Image" | "Carousel") => {
 	const media = await mockMedia(page);
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await choose(page, label);
 	await (
 		await chooser

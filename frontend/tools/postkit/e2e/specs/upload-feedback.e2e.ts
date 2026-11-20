@@ -14,6 +14,7 @@ import {
 	toastBox,
 	uploadCard,
 } from "../helpers/upload";
+import { armChooser } from "../helpers/file-chooser";
 
 test.use({ deviceScaleFactor: 2 });
 test.describe.configure({ timeout: 120_000 });
@@ -104,7 +105,7 @@ test("the asset field shows the replacement's progress and can cancel it", async
 	const media = await mockMedia(page);
 	await openImageSettings(page, figures(page).first());
 	const dialog = imageSettings(page);
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await dialog.getByRole("button", { name: "Replace" }).click();
 	await (await chooser).setFiles(png);
 	const row = dialog.locator("[data-asset-upload]");

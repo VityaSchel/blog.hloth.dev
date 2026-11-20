@@ -13,6 +13,7 @@ import { settleFrames, waitForSaved } from "../../helpers/editor";
 import { CONTRACTS_EXPECTED } from "../../helpers/contract-approval";
 import { ANCHOR, PNG, anchor, card } from "../upload-progress/page";
 import { choose, openFromGrip } from "../insert-palette/page";
+import { armChooser } from "../../helpers/file-chooser";
 
 export { ANCHOR, anchor, card };
 
@@ -47,7 +48,7 @@ export const pngs = (names: string[]) =>
 	names.map((name) => ({ name, mimeType: "image/png", buffer: PNG_BYTES }));
 
 export const pickerFrom = async (page: Page, open: () => Promise<unknown>) => {
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await open();
 	return chooser;
 };

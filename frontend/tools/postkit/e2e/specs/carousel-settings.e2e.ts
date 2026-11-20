@@ -22,6 +22,7 @@ import {
 	writeRealPost,
 } from "../helpers/real-post";
 import { expectFormParity, openRenderable } from "../helpers/image-chain";
+import { armChooser } from "../helpers/file-chooser";
 
 test.use({ deviceScaleFactor: 2 });
 test.describe.configure({ timeout: 240_000 });
@@ -87,7 +88,7 @@ test.describe("carousel settings on the fixture", () => {
 			});
 			(window as unknown as { tileSeen: typeof seen }).tileSeen = seen;
 		});
-		const chooser = page.waitForEvent("filechooser");
+		const { picked: chooser } = await armChooser(page);
 		await carousel(page).getByRole("button", { name: "Choose files…" }).click();
 		await (await chooser).setFiles(files);
 		const tiles = carousel(page).locator("[data-upload-phase]");

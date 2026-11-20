@@ -11,6 +11,7 @@ import { selectTextIn } from "./text-select";
 import { press } from "../contracts/keys";
 import { settleFrames } from "./editor";
 import { holdMouse, releaseMouse, tickClock } from "./gallery-page";
+import { armChooser } from "./file-chooser";
 
 const TEXT = ":is(p, li, h1, h2, h3, h4, h5, h6, pre)";
 const inEditorText = (element: Element, text: string) =>
@@ -65,7 +66,7 @@ const choose = async (
 	page: Page,
 	target: { click: string; files: { name: string; from: string }[] },
 ) => {
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await page.locator(target.click).first().click();
 	await (
 		await chooser

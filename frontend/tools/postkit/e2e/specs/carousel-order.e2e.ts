@@ -20,6 +20,7 @@ import { dropFiles } from "../helpers/upload";
 import { shootStates } from "../helpers/upload-shots";
 import { carouselColors, colorPng } from "../helpers/carousel-colors";
 import { holdMediaQueue } from "../helpers/media-lock";
+import { armChooser } from "../helpers/file-chooser";
 
 holdMediaQueue();
 
@@ -82,7 +83,7 @@ test.describe("carousel order on the fixture", () => {
 			await renamed(colorPng("green", 300, 200), "pick2-green.png"),
 		];
 		await open(page, BLANK);
-		const chooser = page.waitForEvent("filechooser");
+		const { picked: chooser } = await armChooser(page);
 		await carousel(page).getByRole("button", { name: "Choose files…" }).click();
 		await (await chooser).setFiles(files);
 		await expect(tiles(page)).toHaveCount(3);

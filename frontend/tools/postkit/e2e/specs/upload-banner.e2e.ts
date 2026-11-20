@@ -13,6 +13,7 @@ import { waitForDisk } from "../helpers/disk";
 import { shootStates } from "../helpers/upload-shots";
 import { makeUploads } from "../helpers/upload-real";
 import { holdMediaQueue } from "../helpers/media-lock";
+import { armChooser } from "../helpers/file-chooser";
 
 holdMediaQueue();
 
@@ -41,7 +42,7 @@ const panel = (page: Page) =>
 const replaceBanner = async (page: Page, file: string) => {
 	if (!(await panel(page).isVisible()))
 		await page.getByRole("button", { name: "Banner settings" }).click();
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await panel(page)
 		.getByRole("button", { name: /Replace image/ })
 		.click();

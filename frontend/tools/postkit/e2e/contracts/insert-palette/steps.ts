@@ -9,6 +9,7 @@ import {
 	SECOND,
 	THIRD,
 } from "./page";
+import { armChooser } from "../../helpers/file-chooser";
 
 const MEDIA = "image/*,.heic,.heif,.avif,video/*,.mov";
 const IMAGE = "image/*,.heic,.heif,.avif";
@@ -22,7 +23,7 @@ const tokens = (accept: string) =>
 
 const pickerOf = async (page: Page, label: string) => {
 	await openFromGrip(page);
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await choose(page, label);
 	return chooser;
 };

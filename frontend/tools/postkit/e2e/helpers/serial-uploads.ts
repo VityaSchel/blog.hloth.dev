@@ -9,6 +9,7 @@ import { baseRoot, frontendRoot, realPostFixture } from "./paths";
 import { caretAtParagraphEnd, realDirectory } from "./real-post";
 import { uploadCard } from "./upload";
 import { sha256 } from "./hdr";
+import { armChooser } from "./file-chooser";
 
 const run = promisify(execFile);
 
@@ -83,7 +84,7 @@ export const pickThroughPalette = async (
 	await page.keyboard.type("/ima");
 	const palette = page.getByRole("dialog", { name: "Insert" });
 	await expect(palette).toBeVisible();
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	const response = mediaResponse(page);
 	await palette
 		.getByRole("option", { name: /^Image/ })

@@ -13,6 +13,7 @@ import { promisify } from "node:util";
 import { settleFrames, waitForRenders } from "./editor";
 import { SENTINEL, type ParityStep } from "./parity-matrix";
 import { decodeImages } from "./layout-settle";
+import { armChooser } from "./file-chooser";
 
 const run = promisify(execFile);
 
@@ -123,7 +124,7 @@ const applyStep = async (page: Page, inspector: Locator, step: ParityStep) => {
 		const labelled = (await group.getAttribute("aria-labelledby")) ?? "";
 		const name = labelled.replace(/^postkit-field-|-label$/g, "");
 		const before = await selectedIdentifier(page, name);
-		const chooser = page.waitForEvent("filechooser");
+		const { picked: chooser } = await armChooser(page);
 		await group
 			.getByRole("button", { name: /^(Replace|Upload|Choose file…)$/ })
 			.click();

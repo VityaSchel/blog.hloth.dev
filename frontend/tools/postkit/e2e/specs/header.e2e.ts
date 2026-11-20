@@ -7,6 +7,7 @@ import { comparePng } from "../helpers/pixels";
 import { useFixture } from "../helpers/fixture";
 import { settleVisual } from "../helpers/settle";
 import { ignoreContentReloads } from "../helpers/hmr";
+import { armChooser } from "../helpers/file-chooser";
 
 const post = useFixture();
 
@@ -112,7 +113,7 @@ test("the banner alt and file are edited from the banner itself", async ({
 	await waitForDisk((text) =>
 		text.includes('bannerAlt: "A better banner description"'),
 	);
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await page.getByRole("button", { name: "Replace" }).click();
 	await (
 		await chooser

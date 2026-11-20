@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { settleFrames, syncSelection } from "./editor";
 import { PLACEHOLDERS, type Placeholder } from "./placeholders";
+import { armChooser } from "./file-chooser";
 
 export const NO_ALT: Placeholder = {
 	name: "image-alt",
@@ -158,7 +159,7 @@ export const expectMainAction = async (
 			.toBe(true);
 		return page.keyboard.press("Escape");
 	}
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await press();
 	const picked = await chooser;
 	expect(picked.isMultiple(), placeholder.name).toBe(

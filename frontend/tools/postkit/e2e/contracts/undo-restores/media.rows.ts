@@ -13,6 +13,7 @@ import {
 } from "../../helpers/upload";
 import type { UndoRow } from "../run";
 import { press } from "../keys";
+import { armChooser } from "../../helpers/file-chooser";
 
 const FIRST = path.join(realPostFixture, "f0a77f269fae089b.avif");
 const SECOND = path.join(realPostFixture, "a47d9fb733594a52-680w.avif");
@@ -52,7 +53,7 @@ export const rows: UndoRow[] = [
 		remove: async (page) => {
 			await openImageSettings(page, figures(page).first());
 			const response = mediaResponse(page);
-			const chooser = page.waitForEvent("filechooser");
+			const { picked: chooser } = await armChooser(page);
 			await imageSettings(page)
 				.getByRole("button", { name: "Replace" })
 				.click();

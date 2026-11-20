@@ -8,6 +8,7 @@ import { frontendRoot, realPostFixture, workerDirectory } from "./paths";
 import { dropTransfer, pasteMedia } from "./media";
 import { placeCaret } from "./editor";
 import { openPalette, second } from "./surfaces";
+import { armChooser } from "./file-chooser";
 
 const execFileAsync = promisify(execFile);
 let samples: Promise<string[]> | undefined;
@@ -64,7 +65,7 @@ const choose = async (
 	open: () => Promise<void>,
 	files: string[],
 ) => {
-	const chooser = page.waitForEvent("filechooser");
+	const { picked: chooser } = await armChooser(page);
 	await open();
 	await (await chooser).setFiles(files);
 };
