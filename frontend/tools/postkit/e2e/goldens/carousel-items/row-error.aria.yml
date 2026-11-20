@@ -7,6 +7,12 @@
                 - 'button "IMG_4512.avif, item 1 of 3, alt: A cat asleep on a radiator in the winter sun"'
             - gridcell "IMG_4512.avif actions":
                 - button "IMG_4512.avif actions"
+        - row "broken-export.heic broken-export.heic actions":
+            - gridcell "broken-export.heic":
+                - text: broken-export.heic
+                - alert: Couldn't convert broken-export.heic
+            - gridcell "broken-export.heic actions":
+                - button "broken-export.heic actions"
         - row "banner-hdr.avif, item 2 of 3, no alt text banner-hdr.avif actions":
             - gridcell "banner-hdr.avif, item 2 of 3, no alt text":
                 - button "banner-hdr.avif, item 2 of 3, no alt text"
@@ -17,20 +23,6 @@
                 - button "IMG_4513.avif, item 3 of 3, no alt text"
             - gridcell "IMG_4513.avif actions":
                 - button "IMG_4513.avif actions"
-        - row "IMG_4514.heic Converting to AVIF · 4 s Cancel upload of IMG_4514.heic":
-            - gridcell "IMG_4514.heic Converting to AVIF · 4 s":
-                - text: IMG_4514.heic
-                - progressbar "Upload progress for IMG_4514.heic"
-                - status: Converting to AVIF · 4 s
-            - gridcell "Cancel upload of IMG_4514.heic":
-                - button "Cancel upload of IMG_4514.heic"
-        - row "IMG_4516.jpg Waiting · 1 ahead Cancel upload of IMG_4516.jpg":
-            - gridcell "IMG_4516.jpg Waiting · 1 ahead":
-                - text: IMG_4516.jpg
-                - progressbar "Upload progress for IMG_4516.jpg"
-                - status: Waiting · 1 ahead
-            - gridcell "Cancel upload of IMG_4516.jpg":
-                - button "Cancel upload of IMG_4516.jpg"
     - button "Add images or videos…"
     - button "Split into 3 images"
     - text: or drop files here
