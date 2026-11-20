@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { blockHandle } from "../helpers/editor";
-import { escape, openHeaderSurface, openListbox } from "../helpers/surfaces";
+import { escape, openHeaderSurface } from "../helpers/surfaces";
+import { openListbox } from "../helpers/listbox";
 import {
 	MENU_TIER,
 	PANEL_TIER,

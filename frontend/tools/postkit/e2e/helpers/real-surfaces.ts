@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
-import { openHeaderSurface, openListbox } from "./surfaces";
+import { openHeaderSurface } from "./surfaces";
+import { openListbox } from "./listbox";
 import {
 	calloutSettings,
 	closeToolbarSurface,

@@ -11,12 +11,12 @@ import { wordPoint } from "./components";
 import {
 	escape,
 	openDialog,
-	openListbox,
 	openSubmenu,
 	openToolbarMenu,
 	showSlowSave,
 } from "./surfaces";
 import { openSettings } from "./inspector";
+import { openListbox } from "./listbox";
 
 export const ANCHOR = "Itatur? Quiatae";
 export const OPAQUE = "{/* postkit-geometry-probe */}";

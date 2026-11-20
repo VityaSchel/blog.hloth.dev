@@ -85,26 +85,6 @@ export const openDialog = async (
 export const openHeaderSurface = (page: Page, button: string, name: string) =>
 	openDialog(page, page.getByRole("button", { name: button }), name);
 
-export const openListbox = async (page: Page, trigger: Locator) => {
-	await trigger.click();
-	const listbox = page.getByRole("listbox");
-	await expect(listbox).toBeVisible();
-	await listbox.evaluate(
-		(element) =>
-			new Promise((resolve) =>
-				requestAnimationFrame(() => {
-					for (const node of [
-						element,
-						...Array.from(element.querySelectorAll("*")),
-					])
-						if (node.scrollHeight > node.clientHeight) node.scrollTop = 0;
-					requestAnimationFrame(resolve);
-				}),
-			),
-	);
-	return listbox;
-};
-
 export const showSlowSave = async (
 	page: Page,
 	place = (target: Page) => fox(target).click(),
