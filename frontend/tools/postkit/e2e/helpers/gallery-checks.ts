@@ -61,7 +61,7 @@ export const checkAria = async (
 			return;
 		}
 		await writeExpectation(file, actual);
-		if (mode === "missing")
+		if (mode === "default" || mode === "missing")
 			expect
 				.soft(null, `ARIA snapshot ${golden} did not exist, wrote it`)
 				.toBe(golden);
