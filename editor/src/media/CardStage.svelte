@@ -23,9 +23,9 @@
 	<span
 		id={stageId}
 		data-upload-status
-		class="h-4 truncate text-chrome-xs tabular-nums {view.tone === 'stalled'
-			? 'text-postkit-warning'
-			: 'text-muted-foreground'}">{view.stage}</span
+		class="text-chrome-xs tabular-nums {view.tone === 'stalled'
+			? 'min-h-4 text-pretty text-postkit-warning'
+			: 'h-4 truncate text-muted-foreground'}">{view.stage}</span
 	>
 	<CardProgress
 		{name}
