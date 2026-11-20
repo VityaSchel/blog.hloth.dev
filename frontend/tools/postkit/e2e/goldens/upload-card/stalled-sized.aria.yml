@@ -1,0 +1,5 @@
+- region "Upload IMG_4512 from the long weekend.jpeg":
+    - text: IMG_4512 from the long weekend.jpeg No word from the dev server for 20 s
+    - progressbar "Upload progress for IMG_4512 from the long weekend.jpeg"
+    - button "Retry"
+    - button "Cancel upload of IMG_4512 from the long weekend.jpeg": Cancel

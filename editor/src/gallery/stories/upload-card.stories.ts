@@ -49,6 +49,14 @@ const converting = (route: string, done: number, total: number) => ({
 	},
 });
 
+const stalled = (file: typeof PHOTO): Action[] => [
+	...upload(file),
+	converting("still", 0, 1),
+	{ media: "silence", ms: 600_000 },
+	{ tick: 21_000 },
+	{ wait: "[data-upload-phase=stalled]" },
+];
+
 const canceling: Action[] = [
 	...upload(),
 	converting("still", 0, 1),
@@ -110,15 +118,8 @@ export default {
 				},
 			],
 		},
-		stalled: {
-			actions: [
-				...upload(),
-				converting("still", 0, 1),
-				{ media: "silence", ms: 600_000 },
-				{ tick: 21_000 },
-				{ wait: "[data-upload-phase=stalled]" },
-			],
-		},
+		stalled: { actions: stalled(HEIC) },
+		"stalled-sized": { actions: stalled(PHOTO) },
 		canceling: { actions: canceling },
 		"cancel-slow": {
 			actions: [
