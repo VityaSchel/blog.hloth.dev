@@ -2,6 +2,7 @@ import { NodeSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { requestChrome } from "../plugins/chrome";
 import { shiftExtends } from "../plugins/block-selection-extend";
+import { claimPress } from "./claim-press";
 
 export const selectOnPointer = (
 	view: EditorView,
@@ -10,7 +11,7 @@ export const selectOnPointer = (
 	blank: boolean,
 ) => {
 	if (shiftExtends(view, event, pos)) return true;
-	event.preventDefault();
+	claimPress(event);
 	if (pos === undefined) return true;
 	view.focus();
 	const { state } = view;

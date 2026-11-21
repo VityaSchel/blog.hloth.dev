@@ -10,6 +10,7 @@ import {
 	placeholderMousedown,
 } from "../nodeviews/placeholder";
 import { seamRoot } from "../nodeviews/seam-click";
+import { claimPress } from "../nodeviews/claim-press";
 
 const INLINE_ROOT = ".postkit-component-inline";
 const ROOTS = `.postkit-component, ${INLINE_ROOT}`;
@@ -191,7 +192,7 @@ export const componentLock = () =>
 					if (!root) return false;
 					if (shiftExtends(view, event, nodeSelection(view, root)?.from))
 						return true;
-					event.preventDefault();
+					claimPress(event);
 					return selectLockedComponent(view, root);
 				},
 			},
