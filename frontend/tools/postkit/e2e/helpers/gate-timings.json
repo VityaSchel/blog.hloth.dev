@@ -1078,5 +1078,125 @@
 				"wallS": 3676.1
 			}
 		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-20T22:02:17.904Z",
+		"status": "failed",
+		"workers": 1,
+		"wallS": 11388.8,
+		"guard": {
+			"available": 2.8626556396484375,
+			"load": 13.76220703125
+		},
+		"memory": {
+			"peakTotalMb": 2899,
+			"minAvailableGb": 2
+		},
+		"projects": {
+			"gallery": {
+				"engine": "chromium",
+				"tests": 193,
+				"statuses": {
+					"passed": 111,
+					"failed": 82
+				},
+				"sumS": 424.1,
+				"wallS": 474.5
+			},
+			"views-firefox": {
+				"engine": "firefox",
+				"tests": 12,
+				"statuses": {
+					"passed": 10,
+					"failed": 2
+				},
+				"sumS": 42.2,
+				"wallS": 47.5
+			},
+			"contracts": {
+				"engine": "firefox",
+				"tests": 266,
+				"statuses": {
+					"passed": 261,
+					"failed": 4,
+					"timedOut": 1
+				},
+				"sumS": 2946.9,
+				"wallS": 3105.8
+			},
+			"real-post": {
+				"engine": "firefox",
+				"tests": 66,
+				"statuses": {
+					"passed": 65,
+					"failed": 1
+				},
+				"sumS": 2560.7,
+				"wallS": 2587.3
+			},
+			"legacy": {
+				"engine": "chromium",
+				"tests": 428,
+				"statuses": {
+					"passed": 421,
+					"failed": 7
+				},
+				"sumS": 5104.7,
+				"wallS": 5143.9
+			}
+		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-21T01:14:59.609Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 33.4,
+		"guard": {
+			"available": 4.754547119140625,
+			"load": 10.4853515625
+		},
+		"memory": {
+			"peakTotalMb": 2600,
+			"minAvailableGb": 3.96
+		},
+		"projects": {
+			"restart": {
+				"engine": "chromium",
+				"tests": 2,
+				"statuses": {
+					"passed": 2
+				},
+				"sumS": 31,
+				"wallS": 31.2
+			}
+		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-21T01:15:56.421Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 254.7,
+		"guard": {
+			"available": 5.3032684326171875,
+			"load": 7.10546875
+		},
+		"memory": {
+			"peakTotalMb": 3229,
+			"minAvailableGb": 3.07
+		},
+		"projects": {
+			"serial": {
+				"engine": "firefox",
+				"tests": 9,
+				"statuses": {
+					"passed": 9
+				},
+				"sumS": 249,
+				"wallS": 250.4
+			}
+		}
 	}
 ]
