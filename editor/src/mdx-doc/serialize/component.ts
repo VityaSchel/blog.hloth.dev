@@ -2,7 +2,7 @@ import type { RootContent } from "mdast";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Node as PmNode } from "prosemirror-model";
 import { blocksFrom, BLOCK_TYPES } from "../from-mdast";
-import { childrenOf, contentBlocks } from "../to-mdast";
+import { childrenOf, contentBlocks, hasBlankCaption } from "../to-mdast";
 import { isComponentBlock } from "../schema";
 import { isTightAlbum } from "./albums";
 import { nodeHash } from "../hash";
@@ -145,9 +145,10 @@ export const spliceNode = (
 	const tag = openingOf(node, mdast, source);
 	if (!tag) return null;
 	const { head, gap, selfClosing, openEnd, closeStart, closing } = tag;
-	if (node.content.size === 0) {
+	const caption = hasBlankCaption(node);
+	if (caption || node.content.size === 0) {
 		if (selfClosing) return `${head}${gap}/>`;
-		if (mdast.children.length === 0)
+		if (!caption && mdast.children.length === 0)
 			return `${head}${gap}>${source.slice(openEnd, closeStart)}${closing}`;
 		return `${head}${gap || " "}/>`;
 	}

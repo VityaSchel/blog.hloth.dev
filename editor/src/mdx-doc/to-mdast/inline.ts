@@ -125,3 +125,6 @@ export const childrenOf = (node: PmNode): PmNode[] => {
 
 export const contentBlocks = (node: PmNode) =>
 	childrenOf(node).filter((child) => !isEmptyParagraph(child));
+
+export const hasBlankCaption = (node: PmNode) =>
+	node.type.spec.content === "paragraph?" && contentBlocks(node).length === 0;

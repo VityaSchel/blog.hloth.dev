@@ -8,7 +8,7 @@ import type {
 } from "mdast";
 import type { Node as PmNode } from "prosemirror-model";
 import { jsxAttributes, toMdastAttributes } from "../attributes";
-import { childrenOf, phrasingFrom } from "./inline";
+import { childrenOf, hasBlankCaption, phrasingFrom } from "./inline";
 import type { MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { isComponentBlock } from "../schema";
 import { fitsOneLine } from "../line";
@@ -27,7 +27,7 @@ export const blockFrom = (node: PmNode): RootContent => {
 				type: "mdxJsxFlowElement",
 				name: node.attrs.name,
 				attributes: attributesOf(node),
-				children: flowFrom(children),
+				children: hasBlankCaption(node) ? [] : flowFrom(children),
 			}
 		);
 	switch (node.type.name) {

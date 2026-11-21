@@ -30,4 +30,9 @@ export const mdastFromDoc = (doc: PmNode): Root => ({
 });
 
 export { blockFrom } from "./blocks";
-export { phrasingFrom, childrenOf, contentBlocks } from "./inline";
+export {
+	phrasingFrom,
+	childrenOf,
+	contentBlocks,
+	hasBlankCaption,
+} from "./inline";
