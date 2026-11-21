@@ -60,25 +60,39 @@ export const deadServer = async (page: Page) => {
 	};
 };
 
+const signal = () => {
+	let fire = () => {};
+	const fired = new Promise<void>((resolve) => (fire = resolve));
+	return { fire, fired };
+};
+
 export const stoppableServer = async (
 	page: Page,
 	status: Omit<JobStatus, "id" | "revision">,
 ) => {
 	const answer: JobStatus = { ...status, id: "stop", revision: 1 };
 	const held: Route[] = [];
+	const asked = signal();
+	const released = signal();
 	let stopped = false;
-	const serve = (route: Route) => {
+	const serve = async (route: Route) => {
 		const request = route.request();
 		if (stopped) return route.abort("connectionrefused");
 		if (request.method() === "POST") return void held.push(route);
 		if (request.method() === "DELETE")
 			return route.fulfill({ json: { canceled: true } });
 		const after = Number(new URL(request.url()).searchParams.get("after"));
-		if (after < answer.revision) return route.fulfill({ json: answer });
-		held.push(route);
+		if (after >= answer.revision) return void held.push(route);
+		asked.fire();
+		await released.fired;
+		return stopped
+			? route.abort("connectionrefused")
+			: route.fulfill({ json: answer });
 	};
 	await page.route(isMedia, serve);
 	return {
+		asked: asked.fired,
+		answer: released.fire,
 		stop: async () => {
 			stopped = true;
 			for (const route of held.splice(0))
@@ -92,6 +106,11 @@ export const stoppableServer = async (
 		},
 		restart: () => page.unroute(isMedia, serve),
 	};
+};
+
+export const pauseClock = async (page: Page) => {
+	const now = await page.evaluate(() => Date.now());
+	await page.clock.pauseAt(now + 1000);
 };
 
 export const holdDeletes = async (page: Page) => {

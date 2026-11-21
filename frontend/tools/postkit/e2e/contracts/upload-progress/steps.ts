@@ -9,6 +9,7 @@ import {
 	drop,
 	figures,
 	mocked,
+	pauseClock,
 	progressNow,
 	stage,
 	startMocked,
@@ -95,6 +96,9 @@ export const realStop = async ({ page }: ContractContext) => {
 	const server = await stoppableServer(page, converting("hdr", 0, 2));
 	await drop(page, HEIC);
 	const region = card(page, HEIC);
+	await server.asked;
+	await pauseClock(page);
+	server.answer();
 	await expect(stage(page, HEIC)).toHaveText("HDR · 0 of 2 sizes");
 	await server.stop();
 	await page.clock.runFor(1000);
@@ -112,6 +116,7 @@ export const realStop = async ({ page }: ContractContext) => {
 		"The dev server stopped responding.",
 	);
 	await expect(region.getByRole("button", { name: "Retry" })).toBeVisible();
+	await page.clock.resume();
 	await server.restart();
 	const media = await mocked(page);
 	await region.getByRole("button", { name: "Retry" }).click();
