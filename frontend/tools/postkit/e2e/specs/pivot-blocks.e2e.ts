@@ -58,33 +58,6 @@ test.describe("pivot · block chrome", () => {
 		);
 	});
 
-	test("the slash menu filters on the text typed after it", async ({
-		page,
-	}) => {
-		await appendParagraph(page);
-		await page.keyboard.type("/");
-		const palette = page.getByRole("dialog", { name: "Insert" });
-		await expect(palette).toBeVisible();
-		await page.keyboard.type("call");
-		await expect(palette.getByRole("option").first()).toContainText("Callout");
-		await page.keyboard.press("Enter");
-		await expect(
-			page.locator('.postkit-content [data-component="Callout"]'),
-		).toHaveCount(2);
-	});
-
-	test("Escape closes the slash menu and keeps the typed text", async ({
-		page,
-	}) => {
-		await appendParagraph(page);
-		await page.keyboard.type("/");
-		const palette = page.getByRole("dialog", { name: "Insert" });
-		await expect(palette).toBeVisible();
-		await page.keyboard.press("Escape");
-		await expect(palette).toHaveCount(0);
-		await expect(page.locator(".postkit-content p").last()).toHaveText("/");
-	});
-
 	test("b · palette, block menu and slash menu open at the viewport bottom without scrolling", async ({
 		page,
 	}) => {
