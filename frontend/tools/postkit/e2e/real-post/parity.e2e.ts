@@ -9,6 +9,7 @@ import {
 	shapes,
 } from "../helpers/parity";
 import { openSnapshot } from "../helpers/page-snapshot";
+import { keepDocument } from "../helpers/hydrate";
 import {
 	openRealPost,
 	realSlug,
@@ -54,7 +55,15 @@ test.describe("real post · whole article parity against the page snapshot", () 
 			await openEditor(page, realSlug);
 			await scrollThrough(page);
 			await settleFrames(page);
-			const reader = await openSnapshot(context, { colorScheme });
+			const reader = await keepDocument(
+				page,
+				() => openSnapshot(context, { colorScheme }),
+				async () => {
+					await page.waitForFunction(() => Boolean(window.__postkit));
+					await scrollThrough(page);
+					await settleFrames(page);
+				},
+			);
 			const editor = await shapes(page, { ...EDITOR_SURFACE, items: ARTICLE });
 			const rendered = await shapes(reader, {
 				...PAGE_SURFACE,
@@ -97,7 +106,14 @@ for (const width of VISUAL_WIDTHS)
 				await writeRealPost(source);
 				await openRealPost(page);
 				await quietSurface(page, true);
-				const reader = await openSnapshot(context);
+				const reader = await keepDocument(
+					page,
+					() => openSnapshot(context),
+					async () => {
+						await page.waitForFunction(() => Boolean(window.__postkit));
+						await quietSurface(page, true);
+					},
+				);
 				await quietSurface(reader, false);
 				await setTheme(page, theme);
 				await setTheme(reader, theme);
