@@ -80,17 +80,35 @@ const enterInsideMark = (state: EditorState) => {
 	return from < range.to && to <= range.to;
 };
 
+const CARET_KEYS = new Set([
+	"ArrowLeft",
+	"ArrowRight",
+	"ArrowUp",
+	"ArrowDown",
+	"Home",
+	"End",
+	"PageUp",
+	"PageDown",
+]);
+
 export const blockMarkGuard = () => {
 	let inside: number | null = null;
+	const keepInside = (view: EditorView) => {
+		const { from } = view.state.selection;
+		if (inside !== null && !slotEdge(view.state, from, inside)) inside = null;
+		if (inside !== null && view.hasFocus()) placeCaretInside(view, from);
+	};
 	return new Plugin({
-		view: () => ({
-			update: (view) => {
-				const { from } = view.state.selection;
-				if (inside !== null && !slotEdge(view.state, from, inside))
-					inside = null;
-				if (inside !== null && view.hasFocus()) placeCaretInside(view, from);
-			},
-		}),
+		view: (view) => {
+			const { ownerDocument } = view.dom;
+			const onSelection = () => keepInside(view);
+			ownerDocument.addEventListener("selectionchange", onSelection);
+			return {
+				update: keepInside,
+				destroy: () =>
+					ownerDocument.removeEventListener("selectionchange", onSelection),
+			};
+		},
 		props: {
 			handleClick: (view, pos, event) => {
 				const range = blockMarkRange(view.state, pos);
@@ -104,8 +122,14 @@ export const blockMarkGuard = () => {
 				});
 				return false;
 			},
-			handleKeyDown: (view, event) =>
-				event.key === "Enter" && !event.shiftKey && enterInsideMark(view.state),
+			handleKeyDown: (view, event) => {
+				if (CARET_KEYS.has(event.key)) inside = null;
+				return (
+					event.key === "Enter" &&
+					!event.shiftKey &&
+					enterInsideMark(view.state)
+				);
+			},
 			handleDOMEvents: {
 				beforeinput: (view, event) => typeIntoMark(view, event, inside),
 			},
