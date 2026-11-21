@@ -27,7 +27,7 @@ export type VisibilityEvent =
 	| { type: "key"; key: string }
 	| { type: "blockMode" }
 	| { type: "scroll"; at: number }
-	| { type: "settle"; at: number }
+	| { type: "settle"; scrolledAt: number }
 	| { type: "marquee" }
 	| { type: "release" };
 
@@ -64,8 +64,7 @@ export const reduceVisibility = (
 		case "scroll":
 			return { ...state, scrolledAt: event.at };
 		case "settle":
-			return state.scrolledAt !== null &&
-				event.at - state.scrolledAt >= SCROLL_SETTLE_MS
+			return state.scrolledAt === event.scrolledAt
 				? { ...state, scrolledAt: null }
 				: state;
 		case "marquee":

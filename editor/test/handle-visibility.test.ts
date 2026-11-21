@@ -69,16 +69,28 @@ describe("handle visibility", () => {
 			{ type: "scroll", at: 0 },
 			{ type: "scroll", at: 100 },
 		);
-		const early = reduceVisibility(scrolled, {
+		const stale = reduceVisibility(scrolled, {
 			type: "settle",
-			at: 100 + SCROLL_SETTLE_MS - 1,
+			scrolledAt: 0,
 		});
-		expect(hoverPoint(early)).toBeNull();
-		const late = reduceVisibility(scrolled, {
+		expect(hoverPoint(stale)).toBeNull();
+		const settled = reduceVisibility(scrolled, {
 			type: "settle",
-			at: 100 + SCROLL_SETTLE_MS,
+			scrolledAt: 100,
 		});
-		expect(hoverPoint(late)).toEqual({ x: 50, y: 100 });
+		expect(hoverPoint(settled)).toEqual({ x: 50, y: 100 });
+	});
+
+	test(`a settle that lands at ${SCROLL_SETTLE_MS - 1} ms after the only scroll still brings it back on the next move`, () => {
+		const scrolled = run(at(50), { type: "scroll", at: 1000 });
+		const settled = reduceVisibility(scrolled, {
+			type: "settle",
+			scrolledAt: 1000,
+		});
+		expect(hoverPoint(reduceVisibility(settled, at(60)))).toEqual({
+			x: 60,
+			y: 100,
+		});
 	});
 
 	test("a marquee press hides it until the button is released", () => {

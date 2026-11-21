@@ -46,14 +46,15 @@ export const trackPointer = (onpoint: (point: Point | null) => void) => {
 	};
 	const scroll = () => {
 		document.documentElement.setAttribute(SCROLLING, "");
-		dispatch({ type: "scroll", at: performance.now() });
+		const scrolledAt = performance.now();
+		dispatch({ type: "scroll", at: scrolledAt });
 		clearTimeout(settle);
 		settle = setTimeout(() => {
 			if (frame !== undefined) cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(() => {
 				frame = undefined;
 				document.documentElement.removeAttribute(SCROLLING);
-				dispatch({ type: "settle", at: performance.now() });
+				dispatch({ type: "settle", scrolledAt });
 			});
 		}, SCROLL_SETTLE_MS);
 	};
