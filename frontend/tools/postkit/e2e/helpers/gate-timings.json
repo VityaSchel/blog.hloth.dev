@@ -1198,5 +1198,125 @@
 				"wallS": 250.4
 			}
 		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-21T07:23:28.314Z",
+		"status": "failed",
+		"workers": 2,
+		"wallS": 4266.6,
+		"guard": {
+			"available": 5.8363037109375,
+			"load": 2.6875
+		},
+		"memory": {
+			"peakTotalMb": 5608,
+			"minAvailableGb": 1.94
+		},
+		"projects": {
+			"gallery": {
+				"engine": "chromium",
+				"tests": 154,
+				"statuses": {
+					"passed": 152,
+					"timedOut": 1,
+					"failed": 1
+				},
+				"sumS": 369.9,
+				"wallS": 187.1
+			},
+			"views-firefox": {
+				"engine": "firefox",
+				"tests": 11,
+				"statuses": {
+					"passed": 11
+				},
+				"sumS": 31.9,
+				"wallS": 17.6
+			},
+			"contracts": {
+				"engine": "firefox",
+				"tests": 267,
+				"statuses": {
+					"passed": 263,
+					"timedOut": 4
+				},
+				"sumS": 2470.4,
+				"wallS": 1551.5
+			},
+			"real-post": {
+				"engine": "firefox",
+				"tests": 68,
+				"statuses": {
+					"passed": 65,
+					"timedOut": 2,
+					"failed": 1
+				},
+				"sumS": 2280.5,
+				"wallS": 1147.4
+			},
+			"legacy": {
+				"engine": "chromium",
+				"tests": 423,
+				"statuses": {
+					"passed": 421,
+					"failed": 2
+				},
+				"sumS": 2671.3,
+				"wallS": 1355.2
+			}
+		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-21T08:39:12.233Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 91.4,
+		"guard": {
+			"available": 5.9232025146484375,
+			"load": 3.275390625
+		},
+		"memory": {
+			"peakTotalMb": 3877,
+			"minAvailableGb": 4.52
+		},
+		"projects": {
+			"serial": {
+				"engine": "firefox",
+				"tests": 9,
+				"statuses": {
+					"passed": 9
+				},
+				"sumS": 87.7,
+				"wallS": 88.8
+			}
+		}
+	},
+	{
+		"label": "e2-verify",
+		"startedAt": "2026-11-21T08:40:52.013Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 24.1,
+		"guard": {
+			"available": 6.8736572265625,
+			"load": 5.44970703125
+		},
+		"memory": {
+			"peakTotalMb": 2550,
+			"minAvailableGb": 4.81
+		},
+		"projects": {
+			"restart": {
+				"engine": "chromium",
+				"tests": 2,
+				"statuses": {
+					"passed": 2
+				},
+				"sumS": 22.7,
+				"wallS": 22.8
+			}
+		}
 	}
 ]
