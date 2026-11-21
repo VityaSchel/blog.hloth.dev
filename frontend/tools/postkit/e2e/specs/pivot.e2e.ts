@@ -123,6 +123,7 @@ test.describe("pivot · panels", () => {
 		const image = page.locator(
 			'.postkit-content figure[data-component="Image"] img',
 		);
+		const settings = page.getByRole("dialog", { name: "Image settings" });
 		expect(await parkNearBottom(image)).toBeLessThanOrEqual(BOTTOM_GAP);
 		await expectKeepsPlace(
 			page,
@@ -130,8 +131,12 @@ test.describe("pivot · panels", () => {
 			async () => {
 				await clickVisible(page, image);
 				await page.keyboard.press("Enter");
+				await expect(
+					settings.locator(":focus"),
+					"↵ focuses the settings",
+				).toHaveCount(1);
 			},
-			page.getByRole("dialog", { name: "Image settings" }),
+			settings,
 		);
 	});
 });
