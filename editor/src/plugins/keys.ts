@@ -20,7 +20,7 @@ import {
 } from "prosemirror-state";
 import type { Node as PmNode } from "prosemirror-model";
 import { isComponentBlock, schema } from "../mdx-doc/schema";
-import { markedTextblock } from "./component-lock";
+import { markedTextblock } from "./component-marks";
 import { keymapFor } from "../commands/registry";
 import { platform } from "../commands/platform";
 import {

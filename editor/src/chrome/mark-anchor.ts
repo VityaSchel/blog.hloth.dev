@@ -8,7 +8,7 @@ import { jsxAttributes, type JsxAttribute } from "../mdx-doc/attributes";
 import {
 	isComponentMark,
 	wholeComponentRange,
-} from "../plugins/component-lock";
+} from "../plugins/component-marks";
 import { frameBox, relativeRect, type Rect } from "./geometry";
 
 export type MarkRun = { from: number; to: number; mark: Mark };

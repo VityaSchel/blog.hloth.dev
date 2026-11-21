@@ -9,7 +9,7 @@ import type { RenderQueue } from "../render/queue";
 
 import { lockChrome, setStringAttributes, SLOT_MARKER } from "./adopt";
 import { isBlockComponentMark } from "./paragraph";
-import { isComponentMark } from "../plugins/component-lock";
+import { isComponentMark } from "../plugins/component-marks";
 
 class ComponentMarkView implements MarkView {
 	dom: HTMLElement;

@@ -1,7 +1,8 @@
 import { Plugin, TextSelection, type EditorState } from "prosemirror-state";
 import type { Mark } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
-import { componentMarkRange, inInlineSlot, type Range } from "./component-lock";
+import { inInlineSlot } from "./component-lock";
+import { componentMarkRange, type Range } from "./component-marks";
 import { isBlockComponentMark } from "../nodeviews/paragraph";
 
 type MarkedRange = Range & { mark: Mark };

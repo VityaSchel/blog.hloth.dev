@@ -13,7 +13,7 @@ import { syncFootnotes } from "./footnote-sync";
 import { dropsIntoFootnotes } from "./drop-guard";
 import { inCodeBlock } from "../chrome/convert-steps";
 import { openSettings, paragraphAt } from "./key-exits";
-import { wholeComponentRange, type Range } from "./component-lock";
+import { wholeComponentRange, type Range } from "./component-marks";
 import { isBlockSelection } from "./block-selection";
 import { blockSelectionKeyDown } from "./block-selection-keys";
 import { pointerSelection } from "./block-selection-pointer";

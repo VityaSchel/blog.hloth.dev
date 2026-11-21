@@ -1,6 +1,5 @@
 import { NodeSelection, Plugin, TextSelection } from "prosemirror-state";
 import type { EditorState, Selection } from "prosemirror-state";
-import type { Mark, Node as PmNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import { requestChrome } from "./chrome";
 import { within } from "../chrome/geometry";
@@ -11,6 +10,7 @@ import {
 } from "../nodeviews/placeholder";
 import { seamRoot } from "../nodeviews/seam-click";
 import { claimPress } from "../nodeviews/claim-press";
+import { componentMarkRange } from "./component-marks";
 
 const INLINE_ROOT = ".postkit-component-inline";
 const ROOTS = `.postkit-component, ${INLINE_ROOT}`;
@@ -18,11 +18,6 @@ const LOCKED = '[contenteditable="false"]';
 const SLOT = "[data-postkit-slot]";
 const INLINE_SLOT = "[data-postkit-inline-slot]";
 const BARE_SLOT = `.postkit-component${SLOT}`;
-
-export type Range = { from: number; to: number };
-
-export const isComponentMark = (mark: Mark) =>
-	mark.type.name === "jsx" && /^[A-Z]/.test(String(mark.attrs.name));
 
 export const lockedChromeRoot = (target: EventTarget | null) => {
 	if (!(target instanceof Element)) return null;
@@ -83,54 +78,6 @@ const chromeRoot = (view: EditorView, event: MouseEvent) => {
 	if (target === view.dom || elementOf(target)?.matches(BARE_SLOT))
 		return rootAtPoint(view, event.clientX, event.clientY);
 	return lockedChromeRoot(target) ?? strayChromeRoot(target);
-};
-
-export const componentMarkRange = (
-	doc: PmNode,
-	pos: number,
-	name?: string,
-): Range | null => {
-	const $pos = doc.resolve(pos);
-	if (!$pos.parent.isTextblock) return null;
-	const start = $pos.start();
-	const spans: (Range & { mark: Mark | undefined })[] = [];
-	$pos.parent.forEach((child, offset) =>
-		spans.push({
-			from: start + offset,
-			to: start + offset + child.nodeSize,
-			mark: child.marks.find(
-				(mark) => isComponentMark(mark) && (!name || mark.attrs.name === name),
-			),
-		}),
-	);
-	let first = spans.findIndex((span) => span.to > pos && span.mark);
-	const mark = spans[first]?.mark;
-	if (!mark) return null;
-	let last = first;
-	while (first > 0 && spans[first - 1].mark?.eq(mark)) first -= 1;
-	while (last + 1 < spans.length && spans[last + 1].mark?.eq(mark)) last += 1;
-	return { from: spans[first].from, to: spans[last].to };
-};
-
-export const markedTextblock = (
-	doc: PmNode,
-	node: PmNode,
-	start: number,
-): Range | null => {
-	if (!node.isTextblock || node.content.size === 0) return null;
-	const range = componentMarkRange(doc, start);
-	return range?.from === start && range.to === start + node.content.size
-		? range
-		: null;
-};
-
-export const wholeComponentRange = (state: EditorState): Range | null => {
-	const { selection } = state;
-	if (selection.empty || selection instanceof NodeSelection) return null;
-	const range = componentMarkRange(state.doc, selection.from);
-	return range && range.from === selection.from && range.to === selection.to
-		? range
-		: null;
 };
 
 const clamp = (state: EditorState, pos: number) =>
