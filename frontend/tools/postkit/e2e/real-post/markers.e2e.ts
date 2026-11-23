@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
 	caretToLineEnd,
 	openEditor,
@@ -17,12 +17,12 @@ import {
 	writeRealPost,
 } from "../helpers/real-post";
 import { wordPoint } from "../helpers/components";
+import { GPL, edgeOf, gplRoot } from "../helpers/gpl-callout";
 
 const MIXED_CALLOUT = '<Callout icon="shock">_one_ echo *two*</Callout>';
 const ESCAPES = "snake_case and 2*3 hotel";
 const MIXED = "_uno_ mixed *dos* **tres** __cuatro__";
 const EXTRA = `\n${MIXED_CALLOUT}\n\n${ESCAPES}\n\n${MIXED}\n`;
-const GPL = '<Callout icon="gpl">**CHANGE MIT!!!**</Callout>';
 
 const EDITS = [
 	{
@@ -44,32 +44,8 @@ const BLOCK = `.postkit-content :is(${TEXT_BLOCK}, .postkit-paragraph-fragment)`
 const content = (page: Page, text: string) =>
 	page.locator(BLOCK, { hasText: text }).last();
 
-const edgeOf = (target: Locator, word: string, atEnd = false) =>
-	target.evaluate(
-		(element, [needle, end]) => {
-			const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-				const found = (node as Text).data.indexOf(needle);
-				if (found < 0) continue;
-				const index = end ? found + needle.length - 1 : found;
-				const range = document.createRange();
-				range.setStart(node, index);
-				range.setEnd(node, index + 1);
-				const rect = range.getBoundingClientRect();
-				const x = end ? rect.right - 1 : rect.left + 1;
-				return { x, y: rect.top + rect.height / 2 };
-			}
-			return null;
-		},
-		[word, atEnd] as const,
-	);
-
-const gplRoot = (page: Page) =>
-	page
-		.locator('.postkit-content [data-component="Callout"]', {
-			hasText: "CHANGE MIT",
-		})
-		.last();
+const caretText = (page: Page) =>
+	page.evaluate(() => getSelection()?.anchorNode?.textContent ?? "");
 
 const changedLines = (before: string, after: string) => {
 	const a = before.split("\n");
@@ -141,11 +117,7 @@ test.describe("real post · source markers and inline block components", () => {
 		const point = await edgeOf(gplRoot(page), "CHANGE");
 		await page.mouse.click(point!.x, point!.y);
 		await settleFrames(page);
-		expect(
-			await page.evaluate(
-				() => window.getSelection()?.anchorNode?.textContent ?? "",
-			),
-		).toMatch(/^CHANGE/);
+		expect(await caretText(page)).toMatch(/^CHANGE/);
 		await page.keyboard.press("Enter");
 		await page.keyboard.type("new");
 		await settleFrames(page);
@@ -159,6 +131,27 @@ test.describe("real post · source markers and inline block components", () => {
 					'<Callout icon="gpl">**newCHANGE MIT!!!**</Callout>',
 				),
 			);
+		await undoRestores(page, hash, before);
+	});
+
+	test("b · a click before the gpl callout takes the caret back out of it", async ({
+		page,
+	}) => {
+		const before = await readRealPost();
+		const hash = (await snapshot(page)).hash;
+		await gplRoot(page).scrollIntoViewIfNeeded();
+		const start = await edgeOf(gplRoot(page), "CHANGE");
+		await page.mouse.click(start!.x, start!.y);
+		await settleFrames(page);
+		await expect.poll(() => caretText(page)).toMatch(/^CHANGE/);
+		const end = await edgeOf(content(page, "Thrtant"), "information.", true);
+		await page.mouse.click(end!.x, end!.y);
+		await settleFrames(page);
+		await page.keyboard.type("Z");
+		await waitForSaved(page);
+		await expect
+			.poll(() => readRealPost(), { timeout: 10_000 })
+			.toBe(before.replace(GPL, `Z${GPL}`));
 		await undoRestores(page, hash, before);
 	});
 
