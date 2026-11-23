@@ -91,6 +91,12 @@ const CARET_KEYS = new Set([
 	"PageDown",
 ]);
 
+const CONTROL_CARET_KEYS = new Set(["a", "b", "e", "f", "n", "p", "v"]);
+
+const movesCaret = (event: KeyboardEvent) =>
+	CARET_KEYS.has(event.key) ||
+	(event.ctrlKey && CONTROL_CARET_KEYS.has(event.key.toLowerCase()));
+
 export const blockMarkGuard = () => {
 	let inside: number | null = null;
 	const keepInside = (view: EditorView) => {
@@ -123,7 +129,7 @@ export const blockMarkGuard = () => {
 				return false;
 			},
 			handleKeyDown: (view, event) => {
-				if (CARET_KEYS.has(event.key)) inside = null;
+				if (movesCaret(event)) inside = null;
 				return (
 					event.key === "Enter" &&
 					!event.shiftKey &&
@@ -131,6 +137,9 @@ export const blockMarkGuard = () => {
 				);
 			},
 			handleDOMEvents: {
+				mousedown: () => {
+					inside = null;
+				},
 				beforeinput: (view, event) => typeIntoMark(view, event, inside),
 			},
 		},
