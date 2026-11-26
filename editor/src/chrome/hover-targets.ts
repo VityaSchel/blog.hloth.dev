@@ -15,6 +15,9 @@ export const draggableHost = (doc: PmNode, pos: number) => {
 	return at;
 };
 
+export const stillAt = (doc: PmNode, pos: number, node: PmNode) =>
+	pos >= 0 && pos <= doc.content.size && doc.nodeAt(pos) === node;
+
 export const contains = (doc: PmNode, outer: number, inner: number) =>
 	inner > outer && inner < outer + (doc.nodeAt(outer)?.nodeSize ?? 0);
 

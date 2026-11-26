@@ -3,7 +3,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import { isWrapper } from "./block-scope";
 import { frameBox, within } from "./geometry";
 import { GUTTER, hoverTracker, measure, type HoverAnchor } from "./hover";
-import { contains } from "./hover-targets";
+import { contains, stillAt } from "./hover-targets";
 import { pointerOnChrome, type Point } from "./pointer-track";
 import { boxOf } from "./slot-box";
 
@@ -93,7 +93,7 @@ export const relocated = (
 	doc: PmNode,
 	anchor: Pick<HoverAnchor, "pos" | "node">,
 ) => {
-	if (doc.nodeAt(anchor.pos) === anchor.node) return anchor.pos;
+	if (stillAt(doc, anchor.pos, anchor.node)) return anchor.pos;
 	let found: number | null = null;
 	doc.descendants((node, pos) => {
 		if (node !== anchor.node) return !node.isTextblock;
@@ -113,7 +113,7 @@ const remeasured = (view: EditorView, anchor: HoverAnchor | null) => {
 };
 
 const stillHeld = (view: EditorView, held: HoverAnchor, point: Point) => {
-	if (view.state.doc.nodeAt(held.pos) !== held.node) return false;
+	if (!stillAt(view.state.doc, held.pos, held.node)) return false;
 	const box = boxOf(view, held.pos);
 	if (!box || point.y < box.top || point.y > box.bottom) return false;
 	const corridor = frameBox(view).left + held.gutter - GUTTER;

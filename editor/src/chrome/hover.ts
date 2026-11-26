@@ -12,7 +12,7 @@ import { frameBox, relativeRect, type Rect } from "./geometry";
 import { clampToColumn } from "./column";
 import { handleCenter } from "./line-center";
 import { boxOf, outsideSlot, slottedAround } from "./slot-box";
-import { draggableHost, pointsElsewhere } from "./hover-targets";
+import { draggableHost, pointsElsewhere, stillAt } from "./hover-targets";
 import type { Point } from "./pointer-track";
 import { GRIP_EDGE_MIN, GRIP_GAP } from "./gutter-layout";
 
@@ -123,7 +123,7 @@ const heldAnchor = (
 	y: number,
 	previous: HoverAnchor | null,
 ): HoverAnchor | null => {
-	if (!previous || view.state.doc.nodeAt(previous.pos) !== previous.node)
+	if (!previous || !stillAt(view.state.doc, previous.pos, previous.node))
 		return null;
 	const held = measure(view, previous.pos);
 	if (!held || y < held.block.top || y > heldBottom(view, held)) return null;

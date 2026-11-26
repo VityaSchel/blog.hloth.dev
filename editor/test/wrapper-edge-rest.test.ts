@@ -70,4 +70,11 @@ describe("the resting handle follows its block", () => {
 		const pos = relocated(twice, { pos: anchor, node: apple });
 		expect(pos).toBe(anchor + 3);
 	});
+
+	test("a document shrunk past the anchor finds the block or drops it", () => {
+		const shrunk = docOf(bullets(apple));
+		expect(relocated(shrunk, { pos: anchor, node: apple })).toBe(1);
+		const emptied = docOf(paragraph("X"));
+		expect(relocated(emptied, { pos: anchor, node: apple })).toBeNull();
+	});
 });
