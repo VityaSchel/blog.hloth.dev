@@ -1318,5 +1318,136 @@
 				"wallS": 22.8
 			}
 		}
+	},
+	{
+		"label": "leftover",
+		"startedAt": "2026-11-26T14:17:13.190Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 307.7,
+		"guard": {
+			"available": 3.5450592041015625,
+			"load": 10.82666015625
+		},
+		"memory": {
+			"peakTotalMb": 1922,
+			"minAvailableGb": 2.06
+		},
+		"projects": {
+			"legacy": {
+				"engine": "chromium",
+				"tests": 45,
+				"statuses": {
+					"passed": 45
+				},
+				"sumS": 303.4,
+				"wallS": 305.4
+			}
+		}
+	},
+	{
+		"label": "leftover",
+		"startedAt": "2026-11-26T14:23:52.020Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 3379.8,
+		"guard": {
+			"available": 3.769683837890625,
+			"load": 11.28759765625
+		},
+		"memory": {
+			"peakTotalMb": 2189,
+			"minAvailableGb": 1.74
+		},
+		"projects": {
+			"legacy": {
+				"engine": "chromium",
+				"tests": 423,
+				"statuses": {
+					"passed": 422,
+					"failed": 1
+				},
+				"sumS": 3331.1,
+				"wallS": 3369.7
+			}
+		}
+	},
+	{
+		"label": "leftover",
+		"startedAt": "2026-11-26T16:08:50.426Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 27.3,
+		"guard": {
+			"available": 2.8549957275390625,
+			"load": 357.75146484375
+		},
+		"memory": {
+			"peakTotalMb": 1447,
+			"minAvailableGb": 2.32
+		},
+		"projects": {
+			"legacy": {
+				"engine": "chromium",
+				"tests": 3,
+				"statuses": {
+					"passed": 3
+				},
+				"sumS": 19.7,
+				"wallS": 23.9
+			}
+		}
+	},
+	{
+		"label": "leftover",
+		"startedAt": "2026-11-26T16:20:07.330Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 97.4,
+		"guard": {
+			"available": 3.1462860107421875,
+			"load": 15.06201171875
+		},
+		"memory": {
+			"peakTotalMb": 2515,
+			"minAvailableGb": 2.43
+		},
+		"projects": {
+			"serial": {
+				"engine": "firefox",
+				"tests": 9,
+				"statuses": {
+					"passed": 9
+				},
+				"sumS": 93,
+				"wallS": 94.4
+			}
+		}
+	},
+	{
+		"label": "leftover",
+		"startedAt": "2026-11-26T16:22:21.062Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 29.2,
+		"guard": {
+			"available": 4.30096435546875,
+			"load": 8.8115234375
+		},
+		"memory": {
+			"peakTotalMb": 2003,
+			"minAvailableGb": 2.4
+		},
+		"projects": {
+			"restart": {
+				"engine": "chromium",
+				"tests": 2,
+				"statuses": {
+					"passed": 2
+				},
+				"sumS": 27,
+				"wallS": 27.2
+			}
+		}
 	}
 ]
