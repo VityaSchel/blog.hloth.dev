@@ -42,10 +42,18 @@ const blockRoom = ($from: ResolvedPos) => {
 	return true;
 };
 
+const X_POST = /^\/\w+\/status\/\d+(?:\/|$)/;
+
+export const offeredEmbed = (url: string) => {
+	const service = embedService(url);
+	if (service !== "Twitter") return service;
+	return X_POST.test(new URL(url).pathname) ? service : null;
+};
+
 export const pasteChoices = ($from: ResolvedPos, url: string) => {
 	if (!blockRoom($from)) return ["link"] satisfies PasteChoice[];
 	const choices: PasteChoice[] = ["link", "card"];
-	if (embedService(url)) choices.splice(1, 0, "embed");
+	if (offeredEmbed(url)) choices.splice(1, 0, "embed");
 	return choices;
 };
 

@@ -14,7 +14,11 @@ import {
 	undoRedo,
 	unfetchedPreviews,
 } from "./paste-url/steps-blocks";
-import { closesQuietly, insideLinkIsText } from "./paste-url/steps-guards";
+import {
+	closesQuietly,
+	insideLinkIsText,
+	xPostsOnly,
+} from "./paste-url/steps-guards";
 
 export default contract({
 	component: "paste-url",
@@ -73,5 +77,6 @@ export default contract({
 		"a paste inside a link is an ordinary paste with no menu": insideLinkIsText,
 		"Esc and ↵ at rest close the menu with no unhandled rejection":
 			closesQuietly,
+		"an X profile offers Link and Link card, an X post adds Embed": xPostsOnly,
 	},
 });

@@ -2,8 +2,7 @@ import type { LucideIcon } from "@lucide/svelte";
 import Globe from "@lucide/svelte/icons/globe";
 import Link from "@lucide/svelte/icons/link";
 import MonitorPlay from "@lucide/svelte/icons/monitor-play";
-import { embedService } from "blog.hloth.dev-shared/src/embed-services";
-import type { PasteChoice } from "./paste-url";
+import { offeredEmbed, type PasteChoice } from "./paste-url";
 
 export type PasteRow = {
 	id: PasteChoice;
@@ -49,7 +48,7 @@ export const pasteRows = (
 				id,
 				icon: MonitorPlay,
 				label: "Embed",
-				description: `${embedService(url) ?? "Web"} player${below ? ` ${below}` : ""}`,
+				description: `${offeredEmbed(url) ?? "Web"} player${below ? ` ${below}` : ""}`,
 				verb: "Embed",
 			};
 		return {

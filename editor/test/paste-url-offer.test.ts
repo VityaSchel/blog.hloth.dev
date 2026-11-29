@@ -3,6 +3,7 @@ import { EditorState, TextSelection } from "prosemirror-state";
 import { loaded, textPos } from "./doc-fixture";
 import { linkPaste, pasteUrlKey } from "../src/chrome/paste-url";
 import { pasteUrl } from "../src/plugins/paste-url";
+import { pasteRows } from "../src/chrome/paste-rows";
 
 const YOUTUBE = "https://www.youtube.com/watch?v=SaXj8yW1Sps";
 const LINKED = "a [link](https://blog.hloth.dev).\n";
@@ -46,4 +47,38 @@ describe("a URL pasted where a link already is", () => {
 		]);
 		expect(pasteUrlKey.getState(next)?.url).toBe(YOUTUBE);
 	});
+});
+
+const onNewLine = (url: string) => {
+	const { state } = caretAfter("Intro.\n", "Intro.");
+	const split = state.apply(state.tr.split(state.selection.from));
+	const next = split.apply(linkPaste(split, url)!);
+	const choices = pasteUrlKey.getState(next)?.choices;
+	const embed = pasteRows(url, choices ?? [], null).find(
+		(row) => row.id === "embed",
+	);
+	return { choices, embed: embed?.description };
+};
+
+describe("Embed is offered for X only on a post", () => {
+	test.each([
+		"https://x.com/hloth",
+		"https://twitter.com/hloth",
+		"https://x.com/hloth/likes",
+		"https://x.com/home",
+		"https://x.com/i/lists/1",
+	])("%s offers Link and Link card", (url) =>
+		expect(onNewLine(url).choices).toEqual(["link", "card"]),
+	);
+
+	test.each([
+		"https://x.com/hloth/status/1862948393712345678",
+		"https://twitter.com/hloth/status/1862948393712345678?s=20",
+		"https://www.x.com/hloth/status/1862948393712345678/photo/1",
+	])("%s offers the Embed too", (url) =>
+		expect(onNewLine(url)).toEqual({
+			choices: ["link", "embed", "card"],
+			embed: "Twitter player",
+		}),
+	);
 });

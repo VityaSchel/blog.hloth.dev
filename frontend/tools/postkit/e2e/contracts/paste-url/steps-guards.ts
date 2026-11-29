@@ -4,6 +4,7 @@ import { selectTextIn } from "../../helpers/text-select";
 import type { ContractContext } from "../../helpers/contract-types";
 import {
 	expectFile,
+	expectMenu,
 	keys,
 	menu,
 	pasteAt,
@@ -23,6 +24,19 @@ export const insideLinkIsText = async (context: ContractContext) => {
 	await pasteAt(page, YOUTUBE);
 	await expect(menu(page)).toBeHidden();
 	await expectFile(context, "paste-url.inside-link.mdx", [SECOND]);
+};
+
+export const xPostsOnly = async (context: ContractContext) => {
+	const { page } = context;
+	await pasteOnNewLine(context, "https://x.com/hloth");
+	await expectMenu(page, ["Link", "Link card"]);
+	await keys(page, "Escape");
+	await pasteOnNewLine(
+		context,
+		"https://x.com/hloth/status/1862948393712345678",
+	);
+	await expectMenu(page, ["Link", "Embed", "Link card"]);
+	await keys(page, "Escape");
 };
 
 type Watched = Window & { postkitRejections?: string[] };
