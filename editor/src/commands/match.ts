@@ -4,6 +4,7 @@ import {
 	type ResolvedShortcut,
 } from "blog.hloth.dev-shared/src/shortcut-format";
 import { keysOn, type CommandEntry } from "./types";
+import { physicalCode } from "./key-codes";
 
 export type KeyInput = Pick<
 	KeyboardEvent,
@@ -68,7 +69,7 @@ export const matchesShortcut = (
 		return event.key === typedCharacter(shortcut);
 	if (event.shiftKey !== shortcut.shift) return false;
 	const code = printable ? codeOf(shortcut.key) : undefined;
-	return code ? event.code === code : event.key === shortcut.key;
+	return code ? physicalCode(event) === code : event.key === shortcut.key;
 };
 
 export const entryFor = (

@@ -31,6 +31,7 @@ import { tableScrollGutter } from "./plugins/table-gutter";
 import { focusSelection } from "./plugins/focus-selection";
 import { carouselItemGuard } from "./plugins/carousel-item-guard";
 import { pasteUrl } from "./plugins/paste-url";
+import { spoofedKeys } from "./plugins/spoofed-keys";
 
 const editorKeymap = {
 	...keymapFor("text", platform),
@@ -49,8 +50,10 @@ export const editorPlugins = (): Plugin[] => [
 	footnoteBackrefs(),
 	headingIds(),
 	history(),
+	spoofedKeys(editorKeymap),
 	keymap(editorKeymap),
 	codeKeys(),
+	spoofedKeys(baseKeymap),
 	keymap(baseKeymap),
 	dropCursor({ color: false, class: "postkit-dropcursor" }),
 	gapCursor(),

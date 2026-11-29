@@ -1,3 +1,5 @@
+import { physicalCode } from "./commands/key-codes";
+
 type Handlers = {
 	focus: (focused: boolean) => void;
 	drag: (dragging: boolean) => void;
@@ -16,7 +18,7 @@ export const bindEditorEvents = (dom: HTMLElement, handlers: Handlers) => {
 		if (
 			(event.metaKey || event.ctrlKey) &&
 			(event.key === "s" ||
-				(!/^[a-z]$/i.test(event.key) && event.code === "KeyS"))
+				(!/^[a-z]$/i.test(event.key) && physicalCode(event) === "KeyS"))
 		) {
 			event.preventDefault();
 			handlers.save();

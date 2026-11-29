@@ -12,6 +12,7 @@ import { isComponentBlock, schema } from "../mdx-doc/schema";
 import { syncFootnotes } from "./footnote-sync";
 import { dropsIntoFootnotes } from "./drop-guard";
 import { inCodeBlock } from "../chrome/convert-steps";
+import { physicalCode } from "../commands/key-codes";
 import { openSettings, paragraphAt } from "./key-exits";
 import { wholeComponentRange, type Range } from "./component-marks";
 import { isBlockSelection } from "./block-selection";
@@ -50,7 +51,7 @@ const modified = (event: KeyboardEvent) =>
 const letterOf = (event: KeyboardEvent) =>
 	/^[a-z]$/i.test(event.key)
 		? event.key.toLowerCase()
-		: event.code.replace(/^Key/, "").toLowerCase();
+		: physicalCode(event).replace(/^Key/, "").toLowerCase();
 
 const clipboardOrHistory = (event: KeyboardEvent, allowed: Set<string>) => {
 	if (!(event.metaKey || event.ctrlKey) || event.altKey) return false;

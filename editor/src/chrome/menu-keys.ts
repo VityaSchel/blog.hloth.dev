@@ -2,6 +2,7 @@ import type { Platform } from "blog.hloth.dev-shared/src/shortcut-format";
 import { matchesEntry } from "../commands/run";
 import type { KeyInput } from "../commands/match";
 import { platform as detected } from "../commands/platform";
+import { physicalCode } from "../commands/key-codes";
 import { KEYED, type ActionGroup, type BlockAction } from "./block-actions";
 
 export const menuKeyAction = (
@@ -23,7 +24,7 @@ export const isHistoryChord = (event: KeyInput) =>
 	event.metaKey &&
 	!event.altKey &&
 	!event.ctrlKey &&
-	(HISTORY_KEYS.has(event.code) || HISTORY_ARROWS.has(event.key));
+	(HISTORY_KEYS.has(physicalCode(event)) || HISTORY_ARROWS.has(event.key));
 
 export const menuKeydown =
 	(
