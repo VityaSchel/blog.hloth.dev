@@ -1,7 +1,12 @@
 import { expect, type Page } from "@playwright/test";
-import { settleFrames, syncSelection } from "../../helpers/editor";
+import {
+	settleFrames,
+	syncSelection,
+	waitForSaved,
+} from "../../helpers/editor";
 import { selectTextIn } from "../../helpers/text-select";
 import type { ContractContext } from "../../helpers/contract-types";
+import { press } from "../keys";
 import {
 	expectFile,
 	expectMenu,
@@ -37,6 +42,21 @@ export const xPostsOnly = async (context: ContractContext) => {
 	);
 	await expectMenu(page, ["Link", "Embed", "Link card"]);
 	await keys(page, "Escape");
+};
+
+export const undoWithMenuOpen = async (context: ContractContext) => {
+	const { page } = context;
+	await pasteOnNewLine(context, YOUTUBE);
+	await expect(menu(page)).toBeVisible();
+	await press(page, "history.undo");
+	await expect(menu(page), "⌘Z closes the menu").toBeHidden();
+	await expect(
+		page.locator(`.postkit-content a[href="${YOUTUBE}"]`),
+	).toHaveCount(0);
+	await waitForSaved(page);
+	await expect
+		.poll(context.readDisk, { message: "the whole paste is undone" })
+		.toBe(context.before);
 };
 
 type Watched = Window & { postkitRejections?: string[] };

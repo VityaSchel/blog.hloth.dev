@@ -17,6 +17,7 @@ import {
 import {
 	closesQuietly,
 	insideLinkIsText,
+	undoWithMenuOpen,
 	xPostsOnly,
 } from "./paste-url/steps-guards";
 
@@ -78,5 +79,7 @@ export default contract({
 		"Esc and ↵ at rest close the menu with no unhandled rejection":
 			closesQuietly,
 		"an X profile offers Link and Link card, an X post adds Embed": xPostsOnly,
+		"⌘Z with the menu open undoes the whole paste and closes the menu":
+			undoWithMenuOpen,
 	},
 });

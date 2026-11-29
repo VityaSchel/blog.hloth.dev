@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { EditorState, TextSelection } from "prosemirror-state";
+import { history, undo } from "prosemirror-history";
 import { loaded, textPos } from "./doc-fixture";
 import { linkPaste, pasteUrlKey } from "../src/chrome/paste-url";
 import { pasteUrl } from "../src/plugins/paste-url";
@@ -81,4 +82,23 @@ describe("Embed is offered for X only on a post", () => {
 			embed: "Twitter player",
 		}),
 	);
+});
+
+describe("⌘Z while the menu is open", () => {
+	test("undoes the whole paste, its own undo step, and closes the menu", () => {
+		const { doc } = loaded("Intro.\n");
+		const at = textPos(doc, "Intro.") + "Intro.".length;
+		const before = EditorState.create({
+			doc,
+			selection: TextSelection.create(doc, at),
+			plugins: [history(), pasteUrl()],
+		});
+		const typed = before.apply(before.tr.insertText(" See "));
+		const pasted = typed.apply(linkPaste(typed, YOUTUBE)!);
+		expect(pasteUrlKey.getState(pasted)?.url).toBe(YOUTUBE);
+		let undone = pasted;
+		undo(pasted, (tr) => (undone = pasted.apply(tr)));
+		expect(undone.doc.eq(typed.doc)).toBe(true);
+		expect(pasteUrlKey.getState(undone)).toBeNull();
+	});
 });
