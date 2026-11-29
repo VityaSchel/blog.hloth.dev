@@ -14,7 +14,7 @@ type CollectArgs = Surface & { properties: string[] };
 
 export const collect = ({ root, items, after, properties }: CollectArgs) => {
 	const SKIP =
-		'script, style, template, .ProseMirror-trailingBreak, .ProseMirror-separator, .ProseMirror-widget, .ProseMirror-gapcursor, [data-postkit-handle], .postkit-placeholder, .postkit-code-chip, section.footnotes, [data-footnote], a[aria-label="Link to heading"], .postkit-heading-gap, .is-blank, .full-bleed.postkit-component:has(.is-blank):not(:has(.postkit-component:not(.is-blank))), .full-bleed:not(:has(*))';
+		'script, style, template, .ProseMirror-trailingBreak, .ProseMirror-separator, .ProseMirror-widget, .ProseMirror-gapcursor, [data-postkit-handle], [data-component="Gallery"] > [data-postkit-slot], .postkit-placeholder, .postkit-code-chip, section.footnotes, [data-footnote], a[aria-label="Link to heading"], .postkit-heading-gap, .is-blank, .full-bleed.postkit-component:has(.is-blank):not(:has(.postkit-component:not(.is-blank))), .full-bleed:not(:has(*))';
 	const UNWRAP =
 		"astro-island, astro-slot, astro-static-slot, [data-island], [data-postkit-one-line] > p:only-child, [data-postkit-fragment], [data-postkit-tight], [data-postkit-inline-slot]";
 	const DROP =

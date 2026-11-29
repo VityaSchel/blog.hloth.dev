@@ -5,12 +5,13 @@ import { settleFrames, waitForRenders, waitForSaved } from "./editor";
 import { readRealPost } from "./real-post";
 import { openSubmenu } from "./surfaces";
 
-export type FormName = "Image" | "Panorama" | "Carousel";
+export type FormName = "Image" | "Panorama" | "Carousel" | "Gallery";
 
 export const FORM_LABELS: Record<FormName, string> = {
 	Image: "Regular image",
 	Panorama: "Full-bleed (Panorama)",
 	Carousel: "Carousel",
+	Gallery: "Gallery",
 };
 
 export const WIDTHS = [720, 1280, 1600];

@@ -65,8 +65,9 @@ const quietEditor = async (page: Page) => {
 const EDITOR_WRAPPERS = [
 	'[data-component="Panorama"]',
 	'[data-component="Carousel"]',
+	'[data-component="Gallery"]',
 ];
-const PAGE_WRAPPERS = [".panorama", ".carousel-items"];
+const PAGE_WRAPPERS = [".panorama", ".carousel-items", ".gallery"];
 
 const wrapperCounts = async (page: Page, root: string, wrappers: string[]) => {
 	const counts: number[] = [];
@@ -79,6 +80,7 @@ const PAGE_CLASS: Record<FormName, string> = {
 	Image: "figure:has(picture)",
 	Panorama: ".panorama",
 	Carousel: ".carousel-items",
+	Gallery: ".gallery",
 };
 
 const fraction = (value: number) => ((value % 1) + 1) % 1;
