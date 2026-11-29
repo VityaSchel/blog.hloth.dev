@@ -9,6 +9,7 @@
 	} from "../../chrome/mark-anchor";
 	import type { ComponentAnchor } from "../../chrome/anchors";
 	import { renderedHeadroom, uploadedStops } from "../../media/client";
+	import { cellMedia } from "../../nodeviews/gallery-cells";
 	import { fieldConsequences, type FieldChange } from "../field-consequences";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
 	import PropField from "./fields/PropField.svelte";
@@ -46,7 +47,7 @@
 	const headroom = (prop: PropSpec) =>
 		headroomFor(attributes, specProps, prop, {
 			stops: uploadedStops,
-			rendered: () => renderedHeadroom(element),
+			rendered: () => renderedHeadroom(cellMedia(element) ?? element),
 		});
 </script>
 

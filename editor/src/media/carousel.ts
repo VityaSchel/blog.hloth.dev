@@ -12,6 +12,9 @@ const ALBUMS = new Set([CAROUSEL, GALLERY]);
 export const isAlbum = (node: PmNode | null | undefined): node is PmNode =>
 	node !== null && node !== undefined && ALBUMS.has(node.type.name);
 
+export const albumLabel = (node: PmNode | null | undefined) =>
+	String(node?.attrs.name ?? "Carousel");
+
 export type AlbumRef = { pos: number; node: PmNode };
 
 const resolve = (doc: PmNode, pos: number) =>

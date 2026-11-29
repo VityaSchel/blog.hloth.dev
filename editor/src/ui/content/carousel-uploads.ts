@@ -13,7 +13,12 @@ export type UploadRow = {
 	view: CardView;
 };
 
-export { rowsAt, slotPlaces, type SlotPlace } from "./carousel-slots";
+export {
+	albumSlot,
+	rowsAt,
+	slotPlaces,
+	type SlotPlace,
+} from "./carousel-slots";
 
 export type UploadAction = "cancel" | "retry" | "choose" | "details";
 

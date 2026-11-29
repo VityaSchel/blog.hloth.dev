@@ -24,6 +24,7 @@
 
 	type Props = {
 		rows: ListRow[];
+		label?: string;
 		count: string;
 		missing: boolean;
 		onopen: (index: number) => void;
@@ -41,6 +42,7 @@
 	};
 	const {
 		rows,
+		label = "Carousel items",
 		count,
 		missing,
 		onopen,
@@ -144,7 +146,7 @@
 		bind:this={grid}
 		role="grid"
 		tabindex="-1"
-		aria-label="Carousel items"
+		aria-label={label}
 		aria-rowcount={rows.length + uploads.length}
 		data-carousel-grid
 		class="relative -mx-1 flex flex-col"

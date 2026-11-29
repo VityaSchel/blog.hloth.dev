@@ -1,15 +1,25 @@
 <script lang="ts">
 	import type { EditorView } from "prosemirror-view";
 	import { Button } from "../../lib/components/ui/button/index.js";
-	import { albumAt, moveItemOut, splitCarousel } from "../../media/carousel";
+	import {
+		albumAt,
+		albumLabel,
+		moveItemOut,
+		splitCarousel,
+	} from "../../media/carousel";
 	import { dropSplitOffer, splitOfferAt } from "./split-offer.svelte";
 
 	type Props = { view: EditorView; version: number; pos: number };
 	const { view, version, pos }: Props = $props();
 
 	const offer = $derived((void version, splitOfferAt(view.state.doc, pos)));
+	const album = $derived(
+		(void version, albumLabel(albumAt(view.state.doc, pos)?.node)),
+	);
 	const label = $derived(
-		offer?.index === undefined ? "Split into images" : "Move out of carousel",
+		offer?.index === undefined
+			? "Split into images"
+			: `Move out of ${album.toLowerCase()}`,
 	);
 
 	const run = () => {

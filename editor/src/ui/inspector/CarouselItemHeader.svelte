@@ -14,7 +14,7 @@
 	import ProseField from "./fields/ProseField.svelte";
 	import { fieldCopy } from "./fields/field-copy";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
-	import { albumAround } from "../../media/carousel";
+	import { albumAround, albumLabel } from "../../media/carousel";
 	import { renderedMedia } from "../../media/media-meta";
 	import { uploadedName } from "../../media/client";
 	import { matchesEntry } from "../../commands/run";
@@ -40,6 +40,7 @@
 	const index = untrack(() => view.state.doc.resolve(own.pos).index());
 	const writer = untrack(() => itemAlt(view, own.pos, index));
 	let root = $state<HTMLElement>();
+	const album = $derived(albumLabel(carousel?.node));
 	const count = $derived(carousel?.node.childCount ?? 1);
 	const rows = $derived(carousel ? itemRows(carousel) : []);
 	const others = $derived(
@@ -99,7 +100,7 @@
 		return shell.nest({
 			title: itemTitle(index, count),
 			instance: name ?? undefined,
-			backLabel: "Carousel",
+			backLabel: album,
 			back: toCarousel,
 			controls,
 		});
@@ -152,13 +153,13 @@
 	<PropFields {view} {version} target={own} {slug} props={after} />
 	<div class="flex flex-wrap gap-2">
 		<Button variant="ghost" size="xs" onclick={moveOut}
-			>Move out of carousel</Button
+			>Move out of {album.toLowerCase()}</Button
 		>
 		<Button
 			variant="ghost"
 			size="xs"
 			class="text-destructive hover:text-destructive"
-			onclick={remove}>Remove from carousel</Button
+			onclick={remove}>Remove from {album.toLowerCase()}</Button
 		>
 	</div>
 </div>

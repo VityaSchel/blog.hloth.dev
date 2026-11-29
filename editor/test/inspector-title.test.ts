@@ -34,6 +34,14 @@ describe("inspector title: the label plus the instance name", () => {
 			),
 		).toBe("Carousel · 3 items"));
 
+	test("a gallery shows its item count", () =>
+		expect(
+			title(
+				'<Gallery>\n\t<Image src="a.avif" alt="" />\n</Gallery>',
+				"Gallery",
+			),
+		).toBe("Gallery · 1 item"));
+
 	test("one item is singular", () => expect(countLabel(1)).toBe("1 item"));
 
 	test("an embed names its host without www", () =>

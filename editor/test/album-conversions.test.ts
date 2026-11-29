@@ -7,6 +7,7 @@ import {
 	serializeDoc,
 } from "../src/mdx-doc/serialize";
 import {
+	albumSwitch,
 	convertImageForm,
 	imageFormEntries,
 	imageHostAt,
@@ -139,5 +140,39 @@ describe("an image becomes a gallery the way it becomes a carousel", () => {
 			gallery: null,
 		});
 		expect(convert(gallery(CAT, DOG), "image").handled).toBe(false);
+	});
+});
+
+describe("the Display as switch", () => {
+	const at = (body: string, inside = 0) => {
+		const { state, pos } = open(body);
+		return albumSwitch(state.doc, pos + inside);
+	};
+
+	test("offers Carousel and Gallery on both, with the current one pressed", () => {
+		for (const [body, form] of [
+			[carousel(CAT, DOG), "carousel"],
+			[gallery(CAT, CLIP), "gallery"],
+		] as const) {
+			expect(at(body)?.form).toBe(form);
+			expect(at(body)?.entries).toEqual([
+				{ key: "carousel", label: "Carousel" },
+				{ key: "gallery", label: "Gallery" },
+			]);
+		}
+	});
+
+	test("warns before a caption is dropped", () => {
+		const captioned = gallery(CAT).replace(
+			"<Gallery>",
+			'<Gallery caption="A pet">',
+		);
+		expect(at(captioned)?.note).toContain("switching drops it");
+		expect(at(gallery(CAT))?.note).not.toContain("switching drops it");
+	});
+
+	test("a lone image and a panorama have no switch", () => {
+		expect(at(IMAGE)).toBeNull();
+		expect(at(carousel(CAT).replaceAll("Carousel", "Panorama"))).toBeNull();
 	});
 });

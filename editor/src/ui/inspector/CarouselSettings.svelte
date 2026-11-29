@@ -27,6 +27,7 @@
 	} from "../content/carousel-list";
 	import { requestFocus } from "../content/carousel-focus";
 	import {
+		albumSlot,
 		runUploadAction,
 		slotPlaces,
 		uploadRows,
@@ -34,6 +35,7 @@
 	} from "../content/carousel-uploads";
 	import { isSettled } from "../../media/machine";
 	import { uploadOf } from "../../media/uploads.svelte";
+	import AlbumDisplay from "./AlbumDisplay.svelte";
 	import CarouselItems from "./CarouselItems.svelte";
 	import type { ListRow } from "./CarouselItemRow.svelte";
 
@@ -55,7 +57,7 @@
 			attributeFilter: ["src", "srcset"],
 		});
 		const children = new MutationObserver(slots);
-		children.observe(root, { childList: true });
+		children.observe(albumSlot(root), { childList: true });
 		root.addEventListener("load", loaded, true);
 		root.addEventListener("loadedmetadata", loaded, true);
 		return () => {
@@ -156,8 +158,10 @@
 	};
 </script>
 
+<AlbumDisplay {view} {version} pos={target.pos} />
 <CarouselItems
 	{rows}
+	label="{target.spec.label} items"
 	count={countText(rows)}
 	missing={missingAlt(rows) > 0}
 	onopen={open}

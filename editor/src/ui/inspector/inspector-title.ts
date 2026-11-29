@@ -7,6 +7,7 @@ export type InspectorTitle = { label: string; instance: string | null };
 
 const MEDIA = new Set(["Image", "Video", "Panorama"]);
 const LINKS = new Set(["Embed", "RichLink"]);
+const ALBUMS = new Set(["Carousel", "Gallery"]);
 
 export const countLabel = (count: number) =>
 	`${count} ${count === 1 ? "item" : "items"}`;
@@ -40,7 +41,7 @@ export const inspectorTitle = (
 			label: "Footnote",
 			instance: `[^${String(node.attrs.identifier ?? "")}]`,
 		};
-	if (spec.name === "Carousel")
+	if (ALBUMS.has(spec.name))
 		return { label, instance: countLabel(node.childCount) };
 	if (spec.name === "Attachments") {
 		const count = attachmentCount(node);

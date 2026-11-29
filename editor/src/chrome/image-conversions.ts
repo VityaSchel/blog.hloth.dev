@@ -5,6 +5,7 @@ import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import ImageIcon from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
 import LayoutGrid from "@lucide/svelte/icons/layout-grid";
+import { hasAttribute, jsxAttributes } from "../mdx-doc/attributes";
 import { schema } from "../mdx-doc/schema";
 
 export type AlbumForm = "carousel" | "gallery";
@@ -30,6 +31,10 @@ const LABELS: Record<ImageForm, [string, LucideIcon]> = {
 };
 
 const FORMS: ImageForm[] = ["image", "panorama", "carousel", "gallery"];
+
+const ALBUMS: AlbumForm[] = ["carousel", "gallery"];
+
+const CAPTION_LOST = "A carousel has no caption, so switching drops it.";
 
 const isAlbumForm = (form: ImageForm): form is AlbumForm =>
 	form === "carousel" || form === "gallery";
@@ -81,6 +86,25 @@ const WRAPPERS = {
 	panorama: { type: panorama, name: "Panorama" },
 	carousel: { type: carousel, name: "Carousel" },
 	gallery: { type: gallery, name: "Gallery" },
+};
+
+const ALBUM_NOTES: Record<AlbumForm, string> = {
+	carousel: "A strip that scrolls sideways.",
+	gallery: "Every item at once, in a grid.",
+};
+
+const hasCaption = (host: PmNode) =>
+	host.type === gallery && hasAttribute(jsxAttributes(host), "caption");
+
+export const albumSwitch = (doc: PmNode, pos: number) => {
+	const host = imageHostAt(doc, pos);
+	if (!host || !isAlbumForm(host.form)) return null;
+	const note = ALBUM_NOTES[host.form];
+	return {
+		form: host.form,
+		entries: ALBUMS.map((key) => ({ key, label: LABELS[key][0] })),
+		note: hasCaption(host.node) ? `${note} ${CAPTION_LOST}` : note,
+	};
 };
 
 const wrapperNode = (
