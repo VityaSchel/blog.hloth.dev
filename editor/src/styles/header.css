@@ -15,15 +15,10 @@
 	outline: none;
 }
 
-.postkit-inline-button:focus-visible,
-.postkit-banner-surface:focus-visible {
+.postkit-inline-button:focus-visible {
 	border-radius: 6px;
 	box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
 	outline: none;
-}
-
-.postkit-banner-surface:focus-visible {
-	border-radius: 12px;
 }
 
 .postkit-category {
@@ -70,43 +65,6 @@ h1.ProseMirror[data-placeholder]::before {
 	color: var(--muted-foreground);
 	white-space: nowrap;
 	pointer-events: none;
-}
-
-.postkit-banner-field {
-	position: relative;
-}
-
-.postkit-banner-surface {
-	display: block;
-	width: 100%;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-	text-align: inherit;
-	cursor: pointer;
-}
-
-.postkit-banner-field.is-empty .postkit-banner-surface {
-	aspect-ratio: 1.625;
-	border: 1px dashed color-mix(in oklab, currentColor 40%, transparent);
-	border-radius: 12px;
-}
-
-.postkit-banner-empty {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	height: 100%;
-	opacity: 0.7;
-}
-
-.postkit-banner-hint {
-	padding-inline: 4px;
-	font-size: 12px;
-	color: var(--muted-foreground);
 }
 
 .postkit-excerpt-wrap {

@@ -11,6 +11,7 @@
 	import UploadRow from "../ui/UploadRow.svelte";
 	import { cn } from "../lib/utils";
 	import PanelHeader from "../ui/PanelHeader.svelte";
+	import { BANNER_SHAPE, BANNER_VIEW_BOX } from "./banner-shape";
 
 	type Props = {
 		slug: string;
@@ -79,6 +80,15 @@
 					><ImageIcon size={20} /> Add a banner</span
 				>
 			{/if}
+			<svg
+				class="postkit-banner-outline"
+				viewBox={BANNER_VIEW_BOX}
+				preserveAspectRatio="none"
+				aria-hidden="true"
+			>
+				<path class="is-narrow" d={BANNER_SHAPE.narrow} />
+				<path class="is-wide" d={BANNER_SHAPE.wide} />
+			</svg>
 		</Popover.Trigger>
 		<Popover.Content
 			align="start"

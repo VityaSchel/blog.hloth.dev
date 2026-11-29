@@ -36,6 +36,7 @@
 	import "./styles/chrome.css";
 	import "./styles/panels.css";
 	import "./styles/header.css";
+	import "./styles/banner.css";
 
 	type Props = {
 		slug: string;
