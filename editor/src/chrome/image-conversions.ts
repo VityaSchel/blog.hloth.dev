@@ -1,12 +1,15 @@
 import { NodeSelection, type Command } from "prosemirror-state";
-import type { Node as PmNode } from "prosemirror-model";
+import type { Fragment, Node as PmNode } from "prosemirror-model";
 import type { LucideIcon } from "@lucide/svelte";
 import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import ImageIcon from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
+import LayoutGrid from "@lucide/svelte/icons/layout-grid";
 import { schema } from "../mdx-doc/schema";
 
-export type ImageForm = "image" | "panorama" | "carousel";
+export type AlbumForm = "carousel" | "gallery";
+
+export type ImageForm = "image" | "panorama" | AlbumForm;
 
 export type ImageFormEntry = {
 	key: ImageForm;
@@ -17,20 +20,25 @@ export type ImageFormEntry = {
 
 type ImageHost = { pos: number; node: PmNode; form: ImageForm };
 
-const { carousel, image, panorama } = schema.nodes;
+const { carousel, gallery, image, panorama } = schema.nodes;
 
 const LABELS: Record<ImageForm, [string, LucideIcon]> = {
 	image: ["Regular image", ImageIcon],
 	panorama: ["Full-bleed (Panorama)", Images],
 	carousel: ["Carousel", GalleryHorizontal],
+	gallery: ["Gallery", LayoutGrid],
 };
 
-const FORMS: ImageForm[] = ["image", "panorama", "carousel"];
+const FORMS: ImageForm[] = ["image", "panorama", "carousel", "gallery"];
+
+const isAlbumForm = (form: ImageForm): form is AlbumForm =>
+	form === "carousel" || form === "gallery";
 
 const formOf = (node: PmNode): ImageForm | null => {
 	if (node.type === image) return "image";
 	if (node.type === panorama) return "panorama";
 	if (node.type === carousel) return "carousel";
+	if (node.type === gallery) return "gallery";
 	return null;
 };
 
@@ -51,11 +59,14 @@ const soleImage = (host: PmNode): PmNode | null => {
 	return only?.type === image ? only : null;
 };
 
+const holdsItems = (host: PmNode) =>
+	host.type === carousel || host.type === gallery;
+
 const reasonFor = (host: PmNode, form: ImageForm): string | null => {
-	if (form === "carousel" || soleImage(host)) return null;
+	if (soleImage(host) || (isAlbumForm(form) && holdsItems(host))) return null;
 	const target = form === "panorama" ? "A panorama" : "A regular image";
 	if (host.childCount > 1)
-		return `${target} holds one image; this carousel has ${host.childCount} items`;
+		return `${target} holds one image; this ${formOf(host)} has ${host.childCount} items`;
 	return `${target} holds an image, not a video`;
 };
 
@@ -66,13 +77,23 @@ export const imageFormEntries = (host: ImageHost): ImageFormEntry[] =>
 		return { key, label, icon, reason };
 	});
 
-const wrapperNode = (form: "panorama" | "carousel", item: PmNode) =>
-	(form === "panorama" ? panorama : carousel).create(
-		{ name: form === "panorama" ? "Panorama" : "Carousel" },
-		item,
-	);
+const WRAPPERS = {
+	panorama: { type: panorama, name: "Panorama" },
+	carousel: { type: carousel, name: "Carousel" },
+	gallery: { type: gallery, name: "Gallery" },
+};
+
+const wrapperNode = (
+	form: keyof typeof WRAPPERS,
+	content: PmNode | Fragment,
+) => {
+	const { type, name } = WRAPPERS[form];
+	return type.create({ name }, content);
+};
 
 const converted = (host: PmNode, form: ImageForm): PmNode | null => {
+	if (isAlbumForm(form) && holdsItems(host))
+		return wrapperNode(form, host.content);
 	const item = soleImage(host);
 	if (!item) return null;
 	return form === "image" ? item : wrapperNode(form, item);
@@ -93,7 +114,8 @@ export const convertImageForm =
 			host.pos + host.node.nodeSize,
 			next,
 		);
-		const imagePos = next.type === image ? host.pos : host.pos + 1;
+		const switched = holdsItems(host.node) && holdsItems(next);
+		const imagePos = switched || next.type === image ? host.pos : host.pos + 1;
 		dispatch?.(
 			tr.setSelection(NodeSelection.create(tr.doc, imagePos)).scrollIntoView(),
 		);

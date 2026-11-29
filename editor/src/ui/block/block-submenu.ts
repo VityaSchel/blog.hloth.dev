@@ -10,6 +10,7 @@ import {
 } from "../../chrome/image-conversions";
 import { blocksIn } from "../../plugins/block-selection-range";
 import { targetPos, type Target } from "../../chrome/surfaces";
+import { isAlbum } from "../../media/carousel";
 
 export type SubmenuProps = {
 	view: EditorView;
@@ -65,7 +66,7 @@ export const formChoices = (view: EditorView, target: Target) => {
 	return {
 		entries: imageFormEntries(host),
 		value: host.form,
-		split: host.form === "carousel" ? host.node.childCount : 0,
+		split: isAlbum(host.node) ? host.node.childCount : 0,
 	};
 };
 

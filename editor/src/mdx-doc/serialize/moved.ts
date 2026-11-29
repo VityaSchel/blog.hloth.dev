@@ -4,7 +4,7 @@ import { nodeHash } from "../hash";
 import { indentLines, lineIndent } from "./indent";
 import { parseBlock } from "./text-splice";
 
-const WRAPPERS = new Set(["panorama", "carousel"]);
+const WRAPPERS = new Set(["panorama", "carousel", "gallery"]);
 
 const dedented = (text: string, indent: string) =>
 	indent ? text.split(`\n${indent}`).join("\n") : text;
