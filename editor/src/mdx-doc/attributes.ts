@@ -32,6 +32,11 @@ export const fromMdastAttributes = (
 		};
 	});
 
+const REFERENCE = /&(?=#?[\dA-Za-z]+;)/g;
+
+export const attributeLiteral = (value: string) =>
+	value.replace(REFERENCE, "&amp;");
+
 export const toMdastAttributes = (
 	attributes: JsxAttribute[],
 ): MdastAttribute[] =>
@@ -45,7 +50,7 @@ export const toMdastAttributes = (
 				return {
 					type: "mdxJsxAttribute",
 					name: attribute.name,
-					value: attribute.value,
+					value: attributeLiteral(attribute.value),
 				};
 			case "expression":
 				return {

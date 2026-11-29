@@ -1,8 +1,8 @@
-import type { JsxAttribute } from "../attributes";
+import { attributeLiteral, type JsxAttribute } from "../attributes";
 
 const quoted = (value: string): string => {
-	if (!value.includes('"')) return `"${value}"`;
-	if (!value.includes("'")) return `'${value}'`;
+	if (!value.includes('"')) return `"${attributeLiteral(value)}"`;
+	if (!value.includes("'")) return `'${attributeLiteral(value)}'`;
 	return `{${JSON.stringify(value)}}`;
 };
 
