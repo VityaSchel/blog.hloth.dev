@@ -2,11 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { NodeSelection, type EditorState } from "prosemirror-state";
 import { history, undo } from "prosemirror-history";
 import { schema } from "../src/mdx-doc/schema";
-import { carouselAt, moveItemOut, splitCarousel } from "../src/media/carousel";
+import { albumAt, moveItemOut, splitCarousel } from "../src/media/carousel";
 import { THREE, alts, body, carouselPos, load } from "./carousel-fixture";
 
 const carouselOf = (state: EditorState) =>
-	carouselAt(state.doc, carouselPos(state))!;
+	albumAt(state.doc, carouselPos(state))!;
 
 const topLevel = (state: EditorState) => {
 	const names: string[] = [];

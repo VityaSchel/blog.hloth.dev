@@ -6,7 +6,7 @@ import {
 } from "prosemirror-state";
 import { structuralKeys } from "../src/plugins/keys";
 import { entryById, keymapFor } from "../src/commands/registry";
-import { carouselAt, itemPositions, selectedItem } from "../src/media/carousel";
+import { albumAt, itemPositions, selectedItem } from "../src/media/carousel";
 import { UPLOAD_META } from "../src/save/transport";
 import { ADOPT_META } from "../src/save/adopt";
 import { placeCarousel } from "../src/media/place";
@@ -22,7 +22,7 @@ import { THREE, alts, carouselPos, load, result } from "./carousel-fixture";
 
 const onItem = (index: number) => {
 	const { state } = load(`${THREE}\nAfter the carousel.\n`);
-	const carousel = carouselAt(state.doc, carouselPos(state))!;
+	const carousel = albumAt(state.doc, carouselPos(state))!;
 	const at = itemPositions(carousel)[index];
 	return state.apply(
 		state.tr.setSelection(NodeSelection.create(state.doc, at)),

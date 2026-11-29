@@ -14,7 +14,7 @@ import { isWrapper } from "./block-scope";
 import { turnWrapperInto, type WrapperKey } from "./wrapper-commands";
 import { blockTurnInto } from "./turn-into";
 import { convertImageForm, type ImageForm } from "./image-conversions";
-import { carouselAt, splitCarousel } from "../media/carousel";
+import { albumAt, splitCarousel } from "../media/carousel";
 import { targetPos, type Target } from "./surfaces";
 import type { ActionId } from "./block-actions";
 
@@ -95,7 +95,7 @@ export const applyForm = (view: EditorView, pos: number, form: ImageForm) =>
 	runOn(view, convertImageForm(pos, form));
 
 export const splitInto = (view: EditorView, pos: number) => {
-	const carousel = carouselAt(view.state.doc, pos);
+	const carousel = albumAt(view.state.doc, pos);
 	view.focus();
 	if (carousel) view.dispatch(splitCarousel(view.state, carousel));
 };

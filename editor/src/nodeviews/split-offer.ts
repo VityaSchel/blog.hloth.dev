@@ -8,7 +8,7 @@ import {
 import { ReplaceStep } from "prosemirror-transform";
 import { UPLOAD_META } from "../save/transport";
 import { ADOPT_META } from "../save/adopt";
-import { CAROUSEL } from "../media/carousel";
+import { isAlbum } from "../media/carousel";
 import type { EditorView } from "prosemirror-view";
 
 export const TYPING_QUIET_MS = 1500;
@@ -37,10 +37,10 @@ export const createdCarousel = (tr: Transaction): number | null => {
 	for (const [index, step] of tr.steps.entries()) {
 		if (!(step instanceof ReplaceStep)) continue;
 		const node = step.slice.content.firstChild;
-		if (node?.type.name !== CAROUSEL || node.childCount < 2) continue;
-		if (tr.docs[index].nodeAt(step.from)?.type.name === CAROUSEL) continue;
+		if (!isAlbum(node) || node.childCount < 2) continue;
+		if (isAlbum(tr.docs[index].nodeAt(step.from))) continue;
 		const at = tr.mapping.slice(index + 1).map(step.from, 1);
-		if (tr.doc.nodeAt(at)?.type.name === CAROUSEL) return at;
+		if (isAlbum(tr.doc.nodeAt(at))) return at;
 	}
 	return null;
 };

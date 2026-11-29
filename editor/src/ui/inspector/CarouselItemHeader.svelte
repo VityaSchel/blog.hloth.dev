@@ -14,7 +14,7 @@
 	import ProseField from "./fields/ProseField.svelte";
 	import { fieldCopy } from "./fields/field-copy";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
-	import { carouselAround } from "../../media/carousel";
+	import { albumAround } from "../../media/carousel";
 	import { renderedMedia } from "../../media/media-meta";
 	import { uploadedName } from "../../media/client";
 	import { matchesEntry } from "../../commands/run";
@@ -35,7 +35,7 @@
 	const mounted = ++latest;
 
 	const carousel = $derived(
-		(void version, carouselAround(view.state.doc, own.pos)),
+		(void version, albumAround(view.state.doc, own.pos)),
 	);
 	const index = untrack(() => view.state.doc.resolve(own.pos).index());
 	const writer = untrack(() => itemAlt(view, own.pos, index));
@@ -67,7 +67,7 @@
 	let leaving = false;
 	const { go, toCarousel, moveOut, remove } = itemActions(
 		view,
-		() => ({ carousel: carouselAround(view.state.doc, own.pos), index, root }),
+		() => ({ carousel: albumAround(view.state.doc, own.pos), index, root }),
 		() => (leaving = true),
 	);
 	const commitAlt = (value: string, host?: HistoryHost) => {

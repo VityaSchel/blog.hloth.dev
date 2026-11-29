@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { NodeSelection } from "prosemirror-state";
 import { serializeDoc } from "../src/mdx-doc/serialize";
-import { carouselAt, itemPositions, selectedItem } from "../src/media/carousel";
+import { albumAt, itemPositions, selectedItem } from "../src/media/carousel";
 import {
 	countText,
 	itemRows,
@@ -29,7 +29,7 @@ const setup = (source = MIXED) => {
 	return {
 		state,
 		baseline,
-		carousel: carouselAt(state.doc, carouselPos(state))!,
+		carousel: albumAt(state.doc, carouselPos(state))!,
 	};
 };
 

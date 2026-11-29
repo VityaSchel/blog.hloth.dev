@@ -3,17 +3,19 @@ import type { EditorState, Selection, Transaction } from "prosemirror-state";
 import type { Node as PmNode, ResolvedPos } from "prosemirror-model";
 import { ReplaceAroundStep, ReplaceStep } from "prosemirror-transform";
 import { isHistoryTransaction } from "prosemirror-history";
-import { CAROUSEL } from "../media/carousel";
+import { GALLERY, isAlbum } from "../media/carousel";
 
-const carouselDepth = ($pos: ResolvedPos) => {
+const albumDepth = ($pos: ResolvedPos) => {
 	for (let depth = $pos.depth; depth > 0; depth -= 1)
-		if ($pos.node(depth).type.name === CAROUSEL) return depth;
+		if (isAlbum($pos.node(depth))) return depth;
 	return null;
 };
 
 const inItemSlot = ($pos: ResolvedPos) => {
-	const depth = carouselDepth($pos);
-	return depth !== null && $pos.depth === depth + 1;
+	const depth = albumDepth($pos);
+	if (depth === null) return false;
+	const hidesCaptions = $pos.node(depth).type.name === GALLERY;
+	return hidesCaptions ? $pos.depth > depth : $pos.depth === depth + 1;
 };
 
 const strays = (selection: Selection) =>
@@ -21,11 +23,11 @@ const strays = (selection: Selection) =>
 		? inItemSlot(selection.$from) || inItemSlot(selection.$to)
 		: !(selection instanceof NodeSelection) &&
 			selection.empty &&
-			carouselDepth(selection.$from) !== null;
+			albumDepth(selection.$from) !== null;
 
-const carouselOf = (state: EditorState) => {
+const albumOf = (state: EditorState) => {
 	const { $from } = state.selection;
-	const depth = carouselDepth($from);
+	const depth = albumDepth($from);
 	return depth === null
 		? null
 		: NodeSelection.create(state.doc, $from.before(depth));
@@ -53,7 +55,7 @@ export const carouselItemGuard = () =>
 			!tr.docChanged || foreign(tr) || !insertsIntoItem(tr),
 		appendTransaction: (_trs, _old, state) => {
 			if (!strays(state.selection)) return null;
-			const carousel = carouselOf(state);
-			return carousel ? state.tr.setSelection(carousel) : null;
+			const album = albumOf(state);
+			return album ? state.tr.setSelection(album) : null;
 		},
 	});

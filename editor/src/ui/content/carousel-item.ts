@@ -1,11 +1,7 @@
 import { NodeSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { commitAttributes, targetAttributes } from "../../chrome/mark-anchor";
-import {
-	carouselAround,
-	moveItemOut,
-	type CarouselRef,
-} from "../../media/carousel";
+import { albumAround, moveItemOut, type AlbumRef } from "../../media/carousel";
 import { withAttribute } from "../../mdx-doc/attributes";
 import { chromeKey } from "../../plugins/chrome-key";
 import {
@@ -22,7 +18,7 @@ const releaseFields = (root: HTMLElement | null | undefined) => {
 };
 
 export type ItemPlace = {
-	carousel: CarouselRef | null;
+	carousel: AlbumRef | null;
 	index: number;
 	root?: HTMLElement;
 };
@@ -74,10 +70,10 @@ export const itemActions = (
 });
 
 export const itemAlt = (view: EditorView, pos: number, index: number) => {
-	const at = carouselAround(view.state.doc, pos);
+	const at = albumAround(view.state.doc, pos);
 	let anchor = at && itemAnchor(at, index);
 	const follow = () => {
-		const around = carouselAround(view.state.doc, pos);
+		const around = albumAround(view.state.doc, pos);
 		anchor = anchor && followItem(around, index, anchor);
 		return anchor !== null;
 	};

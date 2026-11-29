@@ -2,7 +2,7 @@ import { NodeSelection, TextSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { componentNodeName, schema } from "../mdx-doc/schema";
 import { ingestFiles } from "../media-drop";
-import { carouselEnd } from "../media/carousel";
+import { albumEnd } from "../media/carousel";
 import { ACCEPT, pickFiles } from "../media/client";
 import { requestAssetUpload } from "../media/replace";
 import { componentByName } from "./insert-components";
@@ -52,7 +52,7 @@ const intoCarousel = (
 	view.dispatch(
 		view.state.tr.setSelection(NodeSelection.create(view.state.doc, at)),
 	);
-	ingestFiles(view, slug, files, carouselEnd({ pos: at, node }));
+	ingestFiles(view, slug, files, albumEnd({ pos: at, node }));
 	return true;
 };
 

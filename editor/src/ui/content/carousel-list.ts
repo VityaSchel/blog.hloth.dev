@@ -9,13 +9,13 @@ import { closeHistory } from "prosemirror-history";
 import { attributeValue, jsxAttributes } from "../../mdx-doc/attributes";
 import { chromeKey } from "../../plugins/chrome-key";
 import {
-	carouselAt,
+	albumAt,
 	isBlankItem,
 	itemPositions,
 	moveItem,
 	removeItem,
 	selectedItem,
-	type CarouselRef,
+	type AlbumRef,
 } from "../../media/carousel";
 
 export type ItemKind = "image" | "video";
@@ -36,7 +36,7 @@ const kindOf = (item: PmNode): ItemKind =>
 	item.attrs.name === "Video" ? "video" : "image";
 
 export const itemRows = (
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	nameOf: NameOf = () => null,
 ): ItemRow[] => {
 	const positions = itemPositions(carousel);
@@ -87,7 +87,7 @@ export const rowLabel = (row: ItemRow, count: number) =>
 
 export const removeAt = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 ): Transaction => {
 	if (carousel.node.childCount > 1)
@@ -102,7 +102,7 @@ export const removeAt = (
 
 export const moveAt = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 	delta: number,
 ) => {
@@ -112,7 +112,7 @@ export const moveAt = (
 
 export const selectItem = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 ): Transaction | null => {
 	const at = itemPositions(carousel)[index];
@@ -132,12 +132,12 @@ export const stepSelected = (state: EditorState, delta: number) => {
 };
 
 export const carouselOf = (state: EditorState, pos: number) =>
-	carouselAt(state.doc, pos);
+	albumAt(state.doc, pos);
 
 export type ItemAnchor = { node: PmNode; count: number };
 
 export const itemAnchor = (
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 ): ItemAnchor | null =>
 	index < carousel.node.childCount
@@ -145,7 +145,7 @@ export const itemAnchor = (
 		: null;
 
 export const followItem = (
-	carousel: CarouselRef | null,
+	carousel: AlbumRef | null,
 	index: number,
 	anchor: ItemAnchor,
 ): ItemAnchor | null => {

@@ -3,7 +3,7 @@ import { EditorState, TextSelection } from "prosemirror-state";
 import { closeHistory, history, undo, undoDepth } from "prosemirror-history";
 import { placeCarousel, placeUpload } from "../src/media/place";
 import { chainAppend } from "../src/media/upload-history";
-import { carouselAt, carouselEnd } from "../src/media/carousel";
+import { albumAt, albumEnd } from "../src/media/carousel";
 import { settleBatch } from "../src/media/batch-outcome";
 import { BAD, IMG } from "./upload-batch-fixture";
 import { THREE, body, carouselPos, load } from "./carousel-fixture";
@@ -25,7 +25,7 @@ const append = (
 	name: string,
 	chain: EditorState | null,
 ) => {
-	const end = carouselEnd(carouselAt(state.doc, carouselPos(state))!);
+	const end = albumEnd(albumAt(state.doc, carouselPos(state))!);
 	const tr = placeUpload(state, end, upload(name), null);
 	return state.apply(chainAppend(tr, chain?.doc ?? null));
 };
@@ -42,7 +42,7 @@ const typeInto = (state: EditorState) => {
 };
 
 const items = (state: EditorState) =>
-	carouselAt(state.doc, carouselPos(state))!.node.childCount;
+	albumAt(state.doc, carouselPos(state))!.node.childCount;
 
 describe("upload history steps", () => {
 	test("appends from one pick fold into one history event", () => {

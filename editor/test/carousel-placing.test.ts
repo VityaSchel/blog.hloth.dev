@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { serializeLineage } from "../src/mdx-doc/serialize";
-import { carouselAt } from "../src/media/carousel";
+import { albumAt } from "../src/media/carousel";
 import { assetAttributes, placeUpload } from "../src/media/place";
 import {
 	FRONT,
@@ -16,17 +16,15 @@ describe("placing finished uploads", () => {
 		const { state, baseline } = load(
 			'<Carousel>\n\t<Image alt="" />\n</Carousel>\n',
 		);
-		const carousel = carouselAt(state.doc, carouselPos(state))!;
+		const carousel = albumAt(state.doc, carouselPos(state))!;
 		const end = carousel.pos + carousel.node.nodeSize - 1;
 		const filled = state.apply(placeUpload(state, end, result));
-		expect(carouselAt(filled.doc, carouselPos(filled))!.node.childCount).toBe(
-			1,
-		);
+		expect(albumAt(filled.doc, carouselPos(filled))!.node.childCount).toBe(1);
 		const second = filled.apply(
 			placeUpload(
 				filled,
-				carouselAt(filled.doc, carouselPos(filled))!.pos +
-					carouselAt(filled.doc, carouselPos(filled))!.node.nodeSize -
+				albumAt(filled.doc, carouselPos(filled))!.pos +
+					albumAt(filled.doc, carouselPos(filled))!.node.nodeSize -
 					1,
 				{ files: ["def.avif"], identifiers: ["imgdef"] },
 			),
@@ -40,7 +38,7 @@ describe("placing finished uploads", () => {
 		const { state, baseline } = load(THREE);
 		let next = state;
 		for (const stem of ["abc", "def"]) {
-			const carousel = carouselAt(next.doc, carouselPos(next))!;
+			const carousel = albumAt(next.doc, carouselPos(next))!;
 			next = next.apply(
 				placeUpload(next, carousel.pos + carousel.node.nodeSize - 1, {
 					files: [`${stem}.avif`],

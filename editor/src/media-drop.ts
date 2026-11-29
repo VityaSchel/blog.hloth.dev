@@ -3,7 +3,7 @@ import type { EditorView } from "prosemirror-view";
 import { blockDropPoint } from "./insert";
 import { componentNodeName, schema } from "./mdx-doc/schema";
 import { queueUploads } from "./media/queue";
-import { carouselAround, carouselAt, carouselEnd } from "./media/carousel";
+import { albumAround, albumAt, albumEnd } from "./media/carousel";
 import { hostAssetUploads } from "./media/replace";
 import { carouselDrag } from "./media/carousel-drag";
 import { naturalOrder } from "./media/client";
@@ -20,8 +20,8 @@ const probe = schema.nodes[componentNodeName("Image")].create({
 const landingPoint = (view: EditorView, at: number, inside = -1) => {
 	const { doc } = view.state;
 	const carousel =
-		carouselAround(doc, at) ?? (inside >= 0 ? carouselAt(doc, inside) : null);
-	if (carousel) return carouselEnd(carousel);
+		albumAround(doc, at) ?? (inside >= 0 ? albumAt(doc, inside) : null);
+	if (carousel) return albumEnd(carousel);
 	return blockDropPoint(doc, at, probe);
 };
 

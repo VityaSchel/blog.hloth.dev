@@ -6,7 +6,7 @@ import { blocksIn } from "../plugins/block-selection-range";
 import { isOpaqueBlock } from "./source";
 import { isWrapper } from "./block-scope";
 import { imageHostAt } from "./image-conversions";
-import { CAROUSEL } from "../media/carousel";
+import { isAlbum } from "../media/carousel";
 import type { Target } from "./surfaces";
 
 export type ActionId =
@@ -119,7 +119,7 @@ const kindRows = (node: PmNode) => {
 	if (hasSettings(specForNode(node.type.name)))
 		rows.push(action("block.settings"));
 	if (isOpaqueBlock(node)) rows.push(action("block.source"));
-	if (node.type.name === CAROUSEL) rows.push(action("block.addMedia"));
+	if (isAlbum(node)) rows.push(action("block.addMedia"));
 	if (node.type.spec.content === "paragraph?" && node.childCount === 0)
 		rows.push(action("block.addCaption"));
 	return rows;

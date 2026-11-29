@@ -8,12 +8,7 @@ import { Fragment, Slice, type Node as PmNode } from "prosemirror-model";
 import { dropPoint } from "prosemirror-transform";
 import { componentNodeName, schema } from "../mdx-doc/schema";
 import { withAttribute, type JsxAttribute } from "../mdx-doc/attributes";
-import {
-	CAROUSEL,
-	carouselAround,
-	isBlankItem,
-	itemPositions,
-} from "./carousel";
+import { CAROUSEL, albumAround, isBlankItem, itemPositions } from "./carousel";
 import type { UploadSuccess } from "./protocol";
 import type { UploadState } from "./machine";
 
@@ -59,7 +54,7 @@ const fillBlank = (
 	node: PmNode,
 	blank: number | null,
 ): Transaction | null => {
-	const carousel = carouselAround(state.doc, at);
+	const carousel = albumAround(state.doc, at);
 	if (blank === null || !carousel) return null;
 	const target = itemPositions(carousel).filter((_, index) =>
 		isBlankItem(carousel.node.child(index)),

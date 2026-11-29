@@ -5,7 +5,7 @@ import { EditorState, type Transaction } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { draftModule } from "./field-draft-fixture";
 import { alts, body, carouselPos, load } from "./carousel-fixture";
-import { carouselAt, itemPositions } from "../src/media/carousel";
+import { albumAt, itemPositions } from "../src/media/carousel";
 import { moveAt } from "../src/ui/content/carousel-list";
 import { withAttribute, jsxAttributes } from "../src/mdx-doc/attributes";
 
@@ -28,7 +28,7 @@ const itemView = (index = 0) => {
 		focus() {},
 	};
 	const view = host as unknown as EditorView;
-	const carousel = () => carouselAt(host.state.doc, carouselPos(host.state));
+	const carousel = () => albumAt(host.state.doc, carouselPos(host.state));
 	const pos = itemPositions(carousel()!)[index];
 	const writer = itemAlt(view, pos, index);
 	const root = document.createElement("div");
@@ -80,7 +80,7 @@ describe("carousel item view: the alt draft follows its own item", () => {
 
 	test("a reorder detaches the view, so a late commit writes nothing", () => {
 		const { host, writer } = itemView();
-		const carousel = carouselAt(host.state.doc, carouselPos(host.state))!;
+		const carousel = albumAt(host.state.doc, carouselPos(host.state))!;
 		host.dispatch(moveAt(host.state, carousel, 0, 1)!);
 		expect(writer.commit("First slide")).toBe(false);
 		expect(alts(host.state)).toEqual(["Second slide", "First slide"]);

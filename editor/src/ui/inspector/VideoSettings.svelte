@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { SettingsViewProps } from "./settings-views";
-	import { carouselAround } from "../../media/carousel";
+	import { albumAround } from "../../media/carousel";
 	import { missingContent } from "../../nodeviews/states";
 	import DisplayAsField from "../DisplayAsField.svelte";
 	import ContentField from "../ContentField.svelte";
@@ -10,7 +10,7 @@
 	const props: SettingsViewProps = $props();
 	const inCarousel = $derived(
 		(void props.version,
-		carouselAround(props.view.state.doc, props.target.pos) !== null),
+		albumAround(props.view.state.doc, props.target.pos) !== null),
 	);
 </script>
 

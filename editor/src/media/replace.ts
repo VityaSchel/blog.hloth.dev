@@ -14,7 +14,7 @@ import {
 	placeholderPosition,
 	removePlaceholder,
 } from "../plugins/upload";
-import { carouselAround, carouselEnd, isBlankItem } from "./carousel";
+import { albumAround, albumEnd, isBlankItem } from "./carousel";
 import { uploadCard } from "./card-dom";
 import { rememberUpload } from "./client";
 import { queueUploads } from "./queue";
@@ -132,11 +132,9 @@ export const hostAssetUploads = (view: EditorView, slug: string) => {
 		const { selection } = view.state;
 		if (!(selection instanceof NodeSelection) || !files.length) return null;
 		const after = selection.to;
-		const carousel = carouselAround(view.state.doc, selection.from);
+		const carousel = albumAround(view.state.doc, selection.from);
 		if (carousel && isBlankItem(selection.node))
-			return (
-				queueUploads(view, slug, files, carouselEnd(carousel))[0]?.id ?? null
-			);
+			return queueUploads(view, slug, files, albumEnd(carousel))[0]?.id ?? null;
 		if (!carousel && files.length > 1 && isBlankImage(selection.node))
 			return (
 				queueUploads(view, slug, files, after, "blank-image")[0]?.id ?? null

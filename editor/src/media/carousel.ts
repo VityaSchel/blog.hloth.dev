@@ -5,36 +5,38 @@ import { componentNodeName, schema } from "../mdx-doc/schema";
 import { hasAttribute, jsxAttributes } from "../mdx-doc/attributes";
 
 export const CAROUSEL = componentNodeName("Carousel");
+export const GALLERY = componentNodeName("Gallery");
 
-export type CarouselRef = { pos: number; node: PmNode };
+const ALBUMS = new Set([CAROUSEL, GALLERY]);
+
+export const isAlbum = (node: PmNode | null | undefined): node is PmNode =>
+	node !== null && node !== undefined && ALBUMS.has(node.type.name);
+
+export type AlbumRef = { pos: number; node: PmNode };
 
 const resolve = (doc: PmNode, pos: number) =>
 	doc.resolve(Math.max(0, Math.min(pos, doc.content.size)));
 
-export const carouselAround = (
-	doc: PmNode,
-	pos: number,
-): CarouselRef | null => {
+export const albumAround = (doc: PmNode, pos: number): AlbumRef | null => {
 	const $pos = resolve(doc, pos);
 	for (let depth = $pos.depth; depth > 0; depth--)
-		if ($pos.node(depth).type.name === CAROUSEL)
+		if (isAlbum($pos.node(depth)))
 			return { pos: $pos.before(depth), node: $pos.node(depth) };
 	return null;
 };
 
-export const carouselAt = (doc: PmNode, pos: number): CarouselRef | null => {
+export const albumAt = (doc: PmNode, pos: number): AlbumRef | null => {
 	const after = resolve(doc, pos).nodeAfter;
-	if (after?.type.name === CAROUSEL) return { pos, node: after };
-	return carouselAround(doc, pos);
+	if (isAlbum(after)) return { pos, node: after };
+	return albumAround(doc, pos);
 };
 
-export const carouselEnd = ({ pos, node }: CarouselRef) =>
-	pos + node.nodeSize - 1;
+export const albumEnd = ({ pos, node }: AlbumRef) => pos + node.nodeSize - 1;
 
 export const isBlankItem = (item: PmNode) =>
 	!hasAttribute(jsxAttributes(item), "src");
 
-export const itemPositions = ({ pos, node }: CarouselRef) => {
+export const itemPositions = ({ pos, node }: AlbumRef) => {
 	const positions: number[] = [];
 	node.forEach((_, offset) => positions.push(pos + 1 + offset));
 	return positions;
@@ -48,7 +50,7 @@ export const blankImage = () =>
 
 export const moveItem = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 	delta: number,
 ): Transaction | null => {
@@ -59,10 +61,10 @@ export const moveItem = (
 	const positions = itemPositions(carousel);
 	const from = positions[index];
 	const tr = state.tr.delete(from, from + item.nodeSize);
-	const after = carouselAt(tr.doc, carousel.pos)!;
+	const after = albumAt(tr.doc, carousel.pos)!;
 	const landing =
 		target >= after.node.childCount
-			? carouselEnd(after)
+			? albumEnd(after)
 			: itemPositions(after)[target];
 	tr.insert(landing, item);
 	return tr.setSelection(NodeSelection.create(tr.doc, landing));
@@ -70,7 +72,7 @@ export const moveItem = (
 
 export const removeItem = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 ): Transaction => {
 	const item = carousel.node.child(index);
@@ -84,8 +86,8 @@ export const selectedItem = (state: EditorState) => {
 	const { selection } = state;
 	if (!(selection instanceof NodeSelection)) return null;
 	const $pos = selection.$from;
-	if ($pos.parent.type.name !== CAROUSEL) return null;
-	const carousel = carouselAt(state.doc, $pos.before($pos.depth))!;
+	if (!isAlbum($pos.parent)) return null;
+	const carousel = albumAt(state.doc, $pos.before($pos.depth))!;
 	return { carousel, index: $pos.index() };
 };
 
@@ -98,7 +100,7 @@ export const deleteSelectedItem: Command = (state, dispatch) => {
 
 export const splitCarousel = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 ): Transaction => {
 	const items: PmNode[] = [];
 	carousel.node.forEach((item) => items.push(item));
@@ -112,7 +114,7 @@ export const splitCarousel = (
 
 export const moveItemOut = (
 	state: EditorState,
-	carousel: CarouselRef,
+	carousel: AlbumRef,
 	index: number,
 ): Transaction | null => {
 	if (index < 0 || index >= carousel.node.childCount) return null;
@@ -125,4 +127,4 @@ export const moveItemOut = (
 };
 
 export const blankItemsAt = (doc: PmNode, at: number) =>
-	carouselAround(doc, at)?.node.children.filter(isBlankItem).length ?? 0;
+	albumAround(doc, at)?.node.children.filter(isBlankItem).length ?? 0;

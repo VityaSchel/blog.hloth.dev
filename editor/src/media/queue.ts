@@ -7,7 +7,7 @@ import {
 	placeholderPosition,
 	removePlaceholder,
 } from "../plugins/upload";
-import { blankItemsAt, carouselAround } from "./carousel";
+import { blankItemsAt, albumAround } from "./carousel";
 import { revealTile, uploadCard } from "./card-dom";
 import { showBatchLabel } from "./batch-label";
 import {
@@ -44,7 +44,7 @@ export const queueUploads = (
 	target: SettleTarget = "gap",
 ) => {
 	if (!files.length) return [];
-	const layout = carouselAround(view.state.doc, at) ? "tile" : "block";
+	const layout = albumAround(view.state.doc, at) ? "tile" : "block";
 	const blanks = blankItemsAt(view.state.doc, at);
 	const batch = newBatch();
 	const placeholders: number[] = [];

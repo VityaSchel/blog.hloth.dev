@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { EditorView } from "prosemirror-view";
 	import { Button } from "../../lib/components/ui/button/index.js";
-	import { carouselAt, moveItemOut, splitCarousel } from "../../media/carousel";
+	import { albumAt, moveItemOut, splitCarousel } from "../../media/carousel";
 	import { dropSplitOffer, splitOfferAt } from "./split-offer.svelte";
 
 	type Props = { view: EditorView; version: number; pos: number };
@@ -13,7 +13,7 @@
 	);
 
 	const run = () => {
-		const carousel = carouselAt(view.state.doc, pos);
+		const carousel = albumAt(view.state.doc, pos);
 		if (!offer || !carousel) return;
 		const tr =
 			offer.index === undefined

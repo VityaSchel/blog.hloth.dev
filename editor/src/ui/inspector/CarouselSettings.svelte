@@ -2,8 +2,8 @@
 	import { NodeSelection } from "prosemirror-state";
 	import type { SettingsViewProps } from "./settings-views";
 	import {
-		carouselAt,
-		carouselEnd,
+		albumAt,
+		albumEnd,
 		itemPositions,
 		splitCarousel,
 	} from "../../media/carousel";
@@ -67,7 +67,7 @@
 	});
 
 	const carousel = $derived(
-		(void version, void loads, carouselAt(view.state.doc, target.pos)),
+		(void version, void loads, albumAt(view.state.doc, target.pos)),
 	);
 	const dom = (pos: number) => {
 		const element = view.nodeDOM(pos);
@@ -141,7 +141,7 @@
 	const add = () => void addToCarousel(view, slug, target.pos + 1);
 	const files = (picked: File[], gap: number) => {
 		if (!carousel) return;
-		const at = itemPositions(carousel)[gap] ?? carouselEnd(carousel);
+		const at = itemPositions(carousel)[gap] ?? albumEnd(carousel);
 		queueUploads(view, slug, naturalOrder(picked), at);
 	};
 	const split = () => {

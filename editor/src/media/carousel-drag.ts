@@ -1,5 +1,5 @@
 import type { EditorView } from "prosemirror-view";
-import { carouselAround, moveItem } from "./carousel";
+import { albumAround, moveItem } from "./carousel";
 
 const THRESHOLD = 6;
 
@@ -77,7 +77,7 @@ export const carouselDrag = (view: EditorView) => {
 		)
 			return;
 		const pos = view.posAtDOM(item, 0);
-		const carousel = carouselAround(view.state.doc, pos);
+		const carousel = albumAround(view.state.doc, pos);
 		const items = directItems(row);
 		if (!carousel || items.length < 2) return;
 		drag = {
@@ -111,7 +111,7 @@ export const carouselDrag = (view: EditorView) => {
 		const { index, boundary, carouselPos } = drag;
 		end();
 		const target = boundary > index ? boundary - 1 : boundary;
-		const carousel = carouselAround(view.state.doc, carouselPos + 1);
+		const carousel = albumAround(view.state.doc, carouselPos + 1);
 		if (!carousel || target === index) return;
 		const tr = moveItem(view.state, carousel, index, target - index);
 		if (tr) view.dispatch(tr);

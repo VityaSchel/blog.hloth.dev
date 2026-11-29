@@ -10,7 +10,7 @@ import type { EditorView } from "prosemirror-view";
 import { isComponentBlock, schema } from "../mdx-doc/schema";
 import { besideComponent } from "../chrome/block-mode-exit";
 import { paragraphBeside } from "../chrome/blocks";
-import { CAROUSEL } from "../media/carousel";
+import { isAlbum } from "../media/carousel";
 
 export const selectedComponent = (selection: Selection) =>
 	selection instanceof NodeSelection &&
@@ -26,7 +26,7 @@ export const selectedByEscape = (state: EditorState) =>
 
 export const carouselSelectParent: Command = (state, dispatch) => {
 	const item = selectedComponent(state.selection);
-	if (item?.$from.parent.type.name !== CAROUSEL) return false;
+	if (!item || !isAlbum(item.$from.parent)) return false;
 	if (!dispatch) return true;
 	const carousel = NodeSelection.create(state.doc, item.$from.before());
 	const tr = state.tr.setSelection(carousel).scrollIntoView();
