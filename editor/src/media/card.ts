@@ -2,7 +2,7 @@ import type { ConversionRoute } from "./protocol";
 import type { UploadState } from "./machine";
 import { STALL_MS } from "./stall";
 import { ELAPSED_AFTER_MS } from "./asset-view";
-import type { MediaKind } from "./batch-outcome";
+import type { AlbumBlock, MediaKind } from "./batch-outcome";
 
 export const STALLED_LABEL = `No word from the dev server for ${STALL_MS / 1000} s`;
 
@@ -162,9 +162,13 @@ export const decodedSize = async (file: Blob): Promise<PreviewSize | null> => {
 	}
 };
 
-export const batchLabelText = (landing: MediaKind[]) => {
+export const batchLabelText = (
+	landing: MediaKind[],
+	album: AlbumBlock = "carousel",
+) => {
 	if (landing.length > 1)
-		return `${landing.length} files · they'll form a carousel`;
+		return `${landing.length} files · they'll form a ${album}`;
 	if (!landing.length) return null;
+	if (album === "gallery") return "1 file · will be added as a gallery";
 	return `1 file · will be added as ${landing[0] === "video" ? "a video" : "an image"}`;
 };

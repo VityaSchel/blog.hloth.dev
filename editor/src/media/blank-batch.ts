@@ -1,15 +1,9 @@
 import type { EditorState, Transaction } from "prosemirror-state";
 import type { Node as PmNode } from "prosemirror-model";
 import { jsxAttributes } from "../mdx-doc/attributes";
-import { CAROUSEL, isBlankItem } from "./carousel";
-import { schema } from "../mdx-doc/schema";
-import {
-	assetAttributes,
-	assetNode,
-	placeCarousel,
-	placeUpload,
-} from "./place";
-import type { Insert } from "./batch-outcome";
+import { albumNode, CAROUSEL, isBlankItem } from "./carousel";
+import { assetAttributes, assetNode, placeAlbum, placeUpload } from "./place";
+import { isAlbumBlock, type Insert } from "./batch-outcome";
 import type { UploadSuccess } from "./protocol";
 
 type Result = Pick<UploadSuccess, "files" | "identifiers">;
@@ -40,11 +34,8 @@ const fill = (state: EditorState, at: number, result: Result): Placed => {
 
 const replace = (state: EditorState, at: number, results: Result[]): Placed => {
 	const blank = blankBefore(state, at);
-	if (!blank) return placeCarousel(state, at, results);
-	const carousel = schema.nodes[CAROUSEL].createChecked(
-		{ name: "Carousel" },
-		results.map(assetNode),
-	);
+	if (!blank) return placeAlbum(state, at, results);
+	const carousel = albumNode(CAROUSEL, results.map(assetNode));
 	const tr = state.tr.replaceWith(blank.pos, at, carousel);
 	return { tr, end: blank.pos + carousel.nodeSize };
 };
@@ -59,3 +50,20 @@ export const placeOnBlank = (
 	if (insert.placement === "fill") return fill(state, at, results[0]);
 	return null;
 };
+
+export const placeInsert = (
+	state: EditorState,
+	at: number,
+	insert: Insert,
+	results: Result[],
+): Placed =>
+	placeOnBlank(state, at, insert, results) ??
+	placeAlbum(
+		state,
+		at,
+		results,
+		isAlbumBlock(insert.block) ? insert.block : undefined,
+	);
+
+export const placesTogether = ({ block, placement }: Insert) =>
+	isAlbumBlock(block) || placement === "fill" || placement === "replace";

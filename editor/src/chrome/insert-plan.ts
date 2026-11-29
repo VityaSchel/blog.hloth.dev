@@ -23,7 +23,8 @@ export const planInsert = <T extends { name: string }>(
 	if (!sorted.length) return null;
 	if (kind === "image")
 		return { as: sorted.length > 1 ? "carousel" : "image", files: sorted };
-	if (kind === "carousel") return { as: "carousel", files: sorted };
+	if (kind === "carousel" || kind === "gallery")
+		return { as: kind, files: sorted };
 	return { as: kind, files: sorted.slice(0, 1) };
 };
 

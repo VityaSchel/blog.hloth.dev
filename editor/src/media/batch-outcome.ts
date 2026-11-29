@@ -2,7 +2,9 @@ import { errorCause, type ErrorCause, type Failure } from "./error-causes";
 
 export type MediaKind = "image" | "video";
 
-export type SettleTarget = "gap" | "blank-image" | "blank-video";
+export type SettleTarget = "gap" | "gallery" | "blank-image" | "blank-video";
+
+export type AlbumBlock = "carousel" | "gallery";
 
 export type AppendTarget = "carousel" | "blank-item";
 
@@ -15,7 +17,7 @@ export type Member =
 export type Placement = "insert" | "fill" | "after" | "replace";
 
 export type Insert = {
-	block: MediaKind | "carousel";
+	block: MediaKind | AlbumBlock;
 	items: number[];
 	placement: Placement;
 };
@@ -59,6 +61,9 @@ const carousel = (done: Done[], placement: Placement): Insert => ({
 	placement,
 });
 
+const asGallery = (done: Done[]): Insert | null =>
+	done.length ? { ...carousel(done, "insert"), block: "gallery" } : null;
+
 const asGap = (done: Done[], placement: "insert" | "after") => {
 	if (!done.length) return null;
 	return done.length === 1
@@ -79,9 +84,13 @@ const onBlankVideo = (done: Done[]) =>
 
 const INSERTS: Record<SettleTarget, (done: Done[]) => Insert | null> = {
 	gap: (done) => asGap(done, "insert"),
+	gallery: asGallery,
 	"blank-image": onBlankImage,
 	"blank-video": onBlankVideo,
 };
+
+export const isAlbumBlock = (block: Insert["block"]): block is AlbumBlock =>
+	block === "carousel" || block === "gallery";
 
 export const settleBatch = (
 	target: SettleTarget,

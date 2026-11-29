@@ -8,7 +8,8 @@ import { Fragment, Slice, type Node as PmNode } from "prosemirror-model";
 import { dropPoint } from "prosemirror-transform";
 import { componentNodeName, schema } from "../mdx-doc/schema";
 import { withAttribute, type JsxAttribute } from "../mdx-doc/attributes";
-import { CAROUSEL, albumAround, isBlankItem, itemPositions } from "./carousel";
+import { albumAround, albumNode, isBlankItem, itemPositions } from "./carousel";
+import type { AlbumBlock } from "./batch-outcome";
 import type { UploadSuccess } from "./protocol";
 import type { UploadState } from "./machine";
 
@@ -82,6 +83,13 @@ export const placeUpload = (
 	return fillBlank(state, at, node, blank) ?? insertBlock(state, at, node).tr;
 };
 
+export const selectPlaced = (tr: Transaction, end: number) => {
+	const node = tr.doc.resolve(end).nodeBefore;
+	return node && NodeSelection.isSelectable(node)
+		? tr.setSelection(NodeSelection.create(tr.doc, end - node.nodeSize))
+		: tr;
+};
+
 export const placeSelected = (
 	state: EditorState,
 	at: number,
@@ -89,22 +97,15 @@ export const placeSelected = (
 ): Transaction => {
 	const node = assetNode(result);
 	const { tr, end } = insertBlock(state, at, node);
-	return tr.setSelection(NodeSelection.create(tr.doc, end - node.nodeSize));
+	return selectPlaced(tr, end);
 };
 
-export const placeCarousel = (
+export const placeAlbum = (
 	state: EditorState,
 	at: number,
 	results: Pick<UploadSuccess, "files" | "identifiers">[],
-) =>
-	insertBlock(
-		state,
-		at,
-		schema.nodes[CAROUSEL].createChecked(
-			{ name: "Carousel" },
-			results.map(assetNode),
-		),
-	);
+	block: AlbumBlock = "carousel",
+) => insertBlock(state, at, albumNode(block, results.map(assetNode)));
 
 export const dispatchPlacement = (
 	view: { state: EditorState; dispatch: (tr: Transaction) => void },

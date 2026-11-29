@@ -9,7 +9,7 @@ import { blockRows, mediaRows } from "./insertable-media";
 import { textRows } from "./insertable-text";
 import { dividerNode, tableNode } from "./insert-nodes";
 
-export type UploadAs = "image" | "video" | "carousel" | "panorama";
+export type UploadAs = "image" | "video" | "carousel" | "gallery" | "panorama";
 export type Placement = "nest" | "top";
 
 export type Insertable = {

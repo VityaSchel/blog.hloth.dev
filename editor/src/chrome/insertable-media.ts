@@ -3,6 +3,7 @@ import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import Globe from "@lucide/svelte/icons/globe";
 import Image from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
+import LayoutGrid from "@lucide/svelte/icons/layout-grid";
 import MessageSquareQuote from "@lucide/svelte/icons/message-square-quote";
 import MonitorPlay from "@lucide/svelte/icons/monitor-play";
 import Paperclip from "@lucide/svelte/icons/paperclip";
@@ -74,7 +75,15 @@ export const mediaRows: Insertable[] = [
 		"Choose files…",
 		"media",
 		true,
-		["gallery", "slides"],
+		["slides"],
+	),
+	upload(
+		"gallery",
+		[LayoutGrid, "Gallery", "Images or videos in a grid"],
+		"Choose files…",
+		"media",
+		true,
+		["grid", "album", "photos"],
 	),
 	upload(
 		"panorama",

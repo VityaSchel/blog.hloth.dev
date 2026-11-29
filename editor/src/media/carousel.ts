@@ -1,7 +1,7 @@
 import type { Command, EditorState, Transaction } from "prosemirror-state";
 import { NodeSelection } from "prosemirror-state";
 import type { Node as PmNode } from "prosemirror-model";
-import { componentNodeName, schema } from "../mdx-doc/schema";
+import { componentNodeName, schema, specForNode } from "../mdx-doc/schema";
 import { hasAttribute, jsxAttributes } from "../mdx-doc/attributes";
 
 export const CAROUSEL = componentNodeName("Carousel");
@@ -11,6 +11,9 @@ const ALBUMS = new Set([CAROUSEL, GALLERY]);
 
 export const isAlbum = (node: PmNode | null | undefined): node is PmNode =>
 	node !== null && node !== undefined && ALBUMS.has(node.type.name);
+
+export const albumNode = (block: string, items: PmNode[]) =>
+	schema.nodes[block].createChecked({ name: specForNode(block)?.name }, items);
 
 export const albumLabel = (node: PmNode | null | undefined) =>
 	String(node?.attrs.name ?? "Carousel");

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { EditorState, TextSelection } from "prosemirror-state";
 import { closeHistory, history, undo, undoDepth } from "prosemirror-history";
-import { placeCarousel, placeUpload } from "../src/media/place";
+import { placeAlbum, placeUpload } from "../src/media/place";
 import { chainAppend } from "../src/media/upload-history";
 import { albumAt, albumEnd } from "../src/media/carousel";
 import { settleBatch } from "../src/media/batch-outcome";
@@ -78,7 +78,7 @@ describe("upload history steps", () => {
 		});
 		const results = outcome.insert!.items.map((index) => upload(`img${index}`));
 		const at = state.doc.content.size;
-		const { tr, end } = placeCarousel(state, at, results);
+		const { tr, end } = placeAlbum(state, at, results);
 		const placed = state.apply(closeHistory(tr));
 		expect(end).toBe(placed.doc.content.size);
 		expect(undoDepth(placed)).toBe(1);

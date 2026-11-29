@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { batchLabelText } from "./card";
 	import { uploadOf } from "./uploads.svelte";
-	import type { MediaKind } from "./batch-outcome";
+	import type { AlbumBlock, MediaKind } from "./batch-outcome";
 
-	let { uploads }: { uploads: string[] } = $props();
+	type Props = { uploads: string[]; album?: AlbumBlock };
+	let { uploads, album = "carousel" }: Props = $props();
 
 	const STOPPED = new Set(["failed", "canceling", "canceled"]);
 
@@ -14,7 +15,7 @@
 			return [upload.file.type.startsWith("video/") ? "video" : "image"];
 		}),
 	);
-	const text = $derived(batchLabelText(landing));
+	const text = $derived(batchLabelText(landing, album));
 </script>
 
 {#if text}

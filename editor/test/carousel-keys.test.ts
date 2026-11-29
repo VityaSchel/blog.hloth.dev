@@ -9,7 +9,7 @@ import { entryById, keymapFor } from "../src/commands/registry";
 import { albumAt, itemPositions, selectedItem } from "../src/media/carousel";
 import { UPLOAD_META } from "../src/save/transport";
 import { ADOPT_META } from "../src/save/adopt";
-import { placeCarousel } from "../src/media/place";
+import { placeAlbum } from "../src/media/place";
 import {
 	createdCarousel,
 	splitOfferKey,
@@ -107,7 +107,7 @@ describe("split offer after a multi-file upload (Q8)", () => {
 	};
 	const uploaded = (state: EditorState, files = 2) => {
 		const results = Array.from({ length: files }, () => result);
-		const { tr } = placeCarousel(state, state.doc.content.size, results);
+		const { tr } = placeAlbum(state, state.doc.content.size, results);
 		return tr.setMeta(UPLOAD_META, "abc.avif");
 	};
 
@@ -140,7 +140,7 @@ describe("split offer after a multi-file upload (Q8)", () => {
 		clock += TYPING_QUIET_MS - 1;
 		const { state: next } = typed.applyTransaction(uploaded(typed));
 		expect(splitOfferKey.getState(next)?.pos).toBeNull();
-		const plain = placeCarousel(state, state.doc.content.size, [
+		const plain = placeAlbum(state, state.doc.content.size, [
 			result,
 			result,
 		]).tr;

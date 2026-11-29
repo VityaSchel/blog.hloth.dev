@@ -2,6 +2,7 @@ import { Plugin } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { blockDropPoint } from "./insert";
 import { componentNodeName, schema } from "./mdx-doc/schema";
+import type { SettleTarget } from "./media/batch-outcome";
 import { queueUploads } from "./media/queue";
 import { albumAround, albumAt, albumEnd } from "./media/carousel";
 import { hostAssetUploads } from "./media/replace";
@@ -30,7 +31,8 @@ export const ingestFiles = (
 	slug: string,
 	files: File[],
 	position: number,
-) => queueUploads(view, slug, files, position);
+	target?: SettleTarget,
+) => queueUploads(view, slug, files, position, target);
 
 export const mediaDrop = (slug: string) =>
 	new Plugin({

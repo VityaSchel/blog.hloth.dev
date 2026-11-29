@@ -3,6 +3,7 @@ import type { EditorView } from "prosemirror-view";
 import { componentNodeName, schema } from "../mdx-doc/schema";
 import { ingestFiles } from "../media-drop";
 import { albumEnd } from "../media/carousel";
+import type { SettleTarget } from "../media/batch-outcome";
 import { ACCEPT, pickFiles } from "../media/client";
 import { requestAssetUpload } from "../media/replace";
 import { componentByName } from "./insert-components";
@@ -24,6 +25,7 @@ const intoGap = (
 	slug: string,
 	files: File[],
 	origin: InsertOrigin,
+	target: SettleTarget,
 ) => {
 	const type = schema.nodes[IMAGE];
 	const plan = planInsertPosition(view.state, origin, type, "top");
@@ -36,7 +38,7 @@ const intoGap = (
 	if (to > from && $from.parent.canReplace($from.index(), $from.index() + 1))
 		tr.delete(from, to);
 	view.dispatch(tr.setSelection(TextSelection.near(tr.doc.resolve(from))));
-	ingestFiles(view, slug, files, from);
+	ingestFiles(view, slug, files, from, target);
 	return true;
 };
 
@@ -80,7 +82,13 @@ export const startUploads = (
 			? intoPanorama(view, plan.files, origin)
 			: plan.as === "carousel" && plan.files.length === 1
 				? intoCarousel(view, slug, plan.files, origin)
-				: intoGap(view, slug, plan.files, origin);
+				: intoGap(
+						view,
+						slug,
+						plan.files,
+						origin,
+						plan.as === "gallery" ? "gallery" : "gap",
+					);
 	view.focus();
 	return placed;
 };

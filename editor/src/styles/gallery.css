@@ -58,3 +58,27 @@
 	background: var(--postkit-block-selected);
 	pointer-events: none;
 }
+
+.ProseMirror
+	.postkit-component[data-component="Gallery"]
+	> [data-postkit-slot]:has(> [data-upload-slot]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.ProseMirror
+	.postkit-component[data-component="Gallery"]
+	> [data-postkit-slot]
+	> [data-upload-slot] {
+	flex: 0 1 calc(50% - 6px);
+}
+
+.ProseMirror
+	.postkit-component[data-component="Gallery"]
+	> [data-postkit-slot]
+	.postkit-upload-card {
+	width: 100% !important;
+	aspect-ratio: 16 / 10 !important;
+}

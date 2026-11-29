@@ -13,13 +13,18 @@ import { showBatchLabel } from "./batch-label";
 import {
 	assetKind,
 	dispatchPlacement,
-	placeCarousel,
 	placeSelected,
+	selectPlaced,
 	placeUpload,
 	settledNoun,
 } from "./place";
-import { settleBatch, type Member, type SettleTarget } from "./batch-outcome";
-import { placeOnBlank, type Placed } from "./blank-batch";
+import {
+	settleBatch,
+	type Insert,
+	type Member,
+	type SettleTarget,
+} from "./batch-outcome";
+import { placeInsert, placesTogether } from "./blank-batch";
 import { chainAppend } from "./upload-history";
 import { rememberUpload } from "./client";
 import {
@@ -98,19 +103,15 @@ export const queueUploads = (
 			failure: { message: "" },
 		};
 	};
-	const placeGroup = (
-		items: number[],
-		build: (position: number, results: Result[]) => Placed | null = (
-			position,
-			results,
-		) => placeCarousel(view.state, position, results),
-	) => {
+	const placeGroup = (insert: Insert) => {
+		const { items } = insert;
 		const position = placeholderPosition(view.state, placeholders[items[0]]);
 		const results = items.map((index) => ready[index]!);
 		for (const index of items) finish(index, started[index].id);
 		if (position === undefined) return;
-		const { tr, end } =
-			build(position, results) ?? placeCarousel(view.state, position, results);
+		const { tr, end } = placeInsert(view.state, position, insert, results);
+		if (target === "gallery" && view.state.selection === untouched)
+			selectPlaced(tr, end);
 		const failed = placeholders.filter((_, index) => pending[index]);
 		pinPlaceholders(tr, failed, end);
 		dispatchPlacement(view, tr.setMeta(UPLOAD_META, results[0].files[0]));
@@ -125,17 +126,12 @@ export const queueUploads = (
 			files.map((_, index) => memberOf(index)),
 		);
 		if (!outcome) return true;
-		gathering = false;
-		hideLabel();
 		const { insert } = outcome;
-		if (target !== "gap" && insert && insert.placement !== "after") {
-			placeGroup(insert.items, (position, results) =>
-				placeOnBlank(view.state, position, insert, results),
-			);
-			return true;
-		}
-		if (insert?.block !== "carousel") return false;
-		placeGroup(insert.items);
+		gathering = target === "gallery" && !insert;
+		hideLabel();
+		if (gathering) return true;
+		if (!insert || !placesTogether(insert)) return false;
+		placeGroup(insert);
 		return true;
 	};
 	const inFlight = (index: number) => {
@@ -175,6 +171,7 @@ export const queueUploads = (
 					view,
 					at,
 					started.map((upload) => upload.id),
+					target === "gallery" ? "gallery" : "carousel",
 				)
 			: () => {};
 	placeholders.push(

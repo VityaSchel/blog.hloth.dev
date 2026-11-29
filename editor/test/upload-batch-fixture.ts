@@ -1,11 +1,11 @@
 import {
+	isAlbumBlock,
 	type Insert,
 	type Member,
 	type SettleTarget,
 } from "../src/media/batch-outcome";
 import { assetNode } from "../src/media/place";
-import { CAROUSEL } from "../src/media/carousel";
-import { schema } from "../src/mdx-doc/schema";
+import { albumNode } from "../src/media/carousel";
 
 export const IMG: Member = { status: "done", kind: "image" };
 export const VID: Member = { status: "done", kind: "video" };
@@ -26,11 +26,7 @@ export const nodeOf = ({ block, items }: Insert) => {
 			files: [index % 2 && block !== "image" ? "v.webm" : "i.avif"],
 			identifiers: [`asset${index}`],
 		});
-	if (block !== "carousel") return one(items[0]);
-	return schema.nodes[CAROUSEL].createChecked(
-		{ name: "Carousel", attributes: [] },
-		items.map(one),
-	);
+	return isAlbumBlock(block) ? albumNode(block, items.map(one)) : one(items[0]);
 };
 
 export const OUTCOMES: [
@@ -87,6 +83,27 @@ export const OUTCOMES: [
 		"gap",
 		[fail("Trip", FOLDER), IMG],
 		{ block: "image", items: [1], placement: "insert" },
+		[0],
+	],
+	[
+		"a gallery batch of 3 with 2 done",
+		"gallery",
+		[IMG, BAD, VID],
+		{ block: "gallery", items: [0, 2], placement: "insert" },
+		[1],
+	],
+	[
+		"one file picked for a gallery still makes a gallery",
+		"gallery",
+		[IMG],
+		{ block: "gallery", items: [0], placement: "insert" },
+		[],
+	],
+	[
+		"a gallery batch with nothing done inserts nothing",
+		"gallery",
+		[BAD, GONE],
+		null,
 		[0],
 	],
 	[

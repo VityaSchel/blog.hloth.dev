@@ -54,7 +54,8 @@ describe("insert palette filtering", () => {
 const ALIASES: Record<string, string[]> = {
 	Image: ["img", "pic", "photo", "picture"],
 	Video: ["vid", "movie", "mov"],
-	Carousel: ["gallery", "slides"],
+	Carousel: ["slides"],
+	Gallery: ["gallery", "grid", "album", "photos"],
 	Panorama: ["wide", "pano"],
 	Callout: ["note", "tip", "warning"],
 	Embed: ["yt", "youtube", "spotify", "tweet", "iframe"],
@@ -66,7 +67,7 @@ const ALIASES: Record<string, string[]> = {
 	"Numbered list": ["ol", "ordered"],
 	Quote: ["blockquote"],
 	"Code block": ["code", "pre", "fence"],
-	Table: ["tbl", "grid"],
+	Table: ["tbl"],
 	Divider: ["hr", "---", "rule", "line"],
 	Footnote: ["fn", "ref"],
 };
@@ -94,6 +95,11 @@ describe("insertables (chrome §7.3)", () => {
 		for (const [label, aliases] of Object.entries(ALIASES))
 			for (const alias of aliases)
 				expect([alias, rankFlat(alias)[0]?.label]).toEqual([alias, label]);
+	});
+
+	test("grid finds the Gallery first and still finds the Table", () => {
+		expect(labels("grid")[0]).toBe("Gallery");
+		expect(labels("grid")).toContain("Table");
 	});
 
 	test("every chord shown comes from the registry", () => {
@@ -127,6 +133,7 @@ describe("insertables (chrome §7.3)", () => {
 			Image: [ACCEPT.image, true],
 			Video: [ACCEPT.video, false],
 			Carousel: [ACCEPT.media, true],
+			Gallery: [ACCEPT.media, true],
 			Panorama: [ACCEPT.image, false],
 		});
 		for (const token of [".avif", ".heic", ".heif"])
