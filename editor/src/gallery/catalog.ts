@@ -7,6 +7,7 @@ import formList from "./stories/form-list.stories";
 import blockSelection from "./stories/block-selection.stories";
 import insertPalette from "./stories/insert-palette.stories";
 import slashPalette from "./stories/slash-palette.stories";
+import pasteMenu from "./stories/paste-menu.stories";
 import formattingToolbar from "./stories/formatting-toolbar.stories";
 import linkEditor from "./stories/link-editor.stories";
 import inspectorShell from "./stories/inspector-shell.stories";
@@ -34,6 +35,7 @@ export const catalog: Story[] = [
 	blockSelection,
 	insertPalette,
 	slashPalette,
+	pasteMenu,
 	formattingToolbar,
 	linkEditor,
 	inspectorShell,

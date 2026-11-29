@@ -8,7 +8,7 @@ import type {
 	HostCall,
 } from "blog.hloth.dev-editor/src/gallery/registry.ts";
 import { selectTextIn } from "./text-select";
-import { press } from "../contracts/keys";
+import { pasteText, press } from "../contracts/keys";
 import { settleFrames } from "./editor";
 import { holdMouse, releaseMouse, tickClock } from "./gallery-page";
 import { armChooser } from "./file-chooser";
@@ -129,6 +129,7 @@ export const runAction = async (page: Page, action: Action) => {
 	if ("focus" in action) return page.locator(action.focus).first().focus();
 	if ("press" in action) return page.keyboard.press(action.press);
 	if ("type" in action) return page.keyboard.type(action.type);
+	if ("paste" in action) return pasteText(page, action.paste);
 	if ("wait" in action) return page.locator(action.wait).first().waitFor();
 	if ("scroll" in action)
 		return page

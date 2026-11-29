@@ -34,6 +34,7 @@ export type Action =
 	| { press: string }
 	| { command: string }
 	| { type: string }
+	| { paste: string }
 	| { wait: string }
 	| { scroll: string }
 	| { gone: string }

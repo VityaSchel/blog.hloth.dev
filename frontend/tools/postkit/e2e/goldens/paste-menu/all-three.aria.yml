@@ -1,0 +1,12 @@
+# .ProseMirror > :has(> a[href^='https://'])
+- paragraph:
+    - link "https://www.youtube.com/watch?v=SaXj8yW1Sps":
+        - /url: https://www.youtube.com/watch?v=SaXj8yW1Sps
+# [data-postkit-paste-menu]
+- dialog "Paste as":
+    - listbox "Paste as":
+        - option "Link" [checked]: Keep it in the text
+        - option "Embed": YouTube player
+        - option "Link card": Preview card for youtube.com
+    - text: ↓ Choose Esc Close
+    - status: Pasted a link. Press down arrow for Embed or Link card.
