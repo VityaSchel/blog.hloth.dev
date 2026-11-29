@@ -1,6 +1,7 @@
 import type { Node as PmNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import type { Placement } from "./drop-rules";
+import { GALLERY } from "../media/carousel";
 import { contentColumn } from "./column";
 import { contentBox, type Rect } from "./geometry";
 import { boxOf } from "./slot-box";
@@ -79,10 +80,18 @@ const inColumn = (view: EditorView, content: Rect): Rect => {
 	return { ...content, left, right };
 };
 
+const around = (boxes: DOMRect[]): Rect => ({
+	left: Math.min(...boxes.map((box) => box.left)),
+	right: Math.max(...boxes.map((box) => box.right)),
+	top: Math.min(...boxes.map((box) => box.top)),
+	bottom: Math.max(...boxes.map((box) => box.bottom)),
+});
+
 type Container = {
 	content: Rect;
 	boxes: (DOMRect | null)[];
 	row: boolean;
+	grid: boolean;
 	activate: number;
 };
 
@@ -101,16 +110,24 @@ const measureContainer = (
 		boxes.push(boxOf(view, start + offset)),
 	);
 	const activate = containerActivation(view, doc, parent, content);
-	const lines = parent === null ? inColumn(view, content) : content;
-	return { content: lines, boxes, row: inRow(boxes), activate };
+	const placed = boxes.filter((box) => box !== null && box.height > 0);
+	const grid = container.type.name === GALLERY && placed.length > 0;
+	const block = grid ? around(placed as DOMRect[]) : content;
+	const lines = parent === null ? inColumn(view, block) : block;
+	return { content: lines, boxes, row: inRow(boxes), grid, activate };
 };
 
 const siblingGap = (
-	{ content, boxes, row, activate }: Container,
+	{ content, boxes, row, grid, activate }: Container,
 	index: number,
 ): Omit<DropGap, "placement"> => {
 	const previous = index > 0 ? boxes[index - 1] : null;
 	const next = index < boxes.length ? boxes[index] : null;
+	const cell = next ?? previous;
+	if (grid && cell) {
+		const x = next ? next.left : cell.right;
+		return { line: upright(cell.top, cell.bottom, x), activate, box: content };
+	}
 	if (row) {
 		const left = previous ? previous.right : content.left;
 		const right = next ? next.left : content.right;
