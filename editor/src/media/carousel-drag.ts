@@ -1,5 +1,7 @@
 import type { EditorView } from "prosemirror-view";
-import { albumAround, moveItem } from "./carousel";
+import { cellMedia } from "../nodeviews/gallery-cells";
+import { albumAround, GALLERY, moveItem } from "./carousel";
+import { gridSpot } from "./grid-boundary";
 
 const THRESHOLD = 6;
 
@@ -7,9 +9,11 @@ type Drag = {
 	carouselPos: number;
 	index: number;
 	items: HTMLElement[];
+	at: [x: number, y: number];
 	startX: number;
 	startY: number;
 	active: boolean;
+	grid: boolean;
 	boundary: number;
 	marker: HTMLElement | null;
 };
@@ -46,6 +50,13 @@ const placeMarker = (drag: Drag) => {
 			"postkit-carousel-marker pointer-events-none fixed z-50 w-0.5 -translate-x-1/2 rounded-full bg-ring",
 	}));
 	if (!marker.isConnected) document.body.append(marker);
+	const spot = drag.grid && gridSpot(drag.items.map(visibleBox), ...drag.at);
+	if (spot)
+		return Object.assign(marker.style, {
+			left: `${spot.x}px`,
+			top: `${spot.top}px`,
+			height: `${spot.height}px`,
+		});
 	const box = visibleBox(
 		drag.items[Math.min(drag.boundary, drag.items.length - 1)],
 	);
@@ -56,12 +67,17 @@ const placeMarker = (drag: Drag) => {
 	});
 };
 
+const ALBUMS = new Set(["Carousel", "Gallery"]);
+
+const dimmed = (item: HTMLElement | undefined) =>
+	(item && cellMedia(item)) ?? item;
+
 export const carouselDrag = (view: EditorView) => {
 	let drag: Drag | null = null;
 
 	const end = () => {
 		drag?.marker?.remove();
-		drag?.items[drag.index]?.style.removeProperty("opacity");
+		dimmed(drag?.items[drag.index])?.style.removeProperty("opacity");
 		document.documentElement.style.removeProperty("cursor");
 		drag = null;
 	};
@@ -71,11 +87,10 @@ export const carouselDrag = (view: EditorView) => {
 		const item = event.target.closest("[data-component]");
 		const row = item?.parentElement;
 		if (!item || !row || !(item instanceof HTMLElement)) return;
-		if (
-			row.closest("[data-component]")?.getAttribute("data-component") !==
-			"Carousel"
-		)
-			return;
+		const name = row
+			.closest("[data-component]")
+			?.getAttribute("data-component");
+		if (!name || !ALBUMS.has(name)) return;
 		const pos = view.posAtDOM(item, 0);
 		const carousel = albumAround(view.state.doc, pos);
 		const items = directItems(row);
@@ -84,6 +99,8 @@ export const carouselDrag = (view: EditorView) => {
 			carouselPos: carousel.pos,
 			index: items.indexOf(item),
 			items,
+			grid: carousel.node.type.name === GALLERY,
+			at: [event.clientX, event.clientY],
 			startX: event.clientX,
 			startY: event.clientY,
 			active: false,
@@ -100,9 +117,13 @@ export const carouselDrag = (view: EditorView) => {
 		);
 		if (!drag.active && distance < THRESHOLD) return;
 		drag.active = true;
-		drag.items[drag.index].style.opacity = "0.4";
+		drag.at = [event.clientX, event.clientY];
+		dimmed(drag.items[drag.index])!.style.opacity = "0.4";
 		document.documentElement.style.cursor = "grabbing";
-		drag.boundary = boundaryAt(drag.items, event.clientX);
+		drag.boundary = drag.grid
+			? (gridSpot(drag.items.map(visibleBox), ...drag.at)?.boundary ??
+				drag.index)
+			: boundaryAt(drag.items, event.clientX);
 		placeMarker(drag);
 	};
 
