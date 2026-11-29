@@ -14,6 +14,7 @@ import {
 	undoRedo,
 	unfetchedPreviews,
 } from "./paste-url/steps-blocks";
+import { insideLinkIsText } from "./paste-url/steps-guards";
 
 export default contract({
 	component: "paste-url",
@@ -69,5 +70,6 @@ export default contract({
 		"an unfetched preview renders as a draft with the prefetch hint":
 			unfetchedPreviews,
 		"a fetched Spotify preview renders with no hint": fetchedSpotify,
+		"a paste inside a link is an ordinary paste with no menu": insideLinkIsText,
 	},
 });

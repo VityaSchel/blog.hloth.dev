@@ -7,6 +7,7 @@ import { PASTE_STEP, pasteText } from "../keys";
 export const MENU = "[data-postkit-paste-menu]";
 export const LAST = "Last paragraph after the components.";
 export const FIRST = "First paragraph with a few plain words.";
+export const SECOND = "Second paragraph with";
 export const HEADING = "First heading";
 export const YOUTUBE = "https://www.youtube.com/watch?v=SaXj8yW1Sps";
 export const EXAMPLE = "https://example.org";

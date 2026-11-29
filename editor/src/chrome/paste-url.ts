@@ -52,8 +52,10 @@ export const pasteChoices = ($from: ResolvedPos, url: string) => {
 export const linkPaste = (state: EditorState, url: string) => {
 	const { selection, storedMarks } = state;
 	if (!selection.empty || !linkable(selection.$from)) return null;
+	const current = storedMarks ?? selection.$from.marks();
+	if (schema.marks.link.isInSet(current)) return null;
 	const link = schema.marks.link.create({ url, title: null });
-	const marks = link.addToSet(storedMarks ?? selection.$from.marks());
+	const marks = link.addToSet(current);
 	const { from } = selection;
 	const to = from + url.length;
 	const choices = pasteChoices(selection.$from, url);
