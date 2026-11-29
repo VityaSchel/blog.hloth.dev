@@ -77,15 +77,17 @@ if (session && !stopping)
 	console.log(`
 Postkit try session (nothing here touches src/content)
 
-  Editor (real post copy)  ${session.editorUrl}
+  Open this in Firefox, about 700 px wide:
+  ${session.editorUrl}
+
+  Also available:
   Gallery                  ${session.galleryUrl}
   Other fixture posts      ${session.origin}/editor
-
   Post on disk             ${session.postFile}
   Upload originals         ${session.originals}
   Server log               ${session.log}
 
-Open the editor URL in Firefox at about 700 px wide. Ctrl-C stops the server
-and keeps the copy; \`bun run postkit:try -- --resume ${root}\` starts it again
-on the same copy and port; \`bun run postkit:try --clean\` deletes old copies.
+Ctrl-C stops the server and keeps the copy; \`bun run postkit:try -- --resume
+${root}\` starts it again on the same copy and port; \`bun run postkit:try
+--clean\` deletes old copies.
 `);
