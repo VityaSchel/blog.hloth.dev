@@ -1,3 +1,4 @@
+import { cellMedia } from "../nodeviews/gallery-cells";
 import { uploadedName, uploadedSize, uploadedThumbnail } from "./client";
 
 export type MediaFacts = {
@@ -105,7 +106,8 @@ const thumbnailOf = (element: Element) => {
 	return element.querySelector("video")?.getAttribute("poster") ?? null;
 };
 
-export const renderedMedia = (element: Element | null): RenderedMedia => {
+export const renderedMedia = (host: Element | null): RenderedMedia => {
+	const element = cellMedia(host) ?? host;
 	const url = element ? mediaUrl(element) : null;
 	const file = fileFromUrl(url);
 	const video = element?.querySelector("video");

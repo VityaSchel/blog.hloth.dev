@@ -5,6 +5,7 @@ export const VISUAL_ROOTS: Record<string, string> = {
 	Video: "video",
 	RichLink: ".rich-link.box-shadow",
 	Callout: SELF,
+	Gallery: ".gallery-album",
 };
 
 const MARK = "data-postkit-visual";

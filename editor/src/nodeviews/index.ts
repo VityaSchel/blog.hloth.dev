@@ -1,6 +1,7 @@
 import type { NodeViewConstructor } from "prosemirror-view";
 import { ContainerView } from "./container";
 import { GalleryView } from "./gallery";
+import { GalleryItemView, inGallery } from "./gallery-item";
 import { CodeBlockView } from "./code.svelte";
 import { InlineComponentView } from "./inline";
 import { OpaqueView } from "./opaque";
@@ -13,7 +14,9 @@ export const nodeViews = (
 	queue: RenderQueue,
 ): Record<string, NodeViewConstructor> => {
 	const block: NodeViewConstructor = (node, view, getPos) =>
-		new ContainerView(node, view, getPos, queue);
+		inGallery(view, getPos)
+			? new GalleryItemView(node, view, getPos)
+			: new ContainerView(node, view, getPos, queue);
 	const inline: NodeViewConstructor = (node) =>
 		new InlineComponentView(node, queue);
 	const views: Record<string, NodeViewConstructor> = {

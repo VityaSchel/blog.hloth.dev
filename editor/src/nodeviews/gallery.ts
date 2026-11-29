@@ -15,15 +15,19 @@ import {
 	itemRequests,
 	renderSignature,
 } from "./gallery-render";
+import { placeCells, watchCells } from "./gallery-cells";
 
 const POINTER_EVENTS = new Set(["mousedown", "mouseup", "click", "dragstart"]);
+const PASSTHROUGH = new Set(["drop", "dragover", "dragenter"]);
 
 const failure = (outcomes: RenderOutcome[]) =>
 	outcomes.find((outcome) => outcome.status !== "ok");
 
 export class GalleryView implements NodeView {
 	dom: HTMLElement;
+	contentDOM: HTMLElement;
 	private generation = 0;
+	private unwatch: () => void;
 	private signature: string;
 
 	constructor(
@@ -35,15 +39,35 @@ export class GalleryView implements NodeView {
 		this.dom = document.createElement("figure");
 		this.dom.classList.add("postkit-component");
 		this.dom.dataset.component = String(node.attrs.name);
+		this.contentDOM = document.createElement("div");
+		this.contentDOM.dataset.postkitSlot = "";
 		this.signature = renderSignature(node);
-		this.dom.replaceChildren(placeholderCard(node));
+		this.unwatch = watchCells(this.dom, this.contentDOM, this.place);
+		this.empty();
 		void this.render(true);
+	}
+
+	private place = () => {
+		if (!this.dom.classList.contains("is-pending"))
+			placeCells(this.dom, this.contentDOM);
+	};
+
+	private empty() {
+		const card = itemRequests(this.node).length
+			? [placeholderCard(this.node)]
+			: [];
+		this.dom.replaceChildren(...card, this.contentDOM);
 	}
 
 	private async render(initial = false) {
 		const generation = ++this.generation;
-		this.dom.classList.add("is-pending");
 		const [first, ...rest] = itemRequests(this.node);
+		if (!first) {
+			this.dom.classList.remove("is-pending", "is-failed");
+			this.empty();
+			return this.place();
+		}
+		this.dom.classList.add("is-pending");
 		const ask = (request: RenderRequest) => this.queue.render(request);
 		const lead = initial
 			? await this.queue.whenVisible(this.dom, first)
@@ -72,7 +96,7 @@ export class GalleryView implements NodeView {
 		const focused = this.view.hasFocus();
 		this.dom.classList.remove("is-pending");
 		if (outcome.status === "ok") {
-			adoptChrome(this.dom, outcome.html);
+			adoptChrome(this.dom, outcome.html, this.contentDOM);
 			applyVisualRadius(this.dom);
 			this.dom.classList.remove("is-failed");
 			delete this.dom.dataset.error;
@@ -80,8 +104,9 @@ export class GalleryView implements NodeView {
 			this.dom.classList.add("is-failed");
 			this.dom.dataset.error =
 				outcome.status === "error" ? outcome.message : outcome.status;
-			this.dom.replaceChildren(placeholderCard(this.node));
+			this.empty();
 		}
+		this.place();
 		if (focused) this.view.focus();
 	}
 
@@ -109,7 +134,9 @@ export class GalleryView implements NodeView {
 
 	stopEvent(event: Event) {
 		const target = event.target instanceof Element ? event.target : null;
+		if (target && this.contentDOM.contains(target)) return false;
 		if (target?.closest("video, audio")) return true;
+		if (PASSTHROUGH.has(event.type)) return false;
 		if (event.type === "dragstart") {
 			event.preventDefault();
 			return true;
@@ -125,6 +152,7 @@ export class GalleryView implements NodeView {
 
 	destroy() {
 		this.generation += 1;
+		this.unwatch();
 		this.queue.release(this.dom);
 	}
 }

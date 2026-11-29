@@ -1,4 +1,5 @@
 @import "./selection.css";
+@import "./gallery.css";
 
 .postkit-content .postkit-code {
 	position: relative;

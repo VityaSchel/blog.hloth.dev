@@ -1,5 +1,6 @@
 import type { EditorView } from "prosemirror-view";
 import type { Node as PmNode } from "prosemirror-model";
+import { GALLERY } from "../media/carousel";
 import { isSlotted } from "./block-scope";
 import { removalRange } from "./drop-rules";
 import { boxOf } from "./slot-box";
@@ -12,7 +13,8 @@ export const draggableHost = (doc: PmNode, pos: number) => {
 		if ($pos.depth === 0 || !isSlotted($pos.parent)) break;
 		at = $pos.before();
 	}
-	return at;
+	const $at = doc.resolve(at);
+	return $at.parent.type.name === GALLERY ? $at.before() : at;
 };
 
 export const stillAt = (doc: PmNode, pos: number, node: PmNode) =>

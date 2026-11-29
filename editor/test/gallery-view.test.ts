@@ -114,7 +114,7 @@ describe("gallery rendering", () => {
 			},
 		]);
 		expect(asked[2].children).toBe(
-			'<figure data-item="Image"></figure><figure data-item="Image"></figure>',
+			'<figure data-item="Image" data-postkit-item="0"></figure><figure data-item="Image" data-postkit-item="1"></figure><span data-pm-slot="true"></span>',
 		);
 		expect(view.dom.className).toContain("gallery");
 		expect(view.dom.querySelectorAll("[data-item]").length).toBe(2);
