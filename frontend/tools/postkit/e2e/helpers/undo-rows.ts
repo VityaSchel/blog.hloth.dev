@@ -14,7 +14,7 @@ export type UndoRow = {
 	trashed?: string[];
 };
 
-export const ROW_FILES = ["blocks", "media", "carousel"] as const;
+export const ROW_FILES = ["blocks", "media", "carousel", "gallery"] as const;
 export type RowFile = (typeof ROW_FILES)[number];
 export const ROW_EXPORT = "rows";
 

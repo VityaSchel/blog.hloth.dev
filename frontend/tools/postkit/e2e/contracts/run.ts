@@ -33,6 +33,7 @@ const FIXTURES: Record<ContractFixture, FixtureName> = {
 	blocks: "blocks",
 	uploads: "uploads",
 	carousel: "carousel",
+	gallery: "gallery",
 	"real-post": "markdown",
 };
 

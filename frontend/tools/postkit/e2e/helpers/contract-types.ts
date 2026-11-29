@@ -20,7 +20,8 @@ export const CHECKS = {
 export type CheckId = keyof typeof CHECKS;
 export const CHECK_IDS = Object.keys(CHECKS) as CheckId[];
 
-export type ContractFixture = "blocks" | "uploads" | "carousel" | "real-post";
+export type ContractFixture =
+	"blocks" | "uploads" | "carousel" | "gallery" | "real-post";
 export type ContractWidth = 720 | 1280;
 export type Lane = "C" | "M" | "P" | "H" | "T";
 export type Role = Parameters<Page["getByRole"]>[0];

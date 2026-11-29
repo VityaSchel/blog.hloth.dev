@@ -24,6 +24,15 @@ export const CONTRACT_FIXTURES = {
 			"carousel-two.avif": real("banner.avif"),
 		},
 	},
+	gallery: {
+		file: "gallery.mdx",
+		media: {
+			"banner.avif": real("banner.avif"),
+			"gallery-one.avif": real("banner.avif"),
+			"gallery-two.avif": real("f0a77f269fae089b.avif"),
+			"gallery-three.avif": real("a47d9fb733594a52-680w.avif"),
+		},
+	},
 } as const;
 
 export type ContractFixtureName = keyof typeof CONTRACT_FIXTURES;

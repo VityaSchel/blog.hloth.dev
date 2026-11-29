@@ -47,6 +47,7 @@ const expectPicker = async (
 export const pickers = async ({ page }: ContractContext) => {
 	await expectPicker(page, "Image", true, IMAGE);
 	await expectPicker(page, "Carousel", true, MEDIA);
+	await expectPicker(page, "Gallery", true, MEDIA);
 	await expectPicker(page, "Video", false, VIDEO);
 	await expectPicker(page, "Panorama", false, IMAGE);
 };

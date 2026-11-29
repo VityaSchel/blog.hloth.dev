@@ -21,6 +21,7 @@ const SOURCES = {
 	blocks: () => contractSource("blocks"),
 	uploads: () => contractSource("uploads"),
 	carousel: () => contractSource("carousel"),
+	gallery: () => contractSource("gallery"),
 } as const;
 
 export type FixtureName = keyof typeof SOURCES;
