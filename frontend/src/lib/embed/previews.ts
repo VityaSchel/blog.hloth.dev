@@ -14,8 +14,15 @@ const images = import.meta.glob<ImageMetadata>(
 	{ eager: true, import: "default" },
 );
 
+type DraftPreviewProbe = { postkitDraftPreview?: (url: string) => boolean };
+
+const draftPreview = (url: string) =>
+	(globalThis as DraftPreviewProbe).postkitDraftPreview?.(url) ?? false;
+
+class MissingPreview extends Error {}
+
 const missing = (url: string, file: string) =>
-	new Error(
+	new MissingPreview(
 		`No preview for ${url} (previews/${file}): run "bun run prefetch-previews" in frontend/, then commit previews/ in the posts repository`,
 	);
 
@@ -36,7 +43,20 @@ const imageOf = (url: string, file: string) => {
 	return found;
 };
 
-export const embedPreview = (key: EmbedPreviewKey, url: string) => {
+const orDraft = <Found, Draft>(
+	url: string,
+	read: () => Found,
+	draft: () => Draft,
+) => {
+	try {
+		return read();
+	} catch (error) {
+		if (error instanceof MissingPreview && draftPreview(url)) return draft();
+		throw error;
+	}
+};
+
+const savedEmbedPreview = (key: EmbedPreviewKey, url: string) => {
 	if (key.kind === "youtube") {
 		const found = entryOf("youtube", youtubeKey(key.id), url);
 		return { title: found.title, image: imageOf(url, found.image) };
@@ -49,7 +69,14 @@ export const embedPreview = (key: EmbedPreviewKey, url: string) => {
 	};
 };
 
-export const linkPreview = (url: string) => {
+export const embedPreview = (key: EmbedPreviewKey, url: string) =>
+	orDraft(
+		url,
+		() => savedEmbedPreview(key, url),
+		() => undefined,
+	);
+
+const savedLinkPreview = (url: string) => {
 	const found = entryOf("link", linkKey(url), url);
 	if (found.url !== url) throw missing(url, `${linkKey(url)}.json`);
 	return {
@@ -59,3 +86,15 @@ export const linkPreview = (url: string) => {
 		image: found.image ? imageOf(url, found.image) : undefined,
 	};
 };
+
+export const linkPreview = (url: string) =>
+	orDraft(
+		url,
+		() => savedLinkPreview(url),
+		() => ({
+			title: "",
+			siteName: new URL(url).hostname,
+			description: undefined,
+			image: undefined,
+		}),
+	);

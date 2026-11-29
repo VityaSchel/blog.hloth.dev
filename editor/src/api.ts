@@ -38,7 +38,7 @@ export type RenderItem = RenderRequest & { key: string };
 export type RenderPayload = { slug: string; items: RenderItem[] };
 
 export type RenderOutcome =
-	| { status: "ok"; html: string }
+	| { status: "ok"; html: string; preview?: "missing" }
 	| { status: "error"; message: string }
 	| { status: "unknown-component"; name: string };
 

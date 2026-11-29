@@ -29,8 +29,8 @@ const thumbnailWidth = compact ? 240 : 640;
 
 let preview:
 	{ title: string; subtitle?: string; thumbnail: string } | undefined;
-if (embed.preview) {
-	const cached = embedPreview(embed.preview, url);
+const cached = embed.preview && embedPreview(embed.preview, url);
+if (cached) {
 	preview = {
 		title: cached.title,
 		subtitle: cached.subtitle,

@@ -22,6 +22,7 @@ import { createSlot, pinScrollStart, type ScrollPin } from "./slot";
 import { fitsOneLine } from "../mdx-doc/line";
 import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
+import { markPreview } from "./preview-hint";
 
 const POINTER_EVENTS = new Set([
 	"mousedown",
@@ -76,6 +77,7 @@ export class ContainerView implements NodeView {
 	private render(initial = false) {
 		if (this.blank.show(this.node, this.contentDOM)) {
 			this.dom.classList.remove("is-pending", "is-failed");
+			markPreview(this.dom, null);
 			return;
 		}
 		this.dom.classList.add("is-pending");
@@ -122,6 +124,7 @@ export class ContainerView implements NodeView {
 			if (!this.contentDOM)
 				this.dom.replaceChildren(placeholderCard(this.node));
 		}
+		markPreview(this.dom, outcome);
 		if (focused) this.view.focus();
 	}
 

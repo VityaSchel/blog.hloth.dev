@@ -29,8 +29,14 @@ container.addServerRenderer({
 const registry = { ...components, PostBanner };
 
 const hydrated = new AsyncLocalStorage<boolean>();
+const drafts = new AsyncLocalStorage<Set<string>>();
 Object.assign(globalThis, {
 	hydratedIslandRender: () => hydrated.getStore() === true,
+	postkitDraftPreview: (url: string) => {
+		const missing = drafts.getStore();
+		missing?.add(url);
+		return missing !== undefined;
+	},
 });
 
 const renderOne = async (
@@ -47,14 +53,21 @@ const renderOne = async (
 	if (unresolved.length)
 		return { status: "error", message: `unresolved: ${unresolved.join(", ")}` };
 	if (item.name === "PostBanner") props.slug = slug;
-	const html = await hydrated.run(true, () =>
-		container.renderToString(component, {
-			props,
-			request,
-			slots: item.children ? { default: item.children } : undefined,
-		}),
+	const missing = new Set<string>();
+	const html = await drafts.run(missing, () =>
+		hydrated.run(true, () =>
+			container.renderToString(component, {
+				props,
+				request,
+				slots: item.children ? { default: item.children } : undefined,
+			}),
+		),
 	);
-	return { status: "ok", html: sanitizeFragment(html) };
+	return {
+		status: "ok",
+		html: sanitizeFragment(html),
+		...(missing.size ? { preview: "missing" as const } : {}),
+	};
 };
 
 export const POST: APIRoute = async ({ request }) => {
