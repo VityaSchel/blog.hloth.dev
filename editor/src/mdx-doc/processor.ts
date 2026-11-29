@@ -6,6 +6,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import type { Options as StringifyOptions } from "remark-stringify";
 import type { Root } from "mdast";
+import { linkHandler } from "./link-markdown";
 
 type StringifyMarkers = Pick<StringifyOptions, "emphasis" | "strong">;
 
@@ -21,6 +22,7 @@ export const stringifyOptions = {
 	rule: "-",
 	resourceLink: MDX_CANNOT_PARSE_AUTOLINKS,
 	tightDefinitions: true,
+	handlers: { link: linkHandler((text) => parseMdx(text)) },
 } satisfies StringifyOptions;
 
 const build = (options: StringifyOptions) =>
