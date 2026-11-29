@@ -130,8 +130,23 @@ export const press = (
 	{ index = 0, prevented = true }: PressOptions = {},
 ) => pressKeys(page, commandKeys(id, index), { prevented });
 
+export const PASTE_STEP = "paste:";
+
+export const pasteText = (page: Page, text: string) =>
+	page.evaluate((value) => {
+		const data = new DataTransfer();
+		data.setData("text/plain", value);
+		const event = new Event("paste", { bubbles: true, cancelable: true });
+		Object.defineProperty(event, "clipboardData", { value: data });
+		window.__postkit!.view.dom.dispatchEvent(event);
+	}, text);
+
 export const pressStep = (page: Page, step: string) =>
-	isRegistryId(step) ? press(page, step) : page.keyboard.press(step);
+	step.startsWith(PASTE_STEP)
+		? pasteText(page, step.slice(PASTE_STEP.length))
+		: isRegistryId(step)
+			? press(page, step)
+			: page.keyboard.press(step);
 
 export const lastClipboard = (page: Page) =>
 	page.evaluate(() => {
