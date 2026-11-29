@@ -14,7 +14,7 @@
 </script>
 
 <div
-	id="{prefix}-heading"
+	aria-hidden="true"
 	class="px-2 pt-1 pb-0.5 text-chrome-xs font-medium text-muted-foreground"
 >
 	Paste as
@@ -22,7 +22,7 @@
 <div
 	id="{prefix}-list"
 	role="listbox"
-	aria-labelledby="{prefix}-heading"
+	aria-label="Paste as"
 	data-postkit-paste-list=""
 	class="flex flex-col"
 >
