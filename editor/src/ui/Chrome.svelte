@@ -9,10 +9,13 @@
 	import EmojiPopover from "./EmojiPopover.svelte";
 	import SelectionAnnouncer from "./block/SelectionAnnouncer.svelte";
 	import TypingHint from "./block/TypingHint.svelte";
+	import PasteMenu from "./paste/PasteMenu.svelte";
 	import type { Rect } from "../chrome/geometry";
 	import { chromeState } from "../chrome/chrome-state.svelte";
 	import { gripRect, slashOrigin } from "../chrome/insert-anchor";
 	import type { InsertOrigin } from "../chrome/insert-plan";
+	import { pasteUrlKey } from "../chrome/paste-url";
+	import { pasteAnchor } from "../chrome/paste-anchor";
 
 	type Props = {
 		view: EditorView;
@@ -54,6 +57,12 @@
 	});
 	const sourcePos = $derived(
 		chrome.surface?.kind === "source" ? chrome.surface.pos : null,
+	);
+	const paste = $derived((void version, pasteUrlKey.getState(view.state)));
+	const pasteRect = $derived(
+		(void version,
+		void layout,
+		paste ? pasteAnchor(view, paste.from, paste.to) : null),
 	);
 	let inspected = $state<typeof chrome.inspectorTarget>(null);
 	$effect.pre(() => {
@@ -118,6 +127,11 @@
 			{onupload}
 			onclose={host.closeBlock}
 		/>
+	{/if}
+	{#if paste && pasteRect && focused && !dragging}
+		{#key `${paste.from}:${paste.url}`}
+			<PasteMenu {view} {paste} anchor={pasteRect} />
+		{/key}
 	{/if}
 	{#if chrome.inspectorTarget && inspected}
 		<InspectorPanel

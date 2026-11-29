@@ -98,3 +98,11 @@ export const resolveEmbed = (
 	if (source.hostname === "open.spotify.com") return resolveSpotify(source);
 	throw new Error("Service argument must be provided for this URL");
 };
+
+export const embedService = (url: string): string | null => {
+	try {
+		return resolveEmbed(url, undefined, null).service;
+	} catch {
+		return null;
+	}
+};

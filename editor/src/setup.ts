@@ -30,6 +30,7 @@ import { emojiTrigger } from "./plugins/emoji-trigger";
 import { tableScrollGutter } from "./plugins/table-gutter";
 import { focusSelection } from "./plugins/focus-selection";
 import { carouselItemGuard } from "./plugins/carousel-item-guard";
+import { pasteUrl } from "./plugins/paste-url";
 
 const editorKeymap = {
 	...keymapFor("text", platform),
@@ -42,6 +43,7 @@ export const editorPlugins = (): Plugin[] => [
 	emojiTrigger(),
 	blockMarkGuard(),
 	selectionGuard(),
+	pasteUrl(),
 	carouselItemGuard(),
 	tightLists(),
 	footnoteBackrefs(),

@@ -27,7 +27,7 @@ export const planInsert = <T extends { name: string }>(
 	return { as: kind, files: sorted.slice(0, 1) };
 };
 
-const NESTABLE = new Set([
+export const NESTABLE = new Set([
 	"list",
 	"listItem",
 	"blockquote",
