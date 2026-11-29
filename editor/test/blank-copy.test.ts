@@ -57,11 +57,11 @@ describe("blankCopy for every component spec", () => {
 		});
 	});
 
-	test("multiple is true for Image and Carousel only", () => {
+	test("multiple is true for Image, Carousel and Gallery only", () => {
 		const multiple = Object.entries(BLANK_COPY)
 			.filter(([, copy]) => copy.multiple)
 			.map(([kind]) => kind);
-		expect(multiple.sort()).toEqual(["carousel", "image"]);
+		expect(multiple.sort()).toEqual(["carousel", "gallery", "image"]);
 	});
 
 	test("URL kinds carry an input, a placeholder and the paste hint", () => {
@@ -79,7 +79,13 @@ describe("blankCopy for every component spec", () => {
 	});
 
 	test("file kinds pick into src with the Choose hint", () => {
-		for (const kind of ["image", "video", "carousel", "panorama"] as const)
+		for (const kind of [
+			"image",
+			"video",
+			"carousel",
+			"gallery",
+			"panorama",
+		] as const)
 			expect(blankCopyOf(kind)).toMatchObject({
 				run: "pick",
 				prop: "src",
