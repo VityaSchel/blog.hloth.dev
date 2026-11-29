@@ -14,7 +14,7 @@ import {
 	undoRedo,
 	unfetchedPreviews,
 } from "./paste-url/steps-blocks";
-import { insideLinkIsText } from "./paste-url/steps-guards";
+import { closesQuietly, insideLinkIsText } from "./paste-url/steps-guards";
 
 export default contract({
 	component: "paste-url",
@@ -71,5 +71,7 @@ export default contract({
 			unfetchedPreviews,
 		"a fetched Spotify preview renders with no hint": fetchedSpotify,
 		"a paste inside a link is an ordinary paste with no menu": insideLinkIsText,
+		"Esc and ↵ at rest close the menu with no unhandled rejection":
+			closesQuietly,
 	},
 });

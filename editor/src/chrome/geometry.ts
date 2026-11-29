@@ -28,20 +28,23 @@ export const unionRect = (a: Rect, b: Rect): Rect => ({
 });
 
 export const frameMeasurable = (
-	rect: () => Rect,
+	rect: () => Rect | null | undefined,
 	frame: () => Element | null | undefined,
-) => ({
-	getBoundingClientRect: () => {
-		const origin = frame()?.getBoundingClientRect();
-		const box = rect();
-		return new DOMRect(
-			(origin?.left ?? 0) + box.left,
-			(origin?.top ?? 0) + box.top,
-			box.right - box.left,
-			box.bottom - box.top,
-		);
-	},
-});
+) => {
+	let last: Rect = { left: 0, top: 0, right: 0, bottom: 0 };
+	return {
+		getBoundingClientRect: () => {
+			const origin = frame()?.getBoundingClientRect();
+			const box = (last = rect() ?? last);
+			return new DOMRect(
+				(origin?.left ?? 0) + box.left,
+				(origin?.top ?? 0) + box.top,
+				box.right - box.left,
+				box.bottom - box.top,
+			);
+		},
+	};
+};
 
 export const lineHeightOf = (element: Element) =>
 	parseFloat(getComputedStyle(element).lineHeight) || 24;
