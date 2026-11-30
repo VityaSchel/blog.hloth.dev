@@ -1,0 +1,11 @@
+# .ProseMirror > [data-component=Gallery]
+- figure "Three pictures, one link":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: Three pictures, one link
+# [data-postkit-peek], [data-postkit-inspector]
+# (none)

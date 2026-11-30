@@ -1,0 +1,16 @@
+# .ProseMirror > [data-component=Gallery]
+- figure "Three pictures, one link":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: Three pictures, one link
+# [data-postkit-peek], [data-postkit-inspector]
+- region "Image a47d9fb733594a52-680w.avif":
+    - heading "Image a47d9fb733594a52-680w.avif" [level=2]
+    - button "Settings ↵"
+    - text: Saved
+# aria-keyshortcuts
+- "Settings ↵": Enter
