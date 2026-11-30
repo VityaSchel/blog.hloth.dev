@@ -86,7 +86,7 @@ export const closesQuietly = async (context: ContractContext) => {
 		await keys(page, key);
 		await expect(menu(page)).toBeHidden();
 	}
+	await waitForSaved(page);
 	await settleFrames(page);
-	await page.waitForTimeout(500);
 	expect(await seen(), "no page error or unhandled rejection").toEqual([]);
 };
