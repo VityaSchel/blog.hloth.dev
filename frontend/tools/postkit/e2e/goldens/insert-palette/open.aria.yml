@@ -8,6 +8,7 @@
             - option "Image" [selected]: Any photo, re-encoded as AVIF
             - option "Video": Saved as AV1 and HEVC
             - option "Carousel": Images or videos in a strip
+            - option "Gallery": Images or videos in a grid
             - option "Panorama": One wide image, full bleed
         - group "Blocks":
             - text: Blocks

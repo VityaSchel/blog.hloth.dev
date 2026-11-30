@@ -8,7 +8,8 @@
             - option "Image": Any photo, re-encoded as AVIF
             - option "Video": Saved as AV1 and HEVC
             - option "Carousel": Images or videos in a strip
-            - option "Panorama" [selected]: One wide image, full bleed
+            - option "Gallery" [selected]: Images or videos in a grid
+            - option "Panorama": One wide image, full bleed
         - group "Blocks":
             - text: Blocks
             - option "Callout": Note with an emoji
@@ -31,7 +32,7 @@
             - option "Table": 3 × 3, header row
             - option "Divider": Horizontal rule, or type ---
             - option "Footnote": Numbered note at the end
-    - text: ↑↓ Navigate ↵ Choose an image… Esc Close
+    - text: ↑↓ Navigate ↵ Choose files… Esc Close
 # aria-keyshortcuts
 - "Heading 1": Alt+Meta+1
 - "Heading 2": Alt+Meta+2

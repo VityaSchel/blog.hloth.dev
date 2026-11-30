@@ -4,6 +4,11 @@
         - text: Saved
         - button "Close settings"
         - text: ⌃⌘J jumps to the text and back
+    - text: Display as
+    - group "Display as":
+        - radio "Carousel" [checked]
+        - radio "Gallery"
+    - text: A strip that scrolls sideways.
     - region "Items":
         - text: 3 items
         - grid "Carousel items":

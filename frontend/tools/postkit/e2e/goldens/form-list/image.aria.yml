@@ -4,6 +4,7 @@
         - menuitemradio "Regular image" [checked]
         - menuitemradio "Full-bleed (Panorama)"
         - menuitemradio "Carousel"
+        - menuitemradio "Gallery"
 # [data-hint-tooltip], body:not(:has([data-hint-tooltip])) [role=menu][aria-label='Block actions']
 - menu "Block actions":
     - menuitem "Insert below"
@@ -14,6 +15,7 @@
             - menuitemradio "Regular image" [checked]
             - menuitemradio "Full-bleed (Panorama)"
             - menuitemradio "Carousel"
+            - menuitemradio "Gallery"
     - menuitem "Settings"
     - menuitem "Add caption"
     - menuitem "Insert above"

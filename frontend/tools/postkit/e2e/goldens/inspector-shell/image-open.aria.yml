@@ -9,6 +9,7 @@
         - radio "Regular image" [checked]
         - radio "Full-bleed (Panorama)"
         - radio "Carousel"
+        - radio "Gallery"
     - group "Source":
         - text: Source
         - group "Source":
