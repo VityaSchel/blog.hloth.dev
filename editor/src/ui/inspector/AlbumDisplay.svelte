@@ -25,7 +25,7 @@
 </script>
 
 {#if choice}
-	<div class="postkit-field flex flex-col gap-1.5">
+	<div class="flex flex-col gap-1.5" data-album-display>
 		<span class="postkit-field-label" id="{ID}-label">Display as</span>
 		<ToggleGroup.Root
 			id={ID}

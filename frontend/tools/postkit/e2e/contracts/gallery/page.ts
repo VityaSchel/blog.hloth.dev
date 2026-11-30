@@ -67,6 +67,7 @@ export const openSettings = async (page: Page) => {
 		await expect(page.locator("[data-postkit-peek]")).toBeVisible();
 		await page.keyboard.press("Enter");
 		await expect(sheet(page)).toBeVisible();
+		await expect(row(page, 0), "↵ opens on the first row").toBeFocused();
 	}
 	await expect(title(page)).toHaveText(COUNT);
 	await settleFrames(page);
