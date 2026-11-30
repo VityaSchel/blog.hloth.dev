@@ -1,5 +1,6 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import {
+	focusAfterShell,
 	requestFocus,
 	takeFieldIn,
 	takeFocus,
@@ -29,5 +30,39 @@ describe("focus asked for across a settings swap", () => {
 	test("a request older than the swap is dropped", () => {
 		requestFocus({ kind: "field", id: `${SWITCH}-gallery` }, 1000);
 		expect(takeFieldIn(SWITCH, 1601)).toBeNull();
+	});
+});
+
+describe("a focus request ends at the next input", () => {
+	const real = {
+		document: globalThis.document,
+		requestAnimationFrame: globalThis.requestAnimationFrame,
+	};
+	const doc = new EventTarget();
+
+	beforeEach(() => {
+		Object.assign(globalThis, {
+			document: doc,
+			requestAnimationFrame: () => 0,
+		});
+	});
+	afterEach(() => {
+		Object.assign(globalThis, real);
+	});
+
+	test.each(["pointerdown", "keydown"])("%s drops the request", (type) => {
+		requestFocus({ kind: "field", id: ALT });
+		focusAfterShell(() => null);
+		expect(takeFocus("field")?.id).toBe(ALT);
+		doc.dispatchEvent(new Event(type));
+		expect(takeFocus("field")).toBeNull();
+	});
+
+	test("an input keeps a newer request than the one it follows", () => {
+		requestFocus({ kind: "field", id: ALT });
+		focusAfterShell(() => null);
+		requestFocus({ kind: "row", index: 1 });
+		doc.dispatchEvent(new Event("pointerdown"));
+		expect(takeFocus("row")?.index).toBe(1);
 	});
 });

@@ -27,6 +27,7 @@ const HOLD_MS = 500;
 
 export const focusAfterShell = (find: () => HTMLElement | null | undefined) => {
 	const doc = document;
+	const asked = pending;
 	const hold = () => {
 		const target = find();
 		if (target && doc.activeElement !== target)
@@ -43,6 +44,7 @@ export const focusAfterShell = (find: () => HTMLElement | null | undefined) => {
 			queueMicrotask(hold);
 	};
 	const stop = () => {
+		if (pending === asked) pending = null;
 		doc.removeEventListener("focusin", onfocusin, true);
 		doc.removeEventListener("keydown", stop, true);
 		doc.removeEventListener("pointerdown", stop, true);
