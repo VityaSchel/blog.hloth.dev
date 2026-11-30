@@ -63,6 +63,8 @@ get along, so we shut typescript up by casting `value` to `never`.
 	bind:ref
 	{orientation}
 	data-slot="toggle-group"
+	data-horizontal={orientation === "horizontal" ? "" : undefined}
+	data-vertical={orientation === "vertical" ? "" : undefined}
 	data-variant={variant}
 	data-size={size}
 	data-spacing={spacing}
