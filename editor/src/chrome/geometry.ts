@@ -109,11 +109,21 @@ const paintedTop = (element: Element, depth: number): number | null => {
 	return tops.length ? Math.min(...tops) : null;
 };
 
+const mediaTop = (element: Element): number | null => {
+	for (const media of element.querySelectorAll([...MEDIA].join(","))) {
+		if (media.closest("[data-postkit-chrome]")) continue;
+		const box = media.getBoundingClientRect();
+		if (box.height > 0) return box.top;
+	}
+	return null;
+};
+
 export const visualTop = (element: Element) => {
-	const tops = [
-		paintedTop(element, PAINT_DEPTH),
-		firstTextLine(element)?.top ?? null,
-	].filter((top): top is number => top !== null);
+	const line = firstTextLine(element)?.top ?? null;
+	const painted =
+		paintedTop(element, PAINT_DEPTH) ??
+		(line === null ? null : mediaTop(element));
+	const tops = [painted, line].filter((top): top is number => top !== null);
 	return tops.length
 		? Math.min(...tops)
 		: element.getBoundingClientRect().top +
