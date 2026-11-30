@@ -31,6 +31,7 @@ export const nothingLandsInside = async ({
 	const count = await items(page).count();
 	for (let index = 0; index < count; index += 1)
 		for (const at of [0.02, 0.5, 0.98]) {
+			await page.locator(".postkit-content > p", { hasText: BEFORE }).click();
 			const box = (await items(page).nth(index).boundingBox())!;
 			await page.mouse.click(box.x + box.width * at, box.y + box.height * at);
 			await expectOutside(page, `item ${index} clicked at ${at}`);
