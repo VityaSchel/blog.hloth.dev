@@ -84,9 +84,11 @@ export const gridKeys = async (context: ContractContext) => {
 const thumbnails = (page: Page) =>
 	page
 		.locator(PANEL)
-		.locator("[data-carousel-row] img")
-		.evaluateAll((images) =>
-			(images as HTMLImageElement[]).map((image) => image.src),
+		.locator("[data-carousel-item] > span:first-child")
+		.evaluateAll((tiles) =>
+			tiles
+				.map((tile) => getComputedStyle(tile).backgroundImage)
+				.filter((image) => image.startsWith("url(")),
 		);
 
 export const rowsShowTheirPictures = async ({ page }: ContractContext) => {
