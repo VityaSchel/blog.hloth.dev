@@ -70,7 +70,7 @@ describe("a pasted URL lands as a link with a menu", () => {
 		expect(replacesParagraph(next, pasteUrlKey.getState(next)!)).toBe(true);
 	});
 
-	test("a non-embeddable URL offers Link and Link card", () => {
+	test("a non-embeddable URL offers Link and Rich link", () => {
 		const next = paste(
 			start("Intro paragraph.", true).state,
 			"https://example.org",
@@ -107,7 +107,7 @@ describe("choosing a block replaces the paste", () => {
 		expect(pasteUrlKey.getState(next)).toBeNull();
 	});
 
-	test("Link card writes the site's RichLink", () => {
+	test("Rich link writes the site's RichLink", () => {
 		const { baseline, state } = start("Intro paragraph.", true);
 		const next = choose(paste(state, "https://example.org"), "card");
 		expect(serializeDoc(next.doc, baseline)).toBe(

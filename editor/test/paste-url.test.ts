@@ -65,7 +65,7 @@ describe("the menu rows", () => {
 		expect(rows.map((row) => [row.label, row.description, row.verb])).toEqual([
 			["Link", "Keep it in the text", "Keep link"],
 			["Embed", "YouTube player", "Embed"],
-			["Link card", "Preview card for youtube.com", "Make card"],
+			["Rich link", "Preview card for youtube.com", "Make card"],
 		]);
 	});
 
@@ -101,8 +101,8 @@ describe("the menu rows", () => {
 	test("the announcement names the other choices, then the highlighted row", () => {
 		const rows = pasteRows("https://example.org", ["link", "card"], null);
 		expect(pasteMessage(rows, null)).toBe(
-			"Pasted a link. Press down arrow for Link card.",
+			"Pasted a link. Press down arrow for Rich link.",
 		);
-		expect(pasteMessage(rows, "card")).toBe("Link card, 2 of 2");
+		expect(pasteMessage(rows, "card")).toBe("Rich link, 2 of 2");
 	});
 });

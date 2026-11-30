@@ -15,7 +15,7 @@ import {
 export const typingKeepsLink = async (context: ContractContext) => {
 	const { page } = context;
 	await pasteOnNewLine(context, YOUTUBE);
-	await expectMenu(page, ["Link", "Embed", "Link card"]);
+	await expectMenu(page, ["Link", "Embed", "Rich link"]);
 	await page.keyboard.type(" and more");
 	await expect(menu(page)).toBeHidden();
 	await expectFile(context, "paste-url.typed.mdx");

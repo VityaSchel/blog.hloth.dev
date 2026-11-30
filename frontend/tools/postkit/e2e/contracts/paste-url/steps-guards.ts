@@ -34,13 +34,13 @@ export const insideLinkIsText = async (context: ContractContext) => {
 export const xPostsOnly = async (context: ContractContext) => {
 	const { page } = context;
 	await pasteOnNewLine(context, "https://x.com/hloth");
-	await expectMenu(page, ["Link", "Link card"]);
+	await expectMenu(page, ["Link", "Rich link"]);
 	await keys(page, "Escape");
 	await pasteOnNewLine(
 		context,
 		"https://x.com/hloth/status/1862948393712345678",
 	);
-	await expectMenu(page, ["Link", "Embed", "Link card"]);
+	await expectMenu(page, ["Link", "Embed", "Rich link"]);
 	await keys(page, "Escape");
 };
 

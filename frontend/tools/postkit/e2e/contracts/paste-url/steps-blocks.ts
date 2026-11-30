@@ -20,7 +20,7 @@ import {
 export const exampleCard = async (context: ContractContext) => {
 	const { page } = context;
 	await pasteOnNewLine(context, EXAMPLE);
-	await expectMenu(page, ["Link", "Link card"]);
+	await expectMenu(page, ["Link", "Rich link"]);
 	await keys(page, "ArrowDown", "ArrowDown", "Enter");
 	await expect(menu(page)).toBeHidden();
 	await expectFile(context, "paste-url.example-card.mdx");
@@ -51,7 +51,7 @@ export const sentenceBlockBelow = async (context: ContractContext) => {
 	const { page } = context;
 	await context.caretAt("First paragraph");
 	await pasteAt(page, YOUTUBE);
-	await expectMenu(page, ["Link", "Embed", "Link card"]);
+	await expectMenu(page, ["Link", "Embed", "Rich link"]);
 	await expect(menu(page).getByRole("option", { name: "Embed" })).toContainText(
 		"YouTube player below the paragraph",
 	);
@@ -62,7 +62,7 @@ export const sentenceBlockBelow = async (context: ContractContext) => {
 export const unfetchedPreviews = async (context: ContractContext) => {
 	const { page } = context;
 	await pasteOnNewLine(context, YOUTUBE);
-	await menu(page).getByRole("option", { name: "Link card" }).click();
+	await menu(page).getByRole("option", { name: "Rich link" }).click();
 	await expectFile(context, "paste-url.card.mdx");
 	const card = block(page, "RichLink").last();
 	await expect(card).toContainText(YOUTUBE);
@@ -79,7 +79,7 @@ export const unfetchedPreviews = async (context: ContractContext) => {
 export const fetchedSpotify = async (context: ContractContext) => {
 	const { page } = context;
 	await pasteOnNewLine(context, SPOTIFY);
-	await expectMenu(page, ["Link", "Embed", "Link card"]);
+	await expectMenu(page, ["Link", "Embed", "Rich link"]);
 	await keys(page, "ArrowDown", "ArrowDown", "Enter");
 	const track = block(page, "Embed").last();
 	await expect(track).toContainText("Parity track");

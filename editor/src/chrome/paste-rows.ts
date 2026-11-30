@@ -54,7 +54,7 @@ export const pasteRows = (
 		return {
 			id,
 			icon: Globe,
-			label: "Link card",
+			label: "Rich link",
 			description: below
 				? `Preview card ${below}`
 				: `Preview card for ${host(url)}`,

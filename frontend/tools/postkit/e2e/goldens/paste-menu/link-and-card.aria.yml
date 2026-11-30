@@ -6,6 +6,6 @@
 - dialog "Paste as":
     - listbox "Paste as":
         - option "Link" [checked]: Keep it in the text
-        - option "Link card": Preview card for example.org
+        - option "Rich link": Preview card for example.org
     - text: ↓ Choose Esc Close
-    - status: Pasted a link. Press down arrow for Link card.
+    - status: Pasted a link. Press down arrow for Rich link.

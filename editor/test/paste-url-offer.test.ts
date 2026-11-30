@@ -68,7 +68,7 @@ describe("Embed is offered for X only on a post", () => {
 		"https://x.com/hloth/likes",
 		"https://x.com/home",
 		"https://x.com/i/lists/1",
-	])("%s offers Link and Link card", (url) =>
+	])("%s offers Link and Rich link", (url) =>
 		expect(onNewLine(url).choices).toEqual(["link", "card"]),
 	);
 

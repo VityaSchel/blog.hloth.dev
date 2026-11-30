@@ -45,8 +45,8 @@ export default contract({
 			undo: false,
 		},
 		{
-			name: "a click on Link card writes a RichLink",
-			item: "Link card",
+			name: "a click on Rich link writes a RichLink",
+			item: "Rich link",
 			role: "option",
 			bytes: "paste-url.card.mdx",
 			range: [LAST],
@@ -68,7 +68,7 @@ export default contract({
 		"a paste in a heading is a link and opens no menu": headingHasNoMenu,
 		"the menu sits at the pasted link, below it or flipped above, at 720 and 1280":
 			anchoredUnderLink,
-		"a non-embeddable URL offers Link and Link card only": exampleCard,
+		"a non-embeddable URL offers Link and Rich link only": exampleCard,
 		"⌘Z after Embed returns the link, a second ⌘Z the fixture, ⇧⌘Z twice the Embed":
 			undoRedo,
 		"in a sentence the Embed goes below the paragraph": sentenceBlockBelow,
@@ -78,7 +78,7 @@ export default contract({
 		"a paste inside a link is an ordinary paste with no menu": insideLinkIsText,
 		"Esc and ↵ at rest close the menu with no unhandled rejection":
 			closesQuietly,
-		"an X profile offers Link and Link card, an X post adds Embed": xPostsOnly,
+		"an X profile offers Link and Rich link, an X post adds Embed": xPostsOnly,
 		"⌘Z with the menu open undoes the whole paste and closes the menu":
 			undoWithMenuOpen,
 	},

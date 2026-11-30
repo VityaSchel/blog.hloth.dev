@@ -7,6 +7,6 @@
     - listbox "Paste as":
         - option "Link" [checked]: Keep it in the text
         - option "Embed" [selected]: YouTube player
-        - option "Link card": Preview card for youtube.com
+        - option "Rich link": Preview card for youtube.com
     - text: ↑↓ Navigate ↵ Embed Esc Close
     - status: Embed, 2 of 3
