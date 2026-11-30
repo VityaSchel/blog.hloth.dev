@@ -14,7 +14,7 @@ import {
 	typeKeys,
 } from "./page";
 
-const ALL_ROWS = 22;
+const ALL_ROWS = 23;
 
 export const eraseBack = async (context: ContractContext) => {
 	const { page } = context;
