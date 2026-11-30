@@ -18,6 +18,11 @@ export const takeFocus = <Kind extends FocusRequest["kind"]>(
 	return pending.request as Extract<FocusRequest, { kind: Kind }>;
 };
 
+export const takeFieldIn = (group: string, now = Date.now()) => {
+	const asked = takeFocus("field", now);
+	return asked?.id.startsWith(`${group}-`) ? asked.id : null;
+};
+
 const HOLD_MS = 500;
 
 export const focusAfterShell = (find: () => HTMLElement | null | undefined) => {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from "svelte";
 	import type { EditorView } from "prosemirror-view";
 	import * as ToggleGroup from "../../lib/components/ui/toggle-group/index.js";
 	import {
@@ -6,7 +7,11 @@
 		convertImageForm,
 		type AlbumForm,
 	} from "../../chrome/image-conversions";
-	import { requestFocus } from "../content/carousel-focus";
+	import {
+		focusAfterShell,
+		requestFocus,
+		takeFieldIn,
+	} from "../content/carousel-focus";
 
 	type Props = { view: EditorView; version: number; pos: number };
 	const { view, version, pos }: Props = $props();
@@ -22,6 +27,11 @@
 			requestFocus({ kind: "field", id: segment(next) });
 		convertImageForm(pos, next)(view.state, view.dispatch);
 	};
+
+	onMount(() => {
+		const asked = takeFieldIn(ID);
+		if (asked) focusAfterShell(() => document.getElementById(asked));
+	});
 </script>
 
 {#if choice}
