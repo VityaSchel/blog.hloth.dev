@@ -77,6 +77,16 @@ describe("a carousel and a gallery change only their tag", () => {
 		expect(back.file).toBe(fileOf(carousel(...list)));
 	});
 
+	test("imports above it for a later block stay above it", () => {
+		const next = 'import later from "./b.png";';
+		const body = (album: string) =>
+			`${next}\n\n${album}\n\n<Image src={later} alt="Later" />`;
+		const there = convert(body(carousel(CAT, DOG)), "gallery");
+		expect(there.file).toBe(fileOf(body(gallery(CAT, DOG))));
+		const back = convert(body(gallery(CAT, DOG)), "carousel");
+		expect(back.file).toBe(fileOf(body(carousel(CAT, DOG))));
+	});
+
 	test("the gallery caption has no place on a carousel", () => {
 		const captioned = gallery(CAT, DOG).replace(
 			"<Gallery>",
