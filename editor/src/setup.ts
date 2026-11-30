@@ -30,6 +30,7 @@ import { emojiTrigger } from "./plugins/emoji-trigger";
 import { tableScrollGutter } from "./plugins/table-gutter";
 import { focusSelection } from "./plugins/focus-selection";
 import { carouselItemGuard } from "./plugins/carousel-item-guard";
+import { galleryMark } from "./plugins/gallery-mark";
 import { pasteUrl } from "./plugins/paste-url";
 import { spoofedKeys } from "./plugins/spoofed-keys";
 
@@ -46,6 +47,7 @@ export const editorPlugins = (): Plugin[] => [
 	selectionGuard(),
 	pasteUrl(),
 	carouselItemGuard(),
+	galleryMark(),
 	tightLists(),
 	footnoteBackrefs(),
 	headingIds(),
