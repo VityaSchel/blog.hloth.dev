@@ -1,5 +1,6 @@
 .ProseMirror .postkit-component[data-component="Gallery"] {
 	position: relative;
+	isolation: isolate;
 }
 
 .ProseMirror
@@ -11,6 +12,7 @@
 
 .ProseMirror .postkit-cell:not(.is-blank) {
 	position: absolute;
+	z-index: var(--postkit-z-chrome);
 	margin: 0;
 	cursor: default;
 }
