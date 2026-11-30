@@ -1,10 +1,25 @@
 import { expect } from "@playwright/test";
 import type { ContractContext } from "../run";
 import { settleFrames } from "../../helpers/editor";
+import { fastClicksChangeNothing } from "../../helpers/fast-clicks";
 import { expectPeekOnly } from "../../helpers/inspector";
-import { AFTER, selectionType, sheet, strip, title } from "./page";
+import {
+	AFTER,
+	BEFORE,
+	items,
+	selectionType,
+	sheet,
+	strip,
+	title,
+} from "./page";
 
 const COUNT = /^Carousel\s*·\s*2 items\s*$/;
+
+export const fastClicksOnItem = fastClicksChangeNothing({
+	item: (page) => items(page).first().locator("img"),
+	before: BEFORE,
+	source: "carouselOne",
+});
 
 export const stripClickAfterEscape = async ({
 	page,

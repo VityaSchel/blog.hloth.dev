@@ -22,7 +22,7 @@
 		frameTicks,
 		measurePlacement,
 		onNarrowed,
-		trackInset,
+		watchPanel,
 	} from "./inspector-frame.svelte";
 	import { panelKeydown, peekKeydown, selectTarget } from "./inspector-keys";
 	import { focusTracker, keepAcrossRetarget } from "./inspector-carry";
@@ -107,10 +107,10 @@
 	onNarrowed(() => placement.form, reopen);
 	keepAcrossRetarget(tracker, () => ({ expanded, closing, panel }), reveal);
 
-	$effect(() => {
-		const root = panel;
-		if (root && sheet) return trackInset(root);
-	});
+	watchPanel(
+		() => panel,
+		() => sheet,
+	);
 
 	const onkeydown = panelKeydown(() => shell.back(), leave, backToBlock);
 	const onpeekkey = peekKeydown(backToBlock);

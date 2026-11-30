@@ -2,6 +2,7 @@ import { NodeSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { hasSettings, specForNode } from "../../mdx-doc/schema";
 import { requestChrome } from "../../plugins/chrome";
+import { trackPresses } from "./press-guard";
 
 const PASS =
 	"button, input, textarea, select, a[href], [data-postkit-slot], [contenteditable=true], .postkit-component, .postkit-component-inline";
@@ -33,6 +34,10 @@ export const installSecondClick = (view: EditorView) => {
 			if (view.state.selection.eq(selection)) requestChrome(view, "inspect");
 		});
 	};
+	const stopTracking = trackPresses(view.dom.ownerDocument);
 	view.dom.addEventListener("pointerdown", onpointerdown, true);
-	return () => view.dom.removeEventListener("pointerdown", onpointerdown, true);
+	return () => {
+		stopTracking();
+		view.dom.removeEventListener("pointerdown", onpointerdown, true);
+	};
 };

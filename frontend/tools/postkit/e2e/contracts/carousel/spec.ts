@@ -21,7 +21,7 @@ import {
 	slowAltIsOneStep,
 } from "./steps-panel";
 import { sheetGeometry } from "./steps-geometry";
-import { stripClickAfterEscape } from "./steps-click";
+import { fastClicksOnItem, stripClickAfterEscape } from "./steps-click";
 
 const STEPS = "a named step below runs this check with real keys and bytes";
 
@@ -52,6 +52,8 @@ export const spec: Contract = {
 			peekThenSheet,
 		"after Esc and a click back in the text, one strip click shows the bar and ↵ opens the sheet":
 			stripClickAfterEscape,
+		"fast clicks on a low item open its sheet and change nothing in it":
+			fastClicksOnItem,
 		"Add images or videos… opens a multiple picker with ACCEPT.media":
 			addOpensMultiplePicker,
 		"← and → step between items and stop at the ends; ↓ leaves":

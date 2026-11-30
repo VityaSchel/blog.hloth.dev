@@ -26,6 +26,7 @@ import {
 	rowsShowTheirPictures,
 	sheetGeometry,
 } from "./steps-panel";
+import { fastClicksOnItem } from "./steps-clicks";
 import { switchBothWays, switchByKeyboard } from "./steps-display";
 import {
 	cancelInsertsNothing,
@@ -65,6 +66,8 @@ export const spec: Contract = {
 		"no click, arrow or insert lands inside an item": nothingLandsInside,
 		"one click shows the 40-px bar, ↵ opens the sheet titled Gallery · 3 items":
 			peekThenSheet,
+		"fast clicks on a low item open its sheet and change nothing in it":
+			fastClicksOnItem,
 		"the Gallery row takes several files and makes one gallery (bytes, ⌘Z, ⇧⌘Z)":
 			insertSeveral,
 		"the Gallery row makes a gallery from a single file too": insertOne,

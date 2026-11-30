@@ -9,6 +9,7 @@ import {
 	type Box,
 	type Placement,
 } from "./inspector-layout";
+import { guardPresses, PANEL } from "./press-guard";
 import { setSheetInset } from "./sheet-inset.svelte";
 
 const boxOf = (rect: DOMRect | undefined): Box =>
@@ -55,7 +56,7 @@ export const measurePlacement = (
 	});
 };
 
-export const trackInset = (element: HTMLElement) => {
+const trackInset = (element: HTMLElement) => {
 	const owner = element.ownerDocument;
 	const observer = new ResizeObserver(() =>
 		setSheetInset(owner, element.getBoundingClientRect().height),
@@ -66,6 +67,20 @@ export const trackInset = (element: HTMLElement) => {
 		observer.disconnect();
 		setSheetInset(owner, 0);
 	};
+};
+
+export const watchPanel = (
+	panel: () => HTMLElement | null,
+	sheet: () => boolean,
+) => {
+	$effect(() => {
+		const root = panel();
+		if (root && sheet()) return trackInset(root);
+	});
+	$effect(() => {
+		const root = panel();
+		if (root?.matches(PANEL)) return guardPresses(root);
+	});
 };
 
 export const focusInto = (
