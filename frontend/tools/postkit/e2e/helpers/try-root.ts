@@ -6,6 +6,7 @@ import { fixturesRoot, realPostFixture, repoRoot } from "./paths";
 import { syncRoot } from "./root-sync";
 import { copyChanged } from "./disk-copy";
 import { copyPreviews } from "./previews";
+import { storyMedia } from "./story-media";
 import {
 	CONTRACT_FIXTURES,
 	contractSource,
@@ -82,7 +83,7 @@ export const writeTryPosts = async (root: string) => {
 		if (!file.endsWith(".mdx")) continue;
 		const slug = `drafts/gallery-${path.basename(file, ".mdx")}`;
 		const source = await readFile(path.join(galleryFixtures, file), "utf8");
-		await writePost(root, slug, source, banner);
+		await writePost(root, slug, source, { ...banner, ...storyMedia(source) });
 		slugs.push(slug);
 	}
 	return slugs;

@@ -19,6 +19,7 @@ import { resetPost } from "./content-sync";
 import { writePageMirror } from "./page-source";
 import { writeContractPosts } from "./contract-fixtures";
 import { copyPreviews } from "./previews";
+import { storyMedia } from "./story-media";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -68,11 +69,12 @@ export const writeGalleryPosts = async () => {
 	for (const file of await readdir(galleryFixtures)) {
 		if (!file.endsWith(".mdx")) continue;
 		const slug = `drafts/gallery-${path.basename(file, ".mdx")}`;
-		await copyBanner(contentDirectory(slug));
-		await writeAtomic(
-			path.join(contentDirectory(slug), "index.mdx"),
-			await readFile(path.join(galleryFixtures, file), "utf8"),
-		);
+		const directory = contentDirectory(slug);
+		const source = await readFile(path.join(galleryFixtures, file), "utf8");
+		await copyBanner(directory);
+		for (const [name, from] of Object.entries(storyMedia(source)))
+			await copyChanged(from, path.join(directory, name));
+		await writeAtomic(path.join(directory, "index.mdx"), source);
 	}
 };
 
