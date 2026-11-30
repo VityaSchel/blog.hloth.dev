@@ -35,7 +35,7 @@ const convert = (body: string, form: ImageForm, inside = 0) => {
 		state,
 		convertImageForm(pos + inside, form),
 	);
-	return { handled, state: next, file: file(next), fileOf: file };
+	return { handled, pos, state: next, file: file(next), fileOf: file };
 };
 
 const reasons = (body: string) => {
@@ -107,6 +107,12 @@ describe("a carousel and a gallery change only their tag", () => {
 		let undone = done.state;
 		undo(done.state, (tr) => (undone = done.state.apply(tr)));
 		expect(done.fileOf(undone)).toBe(fileOf(captioned));
+	});
+
+	test("two quick switches are two undo steps", () => {
+		const { pos, state } = convert(gallery(CAT, DOG), "carousel");
+		const back = attempt(state, convertImageForm(pos, "gallery"));
+		expect(undoDepth(back.state)).toBe(2);
 	});
 
 	test("the album stays selected, so its settings stay open", () => {

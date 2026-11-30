@@ -1,4 +1,5 @@
 import { NodeSelection, type Command } from "prosemirror-state";
+import { closeHistory } from "prosemirror-history";
 import type { Fragment, Node as PmNode } from "prosemirror-model";
 import type { LucideIcon } from "@lucide/svelte";
 import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
@@ -133,7 +134,7 @@ export const convertImageForm =
 		const index = $pos.index();
 		if (!next || !$pos.parent.canReplaceWith(index, index + 1, next.type))
 			return false;
-		const tr = state.tr.replaceWith(
+		const tr = closeHistory(state.tr).replaceWith(
 			host.pos,
 			host.pos + host.node.nodeSize,
 			next,
