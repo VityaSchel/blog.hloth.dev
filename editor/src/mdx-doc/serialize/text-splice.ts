@@ -6,13 +6,15 @@ import { span } from "./edits";
 import { inlineMarkdown } from "./inline-markdown";
 import type { Markers } from "./markers";
 import { parserLike, type Parsed } from "./parse-block";
-import { keepsShape } from "./shape";
+import { shapeFit } from "./shape";
 import { offsetsAt, sourceMap, type SourceMap } from "./source-map";
 
 type Change = { from: number; to: number; inserted: string };
 type Range = { from: number; to: number };
 
 const ESCAPABLE = /[\\`*_[\]<>{}~&|]/g;
+
+const EDGE_BREAK = /^\r?\n|\r?\n$/;
 
 const changesBetween = (before: string, after: string): Change[] => {
 	const limit = Math.min(before.length, after.length);
@@ -77,6 +79,7 @@ export const spliceText = (
 	const after = sourceText(leaf);
 	if (map.text === after) return null;
 	const target = nodeHash(block.node);
+	let emptied: string | null = null;
 	for (const change of changesBetween(map.text, after)) {
 		const places = placesOf(map, change, range);
 		for (const text of textsFor(leaf, change, markers))
@@ -84,15 +87,13 @@ export const spliceText = (
 				const slice =
 					source.slice(range.from, start) + text + source.slice(end, range.to);
 				const parsed = block.reparse(slice);
-				if (
-					parsed &&
-					nodeHash(parsed.node) === target &&
-					keepsShape(block.mdast, parsed.mdast)
-				)
-					return slice;
+				if (!parsed || nodeHash(parsed.node) !== target) continue;
+				const fit = shapeFit(block.mdast, parsed.mdast);
+				if (fit === "kept") return slice;
+				if (fit === "emptied") emptied ??= slice;
 			}
 	}
-	return null;
+	return EDGE_BREAK.test(after) ? emptied : null;
 };
 
 export const spliceTextBlock = (

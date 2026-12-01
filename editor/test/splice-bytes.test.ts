@@ -98,6 +98,20 @@ describe("deleting a whole link leaves nothing of it behind", () => {
 	});
 });
 
+test.each([
+	["a paragraph", "Meet me!\n[matrix.to](https://matrix.to/#/@a:b.c)\n"],
+	[
+		"a caption",
+		'<Image src="a.avif" alt="">\n\tMeet me!\n\t[matrix.to](https://matrix.to/#/@a:b.c)\n</Image>\n',
+	],
+])("deleting a link after a line break in %s keeps the break", (_, source) => {
+	const file = edit(source, (state) => {
+		const at = textPos(state.doc, "matrix.to");
+		return state.tr.delete(at, at + "matrix.to".length);
+	});
+	expect(file).toBe(source.replace("[matrix.to]", "[]"));
+});
+
 test("emphasis inserted in a one-line component uses the post's marker", () => {
 	const source = '<Callout icon="smarty">See *this* wordy\\. text</Callout>\n';
 	const file = edit(source, ({ doc, schema, tr }) =>

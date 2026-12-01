@@ -88,15 +88,20 @@ const unchanged = (a: string[], b: string[]) => {
 	return prefix + suffix;
 };
 
-export const keepsShape = (before: Nodes, after: Nodes) => {
+export type Fit = "kept" | "emptied" | "changed";
+
+export const shapeFit = (before: Nodes, after: Nodes): Fit => {
 	const a = shapeOf(before);
 	const b = shapeOf(after);
-	if (unchanged(a.units, b.units) < unchanged(a.chars, b.chars)) return false;
+	if (unchanged(a.units, b.units) < unchanged(a.chars, b.chars))
+		return "changed";
+	let fit: Fit = "kept";
 	for (const key of new Set([...a.spans.keys(), ...b.spans.keys()])) {
 		const old = tally(a.spans.get(key));
 		const now = tally(b.spans.get(key));
 		const merged = Math.max(0, old.runs - now.runs);
-		if (now.empty > old.empty || now.splits > old.splits + merged) return false;
+		if (now.splits > old.splits + merged) return "changed";
+		if (now.empty > old.empty) fit = "emptied";
 	}
-	return true;
+	return fit;
 };
