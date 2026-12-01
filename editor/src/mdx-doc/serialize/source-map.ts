@@ -1,5 +1,26 @@
 import type { PhrasingContent } from "mdast";
+import { parseMdx } from "../processor";
 import { span } from "./edits";
+
+const REFERENCE = /&(?:#x[\da-f]{1,6}|#\d{1,7}|[a-z][a-z\d]{0,31});/iy;
+
+const referenceAt = (raw: string, index: number) => {
+	REFERENCE.lastIndex = index;
+	return REFERENCE.exec(raw)?.[0] ?? null;
+};
+
+const characters = new Map<string, string>();
+
+const decoded = (reference: string) => {
+	let character = characters.get(reference);
+	if (character === undefined) {
+		const [block] = parseMdx(`x${reference}x`).children;
+		const text = block?.type === "paragraph" ? block.children[0] : null;
+		character = text?.type === "text" ? text.value.slice(1, -1) : reference;
+		characters.set(reference, character);
+	}
+	return character;
+};
 
 const codeOffset = (raw: string, value: string) => {
 	const lead = /^`+/.exec(raw)?.[0].length ?? 0;
@@ -13,6 +34,12 @@ const charOffsets = (raw: string, value: string, start: number) => {
 	let index = 0;
 	for (let at = 0; at < value.length; at += 1) {
 		const char = value[at];
+		const reference = referenceAt(raw, index);
+		if (reference && decoded(reference) === char) {
+			offsets.push(start + index);
+			index += reference.length;
+			continue;
+		}
 		if (raw[index] !== char && raw[index] === "\\" && raw[index + 1] === char)
 			index += 1;
 		if (raw[index] !== char) return null;

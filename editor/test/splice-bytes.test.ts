@@ -30,12 +30,13 @@ const pasted = (source: string, after: string, word: string) =>
 	});
 
 const HARD =
-	"A \\_kept\\_ *escape* and a\\\nhard break with wordy text here.\n";
+	"A needless\\. *escape* and\\! two spaces  \nbefore a wordy text.\n";
 
 describe("a link pasted into a paragraph changes no other byte", () => {
 	test.each([
 		["escapes and hard breaks", HARD],
 		["a footnote reference", "A *note*[^n] and wordy text.\n\n[^n]: Note.\n"],
+		["character references", "It&#39;s free &amp; a wordy text &lt;tag&gt;.\n"],
 		["a JSX mark", "See <i>bash: lsb_release wordy text</i> here.\n"],
 		["strong text", "See **some wordy text** and *more*.\n"],
 		["smart quotes", 'See "some wordy text" -- and *more*.\n'],
