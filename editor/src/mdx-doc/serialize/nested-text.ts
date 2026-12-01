@@ -57,7 +57,7 @@ export const spliceNestedText = (
 	const before = source.slice(start, from);
 	const after = source.slice(to, end);
 	const around = (slice: string) =>
-		`${slice ? before : before.trimEnd()}${slice}${after}`;
+		`${slice ? before : before.replace(/\r?\n[\t >]*$/, "")}${slice}${after}`;
 	const parse = parserLike(node, source);
 	const text = spliceText(
 		{ node, mdast, reparse: (slice) => parse(indent + around(slice)) },

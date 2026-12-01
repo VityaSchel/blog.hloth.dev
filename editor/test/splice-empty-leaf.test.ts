@@ -30,3 +30,16 @@ test.each([
 		);
 	},
 );
+
+test("emptying a footnote whose text is on its first line removes only the text", () => {
+	const source = "Text[^c] again.\n\n[^c]: Same line \\*here\n";
+	const { baseline, doc } = loaded(source);
+	const at = textPos(doc, "Same");
+	const emptied = new Transform(doc).delete(
+		at,
+		at + doc.nodeAt(at)!.nodeSize,
+	).doc;
+	const file = serializeDoc(emptied, baseline);
+	expect(nodeHash(loaded(file).doc)).toBe(nodeHash(emptied));
+	expect(file).toBe(source.replace("Same line \\*here", ""));
+});
