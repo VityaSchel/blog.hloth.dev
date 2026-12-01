@@ -1,7 +1,7 @@
 import type { RootContent } from "mdast";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Node as PmNode } from "prosemirror-model";
-import { blocksFrom, BLOCK_TYPES } from "../from-mdast";
+import { blocksFrom, BLOCK_TYPES, HIDDEN_TYPES } from "../from-mdast";
 import { childrenOf, contentBlocks, hasBlankCaption } from "../to-mdast";
 import { isComponentBlock } from "../schema";
 import { isTightAlbum } from "./albums";
@@ -76,7 +76,9 @@ const childrenText = (
 			.map((child) => separated(child, serialize(child)))
 			.join("\n\n");
 	}
-	const originals = mdast.children;
+	const originals = mdast.children.filter(
+		(child) => !HIDDEN_TYPES.has(child.type),
+	);
 	const pairs = alignBlocks(current, originalNodes);
 	const ends = [openEnd, ...originals.map((child) => span(child).end)];
 	const parentStart = span(mdast).start;

@@ -1,6 +1,6 @@
 import type { Heading, Paragraph, RootContent } from "mdast";
 import { Fragment, type Node as PmNode } from "prosemirror-model";
-import { blocksFrom } from "../from-mdast";
+import { blocksFrom, HIDDEN_TYPES } from "../from-mdast";
 import { nodeHash } from "../hash";
 import { span } from "./edits";
 import { lineIndent } from "./indent";
@@ -23,8 +23,13 @@ const changedLeaf = (
 ): Leaf | null => {
 	if (mdast.type === "paragraph" || mdast.type === "heading")
 		return node.type === original.type ? { node, mdast } : null;
-	if (!("children" in mdast) || mdast.children.length !== node.childCount)
-		return null;
+	const children =
+		"children" in mdast
+			? (mdast.children as RootContent[]).filter(
+					(child) => !HIDDEN_TYPES.has(child.type),
+				)
+			: [];
+	if (children.length !== node.childCount) return null;
 	if (!sameShell(node, original)) return null;
 	const changed = node.children.flatMap((child, index) =>
 		nodeHash(child) === nodeHash(original.child(index)) ? [] : [index],
@@ -32,11 +37,7 @@ const changedLeaf = (
 	const [index] = changed;
 	return index === undefined || changed.length > 1
 		? null
-		: changedLeaf(
-				node.child(index),
-				original.child(index),
-				mdast.children[index]!,
-			);
+		: changedLeaf(node.child(index), original.child(index), children[index]!);
 };
 
 export const spliceNestedText = (
