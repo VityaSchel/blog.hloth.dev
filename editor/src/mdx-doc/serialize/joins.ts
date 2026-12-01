@@ -57,7 +57,11 @@ export const splitText = (
 	const map = sourceMap(content.children, source);
 	const head = sourceText(before);
 	if (map.text !== head + tail) return null;
-	for (const start of offsetsAt(map, head.length)) {
+	const inside = map.offsets[head.length];
+	const starts = offsetsAt(map, head.length).sort(
+		(a, b) => Number(a === inside) - Number(b === inside),
+	);
+	for (const start of starts) {
 		const text = source.slice(start, content.end);
 		if (!/^\s/.test(text) && readsAs(node, text, source)) return text;
 	}

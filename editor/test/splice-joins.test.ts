@@ -83,3 +83,16 @@ test.each([
 		expect(serializeDoc(doc, after)).toBe(source);
 	},
 );
+
+test("a split right after an inline element keeps the escapes after it", () => {
+	const source = "Z<sup>n</sup>\\~\\~Press \\~\\~ now.\n";
+	const { baseline, doc } = loaded(source);
+	const state = EditorState.create({
+		doc,
+		selection: TextSelection.create(doc, textPos(doc, "~~Press")),
+	});
+	const split = run(state, splitBlock);
+	const file = serializeDoc(split.doc, baseline);
+	expect(nodeHash(loaded(file).doc)).toBe(nodeHash(split.doc));
+	expect(file).toBe(source.replace("</sup>", "</sup>\n\n"));
+});
