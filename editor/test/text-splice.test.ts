@@ -38,6 +38,12 @@ describe("a text-only edit rewrites only the changed characters", () => {
 		).toBe(`Plain \\*a\\* text\n`);
 	});
 
+	test("a list marker typed at the start escapes only the marker", () => {
+		expect(edited(`Plain text\n`, (doc) => typeAfter(doc, "", "- "))).toBe(
+			`\\- Plain text\n`,
+		);
+	});
+
 	test("a deletion keeps the other markers", () => {
 		expect(
 			edited(`_one_ echo *two*\n`, (doc) => deleteAfter(doc, "ec", 1)),

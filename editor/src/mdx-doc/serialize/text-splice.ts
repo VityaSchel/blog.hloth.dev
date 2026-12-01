@@ -16,6 +16,8 @@ const ESCAPABLE = /[\\`*_[\]<>{}~&|]/g;
 
 const EDGE_BREAK = /^\r?\n|\r?\n$/;
 
+const EDGE_SPACE = /^&#x20;|&#x20;$/g;
+
 const changesBetween = (before: string, after: string): Change[] => {
 	const limit = Math.min(before.length, after.length);
 	let prefix = 0;
@@ -58,7 +60,8 @@ const textsFor = (
 ) => {
 	const markdown = inlineMarkdown(node, from, from + inserted.length, markers);
 	const escaped = inserted.replace(ESCAPABLE, "\\$&");
-	return new Set([inserted, escaped, ...markdown]);
+	const spaced = markdown.map((text) => text.replace(EDGE_SPACE, " "));
+	return new Set([inserted, escaped, ...spaced, ...markdown]);
 };
 
 type Block = {
