@@ -23,6 +23,7 @@ import { fitsOneLine } from "../mdx-doc/line";
 import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
 import { markPreview } from "./preview-hint";
+import { isCaptionedStrip, viewSpec } from "./strip-caption";
 
 const POINTER_EVENTS = new Set([
 	"mousedown",
@@ -50,7 +51,7 @@ export class ContainerView implements NodeView {
 		private queue: RenderQueue,
 	) {
 		const name = String(node.attrs.name);
-		const spec = specForNode(node.type.name);
+		const spec = viewSpec(node, specForNode(node.type.name));
 		this.plain = spec === undefined && isHtmlElement(name);
 		this.dom = document.createElement(
 			this.plain ? name : (spec?.rootTag ?? "div"),
@@ -131,7 +132,8 @@ export class ContainerView implements NodeView {
 	update(next: PmNode) {
 		if (
 			next.type !== this.node.type ||
-			next.attrs.name !== this.node.attrs.name
+			next.attrs.name !== this.node.attrs.name ||
+			isCaptionedStrip(next) !== isCaptionedStrip(this.node)
 		)
 			return false;
 		const changed =
