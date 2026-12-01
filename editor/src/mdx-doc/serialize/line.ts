@@ -59,6 +59,7 @@ const lineText = (
 				{ from: tag.openEnd, to: tag.closeStart },
 				(inner) =>
 					parse(`${frame.prefix}${head}${inner}${tag.closing}${frame.suffix}`),
+				markers,
 			)
 		: null;
 	return `${head}${spliced ?? serializeBlock(paragraph, markers)}${tag.closing}`;

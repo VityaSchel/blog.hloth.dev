@@ -97,3 +97,14 @@ describe("deleting a whole link leaves nothing of it behind", () => {
 		expect(file).toContain(source.includes("*tail*") ? "*tail*" : "*text*");
 	});
 });
+
+test("emphasis inserted in a one-line component uses the post's marker", () => {
+	const source = '<Callout icon="smarty">See *this* wordy\\. text</Callout>\n';
+	const file = edit(source, ({ doc, schema, tr }) =>
+		tr.insert(
+			textPos(doc, "wordy"),
+			schema.text("new", [schema.marks.emphasis.create()]),
+		),
+	);
+	expect(file).toBe(source.replace("wordy", "*new*wordy"));
+});
