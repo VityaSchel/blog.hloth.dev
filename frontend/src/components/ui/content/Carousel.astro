@@ -1,9 +1,30 @@
-<div
-	class="full-bleed carousel-items flex w-[100cqw] gap-6 overflow-x-scroll
-		overflow-y-hidden"
->
-	<slot />
-</div>
+---
+import { captionHtml } from "$lib/gallery/caption";
+
+interface Props {
+	caption?: string;
+}
+
+const { caption } = Astro.props;
+const captionMarkup = caption ? await captionHtml(caption) : "";
+const strip = `full-bleed carousel-items flex w-[100cqw] gap-6 overflow-x-scroll
+		overflow-y-hidden`;
+---
+
+{
+	captionMarkup === "" ? (
+		<div class={strip}>
+			<slot />
+		</div>
+	) : (
+		<figure class="full-bleed carousel">
+			<Astro.self>
+				<slot />
+			</Astro.self>
+			<figcaption class="carousel-caption" set:html={captionMarkup} />
+		</figure>
+	)
+}
 
 <style>
 	.full-bleed {
@@ -54,5 +75,19 @@
 			var(--theme-scrollbar-from),
 			var(--theme-scrollbar-to)
 		);
+	}
+
+	figure.carousel {
+		display: block;
+		margin: 0;
+		padding: 0 0 16px;
+	}
+
+	.carousel-caption {
+		margin: 0 var(--full-bleed-padding);
+	}
+
+	.carousel-caption > :global(*) {
+		white-space: pre-line;
 	}
 </style>
