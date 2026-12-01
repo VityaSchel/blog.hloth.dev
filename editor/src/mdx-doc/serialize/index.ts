@@ -85,13 +85,14 @@ const declarationText = (
 	};
 };
 
+const originText = (block: PmNode, original?: BaselineBlock) =>
+	original?.origin?.hash === nodeHash(block) ? original.origin.text : null;
+
 const changedText = (
 	block: PmNode,
 	baseline: Baseline,
 	original?: BaselineBlock,
 ) => {
-	const origin = original?.origin;
-	if (origin && origin.hash === nodeHash(block)) return origin.text;
 	const switched = !!original && isSwitchedAlbum(block, original.node);
 	if (original?.node.type !== block.type && !switched) {
 		const kept = keptLayout(block, baseline.source);
@@ -140,7 +141,8 @@ const assemble = (
 		const own =
 			pair?.kind === "same" && original
 				? baseline.source.slice(original.start, original.end)
-				: (rejoinedText(block, baseline, alive, original, before) ??
+				: (originText(block, original) ??
+					rejoinedText(block, baseline, alive, original, before) ??
 					changedText(block, baseline, original));
 		before = { node: block, original };
 		const adjacent = !declared && !preamble.trim();

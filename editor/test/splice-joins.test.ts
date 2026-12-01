@@ -60,14 +60,26 @@ test.each([
 		'<Callout icon="smarty">\n\tSome text *x* and b\\_c a\\. here.\n</Callout>\n',
 		"\t",
 	],
-])("a split keeps the second half's bytes in %p", (source, indent) => {
-	const { baseline, doc } = loaded(source);
-	const state = EditorState.create({
-		doc,
-		selection: TextSelection.create(doc, textPos(doc, "and b")),
-	});
-	const split = run(state, splitBlock);
-	const file = serializeDoc(split.doc, baseline);
-	expect(nodeHash(loaded(file).doc)).toBe(nodeHash(split.doc));
-	expect(file).toBe(source.replace(" and", `&#x20;\n\n${indent}and`));
-});
+])(
+	"a split keeps the second half's bytes, and undo restores them, in %p",
+	(source, indent) => {
+		const { baseline, doc } = loaded(source);
+		const state = EditorState.create({
+			doc,
+			selection: TextSelection.create(doc, textPos(doc, "and b")),
+		});
+		const split = run(state, splitBlock);
+		const saved = serializeLineage(
+			{
+				doc: split.doc,
+				frontmatter: null,
+				declarations: baseline.declarations,
+			},
+			baseline,
+		);
+		expect(nodeHash(loaded(saved.source).doc)).toBe(nodeHash(split.doc));
+		expect(saved.source).toBe(source.replace(" and", `&#x20;\n\n${indent}and`));
+		const after = createBaseline(saved.source, saved.lineage);
+		expect(serializeDoc(doc, after)).toBe(source);
+	},
+);
