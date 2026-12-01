@@ -147,12 +147,11 @@ export const convertImageForm =
 		const index = $pos.index();
 		if (!next || !$pos.parent.canReplaceWith(index, index + 1, next.type))
 			return false;
-		const tr = closeHistory(state.tr).replaceWith(
-			host.pos,
-			host.pos + host.node.nodeSize,
-			next,
-		);
 		const switched = holdsItems(host.node) && holdsItems(next);
+		const end = host.pos + host.node.nodeSize;
+		const tr = closeHistory(state.tr);
+		if (switched) tr.setNodeMarkup(host.pos, next.type, next.attrs);
+		else tr.replaceWith(host.pos, end, next);
 		const imagePos = switched || next.type === image ? host.pos : host.pos + 1;
 		dispatch?.(
 			tr.setSelection(NodeSelection.create(tr.doc, imagePos)).scrollIntoView(),
