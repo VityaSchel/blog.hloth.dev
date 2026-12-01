@@ -87,14 +87,14 @@ describe("a carousel and a gallery change only their tag", () => {
 		expect(back.file).toBe(fileOf(body(carousel(CAT, DOG))));
 	});
 
-	test("the gallery caption has no place on a carousel", () => {
+	test("the album caption goes with it both ways", () => {
 		const captioned = gallery(CAT, DOG).replace(
 			"<Gallery>",
 			'<Gallery caption="Two pets">',
 		);
-		expect(convert(captioned, "carousel").file).toBe(
-			fileOf(carousel(CAT, DOG)),
-		);
+		const asCarousel = captioned.replaceAll("Gallery", "Carousel");
+		expect(convert(captioned, "carousel").file).toBe(fileOf(asCarousel));
+		expect(convert(asCarousel, "gallery").file).toBe(fileOf(captioned));
 	});
 
 	test("the switch is one undo step back to the exact bytes", () => {
@@ -178,13 +178,15 @@ describe("the Display as switch", () => {
 		}
 	});
 
-	test("warns before a caption is dropped", () => {
+	test("a caption needs no warning, both albums keep it", () => {
 		const captioned = gallery(CAT).replace(
 			"<Gallery>",
 			'<Gallery caption="A pet">',
 		);
-		expect(at(captioned)?.note).toContain("switching drops it");
-		expect(at(gallery(CAT))?.note).not.toContain("switching drops it");
+		expect(at(captioned)?.note).toBe("Every item at once, in a grid.");
+		expect(at(captioned.replaceAll("Gallery", "Carousel"))?.note).toBe(
+			"A strip that scrolls sideways.",
+		);
 	});
 
 	test("a lone image and a panorama have no switch", () => {

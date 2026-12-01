@@ -6,12 +6,7 @@ import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import ImageIcon from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
 import LayoutGrid from "@lucide/svelte/icons/layout-grid";
-import {
-	hasAttribute,
-	jsxAttributes,
-	withAttribute,
-	type JsxAttribute,
-} from "../mdx-doc/attributes";
+import { jsxAttributes, type JsxAttribute } from "../mdx-doc/attributes";
 import { schema } from "../mdx-doc/schema";
 
 export type AlbumForm = "carousel" | "gallery";
@@ -39,8 +34,6 @@ const LABELS: Record<ImageForm, [string, LucideIcon]> = {
 const FORMS: ImageForm[] = ["image", "panorama", "carousel", "gallery"];
 
 const ALBUMS: AlbumForm[] = ["carousel", "gallery"];
-
-const CAPTION_LOST = "A carousel has no caption, so switching drops it.";
 
 const isAlbumForm = (form: ImageForm): form is AlbumForm =>
 	form === "carousel" || form === "gallery";
@@ -99,17 +92,13 @@ const ALBUM_NOTES: Record<AlbumForm, string> = {
 	gallery: "Every item at once, in a grid.",
 };
 
-const hasCaption = (host: PmNode) =>
-	host.type === gallery && hasAttribute(jsxAttributes(host), "caption");
-
 export const albumSwitch = (doc: PmNode, pos: number) => {
 	const host = imageHostAt(doc, pos);
 	if (!host || !isAlbumForm(host.form)) return null;
-	const note = ALBUM_NOTES[host.form];
 	return {
 		form: host.form,
 		entries: ALBUMS.map((key) => ({ key, label: LABELS[key][0] })),
-		note: hasCaption(host.node) ? `${note} ${CAPTION_LOST}` : note,
+		note: ALBUM_NOTES[host.form],
 	};
 };
 
@@ -122,16 +111,9 @@ const wrapperNode = (
 	return type.create({ name, attributes }, content);
 };
 
-const switchedAttributes = (host: PmNode, form: AlbumForm) => {
-	const attributes = jsxAttributes(host);
-	return form === "gallery"
-		? attributes
-		: withAttribute(attributes, "caption", null);
-};
-
 const converted = (host: PmNode, form: ImageForm): PmNode | null => {
 	if (isAlbumForm(form) && holdsItems(host))
-		return wrapperNode(form, host.content, switchedAttributes(host, form));
+		return wrapperNode(form, host.content, jsxAttributes(host));
 	const item = soleImage(host);
 	if (!item) return null;
 	return form === "image" ? item : wrapperNode(form, item);

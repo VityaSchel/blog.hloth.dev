@@ -104,12 +104,14 @@ describe("switching an album changes only its two tags", () => {
 		);
 	});
 
-	test("a dropped caption takes its lines with it and no other byte", () => {
+	test("a caption on its own line stays, with its layout, both ways", () => {
 		const gallery = swapped(NOTED).replace(
 			"<Gallery>",
 			'<Gallery\n\tcaption={"Two\\nlines"}\n>',
 		);
-		expect(switched(gallery, "gallery", "carousel").file).toBe(NOTED);
+		const there = switched(gallery, "gallery", "carousel").file;
+		expect(there).toBe(swapped(gallery));
+		expect(switched(there, "carousel", "gallery").file).toBe(gallery);
 	});
 
 	test("another attribute on the tag is kept both ways", () => {
