@@ -3,6 +3,7 @@ import type { Attrs, Node as PmNode } from "prosemirror-model";
 import { parseMdx } from "../processor";
 import { blocksFrom } from "../from-mdast";
 import { schema } from "../schema";
+import { definitionsIn } from "./defined";
 
 const labelOf = ({ label, identifier }: Attrs) => String(label ?? identifier);
 
@@ -19,8 +20,10 @@ const definitionsFor = (node: PmNode) => {
 
 export type Parsed = { node: PmNode; mdast: RootContent };
 
-export const parserLike = (node: PmNode) => {
-	const definitions = definitionsFor(node);
+export const parserLike = (node: PmNode, document: string) => {
+	const definitions = [
+		...new Set([...definitionsFor(node), ...definitionsIn(document)]),
+	];
 	return (text: string): Parsed | null => {
 		try {
 			const source = [text, ...definitions].join("\n\n");

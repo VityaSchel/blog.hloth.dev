@@ -50,7 +50,7 @@ const lineText = (
 	);
 	if (element.children.length && nodeHash(original) === nodeHash(paragraph))
 		return `${head}${source.slice(tag.openEnd, tag.closeStart)}${tag.closing}`;
-	const parse = parserLike(node);
+	const parse = parserLike(node, source);
 	const spliced = element.children.length
 		? spliceText(
 				{

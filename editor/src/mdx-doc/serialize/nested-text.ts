@@ -55,7 +55,7 @@ export const spliceNestedText = (
 	const indent = /^[\t ]*$/.exec(lineIndent(source, start))?.[0] ?? "";
 	const before = source.slice(start, from);
 	const after = source.slice(to, end);
-	const parse = parserLike(node);
+	const parse = parserLike(node, source);
 	const text = spliceText(
 		{
 			node,

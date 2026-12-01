@@ -116,7 +116,7 @@ export const spliceTextBlock = (
 	const { start, end } = span(mdast);
 	if (start < 0) return null;
 	return spliceText(
-		{ node, mdast, reparse: parserLike(node) },
+		{ node, mdast, reparse: parserLike(node, source) },
 		node,
 		mdast.children,
 		source,

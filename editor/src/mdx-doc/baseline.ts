@@ -8,6 +8,7 @@ import { declarationsOf, type Declarations } from "./declarations";
 import { nodeHash } from "./hash";
 import { markersOf, type Markers } from "./serialize/markers";
 import { span } from "./serialize/edits";
+import { learnDefinitions } from "./serialize/defined";
 
 type Frontmatter = { raw: string; fenced: string; end: number };
 
@@ -58,6 +59,7 @@ export const createBaseline = (
 	lineage?: (Origin | undefined)[],
 ): Baseline => {
 	const tree = parseMdx(source);
+	learnDefinitions(source, tree);
 	const frontmatter = frontmatterOf(tree, source);
 	const blocks: BaselineBlock[] = [];
 	let cursor = frontmatter?.end ?? 0;
