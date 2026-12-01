@@ -14,6 +14,7 @@ import { spliceLine } from "./line";
 import { fitsOneLine, lineElement, type LineBlock } from "../line";
 import { indentFollowing, indentLines, lineIndent } from "./indent";
 import { markersOf, type Markers } from "./markers";
+import { spliceNestedText } from "./nested-text";
 import { spliceTextBlock } from "./text-splice";
 import { separateList, type Joined } from "./list-join";
 
@@ -139,7 +140,8 @@ export const spliceNode = (
 	const markers = markersOf([mdast], source, fallback);
 	if (node.isTextblock && !element)
 		return spliceTextBlock(node, mdast, source, markers);
-	if (!isComponentBlock(node)) return null;
+	if (!isComponentBlock(node))
+		return spliceNestedText(node, mdast, source, markers);
 	if (element)
 		return spliceLine(node, mdast as LineBlock, element, source, markers);
 	if (mdast.type !== "mdxJsxFlowElement" || fitsOneLine(node)) return null;

@@ -46,7 +46,7 @@ const charOffsets = (raw: string, value: string, start: number) => {
 		offsets.push(start + index);
 		index += 1;
 		if (char === "\n")
-			while (/[\t ]/.test(raw[index] ?? "") && raw[index] !== value[at + 1])
+			while (/[\t >]/.test(raw[index] ?? "") && raw[index] !== value[at + 1])
 				index += 1;
 	}
 	return offsets;

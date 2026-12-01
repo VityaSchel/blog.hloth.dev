@@ -32,14 +32,34 @@ const pasted = (source: string, after: string, word: string) =>
 const HARD =
 	"A needless\\. *escape* and\\! two spaces  \nbefore a wordy text.\n";
 
+const LIST = [
+	"1.  First &amp; foremost",
+	"2.  Second with *stars*\\",
+	"    and a wordy break",
+	"",
+	"    - nested \\_item",
+	"",
+].join("\n");
+
+const QUOTE = "> Quoted \\_text\n> over wordy lines\n>\n> second paragraph\n";
+
+const NOTES = "Text[^a].\n\n[^a]: A *note* &lt;with&gt; wordy text\n";
+
 describe("a link pasted into a paragraph changes no other byte", () => {
 	test.each([
 		["escapes and hard breaks", HARD],
 		["a footnote reference", "A *note*[^n] and wordy text.\n\n[^n]: Note.\n"],
 		["character references", "It&#39;s free &amp; a wordy text &lt;tag&gt;.\n"],
+		["a list", LIST],
+		["a quote", QUOTE],
+		["a footnote's text", NOTES],
 		["a JSX mark", "See <i>bash: lsb_release wordy text</i> here.\n"],
 		["strong text", "See **some wordy text** and *more*.\n"],
 		["smart quotes", 'See "some wordy text" -- and *more*.\n'],
+		[
+			"a list inside a callout",
+			'<Callout icon="smarty">\n\tIntro.\n\n\t-   one &amp; wordy text\n\t-   two *stars*\n</Callout>\n',
+		],
 	])("%s", (_, source) => {
 		expect(pasted(source, "wor", "wordy")).toBe(
 			source.replace("wordy", `wor${LINK}dy`),

@@ -24,7 +24,7 @@ export const parserLike = (node: PmNode) => {
 			const { children } = parseMdx(source);
 			if (children.length !== definitions.length + 1) return null;
 			const [block] = children;
-			return blocksFrom([block], { source })[0] ?? null;
+			return blocksFrom([block], { source }, true)[0] ?? null;
 		} catch {
 			return null;
 		}
