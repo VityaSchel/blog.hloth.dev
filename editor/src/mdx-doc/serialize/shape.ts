@@ -71,7 +71,8 @@ const tally = (ranges: Ranges = []) => {
 		if (from > end) runs += 1;
 		end = Math.max(end, to);
 	}
-	return { splits: ranges.length - runs, runs };
+	const empty = ranges.filter(([from, to]) => from === to).length;
+	return { splits: ranges.length - empty - runs, runs, empty };
 };
 
 const unchanged = (a: string[], b: string[]) => {
@@ -95,7 +96,7 @@ export const keepsShape = (before: Nodes, after: Nodes) => {
 		const old = tally(a.spans.get(key));
 		const now = tally(b.spans.get(key));
 		const merged = Math.max(0, old.runs - now.runs);
-		if (now.splits > old.splits + merged) return false;
+		if (now.empty > old.empty || now.splits > old.splits + merged) return false;
 	}
 	return true;
 };

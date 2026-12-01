@@ -44,6 +44,20 @@ describe("a text-only edit rewrites only the changed characters", () => {
 		).toBe(`_one_ eco *two*\n`);
 	});
 
+	test.each([
+		["Some *star* a\\. array[0] here\n", "array["],
+		["- Item *star* a\\. array[0] here\n", "array["],
+		["> Quote *star* a\\. odd [x] text\n", "odd ["],
+	])(
+		"a deletion inside literal brackets removes only that character",
+		(source, needle) => {
+			const at = source.indexOf(needle) + needle.length;
+			expect(edited(source, (doc) => deleteAfter(doc, needle, 1))).toBe(
+				`${source.slice(0, at)}${source.slice(at + 1)}`,
+			);
+		},
+	);
+
 	test("typing inside emphasis stays inside the source markers", () => {
 		expect(edited(`*a*a and _b_\n`, (doc) => typeAfter(doc, "a", "a"))).toBe(
 			`*aa*a and _b_\n`,

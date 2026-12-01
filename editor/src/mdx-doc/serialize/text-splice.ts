@@ -49,25 +49,14 @@ const offsetsAt = ({ offsets, edges }: SourceMap, index: number) => {
 	].filter((offset) => offset >= 0);
 };
 
-const emptiesLink = (source: string, start: number, end: number) =>
-	source[start - 1] === "[" && source[end] === "]";
-
-const placesOf = (
-	map: SourceMap,
-	change: Change,
-	source: string,
-	range: Range,
-) =>
+const placesOf = (map: SourceMap, change: Change, range: Range) =>
 	offsetsAt(map, change.from)
 		.flatMap((start) =>
 			offsetsAt(map, change.to).map((end) => ({ start, end })),
 		)
 		.filter(
 			({ start, end }) =>
-				end >= start &&
-				start >= range.from &&
-				end <= range.to &&
-				(change.inserted || !emptiesLink(source, start, end)),
+				end >= start && start >= range.from && end <= range.to,
 		)
 		.sort((a, b) => a.end - a.start - (b.end - b.start));
 
@@ -100,7 +89,7 @@ export const spliceText = (
 	if (map.text === after) return null;
 	const target = nodeHash(block.node);
 	for (const change of changesBetween(map.text, after)) {
-		const places = placesOf(map, change, source, range);
+		const places = placesOf(map, change, range);
 		for (const text of textsFor(leaf, change, markers))
 			for (const { start, end } of places) {
 				const slice =
