@@ -4,6 +4,7 @@ import type { Node as PmNode, ResolvedPos } from "prosemirror-model";
 import { ReplaceAroundStep, ReplaceStep } from "prosemirror-transform";
 import { isHistoryTransaction } from "prosemirror-history";
 import { GALLERY, isAlbum } from "../media/carousel";
+import { BlockSelection } from "./block-selection";
 
 const albumDepth = ($pos: ResolvedPos) => {
 	for (let depth = $pos.depth; depth > 0; depth -= 1)
@@ -18,6 +19,11 @@ const inItemSlot = ($pos: ResolvedPos) => {
 	return hidesCaptions ? $pos.depth > depth : $pos.depth === depth + 1;
 };
 
+const itemAround = ($pos: ResolvedPos) => {
+	const depth = albumDepth($pos);
+	return depth === null || $pos.depth === depth ? null : $pos.before(depth + 1);
+};
+
 const strays = (selection: Selection) =>
 	selection instanceof TextSelection
 		? inItemSlot(selection.$from) || inItemSlot(selection.$to)
@@ -25,12 +31,26 @@ const strays = (selection: Selection) =>
 			selection.empty &&
 			albumDepth(selection.$from) !== null;
 
-const albumOf = (state: EditorState) => {
-	const { $from } = state.selection;
-	const depth = albumDepth($from);
-	return depth === null
-		? null
-		: NodeSelection.create(state.doc, $from.before(depth));
+const albumOf = (doc: PmNode, $pos: ResolvedPos) => {
+	const depth = albumDepth($pos);
+	return depth === null ? null : NodeSelection.create(doc, $pos.before(depth));
+};
+
+const wholeBlocks = (doc: PmNode, { $from, $to, anchor, head }: Selection) => {
+	const album = albumOf(doc, $from);
+	return album?.node.type.name === GALLERY && $to.pos < album.to
+		? album
+		: BlockSelection.between(doc, anchor, head);
+};
+
+const guarded = ({ doc, selection }: EditorState): Selection | null => {
+	const { $from, $to } = selection;
+	if (
+		selection instanceof TextSelection &&
+		itemAround($from) !== itemAround($to)
+	)
+		return wholeBlocks(doc, selection);
+	return strays(selection) ? albumOf(doc, $from) : null;
 };
 
 const fillsEmptyItem = (doc: PmNode, from: number) => {
@@ -38,12 +58,24 @@ const fillsEmptyItem = (doc: PmNode, from: number) => {
 	return inItemSlot($from) && $from.parent.childCount === 0;
 };
 
-const insertsIntoItem = (tr: Transaction) =>
+const itemAt = (doc: PmNode, pos: number) => itemAround(doc.resolve(pos));
+
+const movesOut = (doc: PmNode, { from, to, gapFrom }: ReplaceAroundStep) => {
+	const item = itemAt(doc, gapFrom);
+	if (item === null || item === itemAt(doc, from)) return false;
+	return from !== item || to !== item + doc.nodeAt(item)!.nodeSize;
+};
+
+const harmful = (doc: PmNode, step: ReplaceStep | ReplaceAroundStep) =>
+	(step.slice.size > 0 && fillsEmptyItem(doc, step.from)) ||
+	itemAt(doc, step.from) !== itemAt(doc, step.to) ||
+	(step instanceof ReplaceAroundStep && movesOut(doc, step));
+
+const harmsItem = (tr: Transaction) =>
 	tr.steps.some(
 		(step, index) =>
 			(step instanceof ReplaceStep || step instanceof ReplaceAroundStep) &&
-			step.slice.size > 0 &&
-			fillsEmptyItem(tr.docs[index], step.from),
+			harmful(tr.docs[index], step),
 	);
 
 const foreign = (tr: Transaction) =>
@@ -51,11 +83,9 @@ const foreign = (tr: Transaction) =>
 
 export const carouselItemGuard = () =>
 	new Plugin({
-		filterTransaction: (tr) =>
-			!tr.docChanged || foreign(tr) || !insertsIntoItem(tr),
+		filterTransaction: (tr) => !tr.docChanged || foreign(tr) || !harmsItem(tr),
 		appendTransaction: (_trs, _old, state) => {
-			if (!strays(state.selection)) return null;
-			const album = albumOf(state);
-			return album ? state.tr.setSelection(album) : null;
+			const selection = guarded(state);
+			return selection ? state.tr.setSelection(selection) : null;
 		},
 	});
