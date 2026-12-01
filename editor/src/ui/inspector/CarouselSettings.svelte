@@ -37,6 +37,7 @@
 	import { uploadOf } from "../../media/uploads.svelte";
 	import AlbumDisplay from "./AlbumDisplay.svelte";
 	import CarouselItems from "./CarouselItems.svelte";
+	import PropFields from "./PropFields.svelte";
 	import type { ListRow } from "./CarouselItemRow.svelte";
 
 	const { view, version, target, slug }: SettingsViewProps = $props();
@@ -175,3 +176,4 @@
 	{uploads}
 	onupload={(row, action) => void runUploadAction(dom(target.pos), row, action)}
 />
+<PropFields {view} {version} {target} {slug} />
