@@ -1,6 +1,6 @@
 import type { Node as PmNode } from "prosemirror-model";
 import { nodeHash } from "../hash";
-import { isAlbumName } from "./albums";
+import { isAlbumName, isImageForm } from "./albums";
 
 export type Pair = { index: number; kind: "same" | "changed" };
 
@@ -33,7 +33,8 @@ const longestCommonSubsequence = (
 
 const sameKind = (a: PmNode, b: PmNode) =>
 	(a.type === b.type && a.attrs.name === b.attrs.name) ||
-	(isAlbumName(a) && isAlbumName(b));
+	(isAlbumName(a) && isAlbumName(b)) ||
+	(isImageForm(a) && isImageForm(b));
 
 const pairRun = (
 	current: PmNode[],

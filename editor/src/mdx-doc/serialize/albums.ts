@@ -9,6 +9,10 @@ export const isAlbumTag = (name: string) => TIGHT_ALBUMS.has(name);
 
 export const isAlbumName = (node: PmNode) => isAlbumTag(node.attrs.name);
 
+const IMAGE_FORMS = new Set(["image", "panorama", "carousel", "gallery"]);
+
+export const isImageForm = (node: PmNode) => IMAGE_FORMS.has(node.type.name);
+
 const sameContent = (a: PmNode, b: PmNode) =>
 	a.childCount === b.childCount &&
 	a.children.every(
