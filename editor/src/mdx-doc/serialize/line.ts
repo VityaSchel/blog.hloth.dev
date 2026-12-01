@@ -29,6 +29,7 @@ const flowText = (
 
 const lineText = (
 	node: PmNode,
+	block: LineBlock,
 	element: MdxJsxTextElement,
 	tag: Opening,
 	source: string,
@@ -52,13 +53,18 @@ const lineText = (
 	const parse = parserLike(node);
 	const spliced = element.children.length
 		? spliceText(
+				{
+					node,
+					mdast: block,
+					reparse: (inner) =>
+						parse(
+							`${frame.prefix}${head}${inner}${tag.closing}${frame.suffix}`,
+						),
+				},
 				paragraph,
-				node,
 				element.children,
 				source,
 				{ from: tag.openEnd, to: tag.closeStart },
-				(inner) =>
-					parse(`${frame.prefix}${head}${inner}${tag.closing}${frame.suffix}`),
 				markers,
 			)
 		: null;
@@ -83,7 +89,7 @@ export const spliceLine = (
 	};
 	return (
 		frame.prefix +
-		lineText(node, element, tag, source, markers, frame) +
+		lineText(node, block, element, tag, source, markers, frame) +
 		frame.suffix
 	);
 };

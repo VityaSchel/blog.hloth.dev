@@ -57,12 +57,15 @@ export const spliceNestedText = (
 	const after = source.slice(to, end);
 	const parse = parserLike(node);
 	const text = spliceText(
+		{
+			node,
+			mdast,
+			reparse: (slice) => parse(`${indent}${before}${slice}${after}`),
+		},
 		leaf.node,
-		node,
 		leaf.mdast.children,
 		source,
 		{ from, to },
-		(slice) => parse(`${indent}${before}${slice}${after}`),
 		markers,
 	);
 	return text === null ? null : `${before}${text}${after}`;

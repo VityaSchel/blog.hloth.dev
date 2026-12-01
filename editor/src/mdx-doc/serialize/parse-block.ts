@@ -1,3 +1,4 @@
+import type { RootContent } from "mdast";
 import type { Attrs, Node as PmNode } from "prosemirror-model";
 import { parseMdx } from "../processor";
 import { blocksFrom } from "../from-mdast";
@@ -16,15 +17,18 @@ const definitionsFor = (node: PmNode) => {
 	return [...lines];
 };
 
+export type Parsed = { node: PmNode; mdast: RootContent };
+
 export const parserLike = (node: PmNode) => {
 	const definitions = definitionsFor(node);
-	return (text: string): PmNode | null => {
+	return (text: string): Parsed | null => {
 		try {
 			const source = [text, ...definitions].join("\n\n");
 			const { children } = parseMdx(source);
 			if (children.length !== definitions.length + 1) return null;
-			const [block] = children;
-			return blocksFrom([block], { source }, true)[0] ?? null;
+			const [mdast] = children;
+			const [parsed] = blocksFrom([mdast], { source }, true);
+			return parsed ? { node: parsed, mdast } : null;
 		} catch {
 			return null;
 		}

@@ -16,7 +16,7 @@ const movedText = (node: PmNode, source: string): string | null => {
 	const indent = lineIndent(source, start);
 	if (!/^\t*$/.test(indent)) return null;
 	const parsed = parserLike(node)(source.slice(start - indent.length, end));
-	return parsed && nodeHash(parsed) === nodeHash(node)
+	return parsed && nodeHash(parsed.node) === nodeHash(node)
 		? dedented(source.slice(start, end), indent)
 		: null;
 };

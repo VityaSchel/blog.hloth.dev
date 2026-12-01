@@ -5,7 +5,8 @@ import { sourceText } from "../glyphs";
 import { span } from "./edits";
 import { inlineMarkdown } from "./inline-markdown";
 import type { Markers } from "./markers";
-import { parserLike } from "./parse-block";
+import { parserLike, type Parsed } from "./parse-block";
+import { keepsShape } from "./shape";
 import { sourceMap, type SourceMap } from "./source-map";
 
 type Change = { from: number; to: number; inserted: string };
@@ -80,29 +81,37 @@ const textsFor = (
 	return new Set([inserted, escaped, ...markdown]);
 };
 
-type Reparse = (slice: string) => PmNode | null;
+type Block = {
+	node: PmNode;
+	mdast: RootContent;
+	reparse: (slice: string) => Parsed | null;
+};
 
 export const spliceText = (
-	textNode: PmNode,
-	expected: PmNode,
+	block: Block,
+	leaf: PmNode,
 	children: PhrasingContent[],
 	source: string,
 	range: Range,
-	reparse: Reparse,
 	markers?: Markers,
 ): string | null => {
 	const map = sourceMap(children, source);
-	const after = sourceText(textNode);
+	const after = sourceText(leaf);
 	if (map.text === after) return null;
-	const target = nodeHash(expected);
+	const target = nodeHash(block.node);
 	for (const change of changesBetween(map.text, after)) {
-		const texts = textsFor(textNode, change, markers);
-		for (const { start, end } of placesOf(map, change, source, range))
-			for (const text of texts) {
+		const places = placesOf(map, change, source, range);
+		for (const text of textsFor(leaf, change, markers))
+			for (const { start, end } of places) {
 				const slice =
 					source.slice(range.from, start) + text + source.slice(end, range.to);
-				const parsed = reparse(slice);
-				if (parsed && nodeHash(parsed) === target) return slice;
+				const parsed = block.reparse(slice);
+				if (
+					parsed &&
+					nodeHash(parsed.node) === target &&
+					keepsShape(block.mdast, parsed.mdast)
+				)
+					return slice;
 			}
 	}
 	return null;
@@ -118,12 +127,11 @@ export const spliceTextBlock = (
 	const { start, end } = span(mdast);
 	if (start < 0) return null;
 	return spliceText(
-		node,
+		{ node, mdast, reparse: parserLike(node) },
 		node,
 		mdast.children,
 		source,
 		{ from: start, to: end },
-		parserLike(node),
 		markers,
 	);
 };
