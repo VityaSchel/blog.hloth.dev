@@ -11,7 +11,8 @@ import { span } from "./edits";
 import { indentLines, lineIndent } from "./indent";
 import { openingOf, reopening, type Opening } from "./opening";
 import type { Markers } from "./markers";
-import { parseBlock, spliceText } from "./text-splice";
+import { parserLike } from "./parse-block";
+import { spliceText } from "./text-splice";
 
 const flowText = (
 	node: PmNode,
@@ -48,6 +49,7 @@ const lineText = (
 	);
 	if (element.children.length && nodeHash(original) === nodeHash(paragraph))
 		return `${head}${source.slice(tag.openEnd, tag.closeStart)}${tag.closing}`;
+	const parse = parserLike(node);
 	const spliced = element.children.length
 		? spliceText(
 				paragraph,
@@ -56,9 +58,7 @@ const lineText = (
 				source,
 				{ from: tag.openEnd, to: tag.closeStart },
 				(inner) =>
-					parseBlock(
-						`${frame.prefix}${head}${inner}${tag.closing}${frame.suffix}`,
-					),
+					parse(`${frame.prefix}${head}${inner}${tag.closing}${frame.suffix}`),
 			)
 		: null;
 	return `${head}${spliced ?? serializeBlock(paragraph, markers)}${tag.closing}`;

@@ -2,7 +2,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import { isComponentNode } from "../schema";
 import { nodeHash } from "../hash";
 import { indentLines, lineIndent } from "./indent";
-import { parseBlock } from "./text-splice";
+import { parserLike } from "./parse-block";
 
 const WRAPPERS = new Set(["panorama", "carousel", "gallery"]);
 
@@ -15,7 +15,7 @@ const movedText = (node: PmNode, source: string): string | null => {
 	if (typeof start !== "number" || typeof end !== "number") return null;
 	const indent = lineIndent(source, start);
 	if (!/^\t*$/.test(indent)) return null;
-	const parsed = parseBlock(source.slice(start - indent.length, end));
+	const parsed = parserLike(node)(source.slice(start - indent.length, end));
 	return parsed && nodeHash(parsed) === nodeHash(node)
 		? dedented(source.slice(start, end), indent)
 		: null;

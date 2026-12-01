@@ -1,10 +1,9 @@
 import type { PhrasingContent, RootContent } from "mdast";
 import type { Node as PmNode } from "prosemirror-model";
-import { parseMdx } from "../processor";
-import { blocksFrom } from "../from-mdast";
 import { nodeHash } from "../hash";
 import { sourceText } from "../glyphs";
 import { span } from "./edits";
+import { parserLike } from "./parse-block";
 
 type Change = { from: number; to: number; inserted: string };
 
@@ -130,16 +129,6 @@ export const spliceText = (
 	return null;
 };
 
-export const parseBlock = (text: string): PmNode | null => {
-	try {
-		const tree = parseMdx(text);
-		if (tree.children.length !== 1) return null;
-		return blocksFrom(tree.children, { source: text })[0] ?? null;
-	} catch {
-		return null;
-	}
-};
-
 export const spliceTextBlock = (
 	node: PmNode,
 	mdast: RootContent,
@@ -154,6 +143,6 @@ export const spliceTextBlock = (
 		mdast.children,
 		source,
 		{ from: start, to: end },
-		parseBlock,
+		parserLike(node),
 	);
 };
