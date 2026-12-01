@@ -20,6 +20,11 @@ const rangeText = (prop: PropSpec) =>
 		? `${formatNumber(prop.min)} to ${formatNumber(prop.max)}`
 		: "";
 
+const captionCopy = (block: string): Copy => ({
+	description: `Shown under the ${block}.`,
+	placeholder: "Optional caption",
+});
+
 const SHARED: Record<string, Copy> = {
 	"Image.src": { description: "Any photo, re-encoded as AVIF." },
 	"Image.alt": {
@@ -66,10 +71,8 @@ const SHARED: Record<string, Copy> = {
 		missing: "Add a URL to render this link",
 	},
 	"Emoji.icon": { placeholder: "Choose an emoji" },
-	"Gallery.caption": {
-		description: "Shown under the gallery.",
-		placeholder: "Optional caption",
-	},
+	"Carousel.caption": captionCopy("carousel"),
+	"Gallery.caption": captionCopy("gallery"),
 	"Sketch.src": { description: "A drawing beside the text." },
 	"Sketch.alt": {
 		description: "Describe what the sketch shows.",

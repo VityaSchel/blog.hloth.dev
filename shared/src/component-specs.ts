@@ -1,4 +1,4 @@
-import { albumSpecs } from "./album-specs";
+import { albumSpecs, captionProp } from "./album-specs";
 
 type BasePropSpec = { name: string; label: string };
 
@@ -158,7 +158,7 @@ export const componentSpecs = [
 		content: "(image | video)+",
 		rootTag: "div",
 		slotTag: null,
-		props: [],
+		props: [captionProp],
 	},
 	{
 		name: "Panorama",

@@ -1,4 +1,10 @@
-import type { ComponentSpec } from "./component-specs";
+import type { ComponentSpec, PropSpec } from "./component-specs";
+
+export const captionProp: PropSpec = {
+	kind: "string",
+	name: "caption",
+	label: "Caption",
+};
 
 export const albumSpecs: ComponentSpec[] = [
 	{
@@ -9,7 +15,7 @@ export const albumSpecs: ComponentSpec[] = [
 		content: "(image | video)+",
 		rootTag: "figure",
 		slotTag: null,
-		props: [{ kind: "string", name: "caption", label: "Caption" }],
+		props: [captionProp],
 	},
 	{
 		name: "Sketch",
