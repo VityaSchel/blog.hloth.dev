@@ -7,7 +7,7 @@ import { inlineMarkdown } from "./inline-markdown";
 import type { Markers } from "./markers";
 import { parserLike, type Parsed } from "./parse-block";
 import { keepsShape } from "./shape";
-import { sourceMap, type SourceMap } from "./source-map";
+import { offsetsAt, sourceMap, type SourceMap } from "./source-map";
 
 type Change = { from: number; to: number; inserted: string };
 type Range = { from: number; to: number };
@@ -36,17 +36,6 @@ const changesBetween = (before: string, after: string): Change[] => {
 			changes.push({ from: at, to, inserted: after.slice(at, at + added) });
 	}
 	return changes;
-};
-
-const offsetsAt = ({ offsets, edges }: SourceMap, index: number) => {
-	const before = offsets[index - 1] ?? -1;
-	return [
-		...new Set([
-			before < 0 ? -1 : before + 1,
-			offsets[index] ?? -1,
-			...(edges.get(index) ?? []),
-		]),
-	].filter((offset) => offset >= 0);
 };
 
 const placesOf = (map: SourceMap, change: Change, range: Range) =>

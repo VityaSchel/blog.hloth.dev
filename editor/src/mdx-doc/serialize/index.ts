@@ -20,6 +20,7 @@ import { serializeBlock } from "./block";
 import { spliceNode } from "./component";
 import { markersOf } from "./markers";
 import { keptLayout } from "./moved";
+import { rejoinedText, type Neighbor } from "./joins";
 import { separateList, type Joined } from "./list-join";
 import { orphanedImports, stillMentioned, withoutImports } from "./orphans";
 import { placeImports } from "./import-order";
@@ -123,7 +124,11 @@ const assemble = (
 
 	const parts: string[] = [frontmatterText(baseline, document.frontmatter)];
 	const lineage: (Origin | undefined)[] = [];
+	const alive = new Set(
+		planned.flatMap(({ pair }) => (pair ? [baseline.blocks[pair.index]] : [])),
+	);
 	let previous: Joined | null = null;
+	let before: Neighbor | null = null;
 	planned.forEach(({ node: block, pair }) => {
 		const original = pair ? baseline.blocks[pair.index] : undefined;
 		const { preamble, text: declared } = declarationText(
@@ -135,7 +140,9 @@ const assemble = (
 		const own =
 			pair?.kind === "same" && original
 				? baseline.source.slice(original.start, original.end)
-				: changedText(block, baseline, original);
+				: (rejoinedText(block, baseline, alive, original, before) ??
+					changedText(block, baseline, original));
+		before = { node: block, original };
 		const adjacent = !declared && !preamble.trim();
 		const text = separateList(adjacent ? previous : null, {
 			node: block,

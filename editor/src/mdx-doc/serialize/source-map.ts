@@ -95,3 +95,14 @@ export const sourceMap = (children: PhrasingContent[], source: string) => {
 };
 
 export type SourceMap = ReturnType<typeof sourceMap>;
+
+export const offsetsAt = ({ offsets, edges }: SourceMap, index: number) => {
+	const before = offsets[index - 1] ?? -1;
+	return [
+		...new Set([
+			before < 0 ? -1 : before + 1,
+			offsets[index] ?? -1,
+			...(edges.get(index) ?? []),
+		]),
+	].filter((offset) => offset >= 0);
+};

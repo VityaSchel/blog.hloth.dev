@@ -17,6 +17,7 @@ import { markersOf, type Markers } from "./markers";
 import { spliceNestedText } from "./nested-text";
 import { spliceTextBlock } from "./text-splice";
 import { separateList, type Joined } from "./list-join";
+import { joinedText, splitText } from "./joins";
 
 const ownIndent = (source: string, offset: number): string | null => {
 	const indent = lineIndent(source, offset);
@@ -81,6 +82,15 @@ const childrenText = (
 	const parentStart = span(mdast).start;
 	const indent = childIndent(source, originals, parentStart);
 	const tight = tightSiblings(source, originals);
+	const taken = new Set(pairs.flatMap((pair) => (pair ? [pair.index] : [])));
+	const splitOff = (child: PmNode, index: number) => {
+		const prior = index > 0 ? pairs[index - 1] : null;
+		if (!prior) return null;
+		const original = originals[prior.index];
+		const text = splitText(child, current[index - 1], original, source);
+		const own = ownIndent(source, span(original).start) ?? indent;
+		return text && own + separated(child, text, own);
+	};
 	const parts = current.map((child, index) => {
 		const joined =
 			index > 0 &&
@@ -89,6 +99,8 @@ const childrenText = (
 			isComponentBlock(current[index - 1]);
 		const lead = index ? (joined ? "\n" : "\n\n") : "\n";
 		const pair = pairs[index];
+		const split = pair ? null : splitOff(child, index);
+		if (split) return lead + split;
 		if (!pair)
 			return lead + indentLines(separated(child, serialize(child)), indent);
 		const original = originals[pair.index];
@@ -100,7 +112,12 @@ const childrenText = (
 				: lead + own;
 		if (pair.kind === "same")
 			return gap + separated(child, source.slice(start, end), own);
-		const spliced = spliceNode(child, original, source, markers);
+		const next = originals[pair.index + 1];
+		const spliced =
+			(taken.has(pair.index + 1)
+				? null
+				: joinedText(child, original, next, source)) ??
+			spliceNode(child, original, source, markers);
 		return (
 			gap +
 			(spliced
