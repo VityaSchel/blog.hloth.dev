@@ -55,18 +55,16 @@ export const spliceNestedText = (
 	const indent = /^[\t ]*$/.exec(lineIndent(source, start))?.[0] ?? "";
 	const before = source.slice(start, from);
 	const after = source.slice(to, end);
+	const around = (slice: string) =>
+		`${slice ? before : before.trimEnd()}${slice}${after}`;
 	const parse = parserLike(node, source);
 	const text = spliceText(
-		{
-			node,
-			mdast,
-			reparse: (slice) => parse(`${indent}${before}${slice}${after}`),
-		},
+		{ node, mdast, reparse: (slice) => parse(indent + around(slice)) },
 		leaf.node,
 		leaf.mdast.children,
 		source,
 		{ from, to },
 		markers,
 	);
-	return text === null ? null : `${before}${text}${after}`;
+	return text === null ? null : around(text);
 };
