@@ -14,6 +14,7 @@ import {
 	type Declarations,
 	type Names,
 } from "../declarations";
+import { isSwitchedAlbum } from "./albums";
 import { planBlocks } from "./footnotes";
 import { serializeBlock } from "./block";
 import { spliceNode } from "./component";
@@ -90,7 +91,8 @@ const changedText = (
 ) => {
 	const origin = original?.origin;
 	if (origin && origin.hash === nodeHash(block)) return origin.text;
-	if (original?.node.type !== block.type) {
+	const switched = !!original && isSwitchedAlbum(block, original.node);
+	if (original?.node.type !== block.type && !switched) {
 		const kept = keptLayout(block, baseline.source);
 		if (kept) return kept;
 	}
