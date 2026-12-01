@@ -23,7 +23,7 @@ const openPanel = () => {
 	const control = element(root, "button");
 	for (const type of ["pointerdown", "mousedown", "click"])
 		control.addEventListener(type, () => heard.push(type));
-	release.push(guardPresses(root));
+	release.push(guardPresses(root, () => now));
 	return { root, control };
 };
 
@@ -74,9 +74,27 @@ describe("clicks that began before the panel slid under the pointer", () => {
 	test("a click at the same spot after a pause reaches the control", () => {
 		press(element(document.body, "div"));
 		const { control } = openPanel();
-		now += BURST_MS;
+		now += BURST_MS + 1;
 		expect(press(control)).toBe(false);
 		expect(heard).toEqual(ALL);
+	});
+
+	test("a panel that took long to appear still takes no press meant for the picture", () => {
+		press(element(document.body, "div"));
+		now += BURST_MS * 3;
+		const { control } = openPanel();
+		expect(press(control)).toBe(true);
+		expect(heard).toEqual([]);
+	});
+
+	test("a third click the system still counts clicks nothing, however late", () => {
+		const picture = element(document.body, "div");
+		press(picture, SPOT, 1);
+		press(picture, SPOT, 2);
+		const { control } = openPanel();
+		now += BURST_MS * 3;
+		expect(press(control, SPOT, 3)).toBe(true);
+		expect(heard).toEqual(["pointerdown"]);
 	});
 
 	test("a click elsewhere in the panel reaches the control at once", () => {
