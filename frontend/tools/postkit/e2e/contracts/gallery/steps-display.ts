@@ -30,8 +30,8 @@ export const switchBothWays = async ({
 }: ContractContext) => {
 	await openSettings(page);
 	await pressed(page, "Gallery");
-	await expect(note(page), "the caption's loss is announced first").toHaveText(
-		"Every item at once, in a grid. A carousel has no caption, so switching drops it.",
+	await expect(note(page), "no caption warning: both keep it").toHaveText(
+		"Every item at once, in a grid.",
 	);
 	await segment(page, "Gallery").click();
 	await settleFrames(page);
@@ -43,10 +43,13 @@ export const switchBothWays = async ({
 	await pressed(page, "Carousel");
 	expect(await selectionType(page)).toBe("node:carousel");
 	await expectDisk(page, readDisk, "carousel");
+	await expect(page.locator(`${CAROUSEL} > figcaption`)).toHaveText(
+		"Three pictures",
+	);
 	await segment(page, "Gallery").click();
 	await expect(page.locator(GALLERY)).toHaveCount(1);
 	await expect(title(page)).toHaveText(COUNT);
-	await expectDisk(page, readDisk, "back");
+	await expectRestored(page, readDisk, before, "back to the fixture bytes");
 	await focusEditor(page);
 	await press(page, "history.undo");
 	await expectDisk(page, readDisk, "carousel");
@@ -55,7 +58,12 @@ export const switchBothWays = async ({
 	await press(page, "history.redo");
 	await expectDisk(page, readDisk, "carousel");
 	await press(page, "history.redo");
-	await expectDisk(page, readDisk, "back");
+	await expectRestored(
+		page,
+		readDisk,
+		before,
+		"redo lands on the fixture bytes",
+	);
 };
 
 export const switchByKeyboard = async ({ page, readDisk }: ContractContext) => {

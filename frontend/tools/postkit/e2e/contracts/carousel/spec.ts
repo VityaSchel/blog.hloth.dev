@@ -21,6 +21,7 @@ import {
 	slowAltIsOneStep,
 } from "./steps-panel";
 import { sheetGeometry } from "./steps-geometry";
+import { editCaption, switchKeepsCaption } from "./steps-caption";
 import { fastClicksOnItem, stripClickAfterEscape } from "./steps-click";
 
 const STEPS = "a named step below runs this check with real keys and bytes";
@@ -79,5 +80,9 @@ export const spec: Contract = {
 		"twelve files dropped on the strip all land; there is no cap": noCap,
 		"a row dragged to the bottom of the scrolled list autoscrolls and lands last":
 			dragAutoscrolls,
+		"the caption field writes a Markdown caption shown under the strip (bytes, ⌘Z, ⇧⌘Z)":
+			editCaption,
+		"Display as switches to Gallery and back keeping the caption (bytes, ⌘Z, ⇧⌘Z)":
+			switchKeepsCaption,
 	},
 };
