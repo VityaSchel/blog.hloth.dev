@@ -136,9 +136,10 @@ export const spliceNode = (
 	fallback?: Markers,
 ): string | null => {
 	const element = lineElement(mdast);
-	if (node.isTextblock && !element) return spliceTextBlock(node, mdast, source);
-	if (!isComponentBlock(node)) return null;
 	const markers = markersOf([mdast], source, fallback);
+	if (node.isTextblock && !element)
+		return spliceTextBlock(node, mdast, source, markers);
+	if (!isComponentBlock(node)) return null;
 	if (element)
 		return spliceLine(node, mdast as LineBlock, element, source, markers);
 	if (mdast.type !== "mdxJsxFlowElement" || fitsOneLine(node)) return null;
