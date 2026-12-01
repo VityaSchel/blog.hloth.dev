@@ -85,8 +85,12 @@ const declarationText = (
 	};
 };
 
-const originText = (block: PmNode, original?: BaselineBlock) =>
-	original?.origin?.hash === nodeHash(block) ? original.origin.text : null;
+const twinsOf = (baseline: Baseline) =>
+	new Map(
+		baseline.blocks.flatMap(({ origin }) =>
+			origin ? [[origin.hash, origin]] : [],
+		),
+	);
 
 const changedText = (
 	block: PmNode,
@@ -128,6 +132,7 @@ const assemble = (
 	const alive = new Set(
 		planned.flatMap(({ pair }) => (pair ? [baseline.blocks[pair.index]] : [])),
 	);
+	const twins = twinsOf(baseline);
 	let previous: Joined | null = null;
 	let before: Neighbor | null = null;
 	planned.forEach(({ node: block, pair }) => {
@@ -137,13 +142,16 @@ const assemble = (
 			missingDeclarations(block, defined, document.declarations),
 		);
 		parts.push(preamble, declared);
-		lineage.push(original?.origin);
+		const hash = nodeHash(block);
+		const origin = original?.origin ?? twins.get(hash);
+		lineage.push(origin);
 		const own =
 			pair?.kind === "same" && original
 				? baseline.source.slice(original.start, original.end)
-				: (originText(block, original) ??
-					rejoinedText(block, baseline, alive, original, before) ??
-					changedText(block, baseline, original));
+				: origin?.hash === hash
+					? origin.text
+					: (rejoinedText(block, baseline, alive, original, before) ??
+						changedText(block, baseline, original));
 		before = { node: block, original };
 		const adjacent = !declared && !preamble.trim();
 		const text = separateList(adjacent ? previous : null, {
