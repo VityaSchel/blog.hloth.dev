@@ -6,7 +6,12 @@ import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import ImageIcon from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
 import LayoutGrid from "@lucide/svelte/icons/layout-grid";
-import { hasAttribute, jsxAttributes } from "../mdx-doc/attributes";
+import {
+	hasAttribute,
+	jsxAttributes,
+	withAttribute,
+	type JsxAttribute,
+} from "../mdx-doc/attributes";
 import { schema } from "../mdx-doc/schema";
 
 export type AlbumForm = "carousel" | "gallery";
@@ -111,14 +116,22 @@ export const albumSwitch = (doc: PmNode, pos: number) => {
 const wrapperNode = (
 	form: keyof typeof WRAPPERS,
 	content: PmNode | Fragment,
+	attributes: JsxAttribute[] = [],
 ) => {
 	const { type, name } = WRAPPERS[form];
-	return type.create({ name }, content);
+	return type.create({ name, attributes }, content);
+};
+
+const switchedAttributes = (host: PmNode, form: AlbumForm) => {
+	const attributes = jsxAttributes(host);
+	return form === "gallery"
+		? attributes
+		: withAttribute(attributes, "caption", null);
 };
 
 const converted = (host: PmNode, form: ImageForm): PmNode | null => {
 	if (isAlbumForm(form) && holdsItems(host))
-		return wrapperNode(form, host.content);
+		return wrapperNode(form, host.content, switchedAttributes(host, form));
 	const item = soleImage(host);
 	if (!item) return null;
 	return form === "image" ? item : wrapperNode(form, item);

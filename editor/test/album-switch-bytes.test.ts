@@ -111,4 +111,11 @@ describe("switching an album changes only its two tags", () => {
 		);
 		expect(switched(gallery, "gallery", "carousel").file).toBe(NOTED);
 	});
+
+	test("another attribute on the tag is kept both ways", () => {
+		const carousel = NOTED.replace("<Carousel>", '<Carousel id="pets">');
+		const there = switched(carousel, "carousel", "gallery").file;
+		expect(there).toBe(swapped(carousel));
+		expect(switched(there, "gallery", "carousel").file).toBe(carousel);
+	});
 });
