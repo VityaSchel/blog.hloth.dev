@@ -4,7 +4,7 @@ import { loaded } from "./doc-fixture";
 
 const albumsOf = (source: string) => {
 	const { doc } = loaded(source);
-	return doc.children;
+	return [...doc.children];
 };
 
 const S =
