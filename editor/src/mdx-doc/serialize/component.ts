@@ -18,6 +18,7 @@ import { spliceNestedText } from "./nested-text";
 import { spliceTextBlock } from "./text-splice";
 import { separateList, type Joined } from "./list-join";
 import { joinedText, splitText } from "./joins";
+import type { ItemTexts } from "./item-texts";
 
 const ownIndent = (source: string, offset: number): string | null => {
 	const indent = lineIndent(source, offset);
@@ -55,8 +56,10 @@ const childrenText = (
 	openEnd: number,
 	closeStart: number,
 	markers: Markers,
+	moved?: ItemTexts,
 ): string => {
 	const serialize = (child: PmNode) => serializeBlock(child, markers);
+	const fresh = (child: PmNode) => moved?.(child) ?? serialize(child);
 	const current = contentBlocks(node);
 	const originalNodes = blocksFrom(mdast.children, { source });
 	let before: Joined | null = null;
@@ -104,7 +107,7 @@ const childrenText = (
 		const split = pair ? null : splitOff(child, index);
 		if (split) return lead + split;
 		if (!pair)
-			return lead + indentLines(separated(child, serialize(child)), indent);
+			return lead + indentLines(separated(child, fresh(child)), indent);
 		const original = originals[pair.index];
 		const { start, end } = span(original);
 		const own = ownIndent(source, start) ?? indent;
@@ -119,7 +122,7 @@ const childrenText = (
 			(taken.has(pair.index + 1)
 				? null
 				: joinedText(child, original, next, source)) ??
-			spliceNode(child, original, source, markers);
+			spliceNode(child, original, source, markers, moved);
 		return (
 			gap +
 			(spliced
@@ -154,6 +157,7 @@ export const spliceNode = (
 	mdast: RootContent,
 	source: string,
 	fallback?: Markers,
+	moved?: ItemTexts,
 ): string | null => {
 	const element = lineElement(mdast);
 	const markers = markersOf([mdast], source, fallback);
@@ -176,6 +180,14 @@ export const spliceNode = (
 	}
 	if (selfClosing)
 		return reopened(node, tag, lineIndent(source, tag.start), markers);
-	const inner = childrenText(node, mdast, source, openEnd, closeStart, markers);
+	const inner = childrenText(
+		node,
+		mdast,
+		source,
+		openEnd,
+		closeStart,
+		markers,
+		moved,
+	);
 	return `${head}${gap}>${inner}${closing}`;
 };

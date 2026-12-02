@@ -9,7 +9,7 @@ const WRAPPERS = new Set(["panorama", "carousel", "gallery"]);
 const dedented = (text: string, indent: string) =>
 	indent ? text.split(`\n${indent}`).join("\n") : text;
 
-const movedText = (node: PmNode, source: string): string | null => {
+export const movedText = (node: PmNode, source: string): string | null => {
 	const { sourceStart: start, sourceEnd: end } = node.attrs;
 	if (!isComponentNode(node.type.name)) return null;
 	if (typeof start !== "number" || typeof end !== "number") return null;
@@ -24,11 +24,19 @@ const movedText = (node: PmNode, source: string): string | null => {
 		: null;
 };
 
-const wrappedText = (node: PmNode, source: string): string | null => {
+type Lookup = (node: PmNode) => string | null;
+
+const wrappedText = (
+	node: PmNode,
+	source: string,
+	lookup: Lookup,
+): string | null => {
 	if (!WRAPPERS.has(node.type.name) || node.attrs.attributes.length)
 		return null;
 	const items: string[] = [];
-	node.forEach((child) => items.push(movedText(child, source) ?? ""));
+	node.forEach((child) =>
+		items.push(lookup(child) ?? movedText(child, source) ?? ""),
+	);
 	if (items.some((item) => !item)) return null;
 	const name = String(node.attrs.name);
 	return `<${name}>\n${indentLines(items.join("\n"), "\t")}\n</${name}>`;
@@ -38,6 +46,11 @@ const nested = (node: PmNode, source: string) =>
 	typeof node.attrs.sourceStart === "number" &&
 	lineIndent(source, node.attrs.sourceStart) !== "";
 
-export const keptLayout = (node: PmNode, source: string): string | null =>
-	wrappedText(node, source) ??
+export const keptLayout = (
+	node: PmNode,
+	source: string,
+	lookup: Lookup = () => null,
+): string | null =>
+	wrappedText(node, source, lookup) ??
+	lookup(node) ??
 	(nested(node, source) ? movedText(node, source) : null);

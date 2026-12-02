@@ -19,6 +19,7 @@ import { rejoinedText, type Neighbor } from "./joins";
 import { separateList, type Joined } from "./list-join";
 import { orphanedImports, stillMentioned, withoutImports } from "./orphans";
 import { declarationText, learn, missingDeclarations } from "./declare";
+import { itemTexts } from "./item-texts";
 import { recall } from "./known";
 
 type Document = {
@@ -48,7 +49,7 @@ const changedText = (
 ) => {
 	const switched = !!original && isSwitchedAlbum(block, original.node);
 	if (original?.node.type !== block.type && !switched) {
-		const kept = keptLayout(block, baseline.source);
+		const kept = keptLayout(block, baseline.source, itemTexts(baseline));
 		if (kept) return kept;
 	}
 	if (!original) return serializeBlock(block, baseline.markers);
@@ -58,8 +59,13 @@ const changedText = (
 		baseline.markers,
 	);
 	return (
-		spliceNode(block, original.mdast, baseline.source, markers) ??
-		serializeBlock(block, markers)
+		spliceNode(
+			block,
+			original.mdast,
+			baseline.source,
+			markers,
+			itemTexts(baseline),
+		) ?? serializeBlock(block, markers)
 	);
 };
 
