@@ -3,6 +3,7 @@ const SELF = ":scope";
 export const VISUAL_ROOTS: Record<string, string> = {
 	Image: ".img-with-background, .img-container",
 	Video: "video",
+	Embed: "figure > :first-child:not([data-island])",
 	RichLink: ".rich-link.box-shadow",
 	Callout: SELF,
 	Gallery: ".gallery-album",

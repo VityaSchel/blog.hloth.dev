@@ -42,6 +42,17 @@ const FIXTURES = [
 		html: '<video style="border-radius: 12px"></video>',
 		radius: 12,
 	},
+	{
+		kind: "Embed",
+		html: '<div class="gate" style="border-radius: 8px">Load</div><figcaption></figcaption>',
+		radius: 8,
+	},
+	{
+		kind: "Embed, captioned Spotify card",
+		name: "Embed",
+		html: '<div data-island><figure><div class="card" style="border-radius: 12px">Track</div></figure></div><figcaption><p>A song</p></figcaption>',
+		radius: 12,
+	},
 ];
 
 describe("visual-radius reads the radius from the visual root", () => {
@@ -70,8 +81,24 @@ describe("visual-radius reads the radius from the visual root", () => {
 		dom.remove();
 	});
 
+	test("an embed's ring is the player's box, never its caption", () => {
+		for (const fixture of FIXTURES.filter(
+			({ name, kind }) => (name ?? kind) === "Embed",
+		)) {
+			const dom = component("Embed", fixture.html);
+			applyVisualRadius(dom);
+			const marked = dom.querySelectorAll("[data-postkit-visual]");
+			expect(marked.length).toBe(1);
+			expect(marked[0]!.className).toMatch(/^(gate|card)$/);
+			expect(
+				dom.querySelector("figcaption")?.closest("[data-postkit-visual]"),
+			).toBeNull();
+			dom.remove();
+		}
+	});
+
 	test("a kind without a visual root clears --postkit-r", () => {
-		const dom = component("Embed", "<div></div>", "--postkit-r: 8px");
+		const dom = component("Attachments", "<div></div>", "--postkit-r: 8px");
 		expect(visualRoot(dom)).toBeNull();
 		expect(applyVisualRadius(dom)).toBeNull();
 		expect(dom.style.getPropertyValue("--postkit-r")).toBe("");

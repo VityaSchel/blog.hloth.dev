@@ -10,28 +10,28 @@
 }
 
 .ProseMirror
-	.postkit-component[data-component="Image"].is-selected:not(.is-blank):has(
-		[data-postkit-visual]
-	) {
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank):has([data-postkit-visual]) {
 	outline: none;
 }
 
 .ProseMirror
-	.postkit-component[data-component="Image"].is-selected:not(
-		.is-blank,
-		.panorama *,
-		.carousel-items *
-	)
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *, .carousel-items *)
 	[data-postkit-visual] {
 	outline: 2px solid var(--ring);
 	outline-offset: 4px;
 }
 
 .ProseMirror
-	.postkit-component[data-component="Image"].is-selected:not(
-		.is-blank,
-		.panorama *
-	)
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *)
 	[data-postkit-visual],
 .ProseMirror
 	.postkit-strip.is-selected
@@ -46,10 +46,10 @@
 }
 
 .ProseMirror
-	.postkit-component[data-component="Image"].is-selected:not(
-		.is-blank,
-		.panorama *
-	)
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *)
 	[data-postkit-visual]::after,
 .ProseMirror
 	.postkit-strip.is-selected
