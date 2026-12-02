@@ -23,3 +23,6 @@ export const viewSpec = (node: PmNode, spec: ComponentSpec | undefined) =>
 	spec && isCaptionedStrip(node)
 		? { ...spec, rootTag: "figure", slotTag: "div" }
 		: spec;
+
+export const viewKey = (node: PmNode) =>
+	`${node.attrs.name}:${isCaptionedStrip(node)}`;
