@@ -1,0 +1,141 @@
+---
+interface Props {
+	enabled?: boolean;
+}
+
+const { enabled } = Astro.props;
+const image = (await Astro.slots.render("default")).trim();
+---
+
+{
+	enabled ? (
+		<div
+			class="image-blur relative flex max-w-full in-[.gallery-cell]:size-full
+				in-[.panorama]:w-full"
+		>
+			<details class="image-blur-toggle">
+				<summary>
+					<span class="image-blur-show">
+						<span aria-hidden="true">Click to show</span>
+						<span class="sr-only">Show image</span>
+					</span>
+					<span class="image-blur-hide">
+						<span aria-hidden="true">Hide</span>
+						<span class="sr-only">Hide image</span>
+					</span>
+				</summary>
+			</details>
+			<Fragment set:html={image} />
+		</div>
+	) : (
+		<Fragment set:html={image} />
+	)
+}
+
+<style>
+	.image-blur-toggle {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		container-type: inline-size;
+		pointer-events: none;
+	}
+
+	summary {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 12px;
+		list-style: none;
+		cursor: pointer;
+		pointer-events: auto;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:focus-visible {
+		outline: none;
+	}
+
+	.image-blur-toggle[open] > summary {
+		inset: 10px 10px auto auto;
+		padding: 0;
+	}
+
+	.image-blur-show,
+	.image-blur-hide {
+		border-radius: 9999px;
+		background-color: rgb(0 0 0 / 0.55);
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+		color: #fff;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	.image-blur-show {
+		padding: 6px 14px;
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.image-blur-hide {
+		padding: 3px 10px;
+		font-size: 12px;
+		line-height: 16px;
+	}
+
+	summary:hover > span {
+		background-color: rgb(0 0 0 / 0.75);
+	}
+
+	summary:focus-visible > span {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px #000;
+	}
+
+	.image-blur-toggle[open] .image-blur-show,
+	.image-blur-toggle:not([open]) .image-blur-hide {
+		display: none;
+	}
+
+	.image-blur-toggle:not([open]) ~ :global(.img-container) {
+		visibility: hidden;
+	}
+
+	.image-blur-toggle:not([open]) ~ :global(.img-container) :global(picture) {
+		visibility: visible;
+	}
+
+	.image-blur-toggle:not([open]) ~ :global(.img-container) :global(img) {
+		filter: blur(28px) brightness(0.8);
+		transform: scale(1.25);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.image-blur :global(img) {
+			transition:
+				filter 0.3s ease-out,
+				transform 0.3s ease-out;
+		}
+	}
+
+	@container (width < 160px) {
+		.image-blur-show {
+			padding: 3px 10px;
+			font-size: 12px;
+			line-height: 16px;
+		}
+
+		.image-blur-toggle[open] > summary {
+			inset: 6px 6px auto auto;
+		}
+	}
+</style>

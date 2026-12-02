@@ -10,6 +10,7 @@
  */
 
 import LazyImage from "$ui/LazyImage.astro";
+import BlurReveal from "$ui/BlurReveal.astro";
 import ForcedAlt from "./ForcedImgAlt.astro";
 import { figcaptionAttributes } from "$lib/figure-caption";
 import type { Picture } from "astro:assets";
@@ -21,12 +22,13 @@ type Props = Pick<
 	"class" | "height" | "alt" | "children" | "width"
 > & {
 	background?: boolean;
+	blur?: boolean;
 	forceAlt?: boolean;
 	// border?: boolean;
 	src: ImageMetadata;
 };
 
-const { background, ...props } = Astro.props;
+const { background, blur, ...props } = Astro.props;
 
 if (props.forceAlt && !background) {
 	throw new Error("Background prop is required when forceAlt is true");
@@ -54,20 +56,22 @@ const caption = figcaptionAttributes(aspectRatio, background);
 			},
 		]}
 	>
-		<LazyImage
-			width={background
-				? Math.min(500 * aspectRatio, 680)
-				: props.src.width !== undefined
-					? Math.min(props.src.width, 680)
-					: undefined}
-			height={background ? Math.min(500, 680 / aspectRatio) : props.height}
-			class:list={[
-				props.class ?? (background ? "" : undefined),
-				"in[.full-bleed]:max-w-dvw",
-			]}
-			zoomable
-			{...props}
-		/>
+		<BlurReveal enabled={blur}>
+			<LazyImage
+				width={background
+					? Math.min(500 * aspectRatio, 680)
+					: props.src.width !== undefined
+						? Math.min(props.src.width, 680)
+						: undefined}
+				height={background ? Math.min(500, 680 / aspectRatio) : props.height}
+				class:list={[
+					props.class ?? (background ? "" : undefined),
+					"in[.full-bleed]:max-w-dvw",
+				]}
+				zoomable
+				{...props}
+			/>
+		</BlurReveal>
 		{
 			background && props.forceAlt && props.alt !== null && (
 				<ForcedAlt alt={props.alt} />
