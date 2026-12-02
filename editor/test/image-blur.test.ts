@@ -4,7 +4,10 @@ import { history, redo, undo } from "prosemirror-history";
 import type { Node as PmNode } from "prosemirror-model";
 import { componentSpec } from "blog.hloth.dev-shared/src/component-specs";
 import { fieldCopy } from "../src/ui/inspector/fields/field-copy";
-import { fieldConsequences } from "../src/ui/field-consequences";
+import {
+	fieldConsequences,
+	type FieldChange,
+} from "../src/ui/field-consequences";
 import { fallbackFor, isOn } from "../src/ui/inspector/inspector-values";
 import { jsxAttributes, withAttribute } from "../src/mdx-doc/attributes";
 import { serializeDoc } from "../src/mdx-doc/serialize";
@@ -39,12 +42,10 @@ const flip = (state: EditorState, pos: number): Transaction => {
 			: next
 				? ({ kind: "boolean" } as const)
 				: ({ kind: "expression", value: "false" } as const);
+	const own: FieldChange = [prop.name, input];
 	let changed = attributes;
-	for (const change of [
-		[prop.name, input] as const,
-		...fieldConsequences(spec.props)([prop.name, input]),
-	])
-		changed = withAttribute(changed, ...change);
+	for (const [name, value] of [own, ...fieldConsequences(spec.props)(own)])
+		changed = withAttribute(changed, name, value);
 	return state.tr.setNodeMarkup(pos, undefined, {
 		...node.attrs,
 		attributes: changed,
