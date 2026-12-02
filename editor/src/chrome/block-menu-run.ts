@@ -15,6 +15,7 @@ import { turnWrapperInto, type WrapperKey } from "./wrapper-commands";
 import { blockTurnInto } from "./turn-into";
 import { convertImageForm, type ImageForm } from "./image-conversions";
 import { albumAt, splitCarousel } from "../media/carousel";
+import { wrapIntoAlbum, type AlbumKind } from "../media/album-wrap";
 import { targetPos, type Target } from "./surfaces";
 import type { ActionId } from "./block-actions";
 
@@ -91,8 +92,10 @@ export const applyStyle = (view: EditorView, target: Target, key: string) => {
 	if (target.kind === "block") caretAtEnd(view, view.state.selection.from);
 };
 
-export const applyForm = (view: EditorView, pos: number, form: ImageForm) =>
-	runOn(view, convertImageForm(pos, form));
+export const applyForm = (view: EditorView, target: Target, form: ImageForm) =>
+	target.kind === "range"
+		? runOn(view, wrapIntoAlbum(target, form as AlbumKind))
+		: runOn(view, convertImageForm(targetPos(target), form));
 
 export const splitInto = (view: EditorView, pos: number) => {
 	const carousel = albumAt(view.state.doc, pos);

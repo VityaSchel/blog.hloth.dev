@@ -10,7 +10,7 @@
 
 	type Props = {
 		entries: ImageFormEntry[];
-		value: ImageForm;
+		value: ImageForm | null;
 		split?: number;
 		onpick: (form: ImageForm) => void;
 		onsplit?: () => void;
@@ -19,7 +19,7 @@
 </script>
 
 <DropdownMenu.RadioGroup
-	{value}
+	value={value ?? ""}
 	onValueChange={(next) => onpick(next as ImageForm)}
 >
 	{#each entries as entry (entry.key)}

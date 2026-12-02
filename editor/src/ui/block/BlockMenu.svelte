@@ -169,7 +169,7 @@
 			target,
 			onstyle: style,
 			onform: (form) => {
-				applyForm(view, targetPos(target), form);
+				applyForm(view, target, form);
 				settle();
 			},
 			onsplit: () => {

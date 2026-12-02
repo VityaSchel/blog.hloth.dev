@@ -36,7 +36,7 @@
 	const value = $derived(
 		style
 			? choiceLabel(style.entries, style.value)
-			: form
+			: form?.value
 				? choiceLabel(form.entries, form.value)
 				: "",
 	);

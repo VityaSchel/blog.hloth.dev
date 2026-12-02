@@ -81,6 +81,12 @@ export const imageFormEntries = (host: ImageHost): ImageFormEntry[] =>
 		return { key, label, icon, reason };
 	});
 
+export const albumFormEntries = (reason: string | null): ImageFormEntry[] =>
+	ALBUMS.map((key) => {
+		const [label, icon] = LABELS[key];
+		return { key, label, icon, reason };
+	});
+
 const WRAPPERS = {
 	panorama: { type: panorama, name: "Panorama" },
 	carousel: { type: carousel, name: "Carousel" },

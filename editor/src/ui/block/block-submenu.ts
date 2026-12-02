@@ -4,10 +4,12 @@ import { isWrapper } from "../../chrome/block-scope";
 import { wrapperKey } from "../../chrome/wrapper-commands";
 import { blockTurnInto, wrapperTurnInto } from "../../chrome/turn-into";
 import {
+	albumFormEntries,
 	imageFormEntries,
 	imageHostAt,
 	type ImageForm,
 } from "../../chrome/image-conversions";
+import { wrapReason } from "../../media/album-wrap";
 import { blocksIn } from "../../plugins/block-selection-range";
 import { targetPos, type Target } from "../../chrome/surfaces";
 import { isAlbum } from "../../media/carousel";
@@ -61,6 +63,12 @@ export const styleChoices = (view: EditorView, target: Target) => {
 };
 
 export const formChoices = (view: EditorView, target: Target) => {
+	if (target.kind === "range")
+		return {
+			entries: albumFormEntries(wrapReason(view.state, target)),
+			value: null,
+			split: 0,
+		};
 	const host = imageHostAt(view.state.doc, targetPos(target));
 	if (!host) return null;
 	return {

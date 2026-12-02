@@ -7,6 +7,7 @@ import { isOpaqueBlock } from "./source";
 import { isWrapper } from "./block-scope";
 import { imageHostAt } from "./image-conversions";
 import { isAlbum } from "../media/carousel";
+import { holdsMedia } from "../media/album-wrap";
 import type { Target } from "./surfaces";
 
 export type ActionId =
@@ -132,11 +133,14 @@ const inFootnote = (doc: PmNode, pos: number) =>
 const rangeModel = (state: EditorState, from: number, to: number) => {
 	const blocks = blocksIn(state.doc, { from, to });
 	const styled = blocks.every(({ node }) => isTextStyled(node));
+	const turnInto = holdsMedia(state, { from, to })
+		? action("block.form")
+		: action("block.turnInto", styled ? null : MIXED);
 	return {
 		label: `${blocks.length} blocks`,
 		groups: [
 			[action("block.insertBelow")],
-			[action("block.turnInto", styled ? null : MIXED)],
+			[turnInto],
 			[action("block.duplicate"), ...moves(state, from, to)],
 			[action("block.delete", null, `Delete ${blocks.length} blocks`)],
 		],
