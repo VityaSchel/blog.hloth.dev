@@ -6,7 +6,7 @@ import type { SettleTarget } from "./media/batch-outcome";
 import { queueUploads } from "./media/queue";
 import { albumAround, albumAt, albumEnd } from "./media/carousel";
 import { hostAssetUploads } from "./media/replace";
-import { carouselDrag } from "./media/carousel-drag";
+import { itemDrag } from "./media/item-drag";
 import { naturalOrder } from "./media/client";
 import { cancelOrphanJobs } from "./media/uploads.svelte";
 import { dropsIntoFootnotes } from "./plugins/drop-guard";
@@ -39,7 +39,7 @@ export const mediaDrop = (slug: string) =>
 		view: (view) => {
 			cancelOrphanJobs();
 			const stopHosting = hostAssetUploads(view, slug);
-			const stopDragging = carouselDrag(view);
+			const stopDragging = itemDrag(view);
 			return {
 				destroy: () => {
 					stopHosting();

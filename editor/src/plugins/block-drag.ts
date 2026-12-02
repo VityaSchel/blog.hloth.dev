@@ -1,8 +1,7 @@
 import type { Node as PmNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
-import { dropMode, type DropMode, type Placement } from "../chrome/drop-rules";
+import { dropMode } from "../chrome/drop-rules";
 import { gapLocator, sameLine, type LocatedGap } from "../chrome/drop-cache";
-import type { Rect } from "../chrome/geometry";
 import { isInFootnotes } from "../footnotes";
 import { dragMeter, type DragMeter } from "./drag-stats";
 import { afterPaint, DEFER_CHROME } from "./after-paint";
@@ -10,6 +9,7 @@ import { rememberDrop } from "./drop-selection";
 import { GUTTER } from "../chrome/hover";
 import type { Point } from "../chrome/pointer-track";
 import { planDrag, type DragPlan } from "../chrome/block-selection-drag";
+import { paintDropLine } from "./drop-line";
 
 type Session = {
 	view: EditorView;
@@ -24,24 +24,10 @@ type Session = {
 	meter: DragMeter;
 };
 
-export type ShownLine = {
-	rect: Rect;
-	placement: Placement;
-	mode: DropMode | null;
-};
-
-type LineListener = (line: ShownLine | null) => void;
-
 let session: Session | null = null;
 let release: (() => void) | null = null;
-const listeners = new Set<LineListener>();
 
-export const watchDropLine = (listener: LineListener) => {
-	listeners.add(listener);
-	return () => {
-		listeners.delete(listener);
-	};
-};
+export { watchDropLine, type ShownLine } from "./drop-line";
 
 const show = (active: Session, next: LocatedGap | null) => {
 	if (sameLine(active.shown, next)) return;
@@ -52,7 +38,7 @@ const show = (active: Session, next: LocatedGap | null) => {
 		placement: next.gap.placement,
 		mode: dropMode(active.doc, active.source, next.gap.placement),
 	};
-	for (const listener of listeners) listener(line);
+	paintDropLine(line);
 };
 
 const inZone = (view: EditorView, { x, y }: Point) => {
