@@ -21,7 +21,8 @@
 	display: none;
 }
 
-.ProseMirror .postkit-cell.is-selected:not(.is-blank)::after {
+.ProseMirror .postkit-cell.is-selected:not(.is-blank)::after,
+.ProseMirror .postkit-cell.is-picked:not(.is-blank)::after {
 	content: "";
 	position: absolute;
 	inset: 0;

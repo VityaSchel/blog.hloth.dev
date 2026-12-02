@@ -2,6 +2,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import type { Selection } from "prosemirror-state";
 import { specForNode } from "../mdx-doc/schema";
 import { isBlockSelection } from "../plugins/block-selection";
+import { isItemSelection } from "../media/item-selection";
 
 export const ANNOUNCE_DELAY = 150;
 export const TYPING_HINT = "Press Enter to edit, or Escape to go back to text";
@@ -26,6 +27,8 @@ export const blockLabel = (node: PmNode) =>
 const plural = (count: number) => (count === 1 ? "block" : "blocks");
 
 export const selectionMessage = (selection: Selection): string | null => {
+	if (isItemSelection(selection))
+		return `${selection.indices.length} of ${selection.album.node.childCount} items selected`;
 	if (!isBlockSelection(selection)) return null;
 	const blocks = selection.blocks;
 	if (blocks.length === 1) return `${blockLabel(blocks[0].node)} selected`;

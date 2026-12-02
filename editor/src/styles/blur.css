@@ -4,7 +4,7 @@
 
 .ProseMirror
 	:is(
-		.postkit-component[data-component="Image"].is-selected,
+		.postkit-component[data-component="Image"]:is(.is-selected, .is-picked),
 		[data-postkit-reveal]
 	)
 	.image-blur
@@ -14,7 +14,7 @@
 
 .ProseMirror
 	:is(
-		.postkit-component[data-component="Image"].is-selected,
+		.postkit-component[data-component="Image"]:is(.is-selected, .is-picked),
 		[data-postkit-reveal]
 	)
 	.image-blur

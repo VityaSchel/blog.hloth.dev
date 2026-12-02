@@ -5,6 +5,7 @@ import { specForNode } from "../mdx-doc/schema";
 import type { ComponentSpec } from "blog.hloth.dev-shared/src/component-specs";
 import { emojiTargetKey } from "../plugins/click";
 import { inCodeBlock } from "./convert-steps";
+import { isItemSelection } from "../media/item-selection";
 import { isBlockSelection } from "../plugins/block-selection";
 import { selectedMarkRun, type MarkRun } from "./mark-anchor";
 import {
@@ -37,6 +38,7 @@ export const textAnchor = (view: EditorView): Rect | null => {
 		selection.empty ||
 		selection instanceof NodeSelection ||
 		isBlockSelection(selection) ||
+		isItemSelection(selection) ||
 		inCodeBlock(selection)
 	)
 		return null;
@@ -53,6 +55,7 @@ export const caretAnchor = (view: EditorView, pos: number): Rect => {
 
 export const componentAnchor = (view: EditorView): ComponentAnchor | null => {
 	const { selection } = view.state;
+	if (isItemSelection(selection)) return null;
 	const frame = frameBox(view);
 	if (selection instanceof NodeSelection) {
 		const spec = specForNode(selection.node.type.name);

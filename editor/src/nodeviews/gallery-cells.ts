@@ -4,6 +4,10 @@ const CELL = ".gallery-cell";
 const ALBUM = ".gallery-album";
 const PLACED = "postkitCell";
 
+const looksSelected = (item: Element) =>
+	item.classList.contains("is-selected") ||
+	item.classList.contains("is-picked");
+
 type Corner = [side: "left" | "right", edge: "top" | "bottom"];
 
 const CORNERS: Corner[] = [
@@ -49,7 +53,7 @@ const radii = (cell: Element, box: DOMRect) => {
 
 const place = (gallery: HTMLElement, item: HTMLElement, index: number) => {
 	const media = itemElement(gallery, index);
-	media?.toggleAttribute(REVEAL, item.classList.contains("is-selected"));
+	media?.toggleAttribute(REVEAL, looksSelected(item));
 	const cell = media?.closest(CELL) ?? media;
 	if (!cell) {
 		delete item.dataset[PLACED];
@@ -68,10 +72,7 @@ const place = (gallery: HTMLElement, item: HTMLElement, index: number) => {
 };
 
 export const revealCell = (item: HTMLElement) =>
-	cellMedia(item)?.toggleAttribute(
-		REVEAL,
-		item.classList.contains("is-selected"),
-	);
+	cellMedia(item)?.toggleAttribute(REVEAL, looksSelected(item));
 
 export const itemsOf = (slot: Element) =>
 	Array.from(slot.children).filter(
