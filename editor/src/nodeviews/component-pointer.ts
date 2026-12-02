@@ -3,6 +3,7 @@ import type { EditorView } from "prosemirror-view";
 import { requestChrome } from "../plugins/chrome";
 import { shiftExtends } from "../plugins/block-selection-extend";
 import { claimPress } from "./claim-press";
+import { pickOnPointer } from "../media/item-pick";
 
 export const selectOnPointer = (
 	view: EditorView,
@@ -10,6 +11,7 @@ export const selectOnPointer = (
 	pos: number | undefined,
 	blank: boolean,
 ) => {
+	if (pickOnPointer(view, event, pos)) return true;
 	if (shiftExtends(view, event, pos)) return true;
 	claimPress(event);
 	if (pos === undefined) return true;

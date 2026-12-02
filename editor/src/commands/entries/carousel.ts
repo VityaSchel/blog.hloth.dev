@@ -1,4 +1,13 @@
 import type { Command } from "prosemirror-state";
+import { chainCommands } from "prosemirror-commands";
+import {
+	extendItems,
+	holdItems,
+	leaveItems,
+	removePicked,
+	selectAllItems,
+	stepItems,
+} from "../../media/item-keys";
 import { selectedItem } from "../../media/carousel";
 import { sayUpload } from "../../media/live-regions";
 import {
@@ -61,42 +70,63 @@ export const carouselEntries: CommandEntry[] = [
 		"Previous item",
 		["ArrowLeft"],
 		["carousel-item"],
-		step(-1),
+		chainCommands(stepItems(-1), step(-1)),
 	),
 	entry(
 		"carousel.next",
 		"Next item",
 		["ArrowRight"],
 		["carousel-item"],
-		step(1),
+		chainCommands(stepItems(1), step(1)),
+	),
+	entry(
+		"carousel.extendLeft",
+		"Add the previous item",
+		["Shift-ArrowLeft"],
+		["carousel-item"],
+		extendItems(-1),
+	),
+	entry(
+		"carousel.extendRight",
+		"Add the next item",
+		["Shift-ArrowRight"],
+		["carousel-item"],
+		extendItems(1),
+	),
+	entry(
+		"carousel.selectAll",
+		"Select every item",
+		["Mod-a"],
+		["carousel-item"],
+		selectAllItems,
 	),
 	entry(
 		"carousel.moveLeft",
 		"Move item left",
 		["Shift-Mod-ArrowLeft"],
 		["carousel-item"],
-		move(-1),
+		chainCommands(move(-1), holdItems),
 	),
 	entry(
 		"carousel.moveRight",
 		"Move item right",
 		["Shift-Mod-ArrowRight"],
 		["carousel-item"],
-		move(1),
+		chainCommands(move(1), holdItems),
 	),
 	entry(
 		"carousel.removeItem",
 		"Remove item",
 		["Backspace", "Delete"],
 		["carousel-item"],
-		removeSelectedItem,
+		chainCommands(removePicked, removeSelectedItem),
 	),
 	entry(
 		"carousel.selectParent",
 		"Select the carousel",
 		["Escape"],
 		["carousel-item"],
-		carouselSelectParent,
+		chainCommands(leaveItems, carouselSelectParent),
 	),
 	entry("carousel.rowUp", "Move up", ["Shift-Mod-ArrowUp"], ["carousel-list"]),
 	entry(
