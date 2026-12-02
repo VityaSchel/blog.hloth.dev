@@ -56,6 +56,16 @@ describe("rendered fragments are made static", () => {
 		);
 	});
 
+	test("a blurred image's reveal control cannot toggle or take focus", () => {
+		expect(
+			sanitizeFragment(
+				'<div class="image-blur"><details class="image-blur-toggle"><summary>Show image</summary></details><a href="/big.avif" class="img-container"><img></a></div>',
+			),
+		).toBe(
+			'<div class="image-blur"><details class="image-blur-toggle" inert=""><summary>Show image</summary></details><a class="img-container" data-href="/big.avif"><img draggable="false"></a></div>',
+		);
+	});
+
 	test("placeholder blur classes are removed", () => {
 		expect(output).not.toMatch(/class="[^"]*\bph\b/);
 		expect(output).toContain("backdrop-blur-2xl");

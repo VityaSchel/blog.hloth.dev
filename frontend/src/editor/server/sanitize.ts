@@ -78,6 +78,7 @@ export const sanitizeFragment = (html: string): string => {
 		$(element).removeAttr("href").removeAttr("target");
 	});
 	$("img").attr("draggable", "false");
+	$("details").attr("inert", "");
 	$("img.ph").removeClass("ph");
 	return $.html().trim();
 };
