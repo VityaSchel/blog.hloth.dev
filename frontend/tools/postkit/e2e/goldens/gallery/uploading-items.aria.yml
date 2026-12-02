@@ -22,7 +22,7 @@
     - group "Display as":
         - radio "Carousel"
         - radio "Gallery" [checked]
-    - text: Every item at once, in a grid. A carousel has no caption, so switching drops it.
+    - text: Every item at once, in a grid.
     - region "Items":
         - text: 3 items
         - grid "Gallery items":

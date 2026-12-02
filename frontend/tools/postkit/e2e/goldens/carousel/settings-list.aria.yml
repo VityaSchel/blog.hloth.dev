@@ -38,6 +38,11 @@
         - button "Add images or videos…"
         - button "Split into 3 images"
         - text: or drop files here
+    - group:
+        - text: Caption
+        - textbox "Caption":
+            - /placeholder: Optional caption
+        - paragraph: Shown under the carousel.
 # aria-keyshortcuts
 - "Close settings": Escape
 - "banner.avif actions": Meta+Slash
