@@ -27,6 +27,7 @@ import {
 	sheetGeometry,
 } from "./steps-panel";
 import { fastClicksOnItem } from "./steps-clicks";
+import { itemBlur } from "./steps-blur";
 import { switchBothWays, switchByKeyboard } from "./steps-display";
 import {
 	cancelInsertsNothing,
@@ -98,6 +99,8 @@ export const spec: Contract = {
 			itemView,
 		"the item view's buttons name the gallery; Move out puts it after the grid":
 			itemButtonsNameTheGallery,
+		"item view: Blur until clicked blurs the item at rest only (bytes, ⌘Z, ⇧⌘Z)":
+			itemBlur,
 		"the caption field writes the caption (bytes, ⌘Z, ⇧⌘Z)": editCaption,
 		"Display as switches Gallery and Carousel both ways (bytes, ⌘Z, ⇧⌘Z)":
 			switchBothWays,
