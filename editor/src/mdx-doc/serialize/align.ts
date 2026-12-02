@@ -1,6 +1,7 @@
 import type { Node as PmNode } from "prosemirror-model";
 import { nodeHash } from "../hash";
 import { isAlbumName, isImageForm } from "./albums";
+import { bestPairs } from "./album-pairs";
 
 export type Pair = { index: number; kind: "same" | "changed" };
 
@@ -36,6 +37,16 @@ const sameKind = (a: PmNode, b: PmNode) =>
 	(isAlbumName(a) && isAlbumName(b)) ||
 	(isImageForm(a) && isImageForm(b));
 
+const positional = (
+	current: PmNode[],
+	baseline: PmNode[],
+): [number, number][] =>
+	current.flatMap((node, offset) =>
+		baseline[offset] && sameKind(baseline[offset], node)
+			? [[offset, offset] as [number, number]]
+			: [],
+	);
+
 const pairRun = (
 	current: PmNode[],
 	baseline: PmNode[],
@@ -45,11 +56,12 @@ const pairRun = (
 ) => {
 	const currentRun = current.slice(from[0], to[0]);
 	const baselineRun = baseline.slice(from[1], to[1]);
-	currentRun.forEach((node, offset) => {
-		const candidate = baselineRun[offset];
-		if (candidate && sameKind(candidate, node))
-			pairs[from[0] + offset] = { index: from[1] + offset, kind: "changed" };
-	});
+	const albums = currentRun.some(isAlbumName) && baselineRun.some(isAlbumName);
+	const matched = albums
+		? bestPairs(currentRun, baselineRun, sameKind)
+		: positional(currentRun, baselineRun);
+	for (const [i, j] of matched)
+		pairs[from[0] + i] = { index: from[1] + j, kind: "changed" };
 };
 
 export const alignBlocks = (
