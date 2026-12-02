@@ -55,6 +55,7 @@ export const componentSpecs = [
 				label: "Show alt as caption",
 				requires: "background",
 			},
+			{ kind: "boolean", name: "blur", label: "Blur until clicked" },
 		],
 	},
 	{
