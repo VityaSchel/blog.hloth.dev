@@ -2,6 +2,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import { Step, Transform } from "prosemirror-transform";
 import { schema } from "../mdx-doc/schema";
 import { createBaseline, serializeLineage } from "../mdx-doc/serialize";
+import { remember } from "../mdx-doc/serialize/known";
 import { docHash } from "../mdx-doc/hash";
 import { documentDirectory, revisionOf, writeDocument } from "./documents";
 import { reconcileAssets } from "./asset-trash";
@@ -35,7 +36,11 @@ export const write = async (
 			},
 		);
 	if (changed) {
-		session.baseline = createBaseline(source, lineage);
+		session.baseline = remember(
+			createBaseline(source, lineage),
+			session.baseline,
+			{ doc, frontmatter: session.frontmatter, source, lineage },
+		);
 		session.revision = revisionOf(source);
 	}
 };

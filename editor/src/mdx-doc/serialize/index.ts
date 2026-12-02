@@ -19,6 +19,7 @@ import { rejoinedText, type Neighbor } from "./joins";
 import { separateList, type Joined } from "./list-join";
 import { orphanedImports, stillMentioned, withoutImports } from "./orphans";
 import { declarationText, learn, missingDeclarations } from "./declare";
+import { recall } from "./known";
 
 type Document = {
 	doc: PmNode;
@@ -62,7 +63,7 @@ const changedText = (
 	);
 };
 
-type Serialized = { source: string; lineage: (Origin | undefined)[] };
+type Serialized = { source: string; lineage?: (Origin | undefined)[] };
 
 const assemble = (
 	document: Document,
@@ -117,6 +118,8 @@ export const serializeLineage = (
 	document: Document,
 	baseline: Baseline,
 ): Serialized => {
+	const known = recall(baseline, document.doc, document.frontmatter);
+	if (known) return { source: known.source, lineage: known.lineage };
 	const blocks = contentBlocks(document.doc);
 	const planned = planBlocks(blocks, baseline);
 	const orphans = orphanedImports(

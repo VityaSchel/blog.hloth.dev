@@ -9,6 +9,7 @@ import { stripSpans } from "../mdx-doc/spans";
 import { withTrailingParagraph } from "../mdx-doc/normalize";
 import { docHash } from "../mdx-doc/hash";
 import { commit, waitForVersion, write } from "./commit";
+import { remember } from "../mdx-doc/serialize/known";
 import { assetDirectory, readDocument, revisionOf } from "./documents";
 import { rememberedImports } from "./asset-trash";
 import type { DocumentResult, SaveRequest, SaveResult } from "../api";
@@ -45,10 +46,13 @@ const buildSession = async (
 ): Promise<Session> => {
 	const source = await readDocument(slug);
 	const baseline = createBaseline(source);
+	const doc = sessionDoc(baseline);
+	const frontmatter = baseline.frontmatter?.raw ?? null;
+	remember(baseline, null, { doc, frontmatter, source });
 	return {
 		slug,
-		doc: sessionDoc(baseline),
-		frontmatter: baseline.frontmatter?.raw ?? null,
+		doc,
+		frontmatter,
 		declarations: mergeDeclarations(
 			mergeDeclarations(baseline.declarations, previous?.declarations),
 			{

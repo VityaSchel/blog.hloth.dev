@@ -14,6 +14,13 @@ type Frontmatter = { raw: string; fenced: string; end: number };
 
 export type Origin = { hash: string; text: string };
 
+export type KnownState = {
+	doc: PmNode;
+	frontmatter: string | null;
+	source: string;
+	lineage?: (Origin | undefined)[];
+};
+
 export type BaselineBlock = {
 	node: PmNode;
 	origin?: Origin;
@@ -30,6 +37,7 @@ export type Baseline = {
 	trailing: string;
 	declarations: Declarations;
 	markers: Markers;
+	known?: KnownState[];
 };
 
 const frontmatterOf = (tree: Root, source: string): Frontmatter | null => {
