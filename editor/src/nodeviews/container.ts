@@ -24,6 +24,7 @@ import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
 import { markPreview } from "./preview-hint";
 import { viewKey, viewSpec } from "./strip-caption";
+import { rendersSlot } from "./caption-slot";
 
 const POINTER_EVENTS = new Set([
 	"mousedown",
@@ -103,7 +104,8 @@ export class ContainerView implements NodeView {
 		return {
 			name: String(this.node.attrs.name),
 			attributes: jsxAttributes(this.node),
-			children: this.contentDOM ? SLOT_MARKER : undefined,
+			children:
+				this.contentDOM && rendersSlot(this.node) ? SLOT_MARKER : undefined,
 		};
 	}
 
@@ -135,6 +137,7 @@ export class ContainerView implements NodeView {
 		const changed =
 			JSON.stringify(next.attrs.attributes) !==
 				JSON.stringify(this.node.attrs.attributes) ||
+			rendersSlot(next) !== rendersSlot(this.node) ||
 			(!this.plain && this.blank.active !== (blankCopy(next) !== null));
 		this.node = next;
 		this.markOneLine();
