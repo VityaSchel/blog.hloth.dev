@@ -1,0 +1,26 @@
+.ProseMirror .image-blur > .image-blur-toggle:not([open]) ~ .img-container {
+	visibility: visible;
+}
+
+.ProseMirror
+	:is(
+		.postkit-component[data-component="Image"].is-selected,
+		[data-postkit-reveal]
+	)
+	.image-blur
+	> .image-blur-toggle {
+	display: none;
+}
+
+.ProseMirror
+	:is(
+		.postkit-component[data-component="Image"].is-selected,
+		[data-postkit-reveal]
+	)
+	.image-blur
+	> .image-blur-toggle:not([open])
+	~ .img-container
+	img {
+	filter: none;
+	transform: none;
+}

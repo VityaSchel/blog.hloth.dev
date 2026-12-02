@@ -7,6 +7,7 @@ import type {
 import { GALLERY } from "../media/carousel";
 import { selectOnPointer } from "./component-pointer";
 import { BlankCard } from "./blank-card";
+import { revealCell } from "./gallery-cells";
 
 const POINTER_EVENTS = new Set(["mousedown", "mouseup", "click", "dragstart"]);
 
@@ -56,11 +57,13 @@ export class GalleryItemView implements NodeView {
 	selectNode() {
 		this.dom.classList.add("is-selected");
 		this.blank.select(true);
+		revealCell(this.dom);
 	}
 
 	deselectNode() {
 		this.dom.classList.remove("is-selected");
 		this.blank.select(false);
+		revealCell(this.dom);
 	}
 
 	stopEvent(event: Event) {

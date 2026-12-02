@@ -1,4 +1,5 @@
 const ITEM = "data-postkit-item";
+const REVEAL = "data-postkit-reveal";
 const CELL = ".gallery-cell";
 const ALBUM = ".gallery-album";
 const PLACED = "postkitCell";
@@ -48,6 +49,7 @@ const radii = (cell: Element, box: DOMRect) => {
 
 const place = (gallery: HTMLElement, item: HTMLElement, index: number) => {
 	const media = itemElement(gallery, index);
+	media?.toggleAttribute(REVEAL, item.classList.contains("is-selected"));
 	const cell = media?.closest(CELL) ?? media;
 	if (!cell) {
 		delete item.dataset[PLACED];
@@ -64,6 +66,12 @@ const place = (gallery: HTMLElement, item: HTMLElement, index: number) => {
 		borderRadius: radii(cell, box),
 	});
 };
+
+export const revealCell = (item: HTMLElement) =>
+	cellMedia(item)?.toggleAttribute(
+		REVEAL,
+		item.classList.contains("is-selected"),
+	);
 
 export const itemsOf = (slot: Element) =>
 	Array.from(slot.children).filter(
