@@ -13,6 +13,7 @@ import IsolatedIframe from "$ui/IsolatedIframe.svelte";
 import { getImage } from "astro:assets";
 import { resolveEmbed } from "$lib/embed/services";
 import { embedPreview } from "$lib/embed/previews";
+import { figcaptionAttributes } from "$lib/figure-caption";
 
 interface Props {
 	url: string;
@@ -26,6 +27,7 @@ const embed = resolveEmbed(url, service, ar);
 
 const compact = embed.aspectRatio === null;
 const thumbnailWidth = compact ? 240 : 640;
+const caption = figcaptionAttributes(embed.aspectRatio ?? 1, compact);
 
 let preview:
 	{ title: string; subtitle?: string; thumbnail: string } | undefined;
@@ -64,10 +66,19 @@ const frame = {
 
 {
 	Astro.slots.has("default") ? (
-		<IsolatedIframe {...frame} client:visible>
-			<slot />
-		</IsolatedIframe>
+		<figure class="captioned-embed">
+			<IsolatedIframe {...frame} client:visible />
+			<figcaption style={caption.style} class={caption.class}>
+				<slot />
+			</figcaption>
+		</figure>
 	) : (
 		<IsolatedIframe {...frame} client:visible />
 	)
 }
+
+<style is:global>
+	.article-content figure.captioned-embed figure {
+		padding: 0;
+	}
+</style>
