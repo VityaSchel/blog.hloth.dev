@@ -14,6 +14,7 @@ import {
 	undoRedo,
 	unfetchedPreviews,
 } from "./paste-url/steps-blocks";
+import { captionEmbed } from "./paste-url/steps-caption";
 import {
 	closesQuietly,
 	insideLinkIsText,
@@ -81,5 +82,7 @@ export default contract({
 		"an X profile offers Link and Rich link, an X post adds Embed": xPostsOnly,
 		"⌘Z with the menu open undoes the whole paste and closes the menu":
 			undoWithMenuOpen,
+		"Add caption on the Embed writes children under the player (edit, delete, ⌘Z, ⇧⌘Z)":
+			captionEmbed,
 	},
 });
