@@ -142,8 +142,5 @@
 	},
 	"editor/src/header/TitleEditor.svelte": {
 		"type md:text-6xl": 1
-	},
-	"editor/src/media/carousel-drag.ts": {
-		"z-index z-50": 1
 	}
 }
