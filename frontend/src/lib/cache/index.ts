@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { readEntry, writeEntry } from "./disk";
 
@@ -46,7 +48,24 @@ export const cached = <T>(
 	return promise;
 };
 
+const digests = new Map<string, Promise<string>>();
+
+const sha256 = async (absolutePath: string): Promise<string> => {
+	const hash = createHash("sha256");
+	const stream = createReadStream(absolutePath, { highWaterMark: 1 << 20 });
+	for await (const chunk of stream) hash.update(chunk);
+	return hash.digest("hex");
+};
+
 export const fileRevision = async (absolutePath: string): Promise<string> => {
 	const { size, mtimeMs } = await stat(absolutePath);
-	return `${absolutePath}:${size}:${mtimeMs}`;
+	const signature = `${absolutePath}:${size}:${mtimeMs}`;
+	const pending = digests.get(signature);
+	if (pending) return pending;
+	const digest = sha256(absolutePath).catch((error) => {
+		digests.delete(signature);
+		throw error;
+	});
+	digests.set(signature, digest);
+	return digest;
 };
