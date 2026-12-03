@@ -3,7 +3,7 @@ import type { EditorState, Selection, Transaction } from "prosemirror-state";
 import type { Node as PmNode, ResolvedPos } from "prosemirror-model";
 import { ReplaceAroundStep, ReplaceStep } from "prosemirror-transform";
 import { isHistoryTransaction } from "prosemirror-history";
-import { GALLERY, isAlbum } from "../media/carousel";
+import { CAROUSEL, GALLERY, isAlbum } from "../media/carousel";
 import { BlockSelection } from "./block-selection";
 
 const albumDepth = ($pos: ResolvedPos) => {
@@ -58,6 +58,28 @@ const fillsEmptyItem = (doc: PmNode, from: number) => {
 	return inItemSlot($from) && $from.parent.childCount === 0;
 };
 
+const ITEM_CAPTION = "postkit:item-caption";
+
+export const opensItemCaption = (tr: Transaction) =>
+	tr.setMeta(ITEM_CAPTION, true);
+
+const isBlankParagraph = (node: PmNode | null) =>
+	node?.type.name === "paragraph" && node.content.size === 0;
+
+const insertsCaption = (doc: PmNode, step: ReplaceStep | ReplaceAroundStep) => {
+	const { content, openStart, openEnd } = step.slice;
+	if (!(step instanceof ReplaceStep) || step.from !== step.to) return false;
+	if (openStart || openEnd || content.childCount !== 1) return false;
+	const $at = doc.resolve(step.from);
+	const album = albumDepth($at);
+	return (
+		isBlankParagraph(content.firstChild) &&
+		album === $at.depth - 1 &&
+		$at.node(album).type.name === CAROUSEL &&
+		$at.parent.childCount === 0
+	);
+};
+
 const itemAt = (doc: PmNode, pos: number) => itemAround(doc.resolve(pos));
 
 const movesOut = (doc: PmNode, { from, to, gapFrom }: ReplaceAroundStep) => {
@@ -75,7 +97,8 @@ const harmsItem = (tr: Transaction) =>
 	tr.steps.some(
 		(step, index) =>
 			(step instanceof ReplaceStep || step instanceof ReplaceAroundStep) &&
-			harmful(tr.docs[index], step),
+			harmful(tr.docs[index], step) &&
+			!(tr.getMeta(ITEM_CAPTION) && insertsCaption(tr.docs[index], step)),
 	);
 
 const foreign = (tr: Transaction) =>

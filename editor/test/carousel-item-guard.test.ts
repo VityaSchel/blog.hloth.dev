@@ -4,8 +4,17 @@ import { GapCursor } from "prosemirror-gapcursor";
 import { closeHistory, history, undo } from "prosemirror-history";
 import { createParagraphNear } from "prosemirror-commands";
 import { schema } from "../src/mdx-doc/schema";
-import { carouselItemGuard } from "../src/plugins/carousel-item-guard";
-import { carouselPos, load, THREE } from "./carousel-fixture";
+import {
+	carouselItemGuard,
+	opensItemCaption,
+} from "../src/plugins/carousel-item-guard";
+import {
+	carouselPos,
+	galleryPos,
+	load,
+	THREE,
+	THREE_GALLERY,
+} from "./carousel-fixture";
 
 const CAPTIONED =
 	'<Carousel>\n\t<Image src={one} alt="a">\n\t\tCaption\n\t</Image>\n\t<Image src={one} alt="b" />\n</Carousel>\n';
@@ -93,5 +102,47 @@ describe("carousel item guard", () => {
 		let restored = removed;
 		undo(removed, (tr) => (restored = removed.applyTransaction(tr).state));
 		expect(restored.doc.nodeAt(item)!.textContent).toBe("Caption!");
+	});
+});
+
+describe("the guard's one exception: Add caption on a carousel item", () => {
+	const kept = (state: EditorState, tr: EditorState["tr"]) =>
+		!state.applyTransaction(tr).state.doc.eq(state.doc);
+	const blank = () => schema.nodes.paragraph.create();
+
+	test("an empty caption line marked by Add caption gets in", () => {
+		const state = guarded(THREE);
+		const inside = firstItemInside(state);
+		const tr = opensItemCaption(state.tr.insert(inside, blank()));
+		expect(kept(state, tr)).toBe(true);
+	});
+
+	test("the same insert without the mark is still refused", () => {
+		const state = guarded(THREE);
+		const tr = state.tr.insert(firstItemInside(state), blank());
+		expect(kept(state, tr)).toBe(false);
+	});
+
+	test("a marked line that carries text is refused", () => {
+		const state = guarded(THREE);
+		const line = schema.nodes.paragraph.create(null, schema.text("x"));
+		const tr = opensItemCaption(state.tr.insert(firstItemInside(state), line));
+		expect(kept(state, tr)).toBe(false);
+	});
+
+	test("a marked line in a gallery item is refused", () => {
+		const state = guarded(THREE_GALLERY);
+		const inside = galleryPos(state) + 2;
+		const tr = opensItemCaption(state.tr.insert(inside, blank()));
+		expect(kept(state, tr)).toBe(false);
+	});
+
+	test("a marked transaction that also merges items is refused", () => {
+		const state = guarded(THREE);
+		const inside = firstItemInside(state);
+		const tr = opensItemCaption(state.tr.insert(inside, blank()));
+		tr.delete(inside + 1, inside + 4);
+		expect(tr.steps.length).toBe(2);
+		expect(kept(state, tr)).toBe(false);
 	});
 });
