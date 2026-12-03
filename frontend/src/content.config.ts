@@ -20,7 +20,9 @@ const blog = defineCollection({
 });
 
 const drafts = defineCollection({
-	loader: glob({ base: "./src/content/drafts", pattern: "**/*.{md,mdx}" }),
+	loader: import.meta.env.PROD
+		? () => []
+		: glob({ base: "./src/content/drafts", pattern: "**/*.{md,mdx}" }),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string().optional(),
