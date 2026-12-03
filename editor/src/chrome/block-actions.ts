@@ -8,6 +8,7 @@ import { isWrapper } from "./block-scope";
 import { imageHostAt } from "./image-conversions";
 import { isAlbum } from "../media/carousel";
 import { holdsMedia } from "../media/album-wrap";
+import { captionable } from "./caption-target";
 import type { Target } from "./surfaces";
 
 export type ActionId =
@@ -115,14 +116,13 @@ const styleRow = (node: PmNode, doc: PmNode, pos: number) => {
 	return imageHostAt(doc, pos) ? [action("block.form")] : [];
 };
 
-const kindRows = (node: PmNode) => {
+const kindRows = (node: PmNode, doc: PmNode, pos: number) => {
 	const rows: BlockAction[] = [];
 	if (hasSettings(specForNode(node.type.name)))
 		rows.push(action("block.settings"));
 	if (isOpaqueBlock(node)) rows.push(action("block.source"));
 	if (isAlbum(node)) rows.push(action("block.addMedia"));
-	if (node.type.spec.content === "paragraph?" && node.childCount === 0)
-		rows.push(action("block.addCaption"));
+	if (captionable(doc, pos)) rows.push(action("block.addCaption"));
 	return rows;
 };
 
@@ -164,7 +164,7 @@ export const blockMenuModel = (
 			[action("block.insertBelow")],
 			[
 				...styleRow(node, state.doc, from),
-				...kindRows(node),
+				...kindRows(node, state.doc, from),
 				action("block.insertAbove"),
 			],
 			[action("block.duplicate"), ...moves(state, from, to)],
