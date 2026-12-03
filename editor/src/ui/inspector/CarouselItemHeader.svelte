@@ -26,8 +26,9 @@
 	} from "../content/carousel-list";
 	import { focusAfterShell, takeFocus } from "../content/carousel-focus";
 	import { itemActions, itemAlt } from "../content/carousel-item";
+	import { captionable } from "../../chrome/caption-target";
 
-	const { view, version, target, slug }: SettingsViewProps = $props();
+	const { view, version, target, slug, onclose }: SettingsViewProps = $props();
 
 	const ALT = "postkit-field-alt";
 	const shell = inspectorShell();
@@ -66,7 +67,10 @@
 	);
 
 	let leaving = false;
-	const { go, toCarousel, moveOut, remove } = itemActions(
+	const captionless = $derived(
+		(void version, captionable(view.state.doc, own.pos)),
+	);
+	const { go, toCarousel, moveOut, caption, remove } = itemActions(
 		view,
 		() => ({ carousel: albumAround(view.state.doc, own.pos), index, root }),
 		() => (leaving = true),
@@ -152,6 +156,11 @@
 	{/if}
 	<PropFields {view} {version} target={own} {slug} props={after} />
 	<div class="flex flex-wrap gap-2">
+		{#if captionless}
+			<Button variant="ghost" size="xs" onclick={() => caption(onclose)}
+				>Add caption</Button
+			>
+		{/if}
 		<Button variant="ghost" size="xs" onclick={moveOut}
 			>Move out of {album.toLowerCase()}</Button
 		>
