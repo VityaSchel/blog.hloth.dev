@@ -1,5 +1,6 @@
 import { load } from "cheerio";
 import {
+	GALLERY_ROW_MAX,
 	layoutGallery,
 	leafShares,
 	MAX_PER_ALBUM,
@@ -7,7 +8,7 @@ import {
 	type GalleryNode,
 } from "./layout";
 
-export const GALLERY_ROW_MAX = 400;
+export { GALLERY_ROW_MAX };
 
 const COLUMN_WIDTH = "min(100vw - 3rem, 680px)";
 

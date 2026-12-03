@@ -1,5 +1,9 @@
 export type Direction = "row" | "column";
 
+export const GALLERY_LAYOUTS = ["rows", "featured"] as const;
+
+export type GalleryLayoutName = (typeof GALLERY_LAYOUTS)[number];
+
 export type GalleryNode =
 	| { index: number; size: number }
 	| { direction: Direction; size: number; children: GalleryNode[] };
@@ -15,8 +19,19 @@ interface Album {
 	root: GalleryNode;
 }
 
-export const MAX_PER_ROW = 3;
+export const GALLERY_COLUMN = 680;
+export const GALLERY_ROW_MAX = 400;
+export const MAX_PER_ROW = 4;
 export const MAX_PER_ALBUM = 10;
+const ROW_TARGET = 290;
+const MIN_CELL = 130;
+const NARROWEST = 2 / 3;
+const WIDEST = 2.75;
+const TOP_HEAVY = 0.02;
+const CRAMPED = 10;
+const FIT_HEIGHT = 720;
+const HEIGHT_WEIGHTS = [0, 0.25, 0.5, 1, 2, 4];
+const FEATURED_PER_ROW = 3;
 const MIN_SHARE = 0.15;
 const COMPACT_HEIGHT = 1;
 const COMPLEX_HEIGHT = 4 / 3;
@@ -151,7 +166,7 @@ function* compositions(
 		yield prefix;
 		return;
 	}
-	for (let take = 1; take <= Math.min(MAX_PER_ROW, count); take++) {
+	for (let take = 1; take <= Math.min(FEATURED_PER_ROW, count); take++) {
 		yield* compositions(count - take, [...prefix, take]);
 	}
 }
@@ -201,6 +216,132 @@ function rows(ratios: number[], offset = 0): Album {
 	};
 }
 
+const fit = (ratios: number[]) =>
+	ratios.map((ratio) => clamp(ratio, NARROWEST, WIDEST));
+
+const crampedIn = (ratios: number[], width: number) =>
+	(width * Math.min(...ratios)) / sum(ratios) < MIN_CELL;
+
+const heightCost = (height: number) => Math.log(height / ROW_TARGET) ** 2;
+
+const lineCost = (ratios: number[], width: number) =>
+	heightCost(width / sum(ratios)) + (crampedIn(ratios, width) ? CRAMPED : 0);
+
+const widestLines = (ratios: number[]) => {
+	const best = [Infinity];
+	for (let end = 1; end <= ratios.length; end++) {
+		best[end] = -Infinity;
+		for (let take = 1; take <= Math.min(MAX_PER_ROW, end); take++) {
+			const line = sum(ratios.slice(end - take, end));
+			best[end] = Math.max(best[end]!, Math.min(best[end - take]!, line));
+		}
+	}
+	return best[ratios.length]!;
+};
+
+const albumWidth = (bottleneck: number) =>
+	Math.min(GALLERY_COLUMN, GALLERY_ROW_MAX * bottleneck);
+
+interface Step {
+	cost: number;
+	take: number;
+	previous: number;
+}
+
+function arrange(ratios: number[], width: number, weight: number) {
+	const lowest = width / GALLERY_ROW_MAX - 1e-9;
+	const steps: Step[][] = [[{ cost: 0, take: 0, previous: 0 }]];
+	for (let end = 1; end <= ratios.length; end++) {
+		const here: Step[] = (steps[end] = []);
+		for (let take = 1; take <= Math.min(MAX_PER_ROW, end); take++) {
+			const line = ratios.slice(end - take, end);
+			if (sum(line) < lowest) continue;
+			const height = width / sum(line) / ROW_TARGET;
+			const own = lineCost(line, width) + weight * height;
+			steps[end - take]!.forEach((step, previous) => {
+				const cost = step.cost + own + (previous > take ? TOP_HEAVY : 0);
+				if (cost < (here[take]?.cost ?? Infinity)) {
+					here[take] = { cost, take, previous };
+				}
+			});
+		}
+	}
+	const ends = steps[ratios.length]!;
+	let last = ends.findIndex(Boolean);
+	ends.forEach((step, take) => {
+		if (step.cost < ends[last]!.cost) last = take;
+	});
+	const counts: number[] = [];
+	for (let end = ratios.length; end > 0;) {
+		const step = steps[end]![last]!;
+		counts.unshift(step.take);
+		end -= step.take;
+		last = step.previous;
+	}
+	return counts;
+}
+
+const linesOf = (ratios: number[], counts: number[]) =>
+	counts.map((count, i) => {
+		const start = sum(counts.slice(0, i));
+		return ratios.slice(start, start + count);
+	});
+
+function justify(ratios: number[], width: number, room = Infinity) {
+	let counts: number[] = [];
+	let lines: number[][] = [];
+	for (const weight of HEIGHT_WEIGHTS) {
+		counts = arrange(ratios, width, weight);
+		lines = linesOf(ratios, counts);
+		if (sum(lines.map((line) => width / sum(line))) <= room) break;
+	}
+	return {
+		counts,
+		cost: sum(lines.map((line) => lineCost(line, width))),
+		height: sum(lines.map((line) => width / sum(line))),
+	};
+}
+
+const lineNode = (indices: number[], ratios: number[], width: number) => {
+	const height = width / sum(ratios);
+	if (indices.length === 1) return leaf(indices[0]!, height);
+	return lane(
+		"row",
+		indices,
+		ratios.map((ratio) => ratio * height),
+		height,
+	);
+};
+
+const lineNodes = (
+	ratios: number[],
+	counts: number[],
+	width: number,
+	offset: number,
+) =>
+	linesOf(ratios, counts).map((line, i) => {
+		const start = offset + sum(counts.slice(0, i));
+		const indices = line.map((_, k) => start + k);
+		return lineNode(indices, line, width);
+	});
+
+const stacked = (children: GalleryNode[]): Album => ({
+	width: 1,
+	height: sum(children.map((child) => child.size)),
+	root:
+		children.length === 1
+			? { ...children[0]!, size: 1 }
+			: split("column", 1, children),
+});
+
+function justified(ratios: number[]): Album {
+	const fitted = fit(ratios);
+	const width = albumWidth(widestLines(fitted));
+	const room = fitted.length <= MAX_PER_ALBUM ? FIT_HEIGHT : Infinity;
+	const { counts } = justify(fitted, width, room);
+	return stacked(lineNodes(fitted, counts, 1, 0));
+}
+
 function chunked(ratios: number[]): Album {
 	const count = Math.ceil(ratios.length / MAX_PER_ALBUM);
 	const albums: Album[] = [];
@@ -219,9 +360,10 @@ function chunked(ratios: number[]): Album {
 	};
 }
 
-function album(ratios: number[]): Album {
+function album(ratios: number[], layout: GalleryLayoutName): Album {
 	const [a, b, c] = ratios as [number, number, number];
 	if (ratios.length === 1) return single(a);
+	if (layout === "rows") return justified(ratios);
 	if (ratios.length > MAX_PER_ALBUM) return chunked(ratios);
 	if (ratios.length >= 5 || ratios.some((r) => r > MAX_SIMPLE_RATIO)) {
 		return rows(ratios);
@@ -231,12 +373,15 @@ function album(ratios: number[]): Album {
 	return quad(a, ratios.slice(1));
 }
 
-export function layoutGallery(ratios: number[]): GalleryLayout | null {
+export function layoutGallery(
+	ratios: number[],
+	layout: GalleryLayoutName = "featured",
+): GalleryLayout | null {
 	if (ratios.length === 0) return null;
 	if (ratios.some((ratio) => !Number.isFinite(ratio) || ratio <= 0)) {
 		throw new RangeError(`Invalid gallery aspect ratios: ${ratios.join(", ")}`);
 	}
-	const { width, height, root } = album(ratios);
+	const { width, height, root } = album(ratios, layout);
 	return { ratio: width / height, root };
 }
 
