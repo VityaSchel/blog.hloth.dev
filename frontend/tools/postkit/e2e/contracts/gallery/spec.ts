@@ -38,7 +38,10 @@ import {
 	slashFindsGallery,
 } from "./steps-upload";
 
+import { albumItemSteps } from "../album-items/steps";
+
 const STEPS = "a named step below runs this check with real keys and bytes";
+const items = albumItemSteps("gallery");
 
 export const spec: Contract = {
 	component: "gallery",
@@ -108,5 +111,19 @@ export const spec: Contract = {
 			switchByKeyboard,
 		"the settings pass the invariants at 720 (sheet) and 1280 (side panel)":
 			sheetGeometry,
+		"items: one dragged between paragraphs becomes a one-item gallery there (bytes, ⌘Z, ⇧⌘Z)":
+			items.oneOut,
+		"items: ⇧-click and ⌘-click pick several; dragged out they keep their order (bytes, ⌘Z, ⇧⌘Z)":
+			items.severalOut,
+		"items: ⇧→, ⇧← and ⌘A pick by keyboard, Esc selects the gallery, ⌫ removes the picked ones (bytes, ⌘Z, ⇧⌘Z)":
+			items.keys,
+		"items: one dragged onto the carousel moves in at the line (bytes, ⌘Z, ⇧⌘Z)":
+			items.intoOther,
+		"items: every item dragged out removes the emptied gallery (bytes, ⌘Z, ⇧⌘Z)":
+			items.allOut,
+		"Turn into → Gallery wraps two standalone images into one album (bytes, ⌘Z, ⇧⌘Z)":
+			items.turnInto,
+		"Turn into keeps Carousel and Gallery disabled with a reason when a paragraph is picked too":
+			items.turnIntoDisabled,
 	},
 };

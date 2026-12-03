@@ -1,0 +1,53 @@
+---
+title: "Carousel fixture"
+excerpt: "A small post the carousel contracts add images to and remove them from."
+category: "tutorial"
+readTime: 1
+banner: "./banner.avif"
+bannerAlt: "A placeholder banner"
+createdAt: "2026-01-01T00:00:00+00:00"
+---
+
+## Carousel
+
+Paragraph before the carousel.
+
+import carouselOne from "./carousel-one.avif";
+import carouselTwo from "./carousel-two.avif";
+
+<Carousel>
+	<Image alt="First slide" src={carouselOne} />
+	<Image alt="Second slide" src={carouselTwo} />
+	<Image
+		alt="Third slide"
+		src={carouselOne}
+		blur
+	>
+		A third *caption*
+	</Image>
+</Carousel>
+
+Paragraph after the album.
+
+import looseOne from "./carousel-one.avif";
+import looseTwo from "./carousel-two.avif";
+
+<Carousel>
+	<Image alt="Loose one" src={looseOne} />
+	<Image
+		alt="Loose two"
+		src={looseTwo}
+	/>
+</Carousel>
+
+import cellOne from "./carousel-two.avif";
+import cellTwo from "./carousel-one.avif";
+
+<Gallery caption="Two cells">
+	<Image alt="Cell one" src={cellOne} />
+	<Image alt="Cell two" src={cellTwo} />
+</Gallery>
+
+Closing paragraph.
+
+Last paragraph.
