@@ -4,6 +4,7 @@ import {
 	layoutGallery,
 	leafShares,
 	MAX_PER_ALBUM,
+	type GalleryLayoutName,
 	type GalleryNode,
 } from "./layout";
 
@@ -48,7 +49,10 @@ export const albumWidthCap = (ratio: number, band: number) =>
 export const cellSizes = (factor: number, albumCap: number) =>
 	`calc(${factor.toFixed(4)} * min(${COLUMN_WIDTH}, ${albumCap}px))`;
 
-export function buildGallery(slotHtml: string): GalleryMarkup {
+export function buildGallery(
+	slotHtml: string,
+	layoutName?: GalleryLayoutName,
+): GalleryMarkup {
 	const $ = load(slotHtml, null, false);
 	const media: { ratio: number; element: ReturnType<typeof $> }[] = [];
 	const rest: string[] = [];
@@ -67,7 +71,10 @@ export function buildGallery(slotHtml: string): GalleryMarkup {
 			if (ratio === null) rest.push($.html(node));
 			else media.push({ ratio, element });
 		});
-	const layout = layoutGallery(media.map((item) => item.ratio));
+	const layout = layoutGallery(
+		media.map((item) => item.ratio),
+		layoutName,
+	);
 	const band = layout?.band ?? 1;
 	if (layout) {
 		const cap = albumWidthCap(layout.ratio, band);

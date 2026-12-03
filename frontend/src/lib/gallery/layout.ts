@@ -501,9 +501,12 @@ function album(ratios: number[], layout: GalleryLayoutName): Album {
 	return justified(ratios);
 }
 
+export const galleryLayouts = (count: number): GalleryLayoutName[] =>
+	count < 2 ? [] : count < 3 ? ["featured"] : ["featured", "columns"];
+
 export function layoutGallery(
 	ratios: number[],
-	layout: GalleryLayoutName = "featured",
+	layout: GalleryLayoutName = "rows",
 ): GalleryLayout | null {
 	if (ratios.length === 0) return null;
 	if (ratios.some((ratio) => !Number.isFinite(ratio) || ratio <= 0)) {
