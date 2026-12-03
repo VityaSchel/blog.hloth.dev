@@ -16,7 +16,10 @@ import { remarkStyledHrs } from "./src/plugins/remark-styled-hrs.js";
 import rehypeExternalLinks from "rehype-external-links";
 import serviceWorker from "./src/plugins/astro-sw.js";
 import { CODE_THEMES } from "blog.hloth.dev-shared/src/code-themes";
-import { astroBuildCacheDir } from "./src/lib/cache/astro-build-cache";
+import {
+	astroBuildCache,
+	astroBuildCacheDir,
+} from "./src/lib/cache/astro-build-cache";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url)) + "/";
 const buildCacheDir = astroBuildCacheDir();
@@ -36,6 +39,7 @@ export default defineConfig({
 		serviceWorker({
 			path: path.resolve(path.join(__dirname, "src/sw.ts")),
 		}),
+		buildCacheDir ? astroBuildCache() : null,
 	],
 	outDir: "dist-new",
 	cacheDir: buildCacheDir ?? "./node_modules/.astro",
