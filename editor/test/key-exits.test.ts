@@ -44,4 +44,24 @@ describe("keys that leave the editor or a block", () => {
 		expect(next.doc.child(1).content.size).toBe(0);
 		expect(next.selection.$from.parent).toBe(next.doc.child(1));
 	});
+
+	test("Enter at the end of a carousel picture's caption opens a paragraph after the carousel", () => {
+		const picture = (caption?: string) =>
+			schema.nodes.image.create(
+				{ name: "Image", attributes: [] },
+				caption ? paragraph(caption) : null,
+			);
+		const carousel = schema.nodes.carousel.create({ name: "Carousel" }, [
+			picture("Caption"),
+			picture(),
+		]);
+		const doc = schema.nodes.doc.create(null, [carousel, paragraph("after")]);
+		const end = 3 + "Caption".length;
+		const { handled, state: next } = press(caretState(doc, end), "Enter");
+		expect(handled).toBe(true);
+		expect(next.doc.child(0).eq(carousel)).toBe(true);
+		expect(next.doc.child(1).type).toBe(schema.nodes.paragraph);
+		expect(next.doc.child(1).content.size).toBe(0);
+		expect(next.selection.$from.parent).toBe(next.doc.child(1));
+	});
 });

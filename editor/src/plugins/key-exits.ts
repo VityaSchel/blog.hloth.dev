@@ -14,6 +14,7 @@ import {
 } from "../mdx-doc/schema";
 import { requestChrome } from "./chrome";
 import { paragraphBeside } from "../chrome/blocks";
+import { isAlbum } from "../media/carousel";
 
 export const caretAtEdge = ({ empty, $from }: Selection, direction: -1 | 1) =>
 	empty &&
@@ -73,7 +74,7 @@ export const exitCaption: Command = (state, dispatch) => {
 		return false;
 	if (figure.canReplaceWith(index + 1, index + 1, schema.nodes.paragraph))
 		return false;
-	const tr = paragraphAt(state, $from.after(-1));
+	const tr = paragraphAt(state, $from.after(isAlbum($from.node(-2)) ? -2 : -1));
 	if (!tr) return false;
 	dispatch?.(tr);
 	return true;
