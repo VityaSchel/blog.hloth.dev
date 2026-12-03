@@ -16,7 +16,7 @@ import {
 import { posts } from "../corpus";
 import { payloadOf } from "./payload";
 
-const HOSTS = new Set(["image", "panorama", "carousel"]);
+const HOSTS = new Set(["image", "video", "panorama", "carousel"]);
 
 const PER_FORM = 2;
 

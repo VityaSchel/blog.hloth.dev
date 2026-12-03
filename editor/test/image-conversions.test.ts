@@ -102,13 +102,18 @@ describe("image, panorama and carousel convert into each other", () => {
 		expect(reasons[2]).toBeNull();
 	});
 
-	test("a carousel holding one video cannot become an image", () => {
+	test("a carousel holding one video offers the video forms, not image or panorama", () => {
 		const video = "<Carousel>\n\t<Video src={img} />\n</Carousel>";
 		expect(convert(video, "image").ok).toBe(false);
+		expect(convert(video, "panorama").ok).toBe(false);
 		const source = fileOf(video);
 		const doc = docFromBaseline(createBaseline(source));
 		const host = imageHostAt(doc, hostPos(source))!;
-		expect(imageFormEntries(host)[1].reason).toContain("not a video");
+		expect(imageFormEntries(host).map((entry) => entry.key)).toEqual([
+			"video",
+			"carousel",
+			"gallery",
+		]);
 	});
 
 	test("converting to the current form does nothing", () => {

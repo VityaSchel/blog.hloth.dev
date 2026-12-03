@@ -32,7 +32,7 @@ test.describe("real post · image forms through the inspector", () => {
 
 	test.afterEach(({ page }) => resetRealPost(page));
 
-	test("h · a carousel holding a video shows why it cannot become an image", async ({
+	test("h · a carousel holding a video offers Regular video and no image forms", async ({
 		page,
 	}) => {
 		const original = await realSource();
@@ -41,15 +41,15 @@ test.describe("real post · image forms through the inspector", () => {
 		for (const width of WIDTHS) {
 			await page.setViewportSize({ width, height: 900 });
 			const submenu = await openForms(page, editorBlock(page, "Carousel"));
-			for (const form of ["Image", "Panorama"] as const) {
-				const item = formItem(submenu, form);
-				await expect(item).toHaveAttribute("aria-disabled", "true");
-				await expect(item).toHaveAccessibleDescription(
-					/holds an image, not a video/,
-				);
-			}
-			await shootThemes(page, `video-disabled-${width}`);
-			await formItem(submenu, "Image").click({ force: true });
+			const regular = submenu.getByRole("menuitemradio", {
+				name: "Regular video",
+				exact: true,
+			});
+			await expect(regular).toBeVisible();
+			await expect(regular).not.toHaveAttribute("aria-disabled", "true");
+			for (const form of ["Image", "Panorama"] as const)
+				await expect(formItem(submenu, form)).toHaveCount(0);
+			await shootThemes(page, `video-forms-${width}`);
 			await closeMenus(page);
 		}
 		await waitForSaved(page);

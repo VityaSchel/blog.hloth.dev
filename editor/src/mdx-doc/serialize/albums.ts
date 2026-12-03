@@ -13,6 +13,10 @@ const IMAGE_FORMS = new Set(["image", "panorama", "carousel", "gallery"]);
 
 export const isImageForm = (node: PmNode) => IMAGE_FORMS.has(node.type.name);
 
+const VIDEO_FORMS = new Set(["video", "carousel", "gallery"]);
+
+export const isVideoForm = (node: PmNode) => VIDEO_FORMS.has(node.type.name);
+
 const sameContent = (a: PmNode, b: PmNode) =>
 	a.childCount === b.childCount &&
 	a.children.every(
