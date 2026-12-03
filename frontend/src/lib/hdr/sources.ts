@@ -8,9 +8,10 @@ type SourceImage = ImageMetadata & { fsPath?: string };
 
 export type HdrSource = { srcset: string; sizes: string; headroom: number };
 
-const variantModules = import.meta.glob<SourceImage>("/src/**/*-[1-9]*w.avif", {
-	import: "default",
-});
+const variantModules = import.meta.glob<SourceImage>(
+	["/src/**/*-[1-9]*w.avif", "!/src/content/drafts/**"],
+	{ import: "default" },
+);
 
 type Loader = () => Promise<SourceImage>;
 
