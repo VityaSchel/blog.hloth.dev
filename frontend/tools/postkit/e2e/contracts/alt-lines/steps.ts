@@ -12,10 +12,16 @@ import {
 	openPictureSettings,
 	openVariant,
 	picture,
+	reveal,
 	undoTo,
 	type Which,
 } from "./page";
 import { INLINE_ALT, LAYOUT_ALT, PLAIN_ALT } from "./variant";
+
+const caretToEnd = (field: Locator) =>
+	field.evaluate((node: HTMLTextAreaElement) =>
+		node.setSelectionRange(node.value.length, node.value.length),
+	);
 
 const focused = (field: Locator) =>
 	field.evaluate((node) => node === document.activeElement);
@@ -54,13 +60,13 @@ const addLine =
 	(which: Which, text: string) => async (context: ContractContext) => {
 		const { page, readDisk } = context;
 		const source = await openVariant(context);
-		const figure = picture(page, which);
+		const figure = await reveal(page, which);
 		await expectCaption(figure, text, text.split("\n").length);
 		const dialog = await openPictureSettings(page, which);
 		const field = altField(dialog);
 		await expect(field, "the field shows the real lines").toHaveValue(text);
 		await field.click();
-		await page.keyboard.press("ControlOrMeta+End");
+		await caretToEnd(field);
 		await page.keyboard.press("Enter");
 		await page.keyboard.type("Added line");
 		await page.keyboard.press("Tab");
@@ -77,7 +83,8 @@ export const layoutEdited = addLine("layout", LAYOUT_ALT);
 export const plainAsToday = async (context: ContractContext) => {
 	const { page, readDisk } = context;
 	const source = await openVariant(context);
-	const figure = picture(page, "plain");
+	const figure = await reveal(page, "plain");
+	await expect(figure.locator("img").first()).toBeVisible();
 	await expect(caption(figure), "no caption without the switch").toHaveCount(0);
 	const dialog = await openPictureSettings(page, "plain");
 	await expect(dialog.getByRole("switch", { name: CAPTION })).toHaveAttribute(
@@ -87,7 +94,7 @@ export const plainAsToday = async (context: ContractContext) => {
 	const field = altField(dialog);
 	await expect(field).toHaveValue(PLAIN_ALT);
 	await field.click();
-	await page.keyboard.press("ControlOrMeta+End");
+	await caretToEnd(field);
 	await page.keyboard.type(" edited");
 	await page.keyboard.press("Enter");
 	expect(await focused(field), "↵ moves on, as today").toBe(false);

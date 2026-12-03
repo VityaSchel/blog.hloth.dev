@@ -38,10 +38,16 @@ export const openVariant = async ({ page, before }: ContractContext) => {
 	return source;
 };
 
-export const openPictureSettings = async (page: Page, which: Which) => {
+export const reveal = async (page: Page, which: Which) => {
 	const figure = picture(page, which);
 	await figure.evaluate((node) => node.scrollIntoView({ block: "center" }));
 	await settleFrames(page);
+	await waitForRenders(page);
+	return figure;
+};
+
+export const openPictureSettings = async (page: Page, which: Which) => {
+	const figure = await reveal(page, which);
 	const dialog = await openSettings(page, figure, "Image settings", {
 		position: { x: 60, y: 40 },
 	});
