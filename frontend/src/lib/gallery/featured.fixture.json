@@ -1,0 +1,296 @@
+[
+	{
+		"ratios": [0.75, 0.75],
+		"ratio": 1.5,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 600px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 600px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [1.3333333333333333, 1.3333333333333333],
+		"ratio": 2.6666666666666665,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1067px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1067px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [1.7777777777777777, 1.7777777777777777],
+		"ratio": 1,
+		"band": 0.5,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [1.7777777777777777, 1.4],
+		"ratio": 3.5555555555555554,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1422px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.4\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1422px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [1, 1],
+		"ratio": 2,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [1.7777777777777777, 0.75],
+		"ratio": 2.962962962962963,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.60000\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6000 * min(min(100vw - 3rem, 680px), 1185px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.40000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4000 * min(min(100vw - 3rem, 680px), 1185px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [0.75, 1.7777777777777777],
+		"ratio": 2.5277777777777777,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.29670\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2967 * min(min(100vw - 3rem, 680px), 1011px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.70330\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.7033 * min(min(100vw - 3rem, 680px), 1011px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [0.56, 0.75],
+		"ratio": 1.31,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.42748\"><figure style=\"--aspect-ratio: 0.56\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4275 * min(min(100vw - 3rem, 680px), 524px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.57252\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5725 * min(min(100vw - 3rem, 680px), 524px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [0.75, 0.75, 0.75],
+		"ratio": 1,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.62500\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.7500 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.37500\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3750 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3750 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.75, 1.3333333333333333, 1.3333333333333333],
+		"ratio": 1,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.7500 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.50000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6667 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6667 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.3333333333333333, 0.75, 0.75],
+		"ratio": 1,
+		"band": 0.66,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.66000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.34000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.7777777777777777, 1.3333333333333333, 0.75],
+		"ratio": 1.0666666666666667,
+		"band": 0.6,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.60000\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.40000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.56, 0.8, 0.56],
+		"ratio": 0.8400000000000001,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.66667\"><figure style=\"--aspect-ratio: 0.56\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6667 * min(min(100vw - 3rem, 680px), 336px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.33333\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.8\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4762 * min(min(100vw - 3rem, 680px), 336px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.56\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3333 * min(min(100vw - 3rem, 680px), 336px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.75, 0.75, 0.75, 0.75],
+		"ratio": 0.85,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.70588\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.8824 * min(min(100vw - 3rem, 680px), 340px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.29412\"><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2941 * min(min(100vw - 3rem, 680px), 340px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2941 * min(min(100vw - 3rem, 680px), 340px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2941 * min(min(100vw - 3rem, 680px), 340px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.7777777777777777, 0.75, 0.75, 0.75],
+		"ratio": 1,
+		"band": 0.5625,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.56250\"><figure style=\"--aspect-ratio: 1.7777777777777777\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.43750\"><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3333 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3333 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.33333\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3333 * min(min(100vw - 3rem, 680px), 711px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.3333333333333333, 0.75, 0.75, 1.3333333333333333],
+		"ratio": 1,
+		"band": 0.66,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.66000\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.34000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.26471\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2647 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.26471\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2647 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.47059\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4706 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.75, 0.75, 1.3333333333333333, 0.75],
+		"ratio": 0.8926829268292683,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.67213\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.8402 * min(min(100vw - 3rem, 680px), 357px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.32787\"><div class=\"gallery-cell\" style=\"flex-grow: 0.39024\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3279 * min(min(100vw - 3rem, 680px), 357px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.21951\"><figure style=\"--aspect-ratio: 1.3333333333333333\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3279 * min(min(100vw - 3rem, 680px), 357px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.39024\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3279 * min(min(100vw - 3rem, 680px), 357px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.4, 0.75, 0.75],
+		"ratio": 0.7727272727272727,
+		"band": 0.7727272727272727,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.22727\"><div class=\"gallery-cell\" style=\"flex-grow: 0.70588\"><figure style=\"--aspect-ratio: 2.4\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.7059 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.29412\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2941 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.77273\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.75\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [3, 1, 0.5, 2.2],
+		"ratio": 0.7586206896551725,
+		"band": 0.37931034482758624,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.27586\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 3\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0909 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.37931\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 0.5\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.34483\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.2\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 800px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.486, 2.957],
+		"ratio": 0.7333333333333333,
+		"band": 0.7333333333333333,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.73333\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.486\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.26667\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.957\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0753 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.122, 1.944],
+		"ratio": 3.0660000000000003,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.36595\"><figure style=\"--aspect-ratio: 1.122\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3659 * min(min(100vw - 3rem, 680px), 1226px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.63405\"><figure style=\"--aspect-ratio: 1.944\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6341 * min(min(100vw - 3rem, 680px), 1226px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [2.996, 2.545],
+		"ratio": 1.3217658168083097,
+		"band": 0.5193578847969783,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.48064\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.996\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0895 * min(min(100vw - 3rem, 680px), 1018px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.51936\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.545\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 1018px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.864, 2.335],
+		"ratio": 1.0365420338175757,
+		"band": 0.556084782090974,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.55608\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.864\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 746px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.44392\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.335\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 746px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.896, 2.915],
+		"ratio": 1.1222557038312526,
+		"band": 0.5919070167886353,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.59191\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.896\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 758px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.40809\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.915\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0600 * min(min(100vw - 3rem, 680px), 758px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.521, 1.347],
+		"ratio": 0.8779180455015512,
+		"band": 0.6517580144777664,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.34824\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.521\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 539px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.65176\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.347\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 539px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.883, 2.103],
+		"ratio": 1.1916855553266021,
+		"band": 0.5666597980630538,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.43334\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.883\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0484 * min(min(100vw - 3rem, 680px), 841px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.56666\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.103\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 841px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.439, 2.969],
+		"ratio": 1.2925900944305262,
+		"band": 0.5299672383888996,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.52997\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.439\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 976px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.47003\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.969\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0796 * min(min(100vw - 3rem, 680px), 976px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.441, 2.105],
+		"ratio": 0.677938808373591,
+		"band": 0.677938808373591,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.67794\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.441\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.32206\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.105\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.568, 1.816],
+		"ratio": 3.632,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.568\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1453px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.816\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 1453px))\"></figure></div></div>"
+	},
+	{
+		"ratios": [2.936, 1.154, 1.541],
+		"ratio": 0.5321649101089018,
+		"band": 0.4611481023474019,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.19351\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.936\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0676 * min(min(100vw - 3rem, 680px), 462px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.46115\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.154\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 462px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.34534\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.541\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 462px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.77, 1.544, 1.003],
+		"ratio": 0.8130794789503493,
+		"band": 0.8106475363413254,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.18935\"><div class=\"gallery-cell\" style=\"flex-grow: 0.64043\"><figure style=\"--aspect-ratio: 2.77\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6451 * min(min(100vw - 3rem, 680px), 401px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.35957\"><figure style=\"--aspect-ratio: 1.544\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3596 * min(min(100vw - 3rem, 680px), 401px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.81065\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.003\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 401px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.699, 2.803, 2.14],
+		"ratio": 0.830220713073005,
+		"band": 0.830220713073005,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.83022\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.699\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.16978\"><div class=\"gallery-cell\" style=\"flex-grow: 0.56237\"><figure style=\"--aspect-ratio: 2.803\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5732 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.43763\"><figure style=\"--aspect-ratio: 2.14\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4376 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.571, 1.911, 1.035],
+		"ratio": 1.113362136102355,
+		"band": 0.7086964583719637,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.70870\"><figure style=\"--aspect-ratio: 1.571\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 628px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.29130\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.911\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 628px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.035\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 628px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.247, 1.296, 1.594],
+		"ratio": 1.027035385685936,
+		"band": 0.6778433545527177,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.67784\"><figure style=\"--aspect-ratio: 1.247\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.32216\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.296\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.50000\"><figure style=\"--aspect-ratio: 1.594\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.361, 2.097, 2.203],
+		"ratio": 0.6004015330991022,
+		"band": 0.44114734246811327,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.44115\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.361\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 544px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.28631\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.097\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 544px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.27254\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.203\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 544px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.95, 2.393, 2.841],
+		"ratio": 0.8732417728237791,
+		"band": 0.36491507430997877,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.31754\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.95\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0727 * min(min(100vw - 3rem, 680px), 957px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.36492\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.393\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 957px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.31754\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.841\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0331 * min(min(100vw - 3rem, 680px), 957px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.944, 1.766, 2.312],
+		"ratio": 0.7339914281373705,
+		"band": 0.41562368524199916,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.26691\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.944\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0705 * min(min(100vw - 3rem, 680px), 706px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.41562\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.766\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 706px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.31747\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.312\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 706px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.329, 1.267, 1.426],
+		"ratio": 1.0210864197530864,
+		"band": 0.7160493827160493,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.28395\"><div class=\"gallery-cell\" style=\"flex-grow: 0.64766\"><figure style=\"--aspect-ratio: 2.329\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6477 * min(min(100vw - 3rem, 680px), 570px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.35234\"><figure style=\"--aspect-ratio: 1.267\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3523 * min(min(100vw - 3rem, 680px), 570px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.71605\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.426\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 570px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.812, 2.573, 1.069],
+		"ratio": 0.8902201188986234,
+		"band": 0.8327596996245308,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.16724\"><div class=\"gallery-cell\" style=\"flex-grow: 0.51663\"><figure style=\"--aspect-ratio: 2.812\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5283 * min(min(100vw - 3rem, 680px), 428px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.48337\"><figure style=\"--aspect-ratio: 2.573\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4834 * min(min(100vw - 3rem, 680px), 428px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.83276\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.069\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 428px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.624, 1.799, 2.062, 0.803],
+		"ratio": 0.6674623494400648,
+		"band": 0.41099898364536,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.41100\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.624\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 650px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.37102\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.799\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 650px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.21798\"><div class=\"gallery-cell\" style=\"flex-grow: 0.67342\"><figure style=\"--aspect-ratio: 2.062\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6734 * min(min(100vw - 3rem, 680px), 650px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.32658\"><figure style=\"--aspect-ratio: 0.803\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3266 * min(min(100vw - 3rem, 680px), 650px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.405, 1.241, 2.498, 2.631],
+		"ratio": 0.8152396089144186,
+		"band": 0.3637838504749748,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.36378\"><div class=\"gallery-cell\" style=\"flex-grow: 0.44623\"><figure style=\"--aspect-ratio: 0.405\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4462 * min(min(100vw - 3rem, 680px), 896px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.55377\"><figure style=\"--aspect-ratio: 1.241\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5538 * min(min(100vw - 3rem, 680px), 896px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.32636\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.498\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 896px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.30986\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.631\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 896px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.638, 2.776, 1.8, 0.884],
+		"ratio": 0.9092113567492804,
+		"band": 0.34465934675863547,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.34466\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.638\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 1055px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.33062\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.776\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0095 * min(min(100vw - 3rem, 680px), 1055px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.32472\"><div class=\"gallery-cell\" style=\"flex-grow: 0.64286\"><figure style=\"--aspect-ratio: 1.8\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6429 * min(min(100vw - 3rem, 680px), 1055px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.35714\"><figure style=\"--aspect-ratio: 0.884\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3571 * min(min(100vw - 3rem, 680px), 1055px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.687, 1.278, 1.273, 1.568],
+		"ratio": 1,
+		"band": 1,
+		"html": "<div class=\"gallery-row\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.60000\"><figure style=\"--aspect-ratio: 0.687\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.6870 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-column\" style=\"flex-grow: 0.40000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.35474\"><figure style=\"--aspect-ratio: 1.278\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4534 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.35613\"><figure style=\"--aspect-ratio: 1.273\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4534 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.28913\"><figure style=\"--aspect-ratio: 1.568\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4534 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.961, 2.711, 1.481, 2.593],
+		"ratio": 0.8038651284805435,
+		"band": 0.5427853669686316,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.14720\"><div class=\"gallery-cell\" style=\"flex-grow: 0.50357\"><figure style=\"--aspect-ratio: 2.961\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5422 * min(min(100vw - 3rem, 680px), 592px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.49643\"><figure style=\"--aspect-ratio: 2.711\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4964 * min(min(100vw - 3rem, 680px), 592px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.54279\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.481\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 592px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.31001\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.593\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 592px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [2.999, 1.781, 1.391, 1.475],
+		"ratio": 0.7369951798464309,
+		"band": 0.49965774904842775,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.26800\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.999\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0905 * min(min(100vw - 3rem, 680px), 590px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.23234\"><div class=\"gallery-cell\" style=\"flex-grow: 0.56148\"><figure style=\"--aspect-ratio: 1.781\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5615 * min(min(100vw - 3rem, 680px), 590px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.43852\"><figure style=\"--aspect-ratio: 1.391\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4385 * min(min(100vw - 3rem, 680px), 590px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.49966\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.475\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 590px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.89, 0.866, 2.056, 1.586],
+		"ratio": 0.8227578872740162,
+		"band": 0.8227578872740162,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.82276\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.89\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.17724\"><div class=\"gallery-cell\" style=\"flex-grow: 0.21542\"><figure style=\"--aspect-ratio: 0.866\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2154 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.44291\"><figure style=\"--aspect-ratio: 2.056\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4429 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.34166\"><figure style=\"--aspect-ratio: 1.586\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3417 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.293, 0.94, 1.963, 2.48],
+		"ratio": 0.7414217192184478,
+		"band": 0.3776982777475536,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.32334\"><div class=\"gallery-cell\" style=\"flex-grow: 0.56389\"><figure style=\"--aspect-ratio: 1.293\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.5639 * min(min(100vw - 3rem, 680px), 785px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.43611\"><figure style=\"--aspect-ratio: 0.94\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4361 * min(min(100vw - 3rem, 680px), 785px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.37770\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 1.963\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 785px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.29896\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 2.48\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 785px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [1.208, 1.511, 0.671, 1.76],
+		"ratio": 1.0944770831713737,
+		"band": 0.7223548748931067,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-cell\" style=\"flex-grow: 0.72235\"><figure style=\"--aspect-ratio: 1.208\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-row\" style=\"flex-grow: 0.27765\"><div class=\"gallery-cell\" style=\"flex-grow: 0.38331\"><figure style=\"--aspect-ratio: 1.511\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.3833 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.17022\"><figure style=\"--aspect-ratio: 0.671\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.1702 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.44647\"><figure style=\"--aspect-ratio: 1.76\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4465 * min(min(100vw - 3rem, 680px), 606px))\"></figure></div></div></div>"
+	},
+	{
+		"ratios": [0.567, 0.914, 2.221, 1.241],
+		"ratio": 0.8169168802636397,
+		"band": 0.8169168802636397,
+		"html": "<div class=\"gallery-column\" style=\"flex-grow: 1.00000\"><div class=\"gallery-row\" style=\"flex-grow: 0.81692\"><div class=\"gallery-cell\" style=\"flex-grow: 1.00000\"><figure style=\"--aspect-ratio: 0.567\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(1.0000 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div><div class=\"gallery-row\" style=\"flex-grow: 0.18308\"><div class=\"gallery-cell\" style=\"flex-grow: 0.22411\"><figure style=\"--aspect-ratio: 0.914\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2241 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.49776\"><figure style=\"--aspect-ratio: 2.221\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.4978 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div><div class=\"gallery-cell\" style=\"flex-grow: 0.27813\"><figure style=\"--aspect-ratio: 1.241\"><img srcset=\"a.avif 680w\" alt=\"\" sizes=\"calc(0.2781 * min(min(100vw - 3rem, 680px), 400px))\"></figure></div></div></div>"
+	}
+]
