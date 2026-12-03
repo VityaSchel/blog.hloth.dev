@@ -28,7 +28,7 @@
 						{...props}
 						value={entry.key}
 						disabled
-						class="data-disabled:pointer-events-auto"
+						class="data-[disabled]:pointer-events-auto"
 					>
 						<MenuRow
 							label={entry.label}
