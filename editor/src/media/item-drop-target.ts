@@ -49,13 +49,12 @@ const albumUnder = (view: EditorView, x: number, y: number) => {
 	}
 };
 
-export const albumTarget = (
+const targetIn = (
 	view: EditorView,
+	album: AlbumRef,
 	x: number,
 	y: number,
 ): ItemTarget | null => {
-	const album = albumUnder(view, x, y);
-	if (!album) return null;
 	const items = itemElements(view, album);
 	if (!items.length) return null;
 	if (album.node.type.name !== GALLERY)
@@ -65,6 +64,27 @@ export const albumTarget = (
 	const { boundary, ...marker } = spot;
 	return { kind: "album", album, boundary, spot: marker };
 };
+
+const alongside = (view: EditorView, album: AlbumRef, y: number) => {
+	const dom = view.nodeDOM(album.pos);
+	if (!(dom instanceof HTMLElement)) return false;
+	const box = dom.getBoundingClientRect();
+	return y >= box.top && y <= box.bottom;
+};
+
+export const albumTarget = (
+	view: EditorView,
+	x: number,
+	y: number,
+	source: AlbumRef,
+): ItemTarget | null => {
+	const album = albumUnder(view, x, y);
+	if (album) return targetIn(view, album, x, y);
+	return alongside(view, source, y) ? targetIn(view, source, x, y) : null;
+};
+
+export const offscreen = ({ clientX: x, clientY: y }: PointerEvent) =>
+	x < 0 || y < 0 || x > innerWidth || y > innerHeight;
 
 export const inColumn = (view: EditorView, x: number, y: number) => {
 	const box = view.dom.getBoundingClientRect();

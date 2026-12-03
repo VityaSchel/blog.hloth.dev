@@ -14,6 +14,7 @@ import {
 	albumTarget,
 	inColumn,
 	itemElements,
+	offscreen,
 	type ItemTarget,
 } from "./item-drop-target";
 import { dropItemsBetween, moveItemsInto, type Picked } from "./item-transfer";
@@ -76,7 +77,7 @@ export const itemDrag = (view: EditorView) => {
 	const aim = (active: Press) => {
 		const [x, y] = active.at;
 		active.preview?.move(x, y);
-		const album = albumTarget(view, x, y);
+		const album = albumTarget(view, x, y, active.picked.album);
 		const gap = album || !inColumn(view, x, y) ? null : active.locate?.(x, y);
 		active.target = album ?? (gap ? { kind: "gap", gap } : null);
 		marker.show(album?.kind === "album" ? album.spot : null);
@@ -144,7 +145,7 @@ export const itemDrag = (view: EditorView) => {
 
 	const move = (event: PointerEvent) => {
 		const active = press;
-		if (!active) return;
+		if (!active || offscreen(event)) return;
 		active.at = [event.clientX, event.clientY];
 		const [x0, y0] = active.start;
 		if (!active.active) {
