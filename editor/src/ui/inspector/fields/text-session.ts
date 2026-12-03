@@ -1,30 +1,18 @@
 import type { AttributeInput, JsxAttribute } from "../../../mdx-doc/attributes";
-import {
-	multilineText,
-	textInput,
-	textOf,
-} from "../../../mdx-doc/text-attribute";
+import { textInput, textOf } from "../../../mdx-doc/text-attribute";
 
 export const CODE_NOTE = "Written as code in the file. Edit it there.";
 
-export type TextRead = { value: string; code: boolean; multiline: boolean };
+export type TextRead = { value: string; code: boolean };
 
-export const readText = (
-	attribute: JsxAttribute | undefined,
-	caption: boolean,
-): TextRead => {
+export const readText = (attribute: JsxAttribute | undefined): TextRead => {
 	const text = textOf(attribute);
-	if (text === null)
-		return {
-			value: attribute && "value" in attribute ? attribute.value : "",
-			code: true,
-			multiline: false,
-		};
-	return {
-		value: text,
-		code: false,
-		multiline: multilineText(attribute, caption),
-	};
+	return text === null
+		? {
+				value: attribute && "value" in attribute ? attribute.value : "",
+				code: true,
+			}
+		: { value: text, code: false };
 };
 
 export const textSession = (

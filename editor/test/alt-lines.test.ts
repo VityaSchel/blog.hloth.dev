@@ -7,11 +7,8 @@ import {
 	type JsxAttribute,
 } from "../src/mdx-doc/attributes";
 import { serializeDoc } from "../src/mdx-doc/serialize";
-import {
-	multilineText,
-	textInput,
-	textOf,
-} from "../src/mdx-doc/text-attribute";
+import { textInput, textOf } from "../src/mdx-doc/text-attribute";
+import { readText } from "../src/ui/inspector/fields/text-session";
 import { namedAttribute } from "../src/ui/inspector/inspector-values";
 import { byName, find, loaded } from "./doc-fixture";
 
@@ -71,12 +68,11 @@ describe("reading an alt", () => {
 		expect(readAlt(image('alt={"a" + name}'))).toBeNull();
 	});
 
-	test("the field is multi-line with a caption or a line break", () => {
-		const plain = altOf(loaded(image('alt="x"')).doc);
-		const broken = altOf(loaded(image('alt={"x\\ny"}')).doc);
-		expect(multilineText(plain, false)).toBe(false);
-		expect(multilineText(plain, true)).toBe(true);
-		expect(multilineText(broken, false)).toBe(true);
+	test("a code alt is shown read-only, as its source", () => {
+		const code = altOf(loaded(image("alt={name}")).doc);
+		expect(readText(code)).toEqual({ value: "name", code: true });
+		const plain = altOf(loaded(image('alt={"x\\ny"}')).doc);
+		expect(readText(plain)).toEqual({ value: "x\ny", code: false });
 	});
 });
 
@@ -90,6 +86,13 @@ describe("writing an alt", () => {
 	test("a missing alt with a line break gets one", () => {
 		expect(write(`${IMPORT}<Image src={a} />\n`, ["a\nb"])).toBe(
 			image('alt={"a\\nb"}'),
+		);
+	});
+
+	test("a line break writes an expression whether or not the caption is on", () => {
+		expect(write(image('alt="x"'), ["x\ny"])).toBe(image('alt={"x\\ny"}'));
+		expect(write(image('alt="x" background forceAlt'), ["x\ny"])).toBe(
+			image('alt={"x\\ny"} background forceAlt'),
 		);
 	});
 

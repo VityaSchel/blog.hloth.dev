@@ -8,6 +8,7 @@
 	import type { HistoryHost } from "./field-draft.svelte";
 	import { fieldCopy, missingValue } from "./field-copy";
 	import { CODE_NOTE, textSession } from "./text-session";
+	import { altHint } from "./alt-hint";
 	import InspectorField from "../../InspectorField.svelte";
 	import TextField from "./TextField.svelte";
 	import ProseField from "./ProseField.svelte";
@@ -19,7 +20,6 @@
 		attribute: JsxAttribute | undefined;
 		checked: boolean;
 		fallback: boolean;
-		caption?: boolean;
 		slug: string;
 		headroom?: number | null;
 		history?: () => HistoryHost | undefined;
@@ -31,7 +31,6 @@
 		attribute,
 		checked,
 		fallback,
-		caption = false,
 		slug,
 		headroom = null,
 		history,
@@ -63,7 +62,7 @@
 		() => attribute,
 		() => Boolean(required),
 	);
-	const altText = $derived(alt.read(attribute, caption));
+	const altText = $derived(alt.read(attribute));
 	const commitAlt = (value: string, host?: HistoryHost) =>
 		onchange([[prop.name, alt.input(value)]], host);
 
@@ -86,8 +85,8 @@
 		label={copy.label}
 		value={altText.value}
 		disabled={altText.code}
-		multiline={altText.multiline}
-		description={altText.code ? CODE_NOTE : copy.description}
+		multiline
+		description={altText.code ? CODE_NOTE : altHint(copy.description)}
 		placeholder={copy.placeholder}
 		emptyWarning={allowEmpty ? copy.emptyWarning : undefined}
 		{validate}

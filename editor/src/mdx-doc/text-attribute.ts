@@ -35,8 +35,3 @@ export const textInput = (
 		return { kind: "expression", value: quoteString(text, '"') };
 	return { kind: "string", value: text };
 };
-
-export const multilineText = (
-	attribute: JsxAttribute | undefined,
-	caption: boolean,
-) => caption || hasLineBreak(textOf(attribute) ?? "");

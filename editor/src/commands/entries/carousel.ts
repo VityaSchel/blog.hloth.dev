@@ -157,7 +157,7 @@ export const carouselEntries: CommandEntry[] = [
 	entry(
 		"carousel.nextAlt",
 		"Next item's alt text",
-		["Enter"],
+		["Mod-Enter"],
 		["carousel-list"],
 	),
 ];
