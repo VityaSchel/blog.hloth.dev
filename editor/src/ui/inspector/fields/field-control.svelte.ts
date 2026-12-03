@@ -20,6 +20,8 @@ export type TextControlProps = {
 	history?: () => HistoryHost | undefined;
 	oncommit: (value: string, host: HistoryHost | undefined) => void;
 	onnext?: () => void;
+	onfocus?: () => void;
+	onblur?: () => void;
 	clock?: FieldClock;
 	debounce?: number;
 	class?: string;
@@ -65,8 +67,14 @@ export const fieldControl = (
 		props().enter === "next" ? singleLine(value) : value;
 	return {
 		draft,
-		onfocus: () => draft.focus(),
-		onblur: () => draft.blur(),
+		onfocus: () => {
+			props().onfocus?.();
+			draft.focus();
+		},
+		onblur: () => {
+			draft.blur();
+			props().onblur?.();
+		},
 		oninput: (event: Event) =>
 			draft.input(flatten((event.currentTarget as Control).value)),
 	};

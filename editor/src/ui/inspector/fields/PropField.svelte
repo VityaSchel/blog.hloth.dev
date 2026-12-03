@@ -7,6 +7,7 @@
 	import type { FieldChange } from "../../field-consequences";
 	import type { HistoryHost } from "./field-draft.svelte";
 	import { fieldCopy, missingValue } from "./field-copy";
+	import { CODE_NOTE, textSession } from "./text-session";
 	import InspectorField from "../../InspectorField.svelte";
 	import TextField from "./TextField.svelte";
 	import ProseField from "./ProseField.svelte";
@@ -18,6 +19,7 @@
 		attribute: JsxAttribute | undefined;
 		checked: boolean;
 		fallback: boolean;
+		caption?: boolean;
 		slug: string;
 		headroom?: number | null;
 		history?: () => HistoryHost | undefined;
@@ -29,6 +31,7 @@
 		attribute,
 		checked,
 		fallback,
+		caption = false,
 		slug,
 		headroom = null,
 		history,
@@ -56,6 +59,14 @@
 	const commitText = (value: string, host?: HistoryHost) =>
 		onchange([[prop.name, textInput(value)]], host);
 
+	const alt = textSession(
+		() => attribute,
+		() => Boolean(required),
+	);
+	const altText = $derived(alt.read(attribute, caption));
+	const commitAlt = (value: string, host?: HistoryHost) =>
+		onchange([[prop.name, alt.input(value)]], host);
+
 	const toggle = (next: boolean) =>
 		onchange([
 			[
@@ -73,13 +84,17 @@
 	<ProseField
 		{id}
 		label={copy.label}
-		value={text}
-		description={copy.description}
+		value={altText.value}
+		disabled={altText.code}
+		multiline={altText.multiline}
+		description={altText.code ? CODE_NOTE : copy.description}
 		placeholder={copy.placeholder}
 		emptyWarning={allowEmpty ? copy.emptyWarning : undefined}
 		{validate}
 		{history}
-		oncommit={commitText}
+		onfocus={alt.open}
+		onblur={alt.close}
+		oncommit={commitAlt}
 	/>
 {:else if prop.kind === "string"}
 	<TextField

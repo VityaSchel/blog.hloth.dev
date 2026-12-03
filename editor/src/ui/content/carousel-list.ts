@@ -7,6 +7,8 @@ import {
 } from "prosemirror-state";
 import { closeHistory } from "prosemirror-history";
 import { attributeValue, jsxAttributes } from "../../mdx-doc/attributes";
+import { textOf } from "../../mdx-doc/text-attribute";
+import { namedAttribute } from "../inspector/inspector-values";
 import { chromeKey } from "../../plugins/chrome-key";
 import {
 	albumAt,
@@ -35,6 +37,14 @@ export type NameOf = (pos: number, src: string | null) => string | null;
 const kindOf = (item: PmNode): ItemKind =>
 	item.attrs.name === "Video" ? "video" : "image";
 
+const altText = (attributes: ReturnType<typeof jsxAttributes>) => {
+	const attribute = namedAttribute(attributes, "alt");
+	return (
+		textOf(attribute) ??
+		(attribute && "value" in attribute ? attribute.value : "")
+	);
+};
+
 export const itemRows = (
 	carousel: AlbumRef,
 	nameOf: NameOf = () => null,
@@ -51,7 +61,7 @@ export const itemRows = (
 			kind,
 			name: nameOf(positions[index], src) ?? src ?? fallback,
 			src,
-			alt: attributeValue(attributes, "alt") ?? "",
+			alt: altText(attributes),
 			blank: isBlankItem(item),
 		};
 	});
@@ -83,7 +93,7 @@ export const itemTitle = (index: number, count: number) =>
 	`Item ${index + 1} of ${count}`;
 
 export const rowLabel = (row: ItemRow, count: number) =>
-	`${row.name}, ${itemTitle(row.index, count).toLowerCase()}, ${hasAlt(row) ? `alt: ${row.alt.trim()}` : "no alt text"}`;
+	`${row.name}, ${itemTitle(row.index, count).toLowerCase()}, ${hasAlt(row) ? `alt: ${row.alt.trim().replace(/\s+/g, " ")}` : "no alt text"}`;
 
 export const removeAt = (
 	state: EditorState,

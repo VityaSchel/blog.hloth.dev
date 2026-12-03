@@ -9,6 +9,8 @@ import {
 } from "../../media/carousel";
 import { addCaption } from "../../chrome/blocks";
 import { withAttribute } from "../../mdx-doc/attributes";
+import { namedAttribute } from "../inspector/inspector-values";
+import { textSession } from "../inspector/fields/text-session";
 import { chromeKey } from "../../plugins/chrome-key";
 import {
 	flushDrafts,
@@ -92,15 +94,17 @@ export const itemAlt = (view: EditorView, pos: number, index: number) => {
 		anchor = anchor && followItem(around, index, anchor);
 		return anchor !== null;
 	};
+	const current = () => namedAttribute(targetAttributes(view, { pos }), "alt");
+	const session = textSession(current, () => true);
 	const commit = (value: string, host: HistoryHost = view) => {
 		if (!follow()) return false;
 		const attributes = targetAttributes(view, { pos });
 		commitAttributes(
 			host as EditorView,
 			{ pos },
-			withAttribute(attributes, "alt", { kind: "string", value }),
+			withAttribute(attributes, "alt", session.input(value)),
 		);
 		return true;
 	};
-	return { follow, commit };
+	return { follow, commit, open: session.open, close: session.close };
 };

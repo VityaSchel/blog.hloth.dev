@@ -13,6 +13,9 @@
 	import PropFields from "./PropFields.svelte";
 	import ProseField from "./fields/ProseField.svelte";
 	import { fieldCopy } from "./fields/field-copy";
+	import { CODE_NOTE, readText } from "./fields/text-session";
+	import { isOn, namedAttribute } from "./inspector-values";
+	import { targetAttributes } from "../../chrome/mark-anchor";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
 	import { albumAround, albumLabel } from "../../media/carousel";
 	import { renderedMedia } from "../../media/media-meta";
@@ -49,7 +52,14 @@
 	);
 	const altProp = $derived(own.spec.props.find((prop) => prop.name === "alt"));
 	const copy = $derived(altProp && fieldCopy(own.spec.name, altProp));
-	const alt = $derived(rows[index]?.alt ?? "");
+	const attributes = $derived((void version, targetAttributes(view, own)));
+	const alt = $derived(
+		readText(
+			namedAttribute(attributes, "alt"),
+			isOn(attributes, own.spec.props, "forceAlt"),
+		),
+	);
+	const enter = $derived(alt.multiline ? "⌘↵" : "↵");
 	const name = $derived.by(() => {
 		void version;
 		const element = view.nodeDOM(own.pos);
@@ -144,12 +154,18 @@
 		<ProseField
 			id={ALT}
 			label={copy.label}
-			value={alt}
-			description={others
-				? `${others} more without alt. ↵ goes to the next item.`
-				: copy.description}
+			value={alt.value}
+			disabled={alt.code}
+			multiline={alt.multiline}
+			description={alt.code
+				? CODE_NOTE
+				: others
+					? `${others} more without alt. ${enter} goes to the next item.`
+					: copy.description}
 			placeholder={copy.placeholder}
 			history={() => view}
+			onfocus={writer.open}
+			onblur={writer.close}
 			oncommit={commitAlt}
 			onnext={() => go(1)}
 		/>

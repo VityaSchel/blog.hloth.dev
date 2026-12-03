@@ -60,6 +60,7 @@
 		attribute={namedAttribute(attributes, prop.name)}
 		checked={isOn(attributes, specProps, prop.name)}
 		fallback={fallbackFor(attributes, specProps, prop)}
+		caption={prop.name === "alt" && isOn(attributes, specProps, "forceAlt")}
 		headroom={headroom(prop)}
 		onchange={commit}
 	/>

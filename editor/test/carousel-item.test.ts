@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import "./dom";
-import { history } from "prosemirror-history";
+import { history, undo } from "prosemirror-history";
 import { EditorState, type Transaction } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { draftModule } from "./field-draft-fixture";
 import { alts, body, carouselPos, load } from "./carousel-fixture";
 import { albumAt, itemPositions } from "../src/media/carousel";
-import { moveAt } from "../src/ui/content/carousel-list";
+import { itemRows, moveAt, rowLabel } from "../src/ui/content/carousel-list";
 import { withAttribute, jsxAttributes } from "../src/mdx-doc/attributes";
 
 const { itemActions, itemAlt } =
@@ -15,8 +15,8 @@ const { itemActions, itemAlt } =
 const TWO =
 	'<Carousel>\n\t<Image src={one} alt="First slide" />\n\t<Image src={one} alt="Second slide" />\n</Carousel>\n';
 
-const itemView = (index = 0) => {
-	const loaded = load(TWO);
+const itemView = (index = 0, source = TWO) => {
+	const loaded = load(source);
 	const host = {
 		state: EditorState.create({
 			doc: loaded.state.doc,
@@ -101,5 +101,39 @@ describe("carousel item view: the alt draft follows its own item", () => {
 		);
 		expect(writer.commit("Second, edited")).toBe(true);
 		expect(alts(host.state)).toEqual(["First slide", "Second, edited"]);
+	});
+});
+
+const LINES =
+	'<Carousel>\n\t<Image src={one} alt="Plain" background forceAlt />\n\t<Image\n\t\tsrc={one}\n\t\talt={\n\t\t\t\'Svelte\\\'s "hello"\\nworld\'\n\t\t}\n\t/>\n</Carousel>\n';
+
+describe("carousel item view: an alt with line breaks", () => {
+	test("the list reads the real text and its label is one line", () => {
+		const { host } = itemView(0, LINES);
+		const rows = itemRows(albumAt(host.state.doc, carouselPos(host.state))!);
+		expect(rows[1].alt).toBe('Svelte\'s "hello"\nworld');
+		expect(rowLabel(rows[1], 2)).toEndWith('alt: Svelte\'s "hello" world');
+	});
+
+	test("a plain alt gets a line break, then loses it, in one session", () => {
+		const { writer, text } = itemView(0, LINES);
+		writer.open();
+		writer.commit("Plain\nsecond");
+		expect(text()).toContain('alt={"Plain\\nsecond"} background forceAlt');
+		writer.commit("Plain second");
+		writer.close();
+		expect(text()).toContain('alt="Plain second" background forceAlt');
+	});
+
+	test("a single-quoted layout keeps its quotes and tabs; ⌘Z restores it", () => {
+		const { host, writer, text } = itemView(1, LINES);
+		writer.open();
+		writer.commit('It\'s "new"\nworld');
+		writer.close();
+		expect(text()).toBe(
+			LINES.replace("'Svelte\\'s \"hello\"", "'It\\'s \"new\""),
+		);
+		undo(host.state, host.dispatch);
+		expect(text()).toBe(LINES);
 	});
 });
