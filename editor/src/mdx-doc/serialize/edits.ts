@@ -1,6 +1,7 @@
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { fromMdastAttributes, type JsxAttribute } from "../attributes";
 import { attributeKey, attributeText } from "./attributes";
+import { literalSplice } from "./literal-splice";
 
 type Edit = { from: number; to: number; text: string };
 
@@ -54,7 +55,13 @@ export const attributeEdits = (
 		seen.add(key);
 		const text = attributeText(replacement);
 		if (text !== attributeText(original))
-			edits.push({ from: start, to: end, text });
+			edits.push({
+				from: start,
+				to: end,
+				text:
+					literalSplice(source.slice(start, end), original, replacement) ??
+					text,
+			});
 	});
 	const lastEnd = positions.length
 		? positions[positions.length - 1].end
