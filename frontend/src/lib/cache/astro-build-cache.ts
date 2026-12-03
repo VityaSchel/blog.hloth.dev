@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,16 +32,46 @@ export const clearCarryOver = async (cacheDir: string): Promise<string[]> => {
 	return cleared;
 };
 
-export const astroBuildCache = (): AstroIntegration => ({
-	name: "build-cache",
-	hooks: {
-		"astro:config:setup": async ({ command, config, logger }) => {
-			if (command !== "build") return;
-			const cacheDir = fileURLToPath(config.cacheDir);
-			const cleared = await clearCarryOver(cacheDir);
-			logger.info(
-				`Cleared ${cleared.join(", ") || "nothing"} from ${cacheDir}`,
-			);
+export const pruneImageCache = async (
+	imageCacheDir: string,
+	outputAssetsDir: string,
+): Promise<{ kept: number; pruned: number }> => {
+	const entries = await listDir(imageCacheDir);
+	const unused = entries.filter(
+		(name) =>
+			!existsSync(path.join(outputAssetsDir, name.replace(/\.json$/, ""))),
+	);
+	await Promise.all(
+		unused.map((name) =>
+			rm(path.join(imageCacheDir, name), { recursive: true, force: true }),
+		),
+	);
+	return { kept: entries.length - unused.length, pruned: unused.length };
+};
+
+export const astroBuildCache = (): AstroIntegration => {
+	let cacheDir: string | undefined;
+	let assetsDir = "_astro";
+	return {
+		name: "build-cache",
+		hooks: {
+			"astro:config:setup": async ({ command, config, logger }) => {
+				if (command !== "build") return;
+				cacheDir = fileURLToPath(config.cacheDir);
+				assetsDir = config.build.assets;
+				const cleared = await clearCarryOver(cacheDir);
+				logger.info(
+					`Cleared ${cleared.join(", ") || "nothing"} from ${cacheDir}`,
+				);
+			},
+			"astro:build:done": async ({ dir, logger }) => {
+				if (!cacheDir) return;
+				const { kept, pruned } = await pruneImageCache(
+					path.join(cacheDir, KEPT_ENTRY),
+					path.join(fileURLToPath(dir), assetsDir),
+				);
+				logger.info(`Kept ${kept} image cache entries, pruned ${pruned}`);
+			},
 		},
-	},
-});
+	};
+};
