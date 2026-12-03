@@ -9,6 +9,7 @@
 	import EmojiPopover from "./EmojiPopover.svelte";
 	import SelectionAnnouncer from "./block/SelectionAnnouncer.svelte";
 	import TypingHint from "./block/TypingHint.svelte";
+	import DropLine from "./DropLine.svelte";
 	import PasteMenu from "./paste/PasteMenu.svelte";
 	import type { Rect } from "../chrome/geometry";
 	import { chromeState } from "../chrome/chrome-state.svelte";
@@ -73,6 +74,7 @@
 <div class="postkit-chrome">
 	<SelectionAnnouncer {view} />
 	<TypingHint {view} />
+	<DropLine />
 	{#if chrome.text && !dragging}
 		<SelectionToolbar
 			{view}

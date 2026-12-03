@@ -3,7 +3,6 @@
 	import * as DropdownMenu from "../../lib/components/ui/dropdown-menu/index.js";
 	import GripVertical from "@lucide/svelte/icons/grip-vertical";
 	import BlockMenu from "./BlockMenu.svelte";
-	import DropLine from "../DropLine.svelte";
 	import TableMenu from "../TableMenu.svelte";
 	import GutterButton from "./GutterButton.svelte";
 	import { anchorAt, remeasure, type HoverAnchor } from "../../chrome/anchors";
@@ -117,7 +116,6 @@
 	};
 </script>
 
-<DropLine />
 <TableMenu {view} />
 {#if target && preview}
 	<div
