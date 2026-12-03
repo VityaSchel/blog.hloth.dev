@@ -1,0 +1,43 @@
+# .ProseMirror > [data-component=Image]
+- figure:
+    - img "A blurred square"
+# .ProseMirror > [data-component=Gallery]
+- figure "One blurred picture":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - group: Show image
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: One blurred picture
+# [data-postkit-peek], [data-postkit-inspector]
+- dialog "Image settings":
+    - banner:
+        - heading "Image f0a77f269fae089b.avif" [level=2]
+        - text: Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - radiogroup "Display as":
+        - text: Display as
+        - radio "Regular image" [checked]
+        - radio "Full-bleed (Panorama)"
+        - radio "Carousel"
+        - radio "Gallery"
+    - group "Source":
+        - text: Source
+        - group "Source":
+            - text: f0a77f269fae089b.avif 256 × 284 · 11 KB · AVIF
+            - button "Replace"
+            - text: Drop a file here to replace it.
+    - group:
+        - text: Alt text
+        - textbox "Alt text":
+            - /placeholder: Describe what the image shows
+            - text: A blurred square
+        - paragraph: Describe what the image shows. Leave empty only for decorative images.
+    - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
+    - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
+    - switch "Blur until clicked" [checked]: Blur until clicked Blurred on the page until a reader clicks it.
+# aria-keyshortcuts
+- "Close settings": Escape

@@ -1,0 +1,16 @@
+# .ProseMirror > [data-component=Image]
+- figure:
+    - group: Show image
+    - img "A blurred square"
+# .ProseMirror > [data-component=Gallery]
+- figure "One blurred picture":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - group: Show image
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: One blurred picture
+# [data-postkit-peek], [data-postkit-inspector]
+# (none)

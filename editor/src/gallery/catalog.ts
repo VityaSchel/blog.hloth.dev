@@ -22,6 +22,7 @@ import componentSelection from "./stories/component-selection.stories";
 import carouselStory from "./stories/carousel.stories";
 import carouselItems from "./stories/carousel-items.stories";
 import galleryStory from "./stories/gallery.stories";
+import imageBlur from "./stories/image-blur.stories";
 import title from "./stories/title.stories";
 import fieldText from "./stories/field-text.stories";
 import fieldProse from "./stories/field-prose.stories";
@@ -51,6 +52,7 @@ export const catalog: Story[] = [
 	carouselStory,
 	carouselItems,
 	galleryStory,
+	imageBlur,
 	title,
 	fieldText,
 	fieldProse,
