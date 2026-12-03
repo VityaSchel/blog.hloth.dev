@@ -31,6 +31,9 @@ const TOP_HEAVY = 0.02;
 const CRAMPED = 10;
 const FIT_HEIGHT = 720;
 const HEIGHT_WEIGHTS = [0, 0.25, 0.5, 1, 2, 4];
+const SIDE_LINES = [2, 3];
+const SIDE_PER_ROW = 3;
+const SIDE_MAX = 9;
 const FEATURED_PER_ROW = 3;
 const MIN_SHARE = 0.15;
 const COMPACT_HEIGHT = 1;
@@ -188,7 +191,7 @@ const scoreOf = (counts: number[], heights: number[]) => {
 	);
 };
 
-function rows(ratios: number[], offset = 0): Album {
+function rows(ratios: number[]): Album {
 	const fitted = cropped(ratios);
 	let best = {
 		score: Infinity,
@@ -204,7 +207,7 @@ function rows(ratios: number[], offset = 0): Album {
 	let start = 0;
 	const children = best.counts.map((count, i) => {
 		const height = best.heights[i]!;
-		const indices = Array.from({ length: count }, (_, k) => offset + start + k);
+		const indices = Array.from({ length: count }, (_, k) => start + k);
 		const widths = fitted.slice(start, start + count).map((r) => r * height);
 		start += count;
 		return lane("row", indices, widths, height);
@@ -241,6 +244,11 @@ const widestLines = (ratios: number[]) => {
 
 const albumWidth = (bottleneck: number) =>
 	Math.min(GALLERY_COLUMN, GALLERY_ROW_MAX * bottleneck);
+
+const onScreen = (width: number, height: number, count: number) =>
+	count <= MAX_PER_ALBUM && height > FIT_HEIGHT
+		? (width * FIT_HEIGHT) / height
+		: width;
 
 interface Step {
 	cost: number;
@@ -342,35 +350,107 @@ function justified(ratios: number[]): Album {
 	return stacked(lineNodes(fitted, counts, 1, 0));
 }
 
-function chunked(ratios: number[]): Album {
-	const count = Math.ceil(ratios.length / MAX_PER_ALBUM);
-	const albums: Album[] = [];
-	for (let i = 0, start = 0; i < count; i++) {
-		const size = Math.round((ratios.length - start) / (count - i));
-		albums.push(rows(ratios.slice(start, start + size), start));
-		start += size;
+function* partitions(
+	count: number,
+	lines: number,
+	prefix: number[] = [],
+): Generator<number[]> {
+	if (lines === 0) {
+		if (count === 0) yield prefix;
+		return;
 	}
-	const children = albums.flatMap((album) =>
-		"children" in album.root ? album.root.children : [album.root],
+	for (let take = 1; take <= Math.min(SIDE_PER_ROW, count); take++) {
+		yield* partitions(count - take, lines - 1, [...prefix, take]);
+	}
+}
+
+interface Hero {
+	width: number;
+	cost: number;
+	build: () => Album;
+}
+
+function hero(
+	fitted: number[],
+	bandRatio: number,
+	head: (height: number) => GalleryNode,
+	taken: number,
+): Hero {
+	const rest = fitted.slice(1 + taken);
+	const width = Math.min(
+		albumWidth(bandRatio),
+		rest.length ? albumWidth(widestLines(rest)) : Infinity,
 	);
+	const band = width / bandRatio;
+	const room = fitted.length <= MAX_PER_ALBUM ? FIT_HEIGHT - band : Infinity;
+	const { counts, cost, height } = justify(rest, width, room);
 	return {
-		width: 1,
-		height: sum(albums.map((album) => album.height)),
-		root: split("column", 1, children),
+		width: onScreen(width, band + height, fitted.length),
+		cost: cost + Math.log(band / GALLERY_ROW_MAX) ** 2,
+		build: () =>
+			stacked([head(1 / bandRatio), ...lineNodes(rest, counts, 1, 1 + taken)]),
 	};
 }
 
-function album(ratios: number[], layout: GalleryLayoutName): Album {
-	const [a, b, c] = ratios as [number, number, number];
-	if (ratios.length === 1) return single(a);
-	if (layout === "rows") return justified(ratios);
-	if (ratios.length > MAX_PER_ALBUM) return chunked(ratios);
-	if (ratios.length >= 5 || ratios.some((r) => r > MAX_SIMPLE_RATIO)) {
-		return rows(ratios);
+const heroOnTop = (fitted: number[]) =>
+	hero(fitted, fitted[0]!, (height) => leaf(0, height), 0);
+
+function heroBeside(fitted: number[], counts: number[]): Hero | null {
+	const [first] = fitted as [number];
+	const taken = sum(counts);
+	const side = fitted.slice(1, 1 + taken);
+	const lines = linesOf(side, counts);
+	const sideRatio = 1 / sum(lines.map((line) => 1 / sum(line)));
+	const bandRatio = first + sideRatio;
+	const result = hero(
+		fitted,
+		bandRatio,
+		(height) =>
+			split("row", height, [
+				leaf(0, first * height),
+				split(
+					"column",
+					sideRatio * height,
+					lineNodes(side, counts, sideRatio * height, 1),
+				),
+			]),
+		taken,
+	);
+	const sideWidth = (result.width * sideRatio) / bandRatio;
+	return lines.some((line) => crampedIn(line, sideWidth)) ? null : result;
+}
+
+function featured(ratios: number[]): Album {
+	const fitted = fit(ratios);
+	let best = heroOnTop(fitted);
+	const most = Math.min(SIDE_MAX, fitted.length - 1);
+	for (let taken = 2; taken <= most; taken++) {
+		for (const count of SIDE_LINES) {
+			for (const counts of partitions(taken, count)) {
+				const next = heroBeside(fitted, counts);
+				if (!next) continue;
+				const wider = Math.round(next.width) - Math.round(best.width);
+				if (wider > 0 || (wider === 0 && next.cost < best.cost)) best = next;
+			}
+		}
 	}
+	return best.build();
+}
+
+function legacy(ratios: number[]): Album {
+	const [a, b, c] = ratios as [number, number, number];
+	if (ratios.some((r) => r > MAX_SIMPLE_RATIO)) return rows(ratios);
 	if (ratios.length === 2) return pair(a, b);
 	if (ratios.length === 3) return triple(a, b, c);
 	return quad(a, ratios.slice(1));
+}
+
+function album(ratios: number[], layout: GalleryLayoutName): Album {
+	if (ratios.length === 1) return single(ratios[0]!);
+	if (layout === "featured") {
+		return ratios.length <= 4 ? legacy(ratios) : featured(ratios);
+	}
+	return justified(ratios);
 }
 
 export function layoutGallery(

@@ -70,7 +70,7 @@ describe("layoutGallery", () => {
 	});
 
 	test("splits five portraits into two rows, fuller row last", () => {
-		const layout = layoutGallery(Array(5).fill(PORTRAIT))!;
+		const layout = layoutGallery(Array(5).fill(PORTRAIT), "rows")!;
 		const rows = splits(layout.root).filter((n) => n.direction === "row");
 		expect(rows.map((row) => row.children.length)).toEqual([2, 3]);
 	});
