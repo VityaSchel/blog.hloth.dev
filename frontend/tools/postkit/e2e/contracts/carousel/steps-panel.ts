@@ -121,12 +121,12 @@ export const itemView = async ({ page, readDisk, before }: ContractContext) => {
 	await expect(title(page)).toHaveText(/Item 2 of 2/);
 	await expect(
 		sheet(page).locator(ALT),
-		"↵ moves to the next Alt",
+		"⌘↵ moves to the next Alt",
 	).toBeFocused();
 	await page.keyboard.press("ControlOrMeta+a");
 	await page.keyboard.type("A dog");
-	await page.keyboard.press("Enter");
-	await expect(title(page), "↵ on the last item stays").toHaveText(
+	await press(page, "carousel.nextAlt");
+	await expect(title(page), "⌘↵ on the last item stays").toHaveText(
 		/Item 2 of 2/,
 	);
 	await expectDisk(page, readDisk, "alts");

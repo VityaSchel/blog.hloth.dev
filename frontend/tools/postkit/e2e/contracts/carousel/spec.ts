@@ -72,7 +72,7 @@ export const spec: Contract = {
 			gridKeys,
 		"dragging a row's grip shows the 2-px drop line at the gap":
 			dragShowsDropLine,
-		"item view: ⌥⌘↓/⌥⌘↑ keep focus in Alt, ↵ goes to the next Alt, Esc to the list, Esc closes":
+		"item view: ⌥⌘↓/⌥⌘↑ keep focus in Alt, ⌘↵ goes to the next Alt, Esc to the list, Esc closes":
 			itemView,
 		"alt typed at 350 ms a key, then Esc, is one ⌘Z (K10)": slowAltIsOneStep,
 		"Move out of carousel puts the item after the strip (bytes)": moveOut,
