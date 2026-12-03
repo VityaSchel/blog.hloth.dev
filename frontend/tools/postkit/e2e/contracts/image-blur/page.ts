@@ -10,14 +10,24 @@ export const BLUR = "Blur until clicked";
 export const DESCRIPTION = "Blurred on the page until a reader clicks it.";
 export const IMAGE_RANGE = '<Image src={imga47d9fb73} alt="" />';
 
-export const standalone = (page: Page) =>
-	page
-		.locator('.postkit-content > [data-component="Image"]')
-		.filter({ hasNot: page.locator(".img-with-background") })
-		.first();
+export const standalone = async (page: Page) => {
+	const index = await page.evaluate(() => {
+		let count = 0;
+		let found = -1;
+		window.__postkit!.view.state.doc.forEach((node) => {
+			if (node.type.name !== "image" || found >= 0) return;
+			const attributes = JSON.stringify(node.attrs.attributes ?? []);
+			if (attributes.includes('"imga47d9fb73"')) found = count;
+			count += 1;
+		});
+		return found;
+	});
+	expect(index, "the real post holds its standalone image").toBeGreaterThan(-1);
+	return page.locator('.postkit-content > [data-component="Image"]').nth(index);
+};
 
 export const openImageSettings = async (page: Page) => {
-	const image = standalone(page);
+	const image = await standalone(page);
 	await image.scrollIntoViewIfNeeded();
 	await openSettings(page, image, "Image settings", {
 		position: { x: 60, y: 60 },

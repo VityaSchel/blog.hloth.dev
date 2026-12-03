@@ -59,7 +59,7 @@ export const clickSelectsSharp = async (context: ContractContext) => {
 	await openImageSettings(page);
 	await blurSwitch(page).click();
 	await expectDisk(page, readDisk, BYTES);
-	const image = standalone(page);
+	const image = await standalone(page);
 	await expectSharp(image, "with its settings open the image is sharp");
 	await page.keyboard.press("Escape");
 	await expect(page.locator(PANEL)).toBeHidden();
