@@ -43,19 +43,19 @@ describe("layoutGallery", () => {
 	});
 
 	test("stacks two similar wide images", () => {
-		const layout = layoutGallery([WIDE, WIDE])!;
+		const layout = layoutGallery([WIDE, WIDE], "featured")!;
 		expect(layout.root).toMatchObject({ direction: "column" });
 		expect(layout.ratio).toBeCloseTo(1, 5);
 	});
 
 	test("puts two portraits side by side", () => {
-		const layout = layoutGallery([PORTRAIT, PORTRAIT])!;
+		const layout = layoutGallery([PORTRAIT, PORTRAIT], "featured")!;
 		expect(layout.root).toMatchObject({ direction: "row" });
 		expect(leaves(layout.root)).toEqual([0, 1]);
 	});
 
 	test("puts a narrow first image left of the other two", () => {
-		const layout = layoutGallery([PORTRAIT, LANDSCAPE, LANDSCAPE])!;
+		const layout = layoutGallery([PORTRAIT, LANDSCAPE, LANDSCAPE], "featured")!;
 		expect(layout.root).toMatchObject({
 			direction: "row",
 			children: [{ index: 0 }, { direction: "column" }],
@@ -63,7 +63,10 @@ describe("layoutGallery", () => {
 	});
 
 	test("puts a wide first image above three others", () => {
-		const layout = layoutGallery([WIDE, PORTRAIT, PORTRAIT, PORTRAIT])!;
+		const layout = layoutGallery(
+			[WIDE, PORTRAIT, PORTRAIT, PORTRAIT],
+			"featured",
+		)!;
 		expect(layout.root).toMatchObject({
 			direction: "column",
 			children: [{ index: 0 }, { direction: "row" }],
@@ -104,12 +107,17 @@ describe("tallestBand", () => {
 		expect(tallestBand(layoutGallery([PORTRAIT])!.root)).toBe(1);
 		expect(tallestBand(layoutGallery([PORTRAIT, PORTRAIT])!.root)).toBe(1);
 		expect(
-			tallestBand(layoutGallery([PORTRAIT, LANDSCAPE, LANDSCAPE])!.root),
+			tallestBand(
+				layoutGallery([PORTRAIT, LANDSCAPE, LANDSCAPE], "featured")!.root,
+			),
 		).toBe(1);
 	});
 
 	test("a wide image above three others is split by height", () => {
-		const root = layoutGallery([WIDE, PORTRAIT, PORTRAIT, PORTRAIT])!.root;
+		const root = layoutGallery(
+			[WIDE, PORTRAIT, PORTRAIT, PORTRAIT],
+			"featured",
+		)!.root;
 		if ("index" in root) throw new Error("expected a split");
 		const [head, tail] = root.children.map((child) => child.size);
 		expect(tallestBand(root)).toBeCloseTo(

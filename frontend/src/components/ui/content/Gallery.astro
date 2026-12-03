@@ -1,9 +1,12 @@
 ---
 /**
- * Telegram-style album: every image visible at once, at most 3 per row.
- * Rows and columns are picked from the children's aspect ratios.
+ * Album with every image visible at once, laid out from the children's
+ * aspect ratios:
+ * - "rows" (default): justified rows across the content column;
+ * - "featured": the first image large, the rest smaller beside or below it;
+ * - "columns": whole pictures in two or three masonry columns.
  *
- * <Gallery caption="Markdown, e.g. [a link](https://example.org)\nand a second line">
+ * <Gallery layout="featured" caption="Markdown, e.g. [a link](https://example.org)\nand a second line">
  *   <Image src={first} alt="..." />
  *   <Image src={second} alt="..." />
  * </Gallery>
@@ -11,17 +14,19 @@
 
 import { buildGallery, GALLERY_ROW_MAX } from "$lib/gallery/markup";
 import { captionHtml } from "$lib/gallery/caption";
+import type { GalleryLayoutName } from "$lib/gallery/layout";
 
 interface Props {
 	caption?: string;
+	layout?: GalleryLayoutName;
 }
 
-const { caption } = Astro.props;
+const { caption, layout } = Astro.props;
 const captionMarkup = caption ? await captionHtml(caption) : "";
 const slot = Astro.slots.has("default")
 	? await Astro.slots.render("default")
 	: "";
-const { ratio, band, fitsScreen, html, rest } = buildGallery(slot);
+const { ratio, band, fitsScreen, html, rest } = buildGallery(slot, layout);
 ---
 
 <figure
