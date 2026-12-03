@@ -64,6 +64,10 @@ export const EXPECTED: Record<string, (real: string) => string> = {
 	plain: (real) =>
 		into(
 			real,
-			section(PLAIN.replace(PLAIN_ALT, `${PLAIN_ALT} edited`), INLINE, LAYOUT),
+			section(
+				'<Image src={imga47d9fb73} alt={"A plain picture\\nsecond line\\npasted line"} background />',
+				INLINE,
+				LAYOUT,
+			),
 		),
 };

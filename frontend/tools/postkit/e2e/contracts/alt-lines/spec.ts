@@ -4,7 +4,7 @@ import {
 	captionTyped,
 	inlineEdited,
 	layoutEdited,
-	plainAsToday,
+	captionOffLines,
 } from "./steps";
 
 const VARIANT =
@@ -41,7 +41,7 @@ export const spec: Contract = {
 			inlineEdited,
 		"the author's multi-line alt={ layout keeps its tabs when a line is added (bytes, ⌘Z)":
 			layoutEdited,
-		"with Show alt as caption off, ↵ moves on and the alt stays one line, as today":
-			plainAsToday,
+		"with Show alt as caption off, ↵ adds a line, a pasted line break is kept and ⌘↵ moves on (bytes, ⌘Z)":
+			captionOffLines,
 	},
 };

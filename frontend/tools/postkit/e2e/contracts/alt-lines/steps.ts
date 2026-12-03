@@ -80,7 +80,7 @@ const addLine =
 export const inlineEdited = addLine("inline", INLINE_ALT);
 export const layoutEdited = addLine("layout", LAYOUT_ALT);
 
-export const plainAsToday = async (context: ContractContext) => {
+export const captionOffLines = async (context: ContractContext) => {
 	const { page, readDisk } = context;
 	const source = await openVariant(context);
 	const figure = await reveal(page, "plain");
@@ -93,15 +93,23 @@ export const plainAsToday = async (context: ContractContext) => {
 	);
 	const field = altField(dialog);
 	await expect(field).toHaveValue(PLAIN_ALT);
+	await expect(field).toHaveAccessibleDescription(
+		/↵ adds a line, ⌘↵ moves on\.$/,
+	);
 	await field.click();
 	await caretToEnd(field);
-	await page.keyboard.type(" edited");
 	await page.keyboard.press("Enter");
-	expect(await focused(field), "↵ moves on, as today").toBe(false);
-	await expect(field, "and writes no line break").toHaveValue(
-		`${PLAIN_ALT} edited`,
-	);
+	await page.keyboard.type("second line");
+	expect(await focused(field), "↵ keeps the caret in the field").toBe(true);
+	await page.evaluate(() => navigator.clipboard.writeText("\npasted line"));
+	await page.keyboard.press("ControlOrMeta+V");
+	const lines = `${PLAIN_ALT}\nsecond line\npasted line`;
+	await expect(field, "a pasted line break is kept").toHaveValue(lines);
+	await page.keyboard.press("ControlOrMeta+Enter");
+	expect(await focused(field), "⌘↵ moves on").toBe(false);
+	await expect(field).toHaveValue(lines);
 	await expectDisk(page, readDisk, "plain");
+	await expect(caption(figure), "still no caption").toHaveCount(0);
 	await closePanel(page);
 	await undoTo(context, source, "one ⌘Z restores the exact bytes");
 };
