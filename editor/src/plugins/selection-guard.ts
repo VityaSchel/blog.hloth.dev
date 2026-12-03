@@ -37,7 +37,7 @@ const blockSelected = (selection: Selection) =>
 	!selection.node.isInline;
 
 const PASSTHROUGH = new Set(["a", "c", "x", "y", "z"]);
-const NODE_PASSTHROUGH = new Set([...PASSTHROUGH, "v"]);
+const NODE_PASSTHROUGH = new Set([...PASSTHROUGH, "v", "slash"]);
 
 const componentSelected = (selection: Selection) =>
 	selection instanceof NodeSelection && isComponentBlock(selection.node);
