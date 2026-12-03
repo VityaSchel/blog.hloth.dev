@@ -37,6 +37,7 @@ describe("layoutGallery", () => {
 	test("keeps a single image at its own ratio", () => {
 		expect(layoutGallery([PORTRAIT])).toEqual({
 			ratio: PORTRAIT,
+			band: 1,
 			root: { index: 0, size: 1 },
 		});
 	});
