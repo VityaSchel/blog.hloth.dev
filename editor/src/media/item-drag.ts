@@ -138,7 +138,7 @@ export const itemDrag = (view: EditorView) => {
 		takeCollapse(view);
 		for (const item of active.dragged) dimmed(item).style.opacity = "0.4";
 		document.documentElement.style.cursor = "grabbing";
-		active.preview = dragPreview(active.dragged);
+		active.preview = dragPreview(active.dragged.map(dimmed));
 		const placements = dropPlacements(view.state.doc, active.picked.album.pos);
 		active.locate = gapLocator(view, placements, () => {});
 	};
