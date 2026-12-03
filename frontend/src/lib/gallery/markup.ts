@@ -4,7 +4,6 @@ import {
 	layoutGallery,
 	leafShares,
 	MAX_PER_ALBUM,
-	tallestBand,
 	type GalleryNode,
 } from "./layout";
 
@@ -36,8 +35,9 @@ const renderNode = (node: GalleryNode, cells: string[], grow = 1): string => {
 		return `<div class="gallery-cell" style="${style}">${cells[node.index]}</div>`;
 	}
 	const total = node.children.reduce((sum, child) => sum + child.size, 0);
+	const fill = node.fill ?? 1;
 	const children = node.children.map((child) =>
-		renderNode(child, cells, child.size / total),
+		renderNode(child, cells, (child.size / total) * fill),
 	);
 	return `<div class="gallery-${node.direction}" style="${style}">${children.join("")}</div>`;
 };
@@ -68,7 +68,7 @@ export function buildGallery(slotHtml: string): GalleryMarkup {
 			else media.push({ ratio, element });
 		});
 	const layout = layoutGallery(media.map((item) => item.ratio));
-	const band = layout ? tallestBand(layout.root) : 1;
+	const band = layout?.band ?? 1;
 	if (layout) {
 		const cap = albumWidthCap(layout.ratio, band);
 		for (const [index, share] of leafShares(layout.root)) {

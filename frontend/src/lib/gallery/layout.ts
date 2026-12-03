@@ -1,15 +1,21 @@
 export type Direction = "row" | "column";
 
-export const GALLERY_LAYOUTS = ["rows", "featured"] as const;
+export const GALLERY_LAYOUTS = ["rows", "featured", "columns"] as const;
 
 export type GalleryLayoutName = (typeof GALLERY_LAYOUTS)[number];
 
 export type GalleryNode =
 	| { index: number; size: number }
-	| { direction: Direction; size: number; children: GalleryNode[] };
+	| {
+			direction: Direction;
+			size: number;
+			children: GalleryNode[];
+			fill?: number;
+	  };
 
 export interface GalleryLayout {
 	ratio: number;
+	band: number;
 	root: GalleryNode;
 }
 
@@ -17,6 +23,7 @@ interface Album {
 	width: number;
 	height: number;
 	root: GalleryNode;
+	band?: number;
 }
 
 export const GALLERY_COLUMN = 680;
@@ -34,6 +41,8 @@ const HEIGHT_WEIGHTS = [0, 0.25, 0.5, 1, 2, 4];
 const SIDE_LINES = [2, 3];
 const SIDE_PER_ROW = 3;
 const SIDE_MAX = 9;
+const STRETCH_LIMIT = 0.1;
+const NARROWING = 3;
 const FEATURED_PER_ROW = 3;
 const MIN_SHARE = 0.15;
 const COMPACT_HEIGHT = 1;
@@ -437,6 +446,44 @@ function featured(ratios: number[]): Album {
 	return best.build();
 }
 
+function masonry(ratios: number[], count: number) {
+	const width = 1 / count;
+	const cells = ratios.map((ratio) => width / ratio);
+	const heights = Array.from({ length: count }, () => 0);
+	const placed = heights.map((): number[] => []);
+	for (const [index, cell] of cells.entries()) {
+		const shortest = heights.indexOf(Math.min(...heights));
+		heights[shortest]! += cell;
+		placed[shortest]!.push(index);
+	}
+	const tallest = Math.max(...heights);
+	const capped = albumWidth(1 / Math.max(...cells));
+	const shown = onScreen(capped, tallest * capped, ratios.length);
+	const score =
+		sum(cells.map((cell) => heightCost(cell * GALLERY_COLUMN))) / cells.length +
+		Math.log(tallest / Math.min(...heights)) ** 2 +
+		NARROWING * Math.log(GALLERY_COLUMN / shown) ** 2;
+	const root = split(
+		"row",
+		tallest,
+		placed.map((indices, column) => {
+			const sizes = indices.map((index) => cells[index]!);
+			const node = lane("column", indices, sizes, width);
+			const fill = heights[column]! / tallest;
+			return fill < 1 - STRETCH_LIMIT ? { ...node, fill } : node;
+		}),
+	);
+	const shares = [...leafShares(root).values()];
+	const band = Math.max(...shares.map((share) => share.height));
+	return { score, album: { width: 1, height: tallest, root, band } };
+}
+
+function columns(ratios: number[]): Album {
+	return [2, 3]
+		.map((count) => masonry(ratios, count))
+		.reduce((best, next) => (next.score < best.score ? next : best)).album;
+}
+
 function legacy(ratios: number[]): Album {
 	const [a, b, c] = ratios as [number, number, number];
 	if (ratios.some((r) => r > MAX_SIMPLE_RATIO)) return rows(ratios);
@@ -450,6 +497,7 @@ function album(ratios: number[], layout: GalleryLayoutName): Album {
 	if (layout === "featured") {
 		return ratios.length <= 4 ? legacy(ratios) : featured(ratios);
 	}
+	if (layout === "columns" && ratios.length >= 3) return columns(ratios);
 	return justified(ratios);
 }
 
@@ -461,8 +509,8 @@ export function layoutGallery(
 	if (ratios.some((ratio) => !Number.isFinite(ratio) || ratio <= 0)) {
 		throw new RangeError(`Invalid gallery aspect ratios: ${ratios.join(", ")}`);
 	}
-	const { width, height, root } = album(ratios, layout);
-	return { ratio: width / height, root };
+	const { width, height, root, band } = album(ratios, layout);
+	return { ratio: width / height, band: band ?? tallestBand(root), root };
 }
 
 export const tallestBand = (node: GalleryNode, share = 1): number => {
@@ -484,8 +532,9 @@ export const leafShares = (
 ): Map<number, LeafShare> => {
 	if ("index" in node) return shares.set(node.index, share);
 	const total = sum(node.children.map((child) => child.size));
+	const fill = node.fill ?? 1;
 	for (const child of node.children) {
-		const part = child.size / total;
+		const part = (child.size / total) * fill;
 		leafShares(
 			child,
 			node.direction === "row"
