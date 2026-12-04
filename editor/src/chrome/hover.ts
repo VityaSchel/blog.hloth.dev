@@ -1,13 +1,7 @@
 import type { EditorView } from "prosemirror-view";
 import type { Node as PmNode } from "prosemirror-model";
 import { lockedChromeRoot } from "../plugins/component-lock";
-import {
-	blockDepth,
-	gutterFrameOf,
-	isContainer,
-	isListItem,
-	isSlotted,
-} from "./block-scope";
+import { blockDepth, isContainer, isListItem, isSlotted } from "./block-scope";
 import { frameBox, relativeRect, type Rect } from "./geometry";
 import { clampToColumn } from "./column";
 import { handleCenter } from "./line-center";
@@ -15,6 +9,7 @@ import { boxOf, outsideSlot, slottedAround } from "./slot-box";
 import { draggableHost, pointsElsewhere, stillAt } from "./hover-targets";
 import type { Point } from "./pointer-track";
 import { GRIP_EDGE_MIN, GRIP_GAP } from "./gutter-layout";
+import { gutterEdge, sideGrip } from "./side-grip";
 
 export type HoverAnchor = {
 	pos: number;
@@ -91,10 +86,10 @@ export const measure = (view: EditorView, pos: number): Measured | null => {
 	const node = view.state.doc.nodeAt(pos);
 	const box = boxOf(view, pos);
 	if (!node || !box) return null;
-	const block = clampToColumn(view, box);
+	const side = sideGrip(view, pos, box);
+	const block = side?.box ?? clampToColumn(view, box);
 	const frame = frameBox(view);
-	const owner = boxOf(view, gutterFrameOf(view.state.doc.resolve(pos)));
-	const edge = owner && clampToColumn(view, owner).left;
+	const edge = side?.edge ?? gutterEdge(view, pos);
 	const gutter = (edge ?? block.left) - frame.left;
 	const rect = relativeRect(block, frame);
 	const anchor = {
@@ -104,7 +99,7 @@ export const measure = (view: EditorView, pos: number): Measured | null => {
 			? { ...rect, left: Math.min(rect.left, gutter) }
 			: rect,
 		gutter,
-		line: handleCenter(view, pos, node) - frame.top,
+		line: (side?.line ?? handleCenter(view, pos, node)) - frame.top,
 	};
 	return { anchor, block, raw: box };
 };
