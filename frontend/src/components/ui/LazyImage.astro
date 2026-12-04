@@ -14,6 +14,7 @@ type Props = Pick<
 	banner?: boolean;
 	content?: boolean;
 	zoomable?: boolean;
+	sizes?: string;
 };
 
 let {
@@ -21,6 +22,7 @@ let {
 	class: className = "not-in-[.panorama]:rounded-lg",
 	content,
 	zoomable,
+	sizes,
 	...props
 } = Astro.props;
 
@@ -61,7 +63,7 @@ const srcsetProps =
 	zoomable && !banner && !hdr && lqipWidth <= 680 && responsiveWidths.length > 1
 		? {
 				widths: responsiveWidths,
-				sizes: `min(${displayWidth}px, 100vw - 3rem)`,
+				sizes: sizes ?? `min(${displayWidth}px, 100vw - 3rem)`,
 			}
 		: { densities: [1, 2] };
 ---
