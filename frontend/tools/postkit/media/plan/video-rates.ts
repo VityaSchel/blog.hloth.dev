@@ -16,8 +16,8 @@ export const audioBitrateOf = (
 	return `${Math.min(Number.parseInt(ceiling, 10), step)}k`;
 };
 
-export const videoCapOf = (streams?: StreamRates): string[] => {
+export const videoCapOf = (streams?: StreamRates, scale = 1): string[] => {
 	if (streams?.video === undefined) return [];
-	const kbps = Math.max(1, Math.round(streams.video / 1000));
+	const kbps = Math.max(1, Math.round((streams.video / 1000) * scale));
 	return ["-maxrate", `${kbps}k`, "-bufsize", `${kbps * 2}k`];
 };

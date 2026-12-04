@@ -100,12 +100,67 @@ describe("audio caps", () => {
 	});
 });
 
+describe("retries for an encode that comes out larger than its source", () => {
+	const result = videoPlanOf(
+		clip({ video: 260_934, audio: 70_321, hasAudio: true }),
+	);
+	const retries = result.shrink ?? {};
+
+	test("AV1 retries at CRF 36, 42 and 48 into the same file", () => {
+		const steps = retries[result.output];
+		expect(steps.source).toBe("/tmp/in.mp4");
+		expect(steps.commands.map((command) => after(command, "-crf"))).toEqual([
+			"36",
+			"42",
+			"48",
+		]);
+		expect(steps.commands.every((c) => c.at(-1) === result.output)).toBe(true);
+	});
+
+	test("HEVC retries at CRF 34 and 38 with the cap lowered by a fifth each time", () => {
+		const steps = retries[result.hevcOutput];
+		expect(
+			steps.commands.map((command) => [
+				after(command, "-crf"),
+				after(command, "-maxrate"),
+			]),
+		).toEqual([
+			["34", "209k"],
+			["38", "167k"],
+		]);
+		expect(steps.commands.every((c) => c.at(-1) === result.hevcOutput)).toBe(
+			true,
+		);
+	});
+
+	test("the poster has no retries and keeps its single frame", () => {
+		expect(retries[result.posterOutput]).toBeUndefined();
+		expect(after(result.commands[2], "-frames:v")).toBe("1");
+		expect(result.commands[2].at(-1)).toBe(result.posterOutput);
+	});
+
+	test("every encode and retry strips metadata", () => {
+		const all = [
+			...result.commands,
+			...Object.values(retries).flatMap((steps) => steps.commands),
+		];
+		for (const command of all) {
+			expect(after(command, "-map_metadata")).toBe("-1");
+			expect(command).toContain("+bitexact");
+		}
+	});
+});
+
 describe("HDR clips", () => {
 	const hdr = clip(
 		{ video: 44_201_485, audio: 256_199, hasAudio: true },
 		{ hdr: { width: 1080, height: 1920, headroom: 4 } },
 	);
 	const result = videoPlanOf(hdr);
+	const all = [
+		...result.commands,
+		...Object.values(result.shrink ?? {}).flatMap((steps) => steps.commands),
+	];
 
 	test("stay on the video route with only rate options added", () => {
 		const { hevc } = encodes(hdr);
@@ -116,7 +171,7 @@ describe("HDR clips", () => {
 	test("never get a filter, pixel format or colour override, so PQ and HLG tags pass through", () => {
 		const override =
 			/^-(vf|filter.*|lavfi|pix_fmt|color_.*|colorspace|color_range|sws_flags|tonemap)$/;
-		for (const command of result.commands)
+		for (const command of all)
 			expect(command.filter((arg) => override.test(arg))).toEqual([]);
 	});
 });

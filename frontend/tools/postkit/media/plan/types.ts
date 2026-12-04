@@ -38,6 +38,7 @@ export type VideoPlan = {
 	hevcOutput: string;
 	commands: string[][];
 	duration?: number;
+	shrink?: Record<string, ShrinkSteps>;
 };
 
 export type HdrPlan = {

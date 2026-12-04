@@ -3,7 +3,7 @@ import { runOrThrow } from "./toolchain";
 import { throwIfAborted } from "./cancel";
 import { HDR_PAIR, hdrPairBinary } from "./hdr/pair";
 import { stepCeiling, withinCeiling, type CeilingOf } from "./step-ceiling";
-import type { HdrPlan, Plan, StillPlan } from "./plan";
+import type { HdrPlan, Plan, ShrinkSteps } from "./plan";
 
 export type StepReport = (done: number, total: number, step: string) => void;
 
@@ -78,15 +78,15 @@ const runHdr = async (
 const sizeOf = async (file: string) => (await stat(file)).size;
 
 const shrink = async (
-	{ shrink: steps, output }: StillPlan,
-	runStep: Step,
-	signal?: AbortSignal,
+	output: string,
+	steps: ShrinkSteps | undefined,
+	runCommand: (command: string[]) => Promise<unknown>,
 ) => {
 	if (!steps) return;
 	const budget = await sizeOf(steps.source);
 	for (const command of steps.commands) {
 		if ((await sizeOf(output)) < budget) return;
-		await runStep(command, "encoding", signal);
+		await runCommand(command);
 	}
 };
 
@@ -105,10 +105,19 @@ const runSequence = async (
 	if (scratch) await mkdir(scratch, { recursive: true });
 	try {
 		for (const [index, command] of plan.commands.entries()) {
-			await runStep(command, steps[index] ?? "encoding", signal);
+			const runCommand = (argv: string[]) =>
+				runStep(argv, steps[index] ?? "encoding", signal);
+			await runCommand(command);
+			if (plan.kind === "video") {
+				const output = command.at(-1) ?? "";
+				await shrink(output, plan.shrink?.[output], runCommand);
+			}
 			onStep?.(index + 1, steps.length, steps[index]);
 		}
-		if (plan.kind === "still") await shrink(plan, runStep, signal);
+		if (plan.kind === "still")
+			await shrink(plan.output, plan.shrink, (argv) =>
+				runStep(argv, "encoding", signal),
+			);
 	} finally {
 		if (scratch) await rm(scratch, { recursive: true, force: true });
 	}

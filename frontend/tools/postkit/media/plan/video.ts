@@ -1,5 +1,5 @@
 import type { Probe } from "../probe";
-import type { EncodeSettings, VideoPlan } from "./types";
+import type { EncodeSettings, ShrinkSteps, VideoPlan } from "./types";
 import { audioBitrateOf, videoCapOf } from "./video-rates";
 
 const STRIP_METADATA = [
@@ -11,6 +11,13 @@ const STRIP_METADATA = [
 	"+bitexact",
 	"-flags:v",
 	"+bitexact",
+];
+
+const AV1_RETRY_CRF = [36, 42, 48];
+
+const HEVC_RETRIES = [
+	{ crf: 34, cap: 0.8 },
+	{ crf: 38, cap: 0.64 },
 ];
 
 type Encode = {
@@ -37,7 +44,7 @@ const av1 = ({ probe, output, crf, audio }: Encode) => [
 	output,
 ];
 
-const hevc = ({ probe, output, crf, audio }: Encode) => [
+const hevc = ({ probe, output, crf, audio }: Encode, cap = 1) => [
 	"ffmpeg",
 	"-y",
 	"-i",
@@ -51,7 +58,7 @@ const hevc = ({ probe, output, crf, audio }: Encode) => [
 	"info=0:log-level=none",
 	"-crf",
 	String(crf),
-	...videoCapOf(probe.streams),
+	...videoCapOf(probe.streams, cap),
 	...audioArgs("aac", audio),
 	"-movflags",
 	"+faststart",
@@ -73,6 +80,10 @@ export const videoPlan = (
 		crf,
 		audio,
 	});
+	const retries = (commands: string[][]): ShrinkSteps => ({
+		source: probe.path,
+		commands,
+	});
 	return {
 		kind: "video",
 		output,
@@ -93,5 +104,17 @@ export const videoPlan = (
 				posterOutput,
 			],
 		],
+		shrink: {
+			[output]: retries(
+				AV1_RETRY_CRF.filter((crf) => crf > settings.crf).map((crf) =>
+					av1(encode(output, crf)),
+				),
+			),
+			[hevcOutput]: retries(
+				HEVC_RETRIES.filter(({ crf }) => crf > settings.crf).map(
+					({ crf, cap }) => hevc(encode(hevcOutput, crf), cap),
+				),
+			),
+		},
 	};
 };
