@@ -38,6 +38,10 @@ export default {
 	group: "content",
 	fixture: "blur",
 	capture: [IMAGE, GRID, SHOWN],
+	masks: [
+		`${OPEN} [data-slot=item-media]`,
+		`${OPEN} [aria-hidden=true][style*=background-image]`,
+	],
 	states: {
 		default: { widths: [720, 1280], actions: atRest, flatten },
 		"image-selected": { widths: [720, 1280], actions: image, flatten },
