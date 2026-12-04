@@ -2,7 +2,9 @@
 	import type { SettingsViewProps } from "./settings-views";
 	import { albumAround } from "../../media/carousel";
 	import { missingContent } from "../../nodeviews/states";
+	import { canSitBeside } from "../../chrome/image-side";
 	import DisplayAsField from "../DisplayAsField.svelte";
+	import PositionField from "./PositionField.svelte";
 	import ContentField from "../ContentField.svelte";
 	import PropFields from "./PropFields.svelte";
 	import CarouselItemHeader from "./CarouselItemHeader.svelte";
@@ -11,6 +13,9 @@
 	const inCarousel = $derived(
 		(void props.version,
 		albumAround(props.view.state.doc, props.target.pos) !== null),
+	);
+	const standalone = $derived(
+		(void props.version, canSitBeside(props.view.state.doc, props.target.pos)),
 	);
 </script>
 
@@ -24,6 +29,13 @@
 		version={props.version}
 		pos={props.target.pos}
 	/>
+	{#if standalone}
+		<PositionField
+			view={props.view}
+			version={props.version}
+			target={props.target}
+		/>
+	{/if}
 	<PropFields
 		view={props.view}
 		version={props.version}
