@@ -7,6 +7,10 @@
  * <Image src={testImage} alt="123">
  *   Caption
  * </Image>
+ *
+ * Beside the text column, tilted (rotate={0} keeps it straight):
+ *
+ * <Image src={testImage} alt="123" side="right" rotate={-6} />
  */
 
 import LazyImage from "$ui/LazyImage.astro";
@@ -25,10 +29,14 @@ type Props = Pick<
 	blur?: boolean;
 	forceAlt?: boolean;
 	// border?: boolean;
+	side?: "left" | "right";
+	rotate?: number;
 	src: ImageMetadata;
 };
 
-const { background, blur, ...props } = Astro.props;
+const { background, blur, side: sideProp, rotate, ...props } = Astro.props;
+const side = sideProp === "left" || sideProp === "right" ? sideProp : undefined;
+const sideAngle = rotate ?? (side === "left" ? -4 : 4);
 
 if (props.forceAlt && !background) {
 	throw new Error("Background prop is required when forceAlt is true");
@@ -39,8 +47,13 @@ const caption = figcaptionAttributes(aspectRatio, background);
 ---
 
 <figure
-	style={`--aspect-ratio: ${aspectRatio}`}
-	class="in-[.carousel-items]:h-auto!"
+	style={side
+		? `--aspect-ratio: ${aspectRatio}; --side-angle: ${sideAngle}deg`
+		: `--aspect-ratio: ${aspectRatio}`}
+	class={side
+		? "in-[.carousel-items]:h-auto! image-side"
+		: "in-[.carousel-items]:h-auto!"}
+	data-side={side}
 >
 	<div
 		class:list={[
@@ -69,6 +82,9 @@ const caption = figcaptionAttributes(aspectRatio, background);
 					"in[.full-bleed]:max-w-dvw",
 				]}
 				zoomable
+				{...side
+					? { sizes: "(min-width: 1360px) 256px, min(40vw, 192px)" }
+					: {}}
 				{...props}
 			/>
 		</BlurReveal>
@@ -95,5 +111,111 @@ const caption = figcaptionAttributes(aspectRatio, background);
 			var(--max-width),
 			calc(100cqw - calc(var(--full-bleed-padding) * 2))
 		);
+	}
+
+	:global(.article-content) > .image-side[data-side] {
+		--side-width: min(40%, 192px, calc(var(--aspect-ratio) * 288px));
+		width: var(--side-width);
+		margin-block: 6px 12px;
+		padding: 0;
+	}
+
+	:global(.article-content) > .image-side[data-side="right"] {
+		float: right;
+		clear: right;
+		margin-left: 20px !important;
+	}
+
+	:global(.article-content) > .image-side[data-side="left"] {
+		float: left;
+		clear: left;
+		margin-right: 20px !important;
+	}
+
+	:global(.article-content)
+		> .image-side
+		~ :global(:not(p, ul, ol, blockquote, .sketch, .image-side)) {
+		clear: both;
+	}
+
+	:global(.article-content) > .image-side[data-side] > div {
+		rotate: var(--side-angle);
+	}
+
+	:global(.article-content)
+		> .image-side[data-side]
+		:global(:is(.image-blur, .img-container, picture, img)) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	:global(.article-content) > .image-side[data-side] > .img-with-background {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 12px;
+		border-radius: 1rem;
+	}
+
+	:global(.article-content)
+		> .image-side[data-side]
+		> .img-with-background
+		> :global(p) {
+		max-width: none;
+		margin: 10px 0 0;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	:global(.article-content) > .image-side[data-side] > figcaption {
+		max-width: none;
+		margin-top: 12px;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	@container (width >= 1360px) {
+		:global(.article-content) > .image-side[data-side] {
+			--side-width: min(256px, calc(var(--aspect-ratio) * 384px));
+			position: absolute;
+			z-index: 5;
+			float: none;
+			margin-block: 0;
+		}
+
+		:global(.article-content) > .image-side[data-side="right"] {
+			margin-left: calc(
+				max(var(--m), 50cqw - var(--w) / 2) + var(--w) + 48px
+			) !important;
+		}
+
+		:global(.article-content) > .image-side[data-side="left"] {
+			margin-left: calc(
+				max(var(--m), 50cqw - var(--w) / 2) - 48px - var(--side-width)
+			) !important;
+		}
+
+		:global(.article-content) > .image-side[data-side] > div {
+			transition:
+				rotate 100ms ease-in-out,
+				scale 100ms ease-in-out;
+		}
+
+		:global(.article-content) > .image-side[data-side]:has(figcaption) > div {
+			transform-origin: bottom;
+		}
+
+		:global(.article-content)
+			> .image-side[data-side]
+			> div:is(:hover, :has(:focus-visible)) {
+			rotate: 0deg;
+			scale: 1.2;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(.article-content) > .image-side[data-side] > div {
+			transition: none;
+		}
 	}
 </style>
