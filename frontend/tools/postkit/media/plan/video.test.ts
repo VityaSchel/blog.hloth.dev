@@ -51,6 +51,18 @@ describe("video encodes with source rates", () => {
 		clip({ video: 260_934, audio: 70_321, hasAudio: true }),
 	);
 
+	test("HEVC keeps CRF 30 under a cap at the source's video bitrate", () => {
+		expect(after(hevc, "-crf")).toBe("30");
+		expect(after(hevc, "-maxrate")).toBe("261k");
+		expect(after(hevc, "-bufsize")).toBe("522k");
+	});
+
+	test("AV1 keeps plain CRF 30, since SVT-AV1's cap overshoots", () => {
+		expect(after(av1, "-crf")).toBe("30");
+		expect(av1).not.toContain("-maxrate");
+		expect(av1.join(" ")).not.toContain("mbr=");
+	});
+
 	test("both encode the audio at the source's step, not 128 kbps", () => {
 		expect(after(av1, "-c:a")).toBe("libopus");
 		expect(after(av1, "-b:a")).toBe("64k");
@@ -95,9 +107,9 @@ describe("HDR clips", () => {
 	);
 	const result = videoPlanOf(hdr);
 
-	test("stay on the video route with only the audio rate changed", () => {
+	test("stay on the video route with only rate options added", () => {
 		const { hevc } = encodes(hdr);
-		expect(after(hevc, "-crf")).toBe("30");
+		expect(after(hevc, "-maxrate")).toBe("44201k");
 		expect(after(hevc, "-b:a")).toBe("128k");
 	});
 

@@ -1,6 +1,6 @@
 import type { Probe } from "../probe";
 import type { EncodeSettings, VideoPlan } from "./types";
-import { audioBitrateOf } from "./video-rates";
+import { audioBitrateOf, videoCapOf } from "./video-rates";
 
 const STRIP_METADATA = [
 	"-map_metadata",
@@ -51,6 +51,7 @@ const hevc = ({ probe, output, crf, audio }: Encode) => [
 	"info=0:log-level=none",
 	"-crf",
 	String(crf),
+	...videoCapOf(probe.streams),
 	...audioArgs("aac", audio),
 	"-movflags",
 	"+faststart",
