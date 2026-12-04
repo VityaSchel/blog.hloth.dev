@@ -8,6 +8,14 @@ const PEEK = "[data-postkit-peek]";
 const OPEN = "[data-postkit-inspector]";
 const SHOWN = `${PEEK}, ${OPEN}`;
 const flatten = [`${IMAGE} img`, `${GRID} img`];
+const media = [
+	`${OPEN} [data-slot=item-media]`,
+	`${OPEN} [aria-hidden=true][style*=background-image]`,
+];
+const imageFields = [
+	`${OPEN} [role=radiogroup][aria-labelledby=postkit-field-display-as-label]`,
+	`${OPEN} [data-image-position]`,
+];
 
 const atRest: Action[] = [
 	{ scroll: IMAGE },
@@ -38,13 +46,15 @@ export default {
 	group: "content",
 	fixture: "blur",
 	capture: [IMAGE, GRID, SHOWN],
-	masks: [
-		`${OPEN} [data-slot=item-media]`,
-		`${OPEN} [aria-hidden=true][style*=background-image]`,
-	],
+	masks: media,
 	states: {
 		default: { widths: [720, 1280], actions: atRest, flatten },
-		"image-selected": { widths: [720, 1280], actions: image, flatten },
+		"image-selected": {
+			widths: [720, 1280],
+			actions: image,
+			flatten,
+			masks: [...media, ...imageFields],
+		},
 		"image-settings": {
 			ariaOnly: true,
 			actions: [
