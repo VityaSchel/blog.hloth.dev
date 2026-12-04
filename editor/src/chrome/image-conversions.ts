@@ -9,6 +9,7 @@ import LayoutGrid from "@lucide/svelte/icons/layout-grid";
 import VideoIcon from "@lucide/svelte/icons/video";
 import { jsxAttributes, type JsxAttribute } from "../mdx-doc/attributes";
 import { schema } from "../mdx-doc/schema";
+import { withoutSide } from "./image-side";
 
 export type AlbumForm = "carousel" | "gallery";
 
@@ -152,7 +153,7 @@ const converted = (host: PmNode, form: ImageForm): PmNode | null => {
 	const item = soleItem(host);
 	if (!item || (!isAlbumForm(form) && item.type !== loneType(form)))
 		return null;
-	return isItemForm(form) ? item : wrapperNode(form, item);
+	return isItemForm(form) ? item : wrapperNode(form, withoutSide(item));
 };
 
 export const convertImageForm =
