@@ -10,6 +10,12 @@
         - radio "Full-bleed (Panorama)"
         - radio "Carousel"
         - radio "Gallery"
+    - text: Position
+    - group "Position":
+        - radio "In the text" [checked]
+        - radio "Left side"
+        - radio "Right side"
+    - text: Side images float beside the text, in the margin on wide screens.
     - group "Source":
         - text: Source
         - group "Source":
