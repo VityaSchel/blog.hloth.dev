@@ -2,6 +2,7 @@ import { runOrThrow } from "./toolchain";
 import { isHdr, probeHdr, type HdrReport } from "./hdr/pair";
 import { alternateHeadroomOf, avifBaseOf, type AvifBase } from "./hdr/gain-map";
 import { decideFormat, isAnimated, type Decision } from "./formats";
+import { probeStreams, type StreamRates } from "./streams";
 
 type SourceKind = "still" | "video";
 
@@ -16,6 +17,7 @@ export type Probe = {
 	subsampled: boolean;
 	mimeType?: string;
 	duration?: number;
+	streams?: StreamRates;
 	decision?: Decision;
 };
 
@@ -88,6 +90,8 @@ export const probe = async (
 	const source = await hdrSource(path, report, stops);
 	const sampling = text(record, "YCbCrSubSampling");
 	const duration = kind === "video" ? durationOf(record) : undefined;
+	const streams =
+		kind === "video" ? await probeStreams(path, signal) : undefined;
 	return {
 		path,
 		kind,
@@ -96,6 +100,7 @@ export const probe = async (
 		subsampled: sampling !== undefined && sampling !== "1 1",
 		mimeType,
 		...(duration === undefined ? {} : { duration }),
+		...(streams === undefined ? {} : { streams }),
 		decision: decideFormat({
 			mimeType,
 			animated,
