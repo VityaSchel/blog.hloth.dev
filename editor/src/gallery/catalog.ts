@@ -23,6 +23,7 @@ import carouselStory from "./stories/carousel.stories";
 import carouselItems from "./stories/carousel-items.stories";
 import galleryStory from "./stories/gallery.stories";
 import imageBlur from "./stories/image-blur.stories";
+import albumItems from "./stories/album-items.stories";
 import title from "./stories/title.stories";
 import fieldText from "./stories/field-text.stories";
 import fieldProse from "./stories/field-prose.stories";
@@ -53,6 +54,7 @@ export const catalog: Story[] = [
 	carouselItems,
 	galleryStory,
 	imageBlur,
+	albumItems,
 	title,
 	fieldText,
 	fieldProse,
