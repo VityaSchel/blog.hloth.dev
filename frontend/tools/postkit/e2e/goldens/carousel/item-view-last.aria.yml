@@ -26,7 +26,7 @@
         - textbox "Alt text":
             - /placeholder: Describe what the image shows
             - text: Carousel three
-        - paragraph: Describe what the image shows. Leave empty only for decorative images.
+        - paragraph: Describe what the image shows. Leave empty only for decorative images. ↵ adds a line, ⌘↵ goes to the next item.
     - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
     - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
     - switch "Blur until clicked": Blur until clicked Blurred on the page until a reader clicks it.
