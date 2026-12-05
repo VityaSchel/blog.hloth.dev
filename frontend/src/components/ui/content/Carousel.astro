@@ -59,6 +59,9 @@ const strip = `full-bleed carousel-items flex w-[100cqw] gap-6 overflow-x-scroll
 	.full-bleed.carousel-items :global(.img-container.portrait) {
 		max-height: 500px;
 	}
+	.full-bleed.carousel-items > :global(figure > video) {
+		height: auto;
+	}
 	.full-bleed.carousel-items :global(.img-container.landscape .thumb-box) {
 		width: min(var(--phw), calc(var(--phar) * 500px));
 	}
