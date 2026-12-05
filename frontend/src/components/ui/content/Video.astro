@@ -33,6 +33,7 @@ let {
 
 let { width, height } = await getVideoDimensions(src);
 const aspectRatio = width / height;
+const preload = autoplay ? undefined : poster ? "none" : "metadata";
 ---
 
 <figure class="max-w-full">
@@ -49,6 +50,7 @@ const aspectRatio = width / height;
 		muted={autoplay}
 		autoplay={autoplay}
 		playsinline
+		preload={preload}
 		poster={poster?.src}
 		aria-label={alt}
 		style={`aspect-ratio: ${aspectRatio};`}
