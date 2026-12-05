@@ -31,7 +31,6 @@ const strip = `full-bleed carousel-items flex w-[100cqw] gap-6 overflow-x-scroll
 		--full-bleed-padding: max(var(--m), calc(50cqw - var(--w) / 2));
 		padding-inline: var(--full-bleed-padding);
 		/* padding-inline-end: min(50cqw, calc(var(--m) + var(--w))); */
-		/* scrollbar-width: thin; */
 	}
 
 	.full-bleed.carousel-items {
@@ -71,16 +70,28 @@ const strip = `full-bleed carousel-items flex w-[100cqw] gap-6 overflow-x-scroll
 		padding-right: calc(var(--full-bleed-width) - var(--item-width));
 	}
 
+	.carousel-items {
+		--scrollbar-thumb: color-mix(in srgb, var(--text) 30%, var(--bg));
+		--scrollbar-thumb-hover: color-mix(in srgb, var(--text) 50%, var(--bg));
+	}
 	.carousel-items::-webkit-scrollbar {
 		height: 6px;
 	}
+	.carousel-items::-webkit-scrollbar-track {
+		background: transparent;
+	}
 	.carousel-items::-webkit-scrollbar-thumb {
-		border-radius: 5px;
-		background: linear-gradient(
-			to right,
-			var(--theme-scrollbar-from),
-			var(--theme-scrollbar-to)
-		);
+		border-radius: 3px;
+		background: var(--scrollbar-thumb);
+	}
+	.carousel-items::-webkit-scrollbar-thumb:hover {
+		background: var(--scrollbar-thumb-hover);
+	}
+	@supports not selector(::-webkit-scrollbar) {
+		.carousel-items {
+			scrollbar-width: thin;
+			scrollbar-color: var(--scrollbar-thumb) transparent;
+		}
 	}
 
 	figure.carousel {
