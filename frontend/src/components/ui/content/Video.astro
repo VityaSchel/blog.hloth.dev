@@ -32,19 +32,14 @@ let {
 } = Astro.props;
 
 let { width, height } = await getVideoDimensions(src);
+const MAX_HEIGHT = 500;
 const aspectRatio = width / height;
 const preload = autoplay ? undefined : poster ? "none" : "metadata";
 ---
 
 <figure class="max-w-full">
 	<video
-		class:list={[
-			"mx-auto max-h-[500px] rounded-lg",
-			{
-				"h-auto w-full": aspectRatio > 680 / 500,
-				"h-full w-auto": aspectRatio <= 680 / 500,
-			},
-		]}
+		class="mx-auto h-auto max-w-full rounded-lg"
 		controls={controls ?? !autoplay}
 		loop={controls === undefined ? autoplay : !controls}
 		muted={autoplay}
@@ -53,7 +48,7 @@ const preload = autoplay ? undefined : poster ? "none" : "metadata";
 		preload={preload}
 		poster={poster?.src}
 		aria-label={alt}
-		style={`aspect-ratio: ${aspectRatio};`}
+		style={`aspect-ratio: ${aspectRatio}; width: ${MAX_HEIGHT * aspectRatio}px;`}
 	>
 		{
 			srcHevc !== undefined && (
