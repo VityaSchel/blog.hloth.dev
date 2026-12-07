@@ -45,9 +45,9 @@
 			<ContentField {view} pos={target.pos} {onclose} />
 		{:else if empty}
 			<Empty.Root class="gap-1 p-4">
-				<Empty.Title class="text-chrome-sm"
-					>No settings for this block</Empty.Title
-				>
+				<Empty.Title class="text-chrome-sm">
+					No settings for this block
+				</Empty.Title>
 				<Empty.Description class="text-xs">
 					<Kbd>Esc</Kbd> to close
 				</Empty.Description>

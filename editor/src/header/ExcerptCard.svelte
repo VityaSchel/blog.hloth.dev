@@ -15,9 +15,9 @@
 	<span class="postkit-excerpt-bar"></span>
 	<div class="postkit-excerpt-body">
 		<span class="postkit-excerpt-site">blog.hloth.dev</span>
-		<span class="postkit-excerpt-title"
-			>{title ? formatTitle(title).title : "Untitled"}</span
-		>
+		<span class="postkit-excerpt-title">
+			{title ? formatTitle(title).title : "Untitled"}
+		</span>
 		<Textarea
 			class="postkit-excerpt"
 			aria-label="Excerpt"

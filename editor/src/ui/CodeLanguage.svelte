@@ -61,8 +61,10 @@
 	<Select.Trigger
 		size="sm"
 		aria-label="Code block language"
-		class="postkit-code-lang">{current || PLAIN}</Select.Trigger
+		class="postkit-code-lang"
 	>
+		{current || PLAIN}
+	</Select.Trigger>
 	<Select.Content class="max-h-72" sideOffset={6}>
 		{#each options as lang (lang)}
 			<Select.Item value={lang} label={lang} />

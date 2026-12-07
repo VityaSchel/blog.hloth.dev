@@ -76,9 +76,9 @@
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html html}
 			{:else}
-				<span class="postkit-banner-empty"
-					><ImageIcon size={20} /> Add a banner</span
-				>
+				<span class="postkit-banner-empty">
+					<ImageIcon size={20} /> Add a banner
+				</span>
 			{/if}
 			<svg
 				class="postkit-banner-outline"

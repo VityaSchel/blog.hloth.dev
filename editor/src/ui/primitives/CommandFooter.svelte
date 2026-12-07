@@ -72,23 +72,27 @@
 	)}
 >
 	{#if left}
-		<span data-slot="command-footer-left" class="min-w-0 flex-1 truncate"
-			>{@render left()}</span
-		>
+		<span data-slot="command-footer-left" class="min-w-0 flex-1 truncate">
+			{@render left()}
+		</span>
 	{/if}
 	<span
 		bind:this={hints.navigate}
 		data-hint="navigate"
 		data-dropped={dropped.includes("navigate") || undefined}
-		class={hintClass("navigate")}><Kbd>↑↓</Kbd>Navigate</span
+		class={hintClass("navigate")}
 	>
-	<span bind:this={hints.choose} data-hint="choose" class={hintClass("choose")}
-		><Kbd>{verb ? "↵" : "↓"}</Kbd>{verb ?? "Choose"}</span
-	>
+		<Kbd>↑↓</Kbd>Navigate
+	</span>
+	<span bind:this={hints.choose} data-hint="choose" class={hintClass("choose")}>
+		<Kbd>{verb ? "↵" : "↓"}</Kbd>{verb ?? "Choose"}
+	</span>
 	<span
 		bind:this={hints.close}
 		data-hint="close"
 		data-dropped={dropped.includes("close") || undefined}
-		class={hintClass("close")}><Kbd>Esc</Kbd>Close</span
+		class={hintClass("close")}
 	>
+		<Kbd>Esc</Kbd>Close
+	</span>
 </div>

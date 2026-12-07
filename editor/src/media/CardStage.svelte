@@ -25,8 +25,10 @@
 		data-upload-status
 		class="text-chrome-xs tabular-nums {view.tone === 'stalled'
 			? 'min-h-4 text-pretty text-postkit-warning'
-			: 'h-4 truncate text-muted-foreground'}">{view.stage}</span
+			: 'h-4 truncate text-muted-foreground'}"
 	>
+		{view.stage}
+	</span>
 	<CardProgress
 		{name}
 		stage={view.stage}
@@ -37,9 +39,9 @@
 </span>
 <span class="flex shrink-0 items-center gap-1">
 	{#if view.tone === "stalled"}
-		<Button size="xs" variant="outline" tabindex={0} onclick={onretry}
-			>Retry</Button
-		>
+		<Button size="xs" variant="outline" tabindex={0} onclick={onretry}>
+			Retry
+		</Button>
 	{/if}
 	{#if view.cancel === "spinner"}
 		<span class="flex h-6 w-[60px] items-center justify-center">
@@ -54,8 +56,10 @@
 					variant="ghost"
 					tabindex={0}
 					aria-disabled="true"
-					class="w-[60px] text-muted-foreground opacity-50">Cancel</Button
+					class="w-[60px] text-muted-foreground opacity-50"
 				>
+					Cancel
+				</Button>
 			{/snippet}
 		</HintTooltip>
 	{:else if view.cancel === "enabled"}
@@ -65,7 +69,9 @@
 			tabindex={0}
 			aria-label="Cancel upload of {name}"
 			class="w-[60px] text-muted-foreground hover:text-postkit-ink"
-			onclick={oncancel}>Cancel</Button
+			onclick={oncancel}
 		>
+			Cancel
+		</Button>
 	{/if}
 </span>

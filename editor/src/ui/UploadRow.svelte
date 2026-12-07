@@ -33,25 +33,34 @@
 		<HintText
 			hint={upload.name}
 			class="min-w-0 flex-1 truncate text-xs font-medium"
-			>{upload.name}</HintText
 		>
+			{upload.name}
+		</HintText>
 		{#if active && percent !== null}
 			<span
 				class="shrink-0 text-xs text-muted-foreground tabular-nums"
-				data-asset-percent>{percent}%</span
+				data-asset-percent
 			>
+				{percent}%
+			</span>
 		{/if}
 		{#if canRetry(upload.state)}
-			<Button size="xs" variant="outline" onclick={() => retryUpload(upload.id)}
-				><RotateCcwIcon />Retry</Button
+			<Button
+				size="xs"
+				variant="outline"
+				onclick={() => retryUpload(upload.id)}
 			>
+				<RotateCcwIcon />Retry
+			</Button>
 		{/if}
 		{#if active}
 			<IconButton
 				size="icon-xs"
 				label="Cancel upload of {upload.name}"
-				onclick={() => cancelUpload(upload.id)}><XIcon /></IconButton
+				onclick={() => cancelUpload(upload.id)}
 			>
+				<XIcon />
+			</IconButton>
 		{/if}
 	</span>
 	{#if active}
@@ -73,6 +82,8 @@
 		role={upload.state.phase === "failed" ? "alert" : undefined}
 		hint={upload.state.phase === "failed"
 			? (upload.state.detail ?? upload.state.message)
-			: undefined}>{statusText(upload.state)}</HintText
+			: undefined}
 	>
+		{statusText(upload.state)}
+	</HintText>
 </span>

@@ -15,9 +15,10 @@
 	)}
 >
 	<SearchIcon class="size-4 shrink-0 text-muted-foreground" />
-	{#if above}<span class="text-chrome-xs text-muted-foreground">Above</span
-		>{/if}
-	<span class="min-w-0 truncate whitespace-pre"
-		><span class="text-muted-foreground">/</span>{query}</span
-	>
+	{#if above}<span class="text-chrome-xs text-muted-foreground">
+			Above
+		</span>{/if}
+	<span class="min-w-0 truncate whitespace-pre">
+		<span class="text-muted-foreground">/</span>{query}
+	</span>
 </div>

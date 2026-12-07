@@ -44,5 +44,7 @@
 		"postkit-status h-8 rounded-xl bg-popover px-3 text-xs text-[color:var(--postkit-ink)] shadow-(--postkit-elevation)",
 		visible && "is-visible",
 		quiet && "is-quiet",
-	)}>{label}</Badge
+	)}
 >
+	{label}
+</Badge>

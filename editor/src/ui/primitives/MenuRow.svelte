@@ -64,9 +64,9 @@
 	<span class="flex min-w-0 flex-1 flex-col">
 		<span class="truncate">{label}</span>
 		{#if description}
-			<span class="truncate text-chrome-xs text-muted-foreground!"
-				>{description}</span
-			>
+			<span class="truncate text-chrome-xs text-muted-foreground!">
+				{description}
+			</span>
 		{/if}
 		{#if trigger}<span class="sr-only">{triggerSpeech(trigger)}</span>{/if}
 	</span>
@@ -77,9 +77,9 @@
 		>
 			{#if trigger}<Trigger text={trigger} />{/if}
 			<Shortcut {command} {scope} />
-			{#if value}<span data-slot="menu-row-value" class="text-chrome-xs"
-					>{value}</span
-				>{/if}
+			{#if value}<span data-slot="menu-row-value" class="text-chrome-xs">
+					{value}
+				</span>{/if}
 			{#if submenu}<ChevronRightIcon
 					data-slot="menu-row-chevron"
 					class="size-3"

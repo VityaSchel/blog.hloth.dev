@@ -43,8 +43,9 @@
 				<span
 					role="alert"
 					class="truncate text-chrome-xs leading-4 text-destructive"
-					>{upload.view.alert?.title}</span
 				>
+					{upload.view.alert?.title}
+				</span>
 			{:else}
 				<span class="flex h-4 min-w-0 items-center gap-2">
 					<span class="w-12 shrink-0">
@@ -64,8 +65,10 @@
 							upload.view.tone === "stalled"
 								? "text-postkit-warning"
 								: "text-muted-foreground",
-						)}>{upload.view.stage}</span
+						)}
 					>
+						{upload.view.stage}
+					</span>
 				</span>
 				<span role="status" class="sr-only">{upload.view.stage}</span>
 			{/if}

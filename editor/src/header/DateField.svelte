@@ -119,8 +119,10 @@
 						onclick={() => {
 							onchange(undefined);
 							open = false;
-						}}>Clear</Button
+						}}
 					>
+						Clear
+					</Button>
 				{/if}
 			</div>
 		</Popover.Content>

@@ -86,8 +86,9 @@
 						{#each planned.states as state, index (state.name)}
 							{index ? ", " : ""}<a
 								href="/_editor/gallery/{planned.id}?state={state.name}&delay=0"
-								>{state.name}</a
 							>
+								{state.name}
+							</a>
 						{/each}
 					</span>
 				</li>

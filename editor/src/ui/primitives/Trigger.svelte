@@ -12,5 +12,7 @@
 	class={cn(
 		"shrink-0 font-mono text-chrome-xs whitespace-pre text-muted-foreground!",
 		className,
-	)}>{triggerGlyphs(text)}</span
+	)}
 >
+	{triggerGlyphs(text)}
+</span>

@@ -57,9 +57,9 @@
 					<entry.icon size={16} />
 					<span class="flex-1 text-left">{entry.label}</span>
 					{#if entry.shortcut}
-						<DropdownMenu.Shortcut class="ml-0"
-							>{entry.shortcut}</DropdownMenu.Shortcut
-						>
+						<DropdownMenu.Shortcut class="ml-0">
+							{entry.shortcut}
+						</DropdownMenu.Shortcut>
 					{/if}
 					<span class="size-4 shrink-0" aria-hidden="true"></span>
 				</DropdownMenu.RadioItem>

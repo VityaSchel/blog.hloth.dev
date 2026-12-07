@@ -35,8 +35,10 @@
 <Popover.Root bind:open>
 	<Popover.Trigger
 		class="postkit-inline-button text-alt font-mono text-sm uppercase"
-		aria-label="Edit read time">{value ?? "?"} min read</Popover.Trigger
+		aria-label="Edit read time"
 	>
+		{value ?? "?"} min read
+	</Popover.Trigger>
 	<Popover.Content
 		align="start"
 		sideOffset={8}
@@ -71,14 +73,18 @@
 			variant="ghost"
 			size="icon-sm"
 			aria-label="Fewer minutes"
-			onclick={() => step(-1)}><Minus /></Button
+			onclick={() => step(-1)}
 		>
+			<Minus />
+		</Button>
 		<Button
 			variant="ghost"
 			size="icon-sm"
 			aria-label="More minutes"
-			onclick={() => step(1)}><Plus /></Button
+			onclick={() => step(1)}
 		>
+			<Plus />
+		</Button>
 		<span class="pr-2 text-sm text-muted-foreground">min read</span>
 	</Popover.Content>
 </Popover.Root>

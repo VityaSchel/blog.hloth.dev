@@ -20,7 +20,9 @@
 			tabindex={0}
 			class={RING}
 			data-toast-action={slug(action.label)}
-			onclick={action.run}>{action.label}</Button
+			onclick={action.run}
 		>
+			{action.label}
+		</Button>
 	{/each}
 </div>

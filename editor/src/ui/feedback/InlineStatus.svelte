@@ -12,6 +12,8 @@
 		class={cn(
 			"inline-flex h-6 shrink-0 items-center rounded-md px-2 text-xs whitespace-nowrap text-postkit-ink ring-1 ring-border",
 			status.quiet && "text-muted-foreground",
-		)}>{status.label}</span
+		)}
 	>
+		{status.label}
+	</span>
 {/if}

@@ -64,9 +64,9 @@
 {/snippet}
 
 {#if model.label}
-	<DropdownMenu.Label class="flex h-7 items-center px-2"
-		>{model.label}</DropdownMenu.Label
-	>
+	<DropdownMenu.Label class="flex h-7 items-center px-2">
+		{model.label}
+	</DropdownMenu.Label>
 {/if}
 {#each model.groups as group, index (index)}
 	{#if index > 0 && group.length}<DropdownMenu.Separator />{/if}

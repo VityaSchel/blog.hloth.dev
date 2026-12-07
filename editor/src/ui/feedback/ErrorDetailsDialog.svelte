@@ -69,9 +69,9 @@
 		data-postkit-error-details
 	>
 		<Dialog.Header class="gap-1">
-			<Dialog.Title class="[overflow-wrap:anywhere]"
-				>{shown?.title}</Dialog.Title
-			>
+			<Dialog.Title class="[overflow-wrap:anywhere]">
+				{shown?.title}
+			</Dialog.Title>
 			<Dialog.Description>
 				{shown ? clockTime(shown.at) : ""}
 			</Dialog.Description>
@@ -88,9 +88,9 @@
 				class="p-3 font-mono text-xs leading-4 [overflow-wrap:anywhere] whitespace-pre-wrap">{shown?.log}</pre>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" class={RING} onclick={closeDetails}
-				>Close</Button
-			>
+			<Button variant="outline" class={RING} onclick={closeDetails}>
+				Close
+			</Button>
 			<Button class={RING} onclick={copy} data-details-copy>
 				{#if copied}
 					<CheckIcon />Copied

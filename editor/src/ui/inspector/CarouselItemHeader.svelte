@@ -164,18 +164,20 @@
 	<PropFields {view} {version} target={own} {slug} props={after} />
 	<div class="flex flex-wrap gap-2">
 		{#if captionless}
-			<Button variant="ghost" size="xs" onclick={() => caption(onclose)}
-				>Add caption</Button
-			>
+			<Button variant="ghost" size="xs" onclick={() => caption(onclose)}>
+				Add caption
+			</Button>
 		{/if}
-		<Button variant="ghost" size="xs" onclick={moveOut}
-			>Move out of {album.toLowerCase()}</Button
-		>
+		<Button variant="ghost" size="xs" onclick={moveOut}>
+			Move out of {album.toLowerCase()}
+		</Button>
 		<Button
 			variant="ghost"
 			size="xs"
 			class="text-destructive hover:text-destructive"
-			onclick={remove}>Remove from {album.toLowerCase()}</Button
+			onclick={remove}
 		>
+			Remove from {album.toLowerCase()}
+		</Button>
 	</div>
 </div>

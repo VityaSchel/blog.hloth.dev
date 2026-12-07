@@ -56,8 +56,10 @@
 		draggable="true"
 		data-carousel-grip
 		class="flex h-11 w-5 shrink-0 cursor-grab items-center justify-center text-muted-foreground"
-		ondragstart={ongrip}><GripVerticalIcon class="size-4" /></span
+		ondragstart={ongrip}
 	>
+		<GripVerticalIcon class="size-4" />
+	</span>
 	<div role="gridcell" class="flex min-w-0 flex-1">
 		<button
 			type="button"
@@ -93,10 +95,11 @@
 								? "text-muted-foreground"
 								: "text-postkit-warning",
 					)}
-					>{row.alt.trim() || "No alt text"}{row.duration
-						? ` · ${row.duration}`
-						: ""}</span
 				>
+					{row.alt.trim() || "No alt text"}{row.duration
+						? ` · ${row.duration}`
+						: ""}
+				</span>
 			</span>
 		</button>
 	</div>

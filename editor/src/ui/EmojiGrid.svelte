@@ -46,9 +46,9 @@
 	</div>
 	<Command.List aria-label="Emoji" class="grid max-h-72 grid-cols-7 gap-1">
 		{#if !inline || !entries.length}
-			<Command.Empty forceMount={inline} class="col-span-full py-4"
-				>No emoji matches</Command.Empty
-			>
+			<Command.Empty forceMount={inline} class="col-span-full py-4">
+				No emoji matches
+			</Command.Empty>
 		{/if}
 		{#each entries as entry (entry.code)}
 			<Command.Item

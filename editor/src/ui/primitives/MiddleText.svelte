@@ -45,16 +45,21 @@
 				data-slot="middle-text"
 				data-cut={cut || undefined}
 				class={cn("block min-w-0 truncate", className)}
-				><span aria-hidden={cut || undefined}>{shown}</span>{#if cut}<span
-						class="sr-only">{text}</span
-					>{/if}</span
 			>
+				<span aria-hidden={cut || undefined}>{shown}</span>{#if cut}<span
+						class="sr-only"
+					>
+						{text}
+					</span>{/if}
+			</span>
 		{/snippet}
 	</Tooltip.Trigger>
 	<Tooltip.Content
 		escapeKeydownBehavior="defer-otherwise-close"
 		collisionPadding={12}
 		aria-hidden="true"
-		class="px-2 py-1 [overflow-wrap:anywhere]">{text}</Tooltip.Content
+		class="px-2 py-1 [overflow-wrap:anywhere]"
 	>
+		{text}
+	</Tooltip.Content>
 </Tooltip.Root>

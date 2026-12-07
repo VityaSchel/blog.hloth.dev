@@ -22,8 +22,9 @@
 			sideOffset={6}
 			escapeKeydownBehavior="defer-otherwise-close"
 			class="max-w-xs px-2 py-1 [overflow-wrap:anywhere] whitespace-pre-wrap"
-			>{hint}</Tooltip.Content
 		>
+			{hint}
+		</Tooltip.Content>
 	</Tooltip.Root>
 {:else}
 	<span {...rest}>{@render children()}</span>

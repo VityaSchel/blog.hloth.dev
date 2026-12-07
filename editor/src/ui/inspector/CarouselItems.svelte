@@ -133,13 +133,13 @@
 	aria-label="Items"
 >
 	<div class="flex min-h-6 items-center justify-between gap-2">
-		<span class="text-chrome-sm text-muted-foreground" data-carousel-count
-			>{count}</span
-		>
+		<span class="text-chrome-sm text-muted-foreground" data-carousel-count>
+			{count}
+		</span>
 		{#if missing}
-			<Button variant="ghost" size="xs" onclick={onnextmissing}
-				>Next missing alt</Button
-			>
+			<Button variant="ghost" size="xs" onclick={onnextmissing}>
+				Next missing alt
+			</Button>
 		{/if}
 	</div>
 	<div
@@ -184,13 +184,13 @@
 		{/if}
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
-		<Button variant="outline" class="@max-sm:w-full" onclick={onadd}
-			><ImagePlusIcon />Add images or videos…</Button
-		>
+		<Button variant="outline" class="@max-sm:w-full" onclick={onadd}>
+			<ImagePlusIcon />Add images or videos…
+		</Button>
 		{#if onsplit}
-			<Button variant="ghost" size="xs" onclick={onsplit}
-				>Split into {rows.length} images</Button
-			>
+			<Button variant="ghost" size="xs" onclick={onsplit}>
+				Split into {rows.length} images
+			</Button>
 		{/if}
 		<span class="text-chrome-xs text-muted-foreground">or drop files here</span>
 	</div>

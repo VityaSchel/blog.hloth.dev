@@ -32,8 +32,10 @@
 	)}
 	tabindex={0}
 	{disabled}
-	{onclick}>{label}</Button
+	{onclick}
 >
+	{label}
+</Button>
 {#if action !== "choose"}
 	<HintTooltip label={action === "cancel" ? "Cancel upload" : label}>
 		{#snippet child({ props })}

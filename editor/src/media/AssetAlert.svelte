@@ -40,15 +40,19 @@
 					size="xs"
 					variant="outline"
 					tabindex={0}
-					onclick={() => onretry?.()}>Retry</Button
+					onclick={() => onretry?.()}
 				>
+					Retry
+				</Button>
 			{/if}
 			<Button
 				size="xs"
 				variant="outline"
 				tabindex={0}
-				onclick={() => onchoose?.()}>Choose another file</Button
+				onclick={() => onchoose?.()}
 			>
+				Choose another file
+			</Button>
 			{#if failure.log}
 				<Button
 					size="xs"
@@ -56,8 +60,10 @@
 					tabindex={0}
 					aria-expanded={detailsOpen}
 					aria-controls={logId}
-					onclick={() => (detailsOpen = !detailsOpen)}>Details</Button
+					onclick={() => (detailsOpen = !detailsOpen)}
 				>
+					Details
+				</Button>
 			{/if}
 		</span>
 		{#if detailsOpen && failure.log}

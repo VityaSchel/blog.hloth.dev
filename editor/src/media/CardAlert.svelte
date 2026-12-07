@@ -33,9 +33,9 @@
 	data-upload-alert
 >
 	<Alert.Title class="[overflow-wrap:anywhere]">
-		<span class="block text-chrome-sm font-medium" data-upload-title
-			>{alert.title}</span
-		>
+		<span class="block text-chrome-sm font-medium" data-upload-title>
+			{alert.title}
+		</span>
 	</Alert.Title>
 	<Alert.Description class="flex flex-col gap-1">
 		<span
@@ -43,33 +43,37 @@
 			data-upload-status
 			class="text-chrome-xs [overflow-wrap:anywhere] {failed
 				? 'text-destructive'
-				: 'text-postkit-warning'}">{alert.cause}</span
+				: 'text-postkit-warning'}"
 		>
+			{alert.cause}
+		</span>
 		{#if failed}
 			<span class="text-chrome-xs text-muted-foreground">{NOT_SAVED_NOTE}</span>
 		{/if}
 		<span class="mt-1 flex flex-wrap gap-1.5">
 			{#if alert.retryable}
-				<Button size="xs" variant="outline" tabindex={0} onclick={onretry}
-					>Retry</Button
-				>
+				<Button size="xs" variant="outline" tabindex={0} onclick={onretry}>
+					Retry
+				</Button>
 			{/if}
 			{#if failed}
-				<Button size="xs" variant="ghost" tabindex={0} onclick={onchoose}
-					>Choose another file</Button
-				>
+				<Button size="xs" variant="ghost" tabindex={0} onclick={onchoose}>
+					Choose another file
+				</Button>
 			{/if}
 			<Button
 				size="xs"
 				variant="ghost"
 				tabindex={0}
 				aria-label="{failed ? 'Remove' : 'Dismiss'} {name}"
-				onclick={onremove}>{failed ? "Remove" : "Dismiss"}</Button
+				onclick={onremove}
 			>
+				{failed ? "Remove" : "Dismiss"}
+			</Button>
 			{#if alert.log}
-				<Button size="xs" variant="ghost" tabindex={0} onclick={ondetails}
-					>Details</Button
-				>
+				<Button size="xs" variant="ghost" tabindex={0} onclick={ondetails}>
+					Details
+				</Button>
 			{/if}
 		</span>
 	</Alert.Description>

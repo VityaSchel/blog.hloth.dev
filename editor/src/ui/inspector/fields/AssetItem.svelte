@@ -108,38 +108,47 @@
 			{#if name}
 				<MiddleText text={name} class="text-chrome-sm" />
 			{:else}
-				<span class="text-chrome-sm text-muted-foreground"
-					>{stage ? "Uploading" : `No ${kind.toLowerCase()} yet`}</span
-				>
+				<span class="text-chrome-sm text-muted-foreground">
+					{stage ? "Uploading" : `No ${kind.toLowerCase()} yet`}
+				</span>
 			{/if}
 			{#if stage}
 				<span
 					class="truncate text-chrome-xs text-muted-foreground tabular-nums"
-					data-asset-stage>{stage.label}{elapsed}</span
+					data-asset-stage
 				>
+					{stage.label}{elapsed}
+				</span>
 			{:else if note || meta || hdr}
 				<span
 					class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-chrome-xs text-muted-foreground"
 				>
-					<span class="flex max-w-full min-w-0 tabular-nums" data-asset-meta
-						>{#if note}<span
+					<span class="flex max-w-full min-w-0 tabular-nums" data-asset-meta>
+						{#if note}<span
 								class="max-w-full shrink-0"
 								data-asset-note
-								data-unclipped>{note}</span
-							>{/if}<span
+								data-unclipped
+							>
+								{note}
+							</span>{/if}<span
 							class="flex h-4 min-w-0 flex-auto flex-wrap overflow-hidden"
-							><span class="h-4 w-0"></span><span
+						>
+							<span class="h-4 w-0"></span><span
 								class="min-w-0 grow basis-8 truncate whitespace-pre"
-								data-asset-facts>{note && meta ? ` · ${meta}` : meta}</span
-							></span
-						></span
-					>
+								data-asset-facts
+							>
+								{note && meta ? ` · ${meta}` : meta}
+							</span>
+						</span>
+					</span>
 					{#if hdr}<Badge
 							variant="secondary"
 							class="h-4 shrink-0 px-1.5 text-chrome-xs text-foreground"
 							data-postkit-hdr
-							data-unclipped>{hdr}</Badge
-						>{/if}
+							data-unclipped
+						>
+							{hdr}
+						</Badge>{/if}
 				</span>
 			{/if}
 		</Item.Content>
@@ -168,8 +177,10 @@
 		class={cn(
 			"px-0.5 text-chrome-xs text-muted-foreground",
 			dragover === "invalid" && "text-destructive",
-		)}>{description}</span
+		)}
 	>
+		{description}
+	</span>
 	{#if failure}
 		<AssetAlert {failure} bind:detailsOpen {onchoose} {onretry} {ondismiss} />
 	{/if}

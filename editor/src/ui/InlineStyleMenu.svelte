@@ -74,14 +74,14 @@
 				<DropdownMenu.RadioItem value={style.key} class="px-2">
 					<style.icon size={16} />
 					<span class="postkit-inline-preview article-content flex-1 text-left">
-						<svelte:element this={style.key} class="postkit-inline-style"
-							>{style.label}</svelte:element
-						>
+						<svelte:element this={style.key} class="postkit-inline-style">
+							{style.label}
+						</svelte:element>
 					</span>
 					{#if style.shortcut}
-						<DropdownMenu.Shortcut class="ml-0"
-							>{style.shortcut}</DropdownMenu.Shortcut
-						>
+						<DropdownMenu.Shortcut class="ml-0">
+							{style.shortcut}
+						</DropdownMenu.Shortcut>
 					{/if}
 					<span class="size-4 shrink-0" aria-hidden="true"></span>
 				</DropdownMenu.RadioItem>

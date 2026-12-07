@@ -22,8 +22,9 @@
 		aria-label="Category"
 		class="postkit-category border-text h-auto w-fit rounded-md border px-3
 			py-1.5 font-mono text-xs tracking-wide uppercase {category ? '' : 'opacity-60'}"
-		>{category ? CATEGORIES[category].name : "Category"}</Select.Trigger
 	>
+		{category ? CATEGORIES[category].name : "Category"}
+	</Select.Trigger>
 	<Select.Content sideOffset={6}>
 		{#each CATEGORIES_IDS as id (id)}
 			<Select.Item value={id} label={CATEGORIES[id].name} />

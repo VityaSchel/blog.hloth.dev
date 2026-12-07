@@ -60,8 +60,10 @@
 		{#if instance}
 			<span
 				class="shrink-0 font-normal text-muted-foreground"
-				aria-hidden="true">·</span
+				aria-hidden="true"
 			>
+				·
+			</span>
 			<MiddleText text={instance} class="min-w-0 flex-1 font-normal" />
 		{/if}
 	</h2>
