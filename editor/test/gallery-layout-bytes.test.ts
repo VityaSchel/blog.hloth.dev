@@ -146,4 +146,15 @@ describe("Display as and Turn into drop the layout", () => {
 		);
 		expect(serializeDoc(run(image, undo).doc, baseline)).toBe(source);
 	});
+
+	test("a one-picture gallery turned into a panorama leaves the layout with the gallery tag", () => {
+		const one = '\t<Image src={a} alt="One" />';
+		const source = fileOf('<Gallery layout="featured">', one);
+		const { baseline, state, pos } = start(source);
+		const panorama = run(state, convertImageForm(pos, "panorama"));
+		expect(serializeDoc(panorama.doc, baseline)).toBe(
+			fileOf("<Panorama>", one, "</Panorama>"),
+		);
+		expect(serializeDoc(run(panorama, undo).doc, baseline)).toBe(source);
+	});
 });
