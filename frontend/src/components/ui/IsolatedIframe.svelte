@@ -95,15 +95,17 @@
 							<a class="no-underline!" {...linkProps}>
 								<span
 									class="load-button text-nowrap @max-sm:px-3! @max-sm:text-sm!"
-									>Open</span
 								>
+									Open
+								</span>
 							</a>
 						{:else}
 							<button class="cursor-pointer" onclick={() => (load = true)}>
 								<span
 									class="load-button text-nowrap @max-sm:px-3! @max-sm:text-sm!"
-									>Load widget</span
 								>
+									Load widget
+								</span>
 							</button>
 						{/if}
 						<span
