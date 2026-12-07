@@ -38,7 +38,15 @@ const retagged = (source: string, album: PmNode, tag: Tag) => {
 	return `${source.slice(0, sourceStart)}<${tag}${inner}</${tag}>${source.slice(sourceEnd)}`;
 };
 
-describe("switching every album of every post changes only its tags", () => {
+const LAYOUT = /\s+layout="[^"]*"/;
+
+const withoutLayout = (text: string, start: number, tag: Tag) => {
+	const end = text.indexOf(`</${tag}>`, start);
+	const album = text.slice(start, end).replace(LAYOUT, "");
+	return `${text.slice(0, start)}${album}${text.slice(end)}`;
+};
+
+describe("switching every album of every post changes only its tags; a carousel drops layout", () => {
 	for (const { slug, source } of posts()) {
 		const baseline = createBaseline(source);
 		const doc = docFromBaseline(baseline);
@@ -47,14 +55,21 @@ describe("switching every album of every post changes only its tags", () => {
 		test(`${slug}: ${albums.length} albums, there and back`, () => {
 			albums.forEach(({ node }, index) => {
 				const tag = node.attrs.name as Tag;
+				const start = node.attrs.sourceStart as number;
 				const there = switched(doc, index, OTHER[tag]);
 				const file = serializeDoc(there, baseline);
-				expect(file).toBe(retagged(source, node, OTHER[tag]));
+				const swapped = retagged(source, node, OTHER[tag]);
+				expect(file).toBe(
+					tag === "Gallery"
+						? withoutLayout(swapped, start, "Carousel")
+						: swapped,
+				);
+				const kept = withoutLayout(source, start, tag);
 				const quick = switched(there, index, tag);
-				expect(serializeDoc(quick, baseline)).toBe(source);
+				expect(serializeDoc(quick, baseline)).toBe(kept);
 				const saved = createBaseline(file);
 				const back = switched(docFromBaseline(saved), index, tag);
-				expect(serializeDoc(back, saved)).toBe(source);
+				expect(serializeDoc(back, saved)).toBe(kept);
 			});
 		}, 120_000);
 	}
