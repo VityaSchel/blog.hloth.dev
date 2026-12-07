@@ -36,6 +36,7 @@
 	import { isSettled } from "../../media/machine";
 	import { uploadOf } from "../../media/uploads.svelte";
 	import AlbumDisplay from "./AlbumDisplay.svelte";
+	import LayoutField from "./LayoutField.svelte";
 	import CarouselItems from "./CarouselItems.svelte";
 	import PropFields from "./PropFields.svelte";
 	import type { ListRow } from "./CarouselItemRow.svelte";
@@ -160,6 +161,7 @@
 </script>
 
 <AlbumDisplay {view} {version} pos={target.pos} />
+<LayoutField {view} {version} {target} />
 <CarouselItems
 	{rows}
 	label="{target.spec.label} items"
