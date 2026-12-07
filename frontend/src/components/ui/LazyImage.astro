@@ -47,7 +47,7 @@ const Element = zoomable ? "a" : "div";
 
 const hdr = await hdrSource(props.src, lqipWidth);
 const PictureElement = (hdr ? HdrPicture : Picture) as typeof Picture;
-const hdrProps = hdr ? { hdr } : {};
+const hdrProps = hdr ? { hdr } : { fallbackFormat: "webp" as const };
 
 const CONTENT_WIDTHS = [240, 360, 480, 680, 1020, 1360];
 const displayWidth =
