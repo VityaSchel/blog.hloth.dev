@@ -18,7 +18,12 @@
     - group "Display as":
         - radio "Carousel"
         - radio "Gallery" [checked]
-    - text: Every item at once, in a grid.
+    - text: Every item at once, in a grid. Layout
+    - group "Layout":
+        - radio "Rows" [checked]
+        - radio "Featured"
+        - radio "Columns"
+    - text: Pictures in rows that fill the column.
     - region "Items":
         - text: 3 items
         - grid "Gallery items":
