@@ -26,6 +26,7 @@ const routes = [
 	{ pattern: "/_editor/save", entrypoint: "./src/editor/routes/save.ts" },
 	{ pattern: "/_editor/media", entrypoint: "./src/editor/routes/media.ts" },
 	{ pattern: "/_editor/render", entrypoint: "./src/editor/routes/render.ts" },
+	{ pattern: "/_editor/preview", entrypoint: "./src/editor/routes/preview.ts" },
 	{
 		pattern: "/_editor/highlight",
 		entrypoint: "./src/editor/routes/highlight.ts",

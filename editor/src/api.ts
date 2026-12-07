@@ -44,6 +44,12 @@ export type RenderOutcome =
 
 export type RenderResult = { results: Record<string, RenderOutcome> };
 
+export type PreviewPayload = { name: "Embed" | "RichLink"; url: string };
+
+export type PreviewResult =
+	| { status: "present" | "fetched" | "none" }
+	| { status: "failed" | "invalid"; message: string };
+
 export type HighlightBlock = { key: string; code: string; lang: string | null };
 
 export type HighlightToken = { from: number; to: number; style: string };
