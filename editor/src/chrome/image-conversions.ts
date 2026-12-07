@@ -10,6 +10,7 @@ import VideoIcon from "@lucide/svelte/icons/video";
 import { jsxAttributes, type JsxAttribute } from "../mdx-doc/attributes";
 import { schema } from "../mdx-doc/schema";
 import { withoutSide } from "./image-side";
+import { layoutLoss, withoutLayout } from "./gallery-layout";
 
 export type AlbumForm = "carousel" | "gallery";
 
@@ -134,7 +135,9 @@ export const albumSwitch = (doc: PmNode, pos: number) => {
 	return {
 		form: host.form,
 		entries: ALBUMS.map((key) => ({ key, label: LABELS[key][0] })),
-		note: ALBUM_NOTES[host.form],
+		note: [ALBUM_NOTES[host.form], layoutLoss(host.node)]
+			.filter(Boolean)
+			.join(" "),
 	};
 };
 
@@ -147,9 +150,14 @@ const wrapperNode = (
 	return type.create({ name, attributes }, content);
 };
 
+const albumAttributes = (host: PmNode, form: AlbumForm) =>
+	form === "carousel"
+		? withoutLayout(jsxAttributes(host))
+		: jsxAttributes(host);
+
 const converted = (host: PmNode, form: ImageForm): PmNode | null => {
 	if (isAlbumForm(form) && holdsItems(host))
-		return wrapperNode(form, host.content, jsxAttributes(host));
+		return wrapperNode(form, host.content, albumAttributes(host, form));
 	const item = soleItem(host);
 	if (!item || (!isAlbumForm(form) && item.type !== loneType(form)))
 		return null;
