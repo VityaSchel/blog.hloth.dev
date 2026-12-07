@@ -76,8 +76,9 @@ describe("toggle and toggle-group", () => {
 
 	test("joined segments round only their outer corners at radius 6", () => {
 		const item = source("toggle-group/toggle-group-item.svelte");
-		expect(item).toContain("first:rounded-l-md");
-		expect(item).toContain("last:rounded-r-md");
+		expect(item).toContain("first-of-type:rounded-l-md");
+		expect(item).toContain("last-of-type:rounded-r-md");
+		expect(item).not.toMatch(/:(first|last):/);
 		expect(item).not.toContain("rounded-l-lg");
 	});
 });
