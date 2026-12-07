@@ -12,6 +12,7 @@ const ROW = (index: number) =>
 	`${OPEN} [data-carousel-row="${index}"] [data-carousel-item]`;
 const ADD = `${OPEN} button:has-text("Add images or videos")`;
 const DISPLAY = "#postkit-field-display-as";
+const LAYOUT = "#postkit-field-layout";
 const flatten = [`${GRID} img`];
 const FILE = { name: "IMG_4514.avif", from: "real-post/f0a77f269fae089b.avif" };
 
@@ -69,6 +70,17 @@ export default {
 				...sheet,
 				{ click: ROW(1) },
 				{ wait: `${OPEN} #postkit-field-alt` },
+			],
+			flatten,
+		},
+		"layout-featured": {
+			actions: [
+				...sheet,
+				{ click: `${LAYOUT}-featured` },
+				{ wait: `${LAYOUT}-featured[data-state=on]` },
+				{ wait: `${GRID}:not(.is-pending)` },
+				{ wait: PLACED },
+				{ decoded: `${GRID} img` },
 			],
 			flatten,
 		},
