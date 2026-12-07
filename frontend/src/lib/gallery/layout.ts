@@ -1,8 +1,12 @@
+import type { GalleryLayoutName } from "blog.hloth.dev-shared/src/gallery-layouts";
+
+export {
+	GALLERY_LAYOUTS,
+	galleryLayouts,
+	type GalleryLayoutName,
+} from "blog.hloth.dev-shared/src/gallery-layouts";
+
 export type Direction = "row" | "column";
-
-export const GALLERY_LAYOUTS = ["rows", "featured", "columns"] as const;
-
-export type GalleryLayoutName = (typeof GALLERY_LAYOUTS)[number];
 
 export type GalleryNode =
 	| { index: number; size: number }
@@ -500,9 +504,6 @@ function album(ratios: number[], layout: GalleryLayoutName): Album {
 	if (layout === "columns" && ratios.length >= 3) return columns(ratios);
 	return justified(ratios);
 }
-
-export const galleryLayouts = (count: number): GalleryLayoutName[] =>
-	count < 2 ? [] : count < 3 ? ["featured"] : ["featured", "columns"];
 
 export function layoutGallery(
 	ratios: number[],
