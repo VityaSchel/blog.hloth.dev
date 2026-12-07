@@ -22,20 +22,11 @@ import { createSlot, pinScrollStart, type ScrollPin } from "./slot";
 import { fitsOneLine } from "../mdx-doc/line";
 import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
-import { markPreview } from "./preview-hint";
+import { PreviewMark } from "./preview-hint";
+import type { PreviewStore } from "../previews/store";
 import { viewKey, viewSpec } from "./strip-caption";
 import { rendersSlot } from "./caption-slot";
-
-const POINTER_EVENTS = new Set([
-	"mousedown",
-	"mouseup",
-	"click",
-	"dragstart",
-	"drop",
-]);
-
-const PASSTHROUGH = new Set(["drop", "dragover", "dragenter"]);
-const SCROLLERS = new Set(["Carousel", "Panorama"]);
+import { PASSTHROUGH, POINTER_EVENTS, SCROLLERS } from "./container-events";
 
 export class ContainerView implements NodeView {
 	dom: HTMLElement;
@@ -44,12 +35,14 @@ export class ContainerView implements NodeView {
 	private plain: boolean;
 	private scrollPin?: ScrollPin;
 	private blank: BlankCard;
+	private preview: PreviewMark;
 
 	constructor(
 		private node: PmNode,
 		private view: EditorView,
 		private getPos: () => number | undefined,
 		private queue: RenderQueue,
+		previews?: PreviewStore,
 	) {
 		const name = String(node.attrs.name);
 		const spec = viewSpec(node, specForNode(node.type.name));
@@ -64,6 +57,7 @@ export class ContainerView implements NodeView {
 		if (this.contentDOM && SCROLLERS.has(name))
 			this.scrollPin = pinScrollStart(this.contentDOM);
 		this.blank = new BlankCard(this.dom, view, getPos);
+		this.preview = new PreviewMark(this.dom, previews, () => this.render());
 		this.markOneLine();
 		if (this.plain) this.applyPlain();
 		else this.render(true);
@@ -77,14 +71,16 @@ export class ContainerView implements NodeView {
 	}
 
 	private render(initial = false) {
+		this.generation += 1;
 		if (this.blank.show(this.node, this.contentDOM)) {
 			this.dom.classList.remove("is-pending", "is-failed");
-			markPreview(this.dom, null);
+			this.preview.clear();
 			return;
 		}
 		this.dom.classList.add("is-pending");
 		if (!this.contentDOM && !this.dom.childElementCount)
 			this.dom.replaceChildren(placeholderCard(this.node));
+		this.preview.track(this.node);
 		const outcome = initial
 			? this.queue.whenVisible(this.dom, this.request())
 			: this.queue.render(this.request());
@@ -127,7 +123,7 @@ export class ContainerView implements NodeView {
 			if (!this.contentDOM)
 				this.dom.replaceChildren(placeholderCard(this.node));
 		}
-		markPreview(this.dom, outcome);
+		this.preview.mark(outcome);
 		if (focused) this.view.focus();
 	}
 
@@ -142,7 +138,6 @@ export class ContainerView implements NodeView {
 		this.node = next;
 		this.markOneLine();
 		if (!changed) return true;
-		this.generation += 1;
 		if (this.plain) this.applyPlain();
 		else this.render();
 		return true;
@@ -159,7 +154,8 @@ export class ContainerView implements NodeView {
 	}
 
 	stopEvent(event: Event) {
-		if (this.blank.stopEvent(event)) return true;
+		if (this.blank.stopEvent(event) || this.preview.stopEvent(event))
+			return true;
 		const target = event.target instanceof Node ? event.target : null;
 		if (this.contentDOM && target && this.contentDOM.contains(target))
 			return false;
@@ -193,6 +189,7 @@ export class ContainerView implements NodeView {
 	destroy() {
 		this.generation += 1;
 		this.blank.destroy();
+		this.preview.destroy();
 		this.scrollPin?.disconnect();
 		this.queue.release(this.dom);
 	}

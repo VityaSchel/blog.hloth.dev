@@ -67,7 +67,7 @@ export const unfetchedPreviews = async (context: ContractContext) => {
 	const card = block(page, "RichLink").last();
 	await expect(card).toContainText(YOUTUBE);
 	await expect(card.locator(HINT)).toHaveText(
-		"No preview saved yet. Run bun run prefetch-previews before publishing.",
+		/^\s*Couldn't fetch the preview\. Previews are offline in this test run\.\s*Retry$/,
 	);
 	await pasteOnNewLine(context, YOUTUBE);
 	await keys(page, "ArrowDown", "ArrowDown", "Enter");

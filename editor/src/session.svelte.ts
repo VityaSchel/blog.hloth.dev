@@ -8,6 +8,7 @@ import { adoptDoc } from "./save/adopt";
 import { createWatcher, fetchDocument } from "./sync.svelte";
 import type { DocumentResult } from "./api";
 import { RenderQueue } from "./render/queue";
+import { PreviewStore } from "./previews/store";
 
 type Options = {
 	slug: string;
@@ -19,6 +20,7 @@ type Options = {
 export const createEditorSession = (options: Options) => {
 	const watcher = createWatcher(options.slug);
 	const queue = new RenderQueue(options.slug);
+	const previews = new PreviewStore();
 	const frontmatter = createFrontmatterSaver(options.slug, options.frontmatter);
 
 	const adopt = (change: DocumentResult) => {
@@ -62,5 +64,14 @@ export const createEditorSession = (options: Options) => {
 		() => (frontmatter.state.failed ? "Couldn't save the header" : null),
 	);
 
-	return { watcher, queue, frontmatter, log, indicator, adopt, keepMine };
+	return {
+		watcher,
+		queue,
+		previews,
+		frontmatter,
+		log,
+		indicator,
+		adopt,
+		keepMine,
+	};
 };

@@ -65,7 +65,7 @@
 		frontmatter: initialFrontmatter ?? "",
 		view: () => view,
 	});
-	const { watcher, queue, frontmatter, log, indicator } = session;
+	const { watcher, queue, previews, frontmatter, log, indicator } = session;
 	provideStatus(indicator);
 
 	const flushAll = async () => {
@@ -77,7 +77,7 @@
 	const buildState = (source: unknown) =>
 		EditorState.create({
 			doc: Node.fromJSON(schema, source),
-			plugins: [...editorPlugins(), mediaDrop(slug)],
+			plugins: [...editorPlugins(previews), mediaDrop(slug)],
 		});
 
 	const uploadAfterBlock = (files: File[]) => {
@@ -96,7 +96,7 @@
 			attributes: {
 				class: "postkit-content article-content w-full break-words",
 			},
-			nodeViews: nodeViews(queue),
+			nodeViews: nodeViews(queue, previews),
 			markViews: markViews(queue),
 			dispatchTransaction(transaction) {
 				const { state, transactions } = instance.state.applyTransaction(
@@ -133,6 +133,7 @@
 		exposeDebug(
 			instance,
 			queue,
+			previews,
 			log,
 			() => frontmatter.state.pending,
 			() => version,

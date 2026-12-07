@@ -73,7 +73,7 @@ export default contract({
 		"⌘Z after Embed returns the link, a second ⌘Z the fixture, ⇧⌘Z twice the Embed":
 			undoRedo,
 		"in a sentence the Embed goes below the paragraph": sentenceBlockBelow,
-		"an unfetched preview renders as a draft with the prefetch hint":
+		"an unfetched preview renders as a draft with the fetch failure and Retry":
 			unfetchedPreviews,
 		"a fetched Spotify preview renders with no hint": fetchedSpotify,
 		"a paste inside a link is an ordinary paste with no menu": insideLinkIsText,

@@ -8,15 +8,17 @@ import { OpaqueView } from "./opaque";
 import { FootnoteReferenceView, FootnotesView } from "./footnotes";
 import { TableView } from "./table";
 import type { RenderQueue } from "../render/queue";
+import type { PreviewStore } from "../previews/store";
 import { componentNames, schema } from "../mdx-doc/schema";
 
 export const nodeViews = (
 	queue: RenderQueue,
+	previews?: PreviewStore,
 ): Record<string, NodeViewConstructor> => {
 	const block: NodeViewConstructor = (node, view, getPos) =>
 		inGallery(view, getPos)
 			? new GalleryItemView(node, view, getPos)
-			: new ContainerView(node, view, getPos, queue);
+			: new ContainerView(node, view, getPos, queue, previews);
 	const inline: NodeViewConstructor = (node) =>
 		new InlineComponentView(node, queue);
 	const views: Record<string, NodeViewConstructor> = {

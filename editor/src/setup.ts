@@ -34,6 +34,8 @@ import { itemSelectionPlugin } from "./media/item-selection-plugin";
 import { galleryMark } from "./plugins/gallery-mark";
 import { pasteUrl } from "./plugins/paste-url";
 import { spoofedKeys } from "./plugins/spoofed-keys";
+import { autoPreviews } from "./previews/plugin";
+import type { PreviewStore } from "./previews/store";
 
 const editorKeymap = {
 	...keymapFor("text", platform),
@@ -41,7 +43,7 @@ const editorKeymap = {
 	...lineKeys,
 };
 
-export const editorPlugins = (): Plugin[] => [
+export const editorPlugins = (previews?: PreviewStore): Plugin[] => [
 	focusSelection(),
 	emojiTrigger(),
 	blockMarkGuard(),
@@ -74,4 +76,5 @@ export const editorPlugins = (): Plugin[] => [
 	emptyLineHint(),
 	tableScrollGutter(),
 	swallowGuard(),
+	...(previews ? [autoPreviews(previews)] : []),
 ];

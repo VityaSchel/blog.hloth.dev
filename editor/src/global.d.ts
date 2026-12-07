@@ -5,6 +5,7 @@ export type EditorSnapshot = {
 	save: string;
 	dirty: boolean;
 	pendingRenders: number;
+	pendingPreviews: number;
 	emoji: { pos: number; icon: string } | null;
 	hash: string;
 	headerPending: number;

@@ -122,7 +122,8 @@ export class RenderQueue {
 				this.retry(key, entry);
 				continue;
 			}
-			if (outcome.status === "ok") this.cache.set(key, outcome);
+			if (outcome.status === "ok" && !outcome.preview)
+				this.cache.set(key, outcome);
 			for (const waiter of entry.waiters) waiter(outcome);
 		}
 		this.inFlight -= batch.length;
