@@ -8,6 +8,7 @@ import PostBanner from "../server/PostBanner.astro";
 import { renderProps } from "../server/props";
 import { renderBatch } from "../server/render-batch";
 import { sanitizeFragment } from "../server/sanitize";
+import { freshPreviews } from "../server/fresh-previews";
 import type {
 	RenderItem,
 	RenderOutcome,
@@ -30,6 +31,7 @@ const registry = { ...components, PostBanner };
 
 const hydrated = new AsyncLocalStorage<boolean>();
 const drafts = new AsyncLocalStorage<Set<string>>();
+const fresh = new AsyncLocalStorage<Map<string, unknown>>();
 Object.assign(globalThis, {
 	hydratedIslandRender: () => hydrated.getStore() === true,
 	postkitDraftPreview: (url: string) => {
@@ -37,6 +39,7 @@ Object.assign(globalThis, {
 		missing?.add(url);
 		return missing !== undefined;
 	},
+	postkitFreshPreview: (file: string) => fresh.getStore()?.get(file),
 });
 
 const renderOne = async (
@@ -54,13 +57,16 @@ const renderOne = async (
 		return { status: "error", message: `unresolved: ${unresolved.join(", ")}` };
 	if (item.name === "PostBanner") props.slug = slug;
 	const missing = new Set<string>();
-	const html = await drafts.run(missing, () =>
-		hydrated.run(true, () =>
-			container.renderToString(component, {
-				props,
-				request,
-				slots: item.children ? { default: item.children } : undefined,
-			}),
+	const files = await freshPreviews(item);
+	const html = await fresh.run(files, () =>
+		drafts.run(missing, () =>
+			hydrated.run(true, () =>
+				container.renderToString(component, {
+					props,
+					request,
+					slots: item.children ? { default: item.children } : undefined,
+				}),
+			),
 		),
 	);
 	return {

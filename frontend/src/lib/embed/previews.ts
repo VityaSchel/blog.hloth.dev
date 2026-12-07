@@ -14,10 +14,17 @@ const images = import.meta.glob<ImageMetadata>(
 	{ eager: true, import: "default" },
 );
 
-type DraftPreviewProbe = { postkitDraftPreview?: (url: string) => boolean };
+type DraftPreviewProbe = {
+	postkitDraftPreview?: (url: string) => boolean;
+	postkitFreshPreview?: (file: string) => unknown;
+};
 
-const draftPreview = (url: string) =>
-	(globalThis as DraftPreviewProbe).postkitDraftPreview?.(url) ?? false;
+const probe = globalThis as DraftPreviewProbe;
+
+const draftPreview = (url: string) => probe.postkitDraftPreview?.(url) ?? false;
+
+const freshPreview = <Found>(file: string) =>
+	probe.postkitFreshPreview?.(file) as Found | undefined;
 
 class MissingPreview extends Error {}
 
@@ -32,13 +39,14 @@ const entryOf = <Kind extends Preview["kind"]>(
 	url: string,
 ) => {
 	const file = `${key}.json`;
-	const found = entries[`${DIRECTORY}/${file}`];
+	const found = entries[`${DIRECTORY}/${file}`] ?? freshPreview<Preview>(file);
 	if (found?.kind !== kind) throw missing(url, file);
 	return found as Extract<Preview, { kind: Kind }>;
 };
 
 const imageOf = (url: string, file: string) => {
-	const found = images[`${DIRECTORY}/${file}`];
+	const found =
+		images[`${DIRECTORY}/${file}`] ?? freshPreview<ImageMetadata>(file);
 	if (!found) throw missing(url, file);
 	return found;
 };
