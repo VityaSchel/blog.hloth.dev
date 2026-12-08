@@ -37,9 +37,10 @@ const lineText = (
 	frame: { prefix: string; suffix: string },
 ) => {
 	const paragraph = node.firstChild;
+	if (!paragraph && tag.selfClosing) return `${tag.head}${tag.gap}/>`;
 	if (!paragraph)
-		return tag.selfClosing
-			? `${tag.head}${tag.gap}/>`
+		return element.children.length
+			? `${tag.head}${tag.gap || " "}/>`
 			: `${tag.head}${tag.gap}>${tag.closing}`;
 	const head = `${tag.head}${reopening(tag)}>`;
 	const original = smartBlock(
