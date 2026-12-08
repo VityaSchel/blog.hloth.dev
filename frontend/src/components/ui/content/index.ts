@@ -9,6 +9,7 @@ import Callout from "$ui/content/Callout.astro";
 import Emoji from "$ui/content/Emoji.astro";
 import Panorama from "$ui/content/Panorama.astro";
 import Sketch from "$ui/content/Sketch.astro";
+import InlineImage from "$ui/content/InlineImage.astro";
 
 export const components = {
 	Callout,
@@ -22,6 +23,7 @@ export const components = {
 	Emoji,
 	Panorama,
 	Sketch,
+	img: InlineImage,
 };
 
 declare global {
