@@ -6,6 +6,7 @@
     - menuitem "Insert below"
     - separator
     - menuitem "Settings"
+    - menuitem "Add caption"
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"
@@ -18,6 +19,7 @@
     - menuitem "Insert below"
     - separator
     - menuitem "Settings"
+    - menuitem "Add caption"
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"
@@ -30,6 +32,7 @@
     - menuitem "Insert below"
     - separator
     - menuitem "Settings"
+    - menuitem "Add caption"
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"
