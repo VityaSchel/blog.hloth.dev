@@ -105,7 +105,7 @@ describe("carousel item guard", () => {
 	});
 });
 
-describe("the guard's one exception: Add caption on a carousel item", () => {
+describe("Add caption's exception on a carousel item", () => {
 	const kept = (state: EditorState, tr: EditorState["tr"]) =>
 		!state.applyTransaction(tr).state.doc.eq(state.doc);
 	const blank = () => schema.nodes.paragraph.create();

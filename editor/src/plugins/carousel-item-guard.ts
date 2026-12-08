@@ -80,6 +80,29 @@ const insertsCaption = (doc: PmNode, step: ReplaceStep | ReplaceAroundStep) => {
 	);
 };
 
+const setsCaption = (doc: PmNode, step: ReplaceStep | ReplaceAroundStep) => {
+	const { content, openStart, openEnd } = step.slice;
+	if (!(step instanceof ReplaceStep) || openStart || openEnd) return false;
+	const $at = doc.resolve(step.from);
+	const album = albumDepth($at);
+	const line = content.firstChild;
+	return (
+		album === $at.depth - 1 &&
+		$at.node(album).type.name === GALLERY &&
+		step.from === $at.start() &&
+		step.to === $at.end() &&
+		content.childCount === 1 &&
+		line?.type.name === "paragraph" &&
+		line.content.size > 0
+	);
+};
+
+const captionField = (tr: Transaction) => {
+	const root = tr.getMeta("appendedTransaction") as Transaction | undefined;
+	const marked = tr.getMeta(ITEM_CAPTION) || root?.getMeta(ITEM_CAPTION);
+	return Boolean(marked) && tr.steps.length === 1;
+};
+
 const itemAt = (doc: PmNode, pos: number) => itemAround(doc.resolve(pos));
 
 const movesOut = (doc: PmNode, { from, to, gapFrom }: ReplaceAroundStep) => {
@@ -98,7 +121,8 @@ const harmsItem = (tr: Transaction) =>
 		(step, index) =>
 			(step instanceof ReplaceStep || step instanceof ReplaceAroundStep) &&
 			harmful(tr.docs[index], step) &&
-			!(tr.getMeta(ITEM_CAPTION) && insertsCaption(tr.docs[index], step)),
+			!(tr.getMeta(ITEM_CAPTION) && insertsCaption(tr.docs[index], step)) &&
+			!(captionField(tr) && setsCaption(tr.docs[index], step)),
 	);
 
 const foreign = (tr: Transaction) =>
