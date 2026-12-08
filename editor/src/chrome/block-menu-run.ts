@@ -1,4 +1,5 @@
 import {
+	NodeSelection,
 	Selection,
 	TextSelection,
 	type Command,
@@ -155,6 +156,13 @@ export const menuTarget = (state: EditorState, pos: number): Target => {
 	)
 		return { kind: "range", from: selection.from, to: selection.to };
 	return { kind: "block", pos };
+};
+
+export const hotkeyMenuPos = (state: EditorState, pos: number) => {
+	const { selection } = state;
+	const picture =
+		selection instanceof NodeSelection && inGallery(state.doc, selection.from);
+	return picture ? selection.from : pos;
 };
 
 export const lastBlockOf = (state: EditorState, target: Target) => {

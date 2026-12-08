@@ -17,7 +17,7 @@ import { selectedByEscape } from "../plugins/node-typing";
 import { emojiTargetKey } from "../plugins/click";
 import { blockModeHead } from "./block-mode-exit";
 import { isBlockSelection } from "../plugins/block-selection";
-import { enterBlockMode, menuTarget } from "./block-menu-run";
+import { enterBlockMode, hotkeyMenuPos, menuTarget } from "./block-menu-run";
 import type { Anchor, Origin } from "./surfaces";
 import {
 	isContextRequest,
@@ -136,7 +136,7 @@ export const chromeState = (
 					: anchorAt(view, head);
 		if (!caret) return;
 		revealBlock(view, caret.pos);
-		openMenu(caret.pos, "hotkey");
+		openMenu(hotkeyMenuPos(view.state, caret.pos), "hotkey");
 	});
 
 	return {
