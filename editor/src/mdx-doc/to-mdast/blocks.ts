@@ -12,12 +12,20 @@ import { childrenOf, hasBlankCaption, phrasingFrom } from "./inline";
 import type { MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { isComponentBlock } from "../schema";
 import { fitsOneLine } from "../line";
-import { rowsOf } from "../table";
+import { columnCount, hasHeader, rowsOf } from "../table";
 import { isEmptyParagraph } from "../normalize";
 
 type FlowContent = BlockContent | DefinitionContent;
 
 const attributesOf = (node: PmNode) => toMdastAttributes(jsxAttributes(node));
+
+const emptyRow = (width: number): TableRow => ({
+	type: "tableRow",
+	children: Array.from({ length: width }, () => ({
+		type: "tableCell",
+		children: [],
+	})),
+});
 
 export const blockFrom = (node: PmNode): RootContent => {
 	const children = childrenOf(node);
@@ -67,13 +75,16 @@ export const blockFrom = (node: PmNode): RootContent => {
 			return {
 				type: "table",
 				align: node.attrs.align,
-				children: rowsOf(node).map((row): TableRow => ({
-					type: "tableRow",
-					children: childrenOf(row).map((cell): TableCell => ({
-						type: "tableCell",
-						children: phrasingFrom(childrenOf(cell)),
+				children: [
+					...(hasHeader(node) ? [] : [emptyRow(columnCount(node))]),
+					...rowsOf(node).map((row): TableRow => ({
+						type: "tableRow",
+						children: childrenOf(row).map((cell): TableCell => ({
+							type: "tableCell",
+							children: phrasingFrom(childrenOf(cell)),
+						})),
 					})),
-				})),
+				],
 			};
 		case "footnoteDefinition":
 			return {

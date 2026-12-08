@@ -33,8 +33,10 @@ export const caretCell = (page: Page) =>
 		const { $from } = window.__postkit!.view.state.selection;
 		for (let depth = $from.depth; depth > 3; depth -= 1)
 			if ($from.node(depth).type.name === "tableCell") {
-				const body = $from.index(depth - 3) > 0;
-				const row = body ? 1 + $from.index(depth - 2) : 0;
+				const table = $from.node(depth - 3);
+				let row = $from.index(depth - 2);
+				for (let section = 0; section < $from.index(depth - 3); section += 1)
+					row += table.child(section).childCount;
 				return { row, column: $from.index(depth - 1) };
 			}
 		return null;

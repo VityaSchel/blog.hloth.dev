@@ -21,7 +21,7 @@ const cellDOM = (node: PmNode): DOMOutputSpec => [
 export const tableNodes = {
 	table: {
 		attrs: { align: { default: [] }, ...spanAttrs },
-		content: "tableHead tableBody?",
+		content: "tableHead tableBody? | tableBody",
 		group: "block",
 		parseDOM: [{ tag: "table" }],
 		toDOM: () => ["table", 0],

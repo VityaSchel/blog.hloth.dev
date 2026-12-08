@@ -1,19 +1,27 @@
 import { Fragment, type Node as PmNode } from "prosemirror-model";
 import {
 	TextSelection,
+	type Command,
 	type EditorState,
 	type Transaction,
 } from "prosemirror-state";
+import { closeHistory } from "prosemirror-history";
 import { schema } from "../mdx-doc/schema";
-import { buildTable, rowsOf, type Align } from "../mdx-doc/table";
+import {
+	buildTable,
+	columnCount,
+	hasHeader,
+	rowsOf,
+	type Align,
+} from "../mdx-doc/table";
 import { cellPos } from "./table-model";
 
-export { rowsOf, type Align } from "../mdx-doc/table";
+export { hasHeader, rowsOf, type Align } from "../mdx-doc/table";
 export { cellAt, shape, type CellAt } from "./table-model";
 
 const { table } = schema.nodes;
 
-type Grid = { rows: Fragment[][]; align: Align[] };
+type Grid = { rows: Fragment[][]; align: Align[]; header: boolean };
 
 const gridOf = (node: PmNode): Grid => {
 	const rows = rowsOf(node).map((row) => {
@@ -21,12 +29,13 @@ const gridOf = (node: PmNode): Grid => {
 		row.forEach((cell) => cells.push(cell.content));
 		return cells;
 	});
-	const width = rows[0]?.length ?? 0;
+	const header = hasHeader(node);
+	const width = header ? (rows[0]?.length ?? 0) : columnCount(node);
 	const align = Array.from(
 		{ length: width },
 		(_, index) => (node.attrs.align as Align[])[index] ?? null,
 	);
-	return { rows, align };
+	return { rows, align, header };
 };
 
 const emptyCells = (count: number) =>
@@ -62,20 +71,43 @@ export const editTable = (
 	const grid = gridOf(node);
 	const focus = edit(grid);
 	if (!focus) return null;
-	const next = buildTable(node.attrs, grid.align, grid.rows);
+	const next = buildTable(node.attrs, grid.align, grid.rows, grid.header);
 	const tr = state.tr.replaceWith(tablePos, tablePos + node.nodeSize, next);
 	return caretInCell(tr, tablePos, focus.row, focus.column, false);
 };
+
+export const setHeaderRow =
+	(on: boolean): TableEdit =>
+	(grid) => {
+		if (grid.header === on || !grid.rows.length) return null;
+		grid.header = on;
+		return { row: 0, column: 0 };
+	};
+
+export const toggleHeaderRow =
+	(tablePos: number): Command =>
+	(state, dispatch) => {
+		const node = state.doc.nodeAt(tablePos);
+		if (!node || node.type !== table) return false;
+		const grid = gridOf(node);
+		if (!setHeaderRow(!grid.header)(grid)) return false;
+		const next = buildTable(node.attrs, grid.align, grid.rows, grid.header);
+		const tr = state.tr.replaceWith(tablePos, tablePos + node.nodeSize, next);
+		dispatch?.(closeHistory(tr));
+		return true;
+	};
 
 export const canEdit = (node: PmNode, edit: TableEdit) =>
 	edit(gridOf(node)) !== null;
 
 const width = (grid: Grid) => grid.align.length;
 
+const firstMovable = (grid: Grid) => (grid.header ? 1 : 0);
+
 export const insertRow =
 	(at: number): TableEdit =>
 	(grid) => {
-		if (at < 1) return null;
+		if (at < firstMovable(grid)) return null;
 		grid.rows.splice(at, 0, emptyCells(width(grid)));
 		return { row: at, column: 0 };
 	};
@@ -96,7 +128,8 @@ const swap = <T>(list: T[], from: number, to: number) => {
 export const moveRow =
 	(from: number, to: number): TableEdit =>
 	(grid) => {
-		if (from < 1 || to < 1 || to >= grid.rows.length || from === to)
+		const first = firstMovable(grid);
+		if (from < first || to < first || to >= grid.rows.length || from === to)
 			return null;
 		swap(grid.rows, from, to);
 		return { row: to, column: 0 };
@@ -114,7 +147,8 @@ export const moveColumn =
 export const deleteRow =
 	(at: number): TableEdit =>
 	(grid) => {
-		if (at < 1 || grid.rows.length <= 2) return null;
+		const first = firstMovable(grid);
+		if (at < first || grid.rows.length <= first + 1) return null;
 		grid.rows.splice(at, 1);
 		return { row: Math.min(at, grid.rows.length - 1), column: 0 };
 	};

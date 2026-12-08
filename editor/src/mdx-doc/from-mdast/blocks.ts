@@ -4,7 +4,7 @@ import { schema, componentNodeName, isComponentNode } from "../schema";
 import { fromMdastAttributes } from "../attributes";
 import { inlineFrom } from "./inline";
 import { lineComponent } from "./line";
-import { buildTable } from "../table";
+import { buildTable, isHeadless } from "../table";
 import { rawSource, sourceAttrs, type Context } from "./context";
 
 export const HIDDEN_TYPES = new Set(["yaml", "mdxjsEsm", "definition"]);
@@ -92,14 +92,18 @@ const convert = (node: RootContent, context: Context): PmNode => {
 				...sourceAttrs(node),
 				variant: HR_VARIANTS[rawSource(context, node)] ?? null,
 			});
-		case "table":
+		case "table": {
+			const header = !isHeadless(node);
+			const rows = node.children.slice(header ? 0 : 1);
 			return buildTable(
 				sourceAttrs(node),
 				node.align ?? [],
-				node.children.map((row) =>
+				rows.map((row) =>
 					row.children.map((cell) => inlineFrom(cell.children, context)),
 				),
+				header,
 			);
+		}
 		case "mdxJsxFlowElement":
 			return componentBlock(node, context);
 		default:

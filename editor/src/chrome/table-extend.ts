@@ -2,6 +2,7 @@ import type { Node as PmNode } from "prosemirror-model";
 import {
 	deleteColumn,
 	deleteRow,
+	hasHeader,
 	insertColumn,
 	insertRow,
 	rowsOf,
@@ -21,7 +22,6 @@ export const columnStep = (space: number) =>
 		Math.max(MIN_COLUMN_STEP, Math.floor(space / REACHABLE_COLUMNS)),
 	);
 
-const MIN_ROWS = 2;
 const MIN_COLUMNS = 1;
 
 const emptyRow = (row: PmNode) => {
@@ -39,8 +39,9 @@ export const removableTrailing = (node: PmNode, axis: ExtendAxis) => {
 	const rows = rowsOf(node);
 	let count = 0;
 	if (axis === "row") {
+		const least = hasHeader(node) ? 2 : 1;
 		while (
-			rows.length - count > MIN_ROWS &&
+			rows.length - count > least &&
 			emptyRow(rows[rows.length - 1 - count])
 		)
 			count += 1;
