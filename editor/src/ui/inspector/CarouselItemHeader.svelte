@@ -12,13 +12,14 @@
 	import { inspectorShell } from "./shell-context.svelte";
 	import PropFields from "./PropFields.svelte";
 	import ProseField from "./fields/ProseField.svelte";
+	import ItemCaptionField from "./ItemCaptionField.svelte";
 	import { fieldCopy } from "./fields/field-copy";
 	import { CODE_NOTE, readText } from "./fields/text-session";
 	import { itemAltHint } from "./fields/alt-hint";
 	import { namedAttribute } from "./inspector-values";
 	import { targetAttributes } from "../../chrome/mark-anchor";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
-	import { albumAround, albumLabel } from "../../media/carousel";
+	import { albumAround, albumLabel, GALLERY } from "../../media/carousel";
 	import { renderedMedia } from "../../media/media-meta";
 	import { uploadedName } from "../../media/client";
 	import { matchesEntry } from "../../commands/run";
@@ -46,6 +47,7 @@
 	const writer = untrack(() => itemAlt(view, own.pos, index));
 	let root = $state<HTMLElement>();
 	const album = $derived(albumLabel(carousel?.node));
+	const gallery = $derived(carousel?.node.type.name === GALLERY);
 	const count = $derived(carousel?.node.childCount ?? 1);
 	const rows = $derived(carousel ? itemRows(carousel) : []);
 	const others = $derived(
@@ -80,8 +82,9 @@
 		() => ({ carousel: albumAround(view.state.doc, own.pos), index, root }),
 		() => (leaving = true),
 	);
+	const live = () => mounted === latest && !leaving;
 	const commitAlt = (value: string, host?: HistoryHost) => {
-		if (mounted === latest && !leaving) writer.commit(value, host);
+		if (live()) writer.commit(value, host);
 	};
 	const onkeydown = (event: KeyboardEvent) => {
 		const delta = matchesEntry(event, "carousel.itemPrev")
@@ -160,6 +163,9 @@
 			oncommit={commitAlt}
 			onnext={() => go(1)}
 		/>
+	{/if}
+	{#if gallery}
+		<ItemCaptionField {view} {version} pos={own.pos} {index} {live} />
 	{/if}
 	<PropFields {view} {version} target={own} {slug} props={after} />
 	<div class="flex flex-wrap gap-2">
