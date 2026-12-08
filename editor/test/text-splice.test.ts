@@ -70,3 +70,38 @@ describe("a text-only edit rewrites only the changed characters", () => {
 		);
 	});
 });
+
+describe("a space typed at the end of a block is plain once text follows it", () => {
+	const savedPerKey = (source: string, needle: string, text: string) =>
+		[...text].reduce(
+			(file, char, index) =>
+				edited(file, (doc) =>
+					typeAfter(doc, needle + text.slice(0, index), char),
+				),
+			source,
+		);
+
+	test.each([
+		["It is space.\n", "space."],
+		["It is *space*.\n", "."],
+		["# A heading\n", "heading"],
+		["- item one\n", "one"],
+		["> a quote\n", "quote"],
+		[`<Callout icon="shock">a callout</Callout>\n`, "callout"],
+	])("%p", (source, needle) => {
+		const at = source.lastIndexOf(needle) + needle.length;
+		expect(savedPerKey(source, needle, " pk")).toBe(
+			`${source.slice(0, at)} pk${source.slice(at)}`,
+		);
+	});
+
+	test("a reference kept for a trailing space is kept while the space trails", () => {
+		expect(savedPerKey("It is space.\n", "space.", " ")).toBe(
+			"It is space.&#x20;\n",
+		);
+	});
+
+	test("a reference that keeps a leading space stays", () => {
+		expect(savedPerKey("&#x20;lead\n", " ", "X")).toBe("&#x20;Xlead\n");
+	});
+});

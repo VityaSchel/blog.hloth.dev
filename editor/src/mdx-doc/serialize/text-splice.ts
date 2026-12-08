@@ -18,6 +18,24 @@ const EDGE_BREAK = /^\r?\n|\r?\n$/;
 
 const EDGE_SPACE = /^&#x20;|&#x20;$/g;
 
+const SPACE_REFERENCE = "&#x20;";
+
+const plainSpaced = (slice: string, from: number, to: number) => {
+	const head = slice.slice(0, from);
+	const tail = slice.slice(to);
+	const heads = head.endsWith(SPACE_REFERENCE)
+		? [`${head.slice(0, -SPACE_REFERENCE.length)} `, head]
+		: [head];
+	const tails = tail.startsWith(SPACE_REFERENCE)
+		? [` ${tail.slice(SPACE_REFERENCE.length)}`, tail]
+		: [tail];
+	return heads
+		.flatMap((before) =>
+			tails.map((after) => before + slice.slice(from, to) + after),
+		)
+		.filter((candidate) => candidate !== slice);
+};
+
 const changesBetween = (before: string, after: string): Change[] => {
 	const limit = Math.min(before.length, after.length);
 	let prefix = 0;
@@ -82,6 +100,11 @@ export const spliceText = (
 	const after = sourceText(leaf);
 	if (map.text === after) return null;
 	const target = nodeHash(block.node);
+	const fitOf = (slice: string) => {
+		const parsed = block.reparse(slice);
+		if (!parsed || nodeHash(parsed.node) !== target) return null;
+		return shapeFit(block.mdast, parsed.mdast);
+	};
 	let emptied: string | null = null;
 	for (const change of changesBetween(map.text, after)) {
 		const places = placesOf(map, change, range);
@@ -89,10 +112,14 @@ export const spliceText = (
 			for (const { start, end } of places) {
 				const slice =
 					source.slice(range.from, start) + text + source.slice(end, range.to);
-				const parsed = block.reparse(slice);
-				if (!parsed || nodeHash(parsed.node) !== target) continue;
-				const fit = shapeFit(block.mdast, parsed.mdast);
-				if (fit === "kept") return slice;
+				const fit = fitOf(slice);
+				const at = start - range.from;
+				if (fit === "kept")
+					return (
+						plainSpaced(slice, at, at + text.length).find(
+							(candidate) => fitOf(candidate) === "kept",
+						) ?? slice
+					);
 				if (fit === "emptied") emptied ??= slice;
 			}
 	}
