@@ -1,6 +1,6 @@
 import { NodeSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
-import { specForNode } from "../mdx-doc/schema";
+import { isInlineImage, specForNode } from "../mdx-doc/schema";
 import {
 	hasAttribute,
 	jsxAttributes,
@@ -22,6 +22,7 @@ import { isBlankImage } from "./blank-batch";
 import { forgetUpload, startUpload } from "./uploads.svelte";
 import type { UploadSuccess } from "./protocol";
 import { markLanding } from "./landing";
+import { replaceInlineImage } from "./inline-upload";
 
 export type AssetRequest = { files: File[]; propName: string };
 
@@ -131,6 +132,8 @@ export const hostAssetUploads = (view: EditorView, slug: string) => {
 	host = ({ files, propName }) => {
 		const { selection } = view.state;
 		if (!(selection instanceof NodeSelection) || !files.length) return null;
+		if (isInlineImage(selection.node))
+			return replaceInlineImage(view, slug, files[0], selection.from);
 		const after = selection.to;
 		const carousel = albumAround(view.state.doc, selection.from);
 		if (carousel && isBlankItem(selection.node))
