@@ -4,13 +4,14 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import type { ImageMetadata } from "astro";
 import { cached, fileRevision } from "$lib/cache";
+import { withDisplayP3Profile } from "$lib/images/avif-colour";
 
 type SourceImage = ImageMetadata & { fsPath?: string };
 
 export type Lqip = { src: string; width?: number; height?: number };
 
 const useAvif = import.meta.env.PROD;
-const namespace = useAvif ? "lqip-avif" : "lqip-jpeg";
+const namespace = useAvif ? "lqip-avif-2" : "lqip-jpeg-2";
 
 const fetchImage = async (url: URL, attempt = 0): Promise<Buffer> => {
 	const response = await fetch(url);
@@ -36,7 +37,9 @@ const readSource = async (src: string, origin: string): Promise<Buffer> => {
 };
 
 const renderLqip = async (src: string, origin: string): Promise<Lqip> => {
-	const source = sharp(await readSource(src, origin)).autoOrient();
+	const source = sharp(
+		withDisplayP3Profile(await readSource(src, origin)),
+	).autoOrient();
 	const { width, height } = await source.metadata();
 	const resized = source.resize({
 		width: 24,
