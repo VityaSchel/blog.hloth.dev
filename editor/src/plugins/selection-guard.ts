@@ -9,6 +9,7 @@ import {
 import type { EditorView } from "prosemirror-view";
 import type { ResolvedPos } from "prosemirror-model";
 import { isComponentBlock, schema } from "../mdx-doc/schema";
+import { typesAfterSelection } from "../mdx-doc/schema/inline-image";
 import { syncFootnotes } from "./footnote-sync";
 import { dropsIntoFootnotes } from "./drop-guard";
 import { inCodeBlock } from "../chrome/convert-steps";
@@ -108,7 +109,7 @@ const caretAfter = (view: EditorView) => {
 
 const typeAfterFootnote = (view: EditorView, text: string) => {
 	const { state } = view;
-	if (!footnoteSelected(state.selection)) return false;
+	if (!typesAfterSelection(state.selection)) return false;
 	const at = state.selection.to;
 	const tr = state.tr.insertText(text, at);
 	view.dispatch(
