@@ -18,6 +18,8 @@ const EXCLUDES = [
 
 const PACKAGES = ["frontend", "editor", "shared"];
 
+const ROOT_FILES = ["package.json", "bun.lock"];
+
 const syncPackage = (root: string, name: string) =>
 	new Promise<void>((resolve, reject) => {
 		const rsync = spawn(
@@ -62,10 +64,8 @@ const linkRootModules = async (root: string) => {
 
 export const syncRoot = async (root = e2eRoot) => {
 	await mkdir(root, { recursive: true });
-	await copyFile(
-		path.join(repoRoot, "package.json"),
-		path.join(root, "package.json"),
-	);
+	for (const file of ROOT_FILES)
+		await copyFile(path.join(repoRoot, file), path.join(root, file));
 	await linkRootModules(root);
 	for (const name of PACKAGES) {
 		await mkdir(path.join(root, name), { recursive: true });
