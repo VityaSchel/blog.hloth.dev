@@ -4,7 +4,7 @@ import { NodeSelection, type EditorState } from "prosemirror-state";
 import { undo } from "prosemirror-history";
 import { blockMenuModel } from "../src/chrome/block-actions";
 import { addCaption } from "../src/chrome/blocks";
-import { captionable } from "../src/chrome/caption-target";
+import { captionsInPlace } from "../src/chrome/caption-target";
 import { structuralKeys } from "../src/plugins/keys";
 import { body } from "./carousel-fixture";
 import {
@@ -27,16 +27,16 @@ const run = (state: EditorState, pos: number) => {
 };
 
 describe("Add caption on a carousel picture", () => {
-	test("the row shows for a captionless carousel image or video only", () => {
+	test("the row shows for a captionless carousel or gallery picture", () => {
 		const { state } = opened();
 		const [first, captioned, video] = items(state.doc, "carousel");
 		const [cell] = items(state.doc, "gallery");
 		expect(rows(state, first!)).toContain("block.addCaption");
 		expect(rows(state, video!)).toContain("block.addCaption");
 		expect(rows(state, captioned!)).not.toContain("block.addCaption");
-		expect(rows(state, cell!)).not.toContain("block.addCaption");
+		expect(rows(state, cell!)).toContain("block.addCaption");
 		expect(rows(state, alone(state.doc))).toContain("block.addCaption");
-		expect(captionable(state.doc, cell!)).toBe(false);
+		expect(captionsInPlace(state.doc, cell!)).toBe(false);
 	});
 
 	test("it puts the caret on an empty caption line and writes nothing yet", () => {
@@ -84,7 +84,7 @@ describe("Add caption on a carousel picture", () => {
 		expect(restored.doc.nodeAt(first!)!.childCount).toBe(0);
 	});
 
-	test("a gallery picture or a captioned picture is refused", () => {
+	test("a gallery picture or a captioned picture gets no caret", () => {
 		const { state } = opened();
 		const [, captioned] = items(state.doc, "carousel");
 		const [cell] = items(state.doc, "gallery");

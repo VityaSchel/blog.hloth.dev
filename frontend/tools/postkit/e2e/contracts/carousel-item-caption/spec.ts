@@ -4,7 +4,7 @@ import {
 	addAndType,
 	emptyKeepsBytes,
 	enterLeavesCarousel,
-	galleryHasNoRow,
+	galleryOpensField,
 	hotkeyOffersRow,
 	panelAddsCaption,
 	standaloneAsBefore,
@@ -50,8 +50,8 @@ export const spec: Contract = {
 			enterLeavesCarousel,
 		"the picture's settings offer Add caption until it has one (bytes)":
 			panelAddsCaption,
-		"a gallery picture offers no Add caption in its menu or settings":
-			galleryHasNoRow,
+		"a gallery picture's Add caption opens its Caption field, never a caret in the grid":
+			galleryOpensField,
 		"a standalone image's Add caption works as before (bytes, ⌘Z)":
 			standaloneAsBefore,
 	},

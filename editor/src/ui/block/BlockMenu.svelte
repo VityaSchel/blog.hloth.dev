@@ -31,6 +31,9 @@
 	} from "../../chrome/surfaces";
 	import { copyBlocks } from "../../plugins/block-selection-clipboard";
 	import { addToCarousel } from "../../media/carousel-chrome";
+	import { inGallery } from "../../chrome/caption-target";
+	import { ITEM_CAPTION_FIELD } from "../content/item-caption";
+	import { focusAfterShell, requestFocus } from "../content/carousel-focus";
 	import BlockActionItems from "./BlockActionItems.svelte";
 
 	type Props = {
@@ -85,8 +88,13 @@
 		"block.addMedia",
 	];
 
+	const toSettings = (action: BlockAction, pos: number) =>
+		HANDOFF.includes(action.id) ||
+		(action.id === "block.addCaption" && inGallery(view.state.doc, pos));
+
 	const run = (action: BlockAction) => {
 		const pos = targetPos(target);
+		const handoff = toSettings(action, pos);
 		runBlockAction(view, target, action.id, {
 			oninsert: (above) =>
 				oninsert(above ? pos : lastBlockOf(view.state, target), above),
@@ -102,8 +110,14 @@
 				settle();
 				void addToCarousel(view, slug, at + 1);
 			},
+			oncaption: (at) => {
+				onclose();
+				requestFocus({ kind: "field", id: ITEM_CAPTION_FIELD });
+				onedit(at);
+				focusAfterShell(() => document.getElementById(ITEM_CAPTION_FIELD));
+			},
 		});
-		if (!HANDOFF.includes(action.id)) settle();
+		if (!handoff) settle();
 	};
 
 	const style = (key: string) => {

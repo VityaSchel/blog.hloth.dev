@@ -31,7 +31,7 @@
 	} from "../content/carousel-list";
 	import { focusAfterShell, takeFocus } from "../content/carousel-focus";
 	import { itemActions, itemAlt } from "../content/carousel-item";
-	import { captionable } from "../../chrome/caption-target";
+	import { captionsInPlace } from "../../chrome/caption-target";
 
 	const { view, version, target, slug, onclose }: SettingsViewProps = $props();
 
@@ -75,7 +75,7 @@
 
 	let leaving = false;
 	const captionless = $derived(
-		(void version, captionable(view.state.doc, own.pos)),
+		(void version, captionsInPlace(view.state.doc, own.pos)),
 	);
 	const { go, toCarousel, moveOut, caption, remove } = itemActions(
 		view,

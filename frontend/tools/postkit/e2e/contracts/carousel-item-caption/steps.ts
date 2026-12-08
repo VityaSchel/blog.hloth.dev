@@ -135,22 +135,22 @@ export const panelAddsCaption = async ({ page, readDisk }: ContractContext) => {
 	await expect(panelButton(page), "the captionless one").toBeVisible();
 };
 
-export const galleryHasNoRow = async ({
+export const galleryOpensField = async ({
 	page,
 	readDisk,
 	before,
 }: ContractContext) => {
 	const source = await openVariant(page, before);
 	await rightClick(page, cell(page, 0));
-	await expect(row(page), "no row on a gallery picture").toHaveCount(0);
-	await page.keyboard.press("Escape");
-	await select(page, cell(page, 1));
-	await page.keyboard.press("ControlOrMeta+/");
-	await expect(menu(page)).toBeVisible();
-	await expect(row(page), "nor through ⌘/").toHaveCount(0);
-	await page.keyboard.press("Escape");
-	await openSheet(page, cell(page, 0), cell(page, 0));
-	await expect(panelButton(page), "nor in its settings").toHaveCount(0);
+	await row(page).click();
+	await expect(
+		page.locator(PANEL).locator("#postkit-field-item-caption"),
+		"a gallery picture's Add caption focuses its Caption field",
+	).toBeFocused();
+	await expect
+		.poll(() => caretPlace(page), { message: "no caret in the grid" })
+		.toMatchObject({ empty: false, line: "gallery" });
+	await expect(panelButton(page), "the field, not a button").toHaveCount(0);
 	await page.keyboard.press("Escape");
 	await paragraph(page, BEFORE).click();
 	await expectSource(page, readDisk, source, "nothing was written");

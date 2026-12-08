@@ -15,7 +15,7 @@ import { blockDepth } from "./block-scope";
 import { trailingPosition } from "../mdx-doc/normalize";
 import { coversBlock } from "../plugins/block-selection";
 import { opensItemCaption } from "../plugins/carousel-item-guard";
-import { captionable } from "./caption-target";
+import { captionsInPlace } from "./caption-target";
 import {
 	deleteBlocks,
 	duplicateBlocks,
@@ -161,7 +161,7 @@ export const paragraphBeside = (tr: Transaction, pos: number) =>
 export const addCaption =
 	(pos: number): Command =>
 	(state, dispatch) => {
-		if (!captionable(state.doc, pos)) return false;
+		if (!captionsInPlace(state.doc, pos)) return false;
 		const tr = state.doc.nodeAt(pos)!.childCount
 			? state.tr.setSelection(TextSelection.create(state.doc, pos + 2))
 			: paragraphBeside(opensItemCaption(state.tr), pos + 1);

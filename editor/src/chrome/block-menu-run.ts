@@ -19,12 +19,14 @@ import { wrapIntoAlbum, type AlbumKind } from "../media/album-wrap";
 import { targetPos, type Target } from "./surfaces";
 import { toggleHeaderRow } from "./tables";
 import type { ActionId } from "./block-actions";
+import { inGallery } from "./caption-target";
 
 export type MenuHandlers = {
 	oninsert: (above: boolean) => void;
 	onsettings: (pos: number) => void;
 	onsource: (pos: number) => void;
 	onaddmedia: (pos: number) => void;
+	oncaption: (pos: number) => void;
 };
 
 export const targetRange = (state: EditorState, target: Target) => {
@@ -130,7 +132,8 @@ export const runBlockAction = (
 	if (id === "block.insertBelow" || id === "block.insertAbove")
 		return handlers.oninsert(id === "block.insertAbove");
 	if (id === "block.addMedia") return handlers.onaddmedia(pos);
-	if (id === "block.addCaption") return runOn(view, addCaption(pos));
+	if (id === "block.addCaption" && !inGallery(view.state.doc, pos))
+		return runOn(view, addCaption(pos));
 	if (id === "block.headerRow") return runOn(view, toggleHeaderRow(pos));
 	const node = view.state.doc.nodeAt(pos);
 	if (node)
@@ -138,6 +141,7 @@ export const runBlockAction = (
 			view.state.tr.setSelection(selectBlock(view.state.doc, pos, node)),
 		);
 	if (id === "block.settings") handlers.onsettings(pos);
+	if (id === "block.addCaption") handlers.oncaption(pos);
 	if (id === "block.source") handlers.onsource(pos);
 };
 
