@@ -3,6 +3,8 @@
 	import { albumAround } from "../../media/carousel";
 	import { missingContent } from "../../nodeviews/states";
 	import { canSitBeside } from "../../chrome/image-side";
+	import { Button } from "../../lib/components/ui/button/index.js";
+	import { captionFromSettings, offersCaption } from "./image-caption";
 	import DisplayAsField from "../DisplayAsField.svelte";
 	import PositionField from "./PositionField.svelte";
 	import ContentField from "../ContentField.svelte";
@@ -16,6 +18,9 @@
 	);
 	const standalone = $derived(
 		(void props.version, canSitBeside(props.view.state.doc, props.target.pos)),
+	);
+	const captionless = $derived(
+		(void props.version, offersCaption(props.view.state.doc, props.target.pos)),
 	);
 </script>
 
@@ -42,6 +47,18 @@
 		target={props.target}
 		slug={props.slug}
 	/>
+	{#if captionless}
+		<div class="flex flex-wrap gap-2">
+			<Button
+				variant="ghost"
+				size="xs"
+				onclick={() =>
+					captionFromSettings(props.view, props.target.pos, props.onclose)}
+			>
+				Add caption
+			</Button>
+		</div>
+	{/if}
 	{#if missingContent(props.target.node)}
 		<ContentField
 			view={props.view}
