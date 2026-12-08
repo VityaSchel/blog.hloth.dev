@@ -65,7 +65,7 @@ test.describe("gallery · component states at 2x in both themes", () => {
 			});
 	});
 
-	test("i · a selected panorama image rings only the text column", async ({
+	test("i · a selected panorama image frames its whole full-bleed picture", async ({
 		page,
 	}) => {
 		const image = panoramaImage(page);
@@ -77,24 +77,27 @@ test.describe("gallery · component states at 2x in both themes", () => {
 		await inspector.getByRole("button", { name: "Close settings" }).click();
 		await expect(inspector).toHaveCount(0);
 		await expect(image).toHaveClass(/is-selected/);
-		const ring = await image.evaluate((element) => {
+		const picture = image.locator("[data-postkit-visual]");
+		const ring = await picture.evaluate((element) => {
 			const box = element.getBoundingClientRect();
-			const style = getComputedStyle(element);
 			const after = getComputedStyle(element, "::after");
+			const owner = element.closest(".postkit-component")!;
 			return {
-				outline: style.outlineStyle,
+				outline: getComputedStyle(owner).outlineStyle,
+				column: getComputedStyle(owner, "::after").content,
 				left: Math.round(box.left + Number.parseFloat(after.left)),
 				right: Math.round(box.right - Number.parseFloat(after.right)),
-				border: after.borderTopStyle,
+				inset: after.boxShadow.includes("inset"),
 			};
 		});
 		expect(ring).toEqual({
 			outline: "none",
-			left: 300,
-			right: 980,
-			border: "solid",
+			column: "none",
+			left: 0,
+			right: 1280,
+			inset: true,
 		});
-		await expectPaintedRing(image);
+		await expectPaintedRing(picture);
 	});
 
 	test("i · a blank image in a carousel keeps 16px on both sides of its text", async ({

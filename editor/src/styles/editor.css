@@ -55,22 +55,41 @@
 	display: none;
 }
 
-.ProseMirror .postkit-component.panorama.is-selected:not(.is-blank),
-.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank) {
-	position: relative;
+.ProseMirror
+	.postkit-component.panorama.is-selected:not(.is-blank):has(
+		[data-postkit-visual]
+	),
+.ProseMirror
+	.panorama
+	.postkit-component.is-selected:not(.is-blank):has([data-postkit-visual]) {
 	outline: none;
 }
 
-.ProseMirror .postkit-component.panorama.is-selected:not(.is-blank)::after,
-.ProseMirror .panorama .postkit-component.is-selected:not(.is-blank)::after {
+.ProseMirror
+	.postkit-component.panorama.is-selected:not(.is-blank)
+	[data-postkit-visual],
+.ProseMirror
+	.panorama
+	.postkit-component.is-selected:not(.is-blank)
+	[data-postkit-visual] {
+	position: relative;
+}
+
+.ProseMirror
+	.postkit-component.panorama.is-selected:not(.is-blank)
+	[data-postkit-visual]::after,
+.ProseMirror
+	.panorama
+	.postkit-component.is-selected:not(.is-blank)
+	[data-postkit-visual]::after {
 	content: "";
 	position: absolute;
-	inset-block: 0;
-	inset-inline: max(var(--m, 1.5rem), calc(50cqw - var(--w, 680px) / 2));
-	border: 2px solid var(--ring);
-	border-radius: 12px;
+	inset: 0;
+	z-index: var(--postkit-z-chrome);
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 2px var(--ring);
+	background: var(--postkit-block-selected);
 	pointer-events: none;
-	z-index: 3;
 }
 
 .postkit-content {
