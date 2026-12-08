@@ -120,6 +120,12 @@ const selectLockedComponent = (view: EditorView, root: Element) => {
 	return true;
 };
 
+export const pressedComponent = (view: EditorView, event: MouseEvent) => {
+	const root = chromeRoot(view, event);
+	const pos = root ? (nodeSelection(view, root)?.from ?? null) : null;
+	return pos !== null && view.state.doc.nodeAt(pos)?.isBlock ? pos : null;
+};
+
 export const componentLock = () =>
 	new Plugin({
 		props: {

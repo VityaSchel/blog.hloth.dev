@@ -6,6 +6,7 @@ export type ContextHit = {
 	grip: number | null;
 	table: boolean;
 	inside: number | null;
+	component: number | null;
 };
 
 export type ContextDecision =
@@ -34,7 +35,8 @@ export const contextTarget = (
 ): ContextDecision => {
 	if (hit.table) return { kind: "table" };
 	if (hit.grip !== null) return { kind: "menu", pos: hit.grip };
-	if (hit.inside === null) return NATIVE;
-	const pos = selectedAt(state, hit.inside);
+	const at = hit.component ?? hit.inside;
+	if (at === null) return NATIVE;
+	const pos = selectedAt(state, at) ?? hit.component;
 	return pos === null ? NATIVE : { kind: "menu", pos };
 };

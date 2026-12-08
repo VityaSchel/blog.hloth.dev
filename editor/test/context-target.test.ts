@@ -13,14 +13,17 @@ const at = (selection: EditorState["selection"]) =>
 	EditorState.create({ doc, selection });
 
 const caret = at(TextSelection.create(doc, inside));
+const image = posOf(named("Image"));
 const hit = (
 	grip: number | null,
 	table = false,
 	within: number | null = null,
+	component: number | null = null,
 ) => ({
 	grip,
 	table,
 	inside: within,
+	component,
 });
 
 describe("right-click decides between the block menu and the native menu (chrome §5.3)", () => {
@@ -68,6 +71,41 @@ describe("right-click decides between the block menu and the native menu (chrome
 		const state = at(NodeSelection.create(doc, callout));
 		expect(contextTarget(state, hit(null, false, inside))).toEqual({
 			kind: "native",
+		});
+	});
+
+	test("a picture's own chrome opens its menu even before it is selected", () => {
+		expect(contextTarget(caret, hit(null, false, image, image))).toEqual({
+			kind: "menu",
+			pos: image,
+		});
+	});
+
+	test("a floated picture wins over the paragraph beside it that coordinates name", () => {
+		expect(contextTarget(caret, hit(null, false, inside, image))).toEqual({
+			kind: "menu",
+			pos: image,
+		});
+	});
+
+	test("a picture inside a block selection opens the menu for the selection", () => {
+		const state = at(
+			BlockSelection.create(doc, {
+				from: callout,
+				to: image + doc.nodeAt(image)!.nodeSize,
+			}),
+		);
+		expect(contextTarget(state, hit(null, false, inside, image))).toEqual({
+			kind: "menu",
+			pos: callout,
+		});
+	});
+
+	test("a selected component outside the picture leaves the picture its own menu", () => {
+		const state = at(NodeSelection.create(doc, callout));
+		expect(contextTarget(state, hit(null, false, image, image))).toEqual({
+			kind: "menu",
+			pos: image,
 		});
 	});
 

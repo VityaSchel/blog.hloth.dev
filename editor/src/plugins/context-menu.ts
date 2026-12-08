@@ -1,5 +1,6 @@
 import type { EditorView } from "prosemirror-view";
 import { contextTarget, type ContextHit } from "../chrome/context-target";
+import { pressedComponent } from "./component-lock";
 
 import type { ContextOpen } from "./chrome-key";
 
@@ -7,6 +8,7 @@ export type { ContextOpen };
 
 const TABLE_GRIP = "[data-axis][data-popover-trigger]";
 const GRIP = "[data-postkit-handle]";
+const MEDIA = "video, audio";
 
 const inEditor = (view: EditorView, target: Element) =>
 	view.dom.contains(target) ||
@@ -21,12 +23,15 @@ const hitOf = (
 	const handle = target.closest(GRIP)?.getAttribute("data-postkit-handle");
 	const grip = handle == null ? null : Number(handle);
 	const table = Boolean(target.closest(TABLE_GRIP));
-	if (grip !== null || table || !view.dom.contains(target))
-		return { grip, table, inside: null };
-	if (target.closest("a[href]")) return { grip, table, inside: null };
+	const none = { grip, table, inside: null, component: null };
+	if (grip !== null || table || !view.dom.contains(target)) return none;
+	if (target.closest("a[href]")) return none;
+	const component = target.closest(MEDIA)
+		? null
+		: pressedComponent(view, event);
 	const found = view.posAtCoords({ left: event.clientX, top: event.clientY });
 	const inside = found ? (found.inside >= 0 ? found.inside : found.pos) : null;
-	return { grip, table, inside };
+	return { grip, table, inside, component };
 };
 
 export const contextMenu = (
