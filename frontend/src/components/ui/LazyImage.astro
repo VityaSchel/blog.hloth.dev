@@ -137,12 +137,12 @@ const srcsetProps =
 	.ph {
 		background-image: var(--ph);
 	}
-	:is(.wide, .landscape):not(.banner-clip) .thumb-box {
+	:is(.wide, .landscape):not(.banner-clip, .panorama *) .thumb-box {
 		width: var(--phw);
 		height: auto;
 		object-fit: cover;
 	}
-	.portrait .thumb-box {
+	.portrait:not(.panorama *) .thumb-box {
 		width: min(var(--phw), calc(var(--phar) * 500px));
 		height: auto;
 	}
