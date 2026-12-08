@@ -10,6 +10,7 @@
             - option "Carousel": Images or videos in a strip
             - option "Gallery": Images or videos in a grid
             - option "Panorama": One wide image, full bleed
+            - option "Inline image": Picture at text size, like an emoji
         - group "Blocks":
             - text: Blocks
             - option "Callout": Note with an emoji

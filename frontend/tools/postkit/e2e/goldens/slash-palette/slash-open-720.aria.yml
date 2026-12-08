@@ -10,6 +10,7 @@
             - option "Carousel": Images or videos in a strip
             - option "Gallery": Images or videos in a grid
             - option "Panorama": One wide image, full bleed
+            - option "Inline image": Picture at text size, like an emoji
         - group "Blocks":
             - text: Blocks
             - option "Callout": Note with an emoji
@@ -33,7 +34,7 @@
             - option "Divider": Horizontal rule, or type ---
             - option "Footnote": Numbered note at the end
     - text: ↑↓ Navigate ↓ Choose Esc Close
-    - status: 23 blocks
+    - status: 24 blocks
 # aria-keyshortcuts
 - "Heading 1": Alt+Meta+1
 - "Heading 2": Alt+Meta+2
