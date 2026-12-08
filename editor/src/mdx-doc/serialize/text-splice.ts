@@ -8,6 +8,7 @@ import type { Markers } from "./markers";
 import { parserLike, type Parsed } from "./parse-block";
 import { shapeFit } from "./shape";
 import { offsetsAt, sourceMap, type SourceMap } from "./source-map";
+import { spliceImages } from "./image-splice";
 
 type Change = { from: number; to: number; inserted: string };
 type Range = { from: number; to: number };
@@ -98,13 +99,17 @@ export const spliceText = (
 ): string | null => {
 	const map = sourceMap(children, source);
 	const after = sourceText(leaf);
-	if (map.text === after) return null;
 	const target = nodeHash(block.node);
 	const fitOf = (slice: string) => {
 		const parsed = block.reparse(slice);
 		if (!parsed || nodeHash(parsed.node) !== target) return null;
 		return shapeFit(block.mdast, parsed.mdast);
 	};
+	if (map.text === after)
+		return spliceImages(
+			{ leaf, children, source, range, map, markers },
+			(slice) => fitOf(slice) === "kept",
+		);
 	let emptied: string | null = null;
 	for (const change of changesBetween(map.text, after)) {
 		const places = placesOf(map, change, range);
