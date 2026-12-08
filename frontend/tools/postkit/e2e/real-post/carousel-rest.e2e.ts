@@ -53,7 +53,7 @@ test.describe("a carousel at rest stays where the site puts it (D5)", () => {
 		expect(samples, "the strip never leaves its start").toEqual(
 			samples.map(() => 0),
 		);
-		await page.unroute(IMAGES);
+		await page.unrouteAll({ behavior: "wait" });
 		await expectFormParity(page, "Carousel", 0, "carousel-rest", [720, 1280]);
 		expect(await scrollLeft(page)).toBe(0);
 	});
