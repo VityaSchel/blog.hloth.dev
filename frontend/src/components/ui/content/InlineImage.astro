@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+	src: ImageMetadata | string;
+	alt?: string;
+	title?: string;
+}
+
+const { src, alt = "", title } = Astro.props;
+const HEIGHT = 24;
+
+const image =
+	typeof src === "string"
+		? null
+		: await getImage({
+				src,
+				height: HEIGHT,
+				densities: [1, 2],
+				format: "avif",
+				quality: 100,
+			});
+---
+
+<img
+	src={image?.src ?? (src as string)}
+	srcset={image?.srcSet.attribute || undefined}
+	{alt}
+	{title}
+	width={image?.attributes.width}
+	height={HEIGHT}
+	loading="lazy"
+	decoding="async"
+	class="inline-block h-6 w-auto align-middle"
+/>
