@@ -4,6 +4,7 @@ import { GalleryView } from "./gallery";
 import { GalleryItemView, inGallery } from "./gallery-item";
 import { CodeBlockView } from "./code.svelte";
 import { InlineComponentView } from "./inline";
+import { InlineImageView } from "./inline-image";
 import { OpaqueView } from "./opaque";
 import { FootnoteReferenceView, FootnotesView } from "./footnotes";
 import { TableView } from "./table";
@@ -29,6 +30,7 @@ export const nodeViews = (
 		unknownBlock: (node, view, getPos) => new OpaqueView(node, view, getPos),
 		footnotes: (node, view) => new FootnotesView(node, view),
 		footnoteReference: (node, view) => new FootnoteReferenceView(node, view),
+		inlineImage: (node) => new InlineImageView(node, queue),
 		table: (node) => new TableView(node),
 	};
 	for (const name of componentNames.keys())

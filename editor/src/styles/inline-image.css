@@ -1,0 +1,36 @@
+.ProseMirror .postkit-inline.postkit-inline-image.is-selected {
+	outline: none;
+}
+
+.ProseMirror .postkit-inline-image.is-selected > img {
+	outline: 2px solid var(--ring);
+	outline-offset: 1px;
+}
+
+.ProseMirror .postkit-inline-image-missing {
+	font-family: var(--font-mono);
+	font-size: 0.8em;
+	color: var(--muted-foreground);
+}
+
+.ProseMirror .postkit-inline-upload {
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	vertical-align: middle;
+	border-radius: 4px;
+	background: linear-gradient(
+		100deg,
+		var(--postkit-hover) 40%,
+		var(--muted) 50%,
+		var(--postkit-hover) 60%
+	);
+	background-size: 200% 100%;
+	animation: postkit-shimmer 1.2s linear infinite;
+}
+
+.ProseMirror .postkit-inline-upload.is-failed {
+	animation: none;
+	background: var(--destructive-tint);
+	box-shadow: inset 0 0 0 1.5px var(--destructive);
+}

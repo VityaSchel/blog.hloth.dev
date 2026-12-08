@@ -1,4 +1,5 @@
 @import "./placeholder.css";
+@import "./inline-image.css";
 
 .postkit-host {
 	display: contents;

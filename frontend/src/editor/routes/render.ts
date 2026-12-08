@@ -5,7 +5,7 @@ import mdxRenderer from "@astrojs/mdx/server.js";
 import svelteRenderer from "@astrojs/svelte/server.js";
 import { components } from "$ui/content";
 import PostBanner from "../server/PostBanner.astro";
-import { renderProps } from "../server/props";
+import { loadAsset, renderProps } from "../server/props";
 import { renderBatch } from "../server/render-batch";
 import { sanitizeFragment } from "../server/sanitize";
 import { freshPreviews } from "../server/fresh-previews";
@@ -56,6 +56,8 @@ const renderOne = async (
 	if (unresolved.length)
 		return { status: "error", message: `unresolved: ${unresolved.join(", ")}` };
 	if (item.name === "PostBanner") props.slug = slug;
+	if (item.name === "img" && typeof props.src === "string")
+		props.src = (await loadAsset(slug, props.src)) ?? props.src;
 	const missing = new Set<string>();
 	const files = await freshPreviews(item);
 	const html = await fresh.run(files, () =>
