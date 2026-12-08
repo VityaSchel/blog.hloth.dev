@@ -47,6 +47,7 @@ export default defineConfig({
 	output: "static",
 	image: {
 		domains: ["i.ytimg.com"],
+		service: { entrypoint: "./src/lib/images/service.ts" },
 	},
 	markdown: {
 		shikiConfig: {
