@@ -35,7 +35,7 @@
 	aria-describedby={description ? noteId : undefined}
 	onCheckedChange={onchange}
 	class={cn(
-		"postkit-field is-inline group/switch flex min-h-8 w-full cursor-default items-start justify-between gap-3 rounded-md px-2 py-1.5 text-left focus-ring hover:bg-accent data-disabled:opacity-50",
+		"postkit-field is-inline group/switch flex min-h-8 w-full shrink-0 cursor-default items-start justify-between gap-3 rounded-md px-2 py-1.5 text-left focus-ring hover:bg-accent data-disabled:opacity-50",
 		className,
 	)}
 >
