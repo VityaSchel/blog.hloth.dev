@@ -6,6 +6,7 @@ import { albumEnd } from "../media/carousel";
 import type { SettleTarget } from "../media/batch-outcome";
 import { ACCEPT, pickFiles } from "../media/client";
 import { requestAssetUpload } from "../media/replace";
+import { insertInlineImage } from "../media/inline-upload";
 import { componentByName } from "./insert-components";
 import {
 	planInsert,
@@ -71,6 +72,21 @@ const intoPanorama = (
 	return requestAssetUpload({ files, propName: "src" }) !== null;
 };
 
+const intoLine = (
+	view: EditorView,
+	slug: string,
+	file: File,
+	origin: InsertOrigin,
+) => {
+	const { doc } = view.state;
+	const caret = origin.caret ?? -1;
+	const $caret = caret >= 0 && caret <= doc.content.size && doc.resolve(caret);
+	if ($caret && $caret.parent.inlineContent && !$caret.parent.type.spec.code)
+		return insertInlineImage(view, slug, file, caret) !== null;
+	const at = placeNode(view, origin, schema.nodes.paragraph.create(), "nest");
+	return at !== null && insertInlineImage(view, slug, file, at + 1) !== null;
+};
+
 export const startUploads = (
 	view: EditorView,
 	slug: string,
@@ -78,17 +94,19 @@ export const startUploads = (
 	origin: InsertOrigin,
 ) => {
 	const placed =
-		plan.as === "panorama"
-			? intoPanorama(view, plan.files, origin)
-			: plan.as === "carousel" && plan.files.length === 1
-				? intoCarousel(view, slug, plan.files, origin)
-				: intoGap(
-						view,
-						slug,
-						plan.files,
-						origin,
-						plan.as === "gallery" ? "gallery" : "gap",
-					);
+		plan.as === "inline"
+			? intoLine(view, slug, plan.files[0], origin)
+			: plan.as === "panorama"
+				? intoPanorama(view, plan.files, origin)
+				: plan.as === "carousel" && plan.files.length === 1
+					? intoCarousel(view, slug, plan.files, origin)
+					: intoGap(
+							view,
+							slug,
+							plan.files,
+							origin,
+							plan.as === "gallery" ? "gallery" : "gap",
+						);
 	view.focus();
 	return placed;
 };

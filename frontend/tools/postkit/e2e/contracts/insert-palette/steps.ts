@@ -50,6 +50,7 @@ export const pickers = async ({ page }: ContractContext) => {
 	await expectPicker(page, "Gallery", true, MEDIA);
 	await expectPicker(page, "Video", false, VIDEO);
 	await expectPicker(page, "Panorama", false, IMAGE);
+	await expectPicker(page, "Inline image", false, IMAGE);
 };
 
 export const cancelKeepsCaret = async ({ page }: ContractContext) => {

@@ -61,7 +61,8 @@ export default contract({
 		C14: "the palette holds no state of its own; the blocks it inserts are saved bytes, checked by C9 and C10",
 	},
 	steps: {
-		"Image and Carousel pick several files, Video and Panorama one": pickers,
+		"Image and Carousel pick several files, Video, Panorama and Inline image one":
+			pickers,
 		"Cancel in the picker leaves the caret in the origin block":
 			cancelKeepsCaret,
 		"⇧/ in block mode inserts above with the Above prefix": insertAbove,

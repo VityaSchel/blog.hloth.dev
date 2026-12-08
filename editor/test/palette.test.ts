@@ -135,6 +135,7 @@ describe("insertables (chrome §7.3)", () => {
 			Carousel: [ACCEPT.media, true],
 			Gallery: [ACCEPT.media, true],
 			Panorama: [ACCEPT.image, false],
+			"Inline image": [ACCEPT.image, false],
 		});
 		for (const token of [".avif", ".heic", ".heif"])
 			expect(ACCEPT.image.split(",")).toContain(token);

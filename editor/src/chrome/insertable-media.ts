@@ -3,6 +3,7 @@ import GalleryHorizontal from "@lucide/svelte/icons/gallery-horizontal";
 import Globe from "@lucide/svelte/icons/globe";
 import Image from "@lucide/svelte/icons/image";
 import Images from "@lucide/svelte/icons/images";
+import Sticker from "@lucide/svelte/icons/sticker";
 import LayoutGrid from "@lucide/svelte/icons/layout-grid";
 import MessageSquareQuote from "@lucide/svelte/icons/message-square-quote";
 import MonitorPlay from "@lucide/svelte/icons/monitor-play";
@@ -92,6 +93,14 @@ export const mediaRows: Insertable[] = [
 		"image",
 		false,
 		["wide", "pano"],
+	),
+	upload(
+		"inline",
+		[Sticker, "Inline image", "Picture at text size, like an emoji"],
+		"Choose an image…",
+		"image",
+		false,
+		["glyph", "icon", "sticker"],
 	),
 ];
 
