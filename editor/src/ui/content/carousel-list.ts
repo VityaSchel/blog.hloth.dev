@@ -11,6 +11,7 @@ import { textOf } from "../../mdx-doc/text-attribute";
 import { namedAttribute } from "../inspector/inspector-values";
 import { chromeKey } from "../../plugins/chrome-key";
 import {
+	albumAround,
 	albumAt,
 	isBlankItem,
 	itemPositions,
@@ -169,4 +170,13 @@ export const followItem = (
 		if (child === anchor.node) moved = true;
 	});
 	return moved ? null : { node, count: anchor.count };
+};
+
+export const itemFollower = (doc: () => PmNode, pos: number, index: number) => {
+	const at = albumAround(doc(), pos);
+	let anchor = at && itemAnchor(at, index);
+	return () => {
+		anchor = anchor && followItem(albumAround(doc(), pos), index, anchor);
+		return anchor !== null;
+	};
 };
