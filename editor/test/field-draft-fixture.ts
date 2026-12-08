@@ -1,31 +1,11 @@
 import { afterEach } from "bun:test";
-import { plugin } from "bun";
-import { readFileSync } from "node:fs";
-import { compileModule } from "svelte/compiler";
+import "./svelte-runes";
 import { EditorState } from "prosemirror-state";
 import { history, undo, undoDepth } from "prosemirror-history";
 import type { EditorView } from "prosemirror-view";
 import { withAttribute, jsxAttributes } from "../src/mdx-doc/attributes";
 import { commitAttributes } from "../src/chrome/mark-anchor";
 import { figureDoc, paragraph } from "./doc-fixture";
-
-const typescript = new Bun.Transpiler({ loader: "ts" });
-
-plugin({
-	name: "field-runes",
-	setup(build) {
-		build.onLoad(
-			{ filter: /[\\/]inspector[\\/]fields[\\/][\w-]+\.svelte\.ts$/ },
-			({ path: filename }) => ({
-				contents: compileModule(
-					typescript.transformSync(readFileSync(filename, "utf8")),
-					{ filename, generate: "client" },
-				).js.code,
-				loader: "js",
-			}),
-		);
-	},
-});
 
 export const IMAGE = 5;
 
