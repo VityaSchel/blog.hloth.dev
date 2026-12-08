@@ -17,6 +17,7 @@ import { convertImageForm, type ImageForm } from "./image-conversions";
 import { albumAt, splitCarousel } from "../media/carousel";
 import { wrapIntoAlbum, type AlbumKind } from "../media/album-wrap";
 import { targetPos, type Target } from "./surfaces";
+import { toggleHeaderRow } from "./tables";
 import type { ActionId } from "./block-actions";
 
 export type MenuHandlers = {
@@ -130,6 +131,7 @@ export const runBlockAction = (
 		return handlers.oninsert(id === "block.insertAbove");
 	if (id === "block.addMedia") return handlers.onaddmedia(pos);
 	if (id === "block.addCaption") return runOn(view, addCaption(pos));
+	if (id === "block.headerRow") return runOn(view, toggleHeaderRow(pos));
 	const node = view.state.doc.nodeAt(pos);
 	if (node)
 		view.dispatch(

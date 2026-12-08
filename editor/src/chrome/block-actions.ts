@@ -9,6 +9,7 @@ import { imageHostAt } from "./image-conversions";
 import { isAlbum } from "../media/carousel";
 import { holdsMedia } from "../media/album-wrap";
 import { captionable } from "./caption-target";
+import { hasHeader } from "../mdx-doc/table";
 import type { Target } from "./surfaces";
 
 export type ActionId =
@@ -20,6 +21,7 @@ export type ActionId =
 	| "block.source"
 	| "block.addMedia"
 	| "block.addCaption"
+	| "block.headerRow"
 	| "block.duplicate"
 	| "block.moveUp"
 	| "block.moveDown"
@@ -34,6 +36,7 @@ export type BlockAction = {
 	reason: string | null;
 	destructive: boolean;
 	submenu?: "style" | "form";
+	checked?: boolean;
 };
 
 export type ActionGroup = BlockAction[];
@@ -61,6 +64,7 @@ const LABELS: Record<ActionId, string> = {
 	"block.source": "Edit source",
 	"block.addMedia": "Add images or videos…",
 	"block.addCaption": "Add caption",
+	"block.headerRow": "Header row",
 	"block.duplicate": "Duplicate",
 	"block.moveUp": "Move up",
 	"block.moveDown": "Move down",
@@ -123,6 +127,8 @@ const kindRows = (node: PmNode, doc: PmNode, pos: number) => {
 	if (isOpaqueBlock(node)) rows.push(action("block.source"));
 	if (isAlbum(node)) rows.push(action("block.addMedia"));
 	if (captionable(doc, pos)) rows.push(action("block.addCaption"));
+	if (node.type === schema.nodes.table)
+		rows.push({ ...action("block.headerRow"), checked: hasHeader(node) });
 	return rows;
 };
 

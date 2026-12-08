@@ -5,6 +5,7 @@
 - menu "Block actions":
     - menuitem "Insert below"
     - separator
+    - menuitemcheckbox "Header row" [checked]
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"
@@ -16,6 +17,7 @@
 - menu "Block actions":
     - menuitem "Insert below"
     - separator
+    - menuitemcheckbox "Header row" [checked]
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"
@@ -27,6 +29,7 @@
 - menu "Block actions":
     - menuitem "Insert below"
     - separator
+    - menuitemcheckbox "Header row" [checked]
     - menuitem "Insert above"
     - separator
     - menuitem "Duplicate"

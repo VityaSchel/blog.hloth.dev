@@ -10,6 +10,7 @@
 	import Copy from "@lucide/svelte/icons/copy";
 	import CornerLeftUp from "@lucide/svelte/icons/corner-left-up";
 	import ImagePlus from "@lucide/svelte/icons/image-plus";
+	import PanelTop from "@lucide/svelte/icons/panel-top";
 	import Pilcrow from "@lucide/svelte/icons/pilcrow";
 	import Replace from "@lucide/svelte/icons/replace";
 	import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
@@ -42,6 +43,7 @@
 		"block.source": Code,
 		"block.addMedia": ImagePlus,
 		"block.addCaption": Captions,
+		"block.headerRow": PanelTop,
 		"block.duplicate": Copy,
 		"block.moveUp": ArrowUp,
 		"block.moveDown": ArrowDown,
@@ -73,6 +75,25 @@
 	{#each group as action (action.id)}
 		{#if action.submenu}
 			<BlockSubmenu {action} icon={ICONS[action.id]} {...submenu} />
+		{:else if action.checked !== undefined}
+			<DropdownMenu.CheckboxItem
+				data-action={action.id}
+				checked={action.checked}
+				class="pr-2 [&>[data-slot=dropdown-menu-checkbox-item-indicator]]:hidden"
+				onCheckedChange={() => onrun(action)}
+			>
+				{@render row(action)}
+				<span
+					aria-hidden="true"
+					data-slot="menu-switch"
+					data-state={action.checked ? "checked" : "unchecked"}
+					class="group/switch ms-2 inline-flex h-3.5 w-6 shrink-0 items-center rounded-full border border-transparent transition-colors data-[state=checked]:bg-primary data-[state=unchecked]:bg-foreground/20"
+				>
+					<span
+						class="block size-3 rounded-full bg-popover transition-transform group-data-[state=checked]/switch:translate-x-[calc(100%-2px)]"
+					></span>
+				</span>
+			</DropdownMenu.CheckboxItem>
 		{:else if action.enabled}
 			<DropdownMenu.Item
 				data-action={action.id}

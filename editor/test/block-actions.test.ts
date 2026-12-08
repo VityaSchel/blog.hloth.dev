@@ -87,7 +87,11 @@ const KINDS: [string, (node: PmNode) => boolean, string[][]][] = [
 			DELETE,
 		],
 	],
-	["table", named("table"), [INSERT, ["block.insertAbove"], MOVES, DELETE]],
+	[
+		"table",
+		named("table"),
+		[INSERT, ["block.headerRow", "block.insertAbove"], MOVES, DELETE],
+	],
 	[
 		"footnote definition",
 		named("footnoteDefinition"),
