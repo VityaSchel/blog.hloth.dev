@@ -3,8 +3,16 @@ import { closeHistory } from "prosemirror-history";
 import { NodeSelection } from "prosemirror-state";
 import type { Mark } from "prosemirror-model";
 import type { ComponentSpec } from "blog.hloth.dev-shared/src/component-specs";
-import { componentNodeName, specForNode } from "../mdx-doc/schema";
-import { jsxAttributes, type JsxAttribute } from "../mdx-doc/attributes";
+import {
+	componentNodeName,
+	isInlineImage,
+	specForNode,
+} from "../mdx-doc/schema";
+import type { JsxAttribute } from "../mdx-doc/attributes";
+import {
+	inlineImageAttrs,
+	settingsAttributes,
+} from "../mdx-doc/inline-image-attributes";
 import {
 	isComponentMark,
 	wholeComponentRange,
@@ -50,7 +58,7 @@ export const targetAttributes = (
 	const owner = target.run
 		? currentMark(view, target.run)
 		: view.state.doc.nodeAt(target.pos);
-	return owner ? jsxAttributes(owner) : [];
+	return owner ? settingsAttributes(owner) : [];
 };
 
 export const targetElement = (view: EditorView, target: Target) => {
@@ -75,7 +83,13 @@ export const commitAttributes = (
 	}
 	const node = view.state.doc.nodeAt(target.pos);
 	if (!node) return;
-	tr.setNodeMarkup(target.pos, undefined, { ...node.attrs, attributes });
+	tr.setNodeMarkup(
+		target.pos,
+		undefined,
+		isInlineImage(node)
+			? inlineImageAttrs(node, attributes)
+			: { ...node.attrs, attributes },
+	);
 	const { selection } = view.state;
 	if (selection instanceof NodeSelection && selection.from === target.pos)
 		tr.setSelection(NodeSelection.create(tr.doc, target.pos));

@@ -9,6 +9,7 @@ import MonitorPlay from "@lucide/svelte/icons/monitor-play";
 import Paperclip from "@lucide/svelte/icons/paperclip";
 import Settings from "@lucide/svelte/icons/settings-2";
 import Smile from "@lucide/svelte/icons/smile";
+import Sticker from "@lucide/svelte/icons/sticker";
 import Superscript from "@lucide/svelte/icons/superscript";
 import Video from "@lucide/svelte/icons/video";
 
@@ -25,6 +26,7 @@ const ICONS: Record<string, Icon> = {
 	Attachments: Paperclip,
 	Callout: MessageSquare,
 	Emoji: Smile,
+	InlineImage: Sticker,
 	footnoteReference: Superscript,
 };
 

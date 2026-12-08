@@ -5,7 +5,7 @@ import { namedAttribute } from "./inspector-values";
 
 export type InspectorTitle = { label: string; instance: string | null };
 
-const MEDIA = new Set(["Image", "Video", "Panorama"]);
+const MEDIA = new Set(["Image", "Video", "Panorama", "InlineImage"]);
 const LINKS = new Set(["Embed", "RichLink"]);
 const ALBUMS = new Set(["Carousel", "Gallery"]);
 

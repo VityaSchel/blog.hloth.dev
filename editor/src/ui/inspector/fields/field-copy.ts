@@ -74,6 +74,15 @@ const SHARED: Record<string, Copy> = {
 		missing: "Add a URL to render this link",
 	},
 	"Emoji.icon": { placeholder: "Choose an emoji" },
+	"InlineImage.src": {
+		description: "Shown at text height, like an emoji. Re-encoded as AVIF.",
+	},
+	"InlineImage.alt": {
+		description:
+			"Read out in place of the picture. Leave empty when it only decorates the line.",
+		placeholder: "Describe the picture",
+		emptyWarning: "Empty alt hides this picture from screen readers.",
+	},
 	"Carousel.caption": captionCopy("carousel"),
 	"Gallery.caption": captionCopy("gallery"),
 	"Sketch.src": { description: "A drawing beside the text." },

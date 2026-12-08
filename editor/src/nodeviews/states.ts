@@ -1,11 +1,8 @@
 import type { Node as PmNode } from "prosemirror-model";
 import type { PropSpec } from "blog.hloth.dev-shared/src/component-specs";
 import { specForNode } from "../mdx-doc/schema";
-import {
-	attributeValue,
-	hasAttribute,
-	jsxAttributes,
-} from "../mdx-doc/attributes";
+import { attributeValue, hasAttribute } from "../mdx-doc/attributes";
+import { settingsAttributes } from "../mdx-doc/inline-image-attributes";
 import { blankCopyOf, type BlankCopy, type BlankKind } from "./blank-copy";
 
 export {
@@ -21,7 +18,7 @@ export const CONTENT_FIELD = "content";
 const NEEDS_CONTENT = new Set(["Attachments"]);
 
 const missingProp = (node: PmNode): PropSpec | undefined => {
-	const attributes = jsxAttributes(node);
+	const attributes = settingsAttributes(node);
 	return specForNode(node.type.name)?.props.find(
 		(prop) =>
 			(prop.kind === "asset" &&
