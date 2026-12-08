@@ -79,6 +79,19 @@ export const inlineFrom = (
 					),
 				];
 			}
+			case "image":
+				return [
+					schema.nodes.inlineImage.create(
+						{
+							url: child.url,
+							alt: child.alt ?? "",
+							title: child.title ?? null,
+							...sourceAttrs(child),
+						},
+						null,
+						marks,
+					),
+				];
 			case "break":
 				return [schema.nodes.hardBreak.create(null, null, marks)];
 			case "footnoteReference":

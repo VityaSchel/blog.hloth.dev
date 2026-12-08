@@ -19,6 +19,7 @@ const isJsxChild = (child: PmNode) =>
 		!child.isText &&
 		child.type.name !== "hardBreak" &&
 		child.type.name !== "footnoteReference" &&
+		child.type.name !== "inlineImage" &&
 		child.type.name !== "unknownInline");
 
 const isBlank = (child: PmNode) => child.isText && !child.text?.trim();

@@ -4,6 +4,7 @@ import {
 	type ComponentSpec,
 } from "blog.hloth.dev-shared/src/component-specs";
 import { spanAttrs } from "../spans";
+import { inlineImageSpec } from "./inline-image";
 
 export const componentNodeName = (component: string) =>
 	component.charAt(0).toLowerCase() + component.slice(1);
@@ -23,10 +24,13 @@ const footnoteSpec: ComponentSpec = {
 	props: [],
 };
 
+const ownSpecs = new Map([
+	["footnoteReference", footnoteSpec],
+	["inlineImage", inlineImageSpec],
+]);
+
 export const specForNode = (nodeName: string): ComponentSpec | undefined =>
-	nodeName === "footnoteReference"
-		? footnoteSpec
-		: componentNames.get(nodeName);
+	ownSpecs.get(nodeName) ?? componentNames.get(nodeName);
 
 export const hasSettings = (spec: ComponentSpec | null | undefined) =>
 	Boolean(spec && (spec.props.length || spec === footnoteSpec));

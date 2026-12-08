@@ -57,6 +57,13 @@ const leaf = (node: PmNode): PhrasingContent => {
 	switch (node.type.name) {
 		case "hardBreak":
 			return { type: "break" };
+		case "inlineImage":
+			return {
+				type: "image",
+				url: node.attrs.url,
+				alt: node.attrs.alt,
+				title: node.attrs.title,
+			};
 		case "footnoteReference":
 			return {
 				type: "footnoteReference",
