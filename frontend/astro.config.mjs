@@ -11,6 +11,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { rehypeHeadingGroup } from "./src/plugins/rehype-heading-group.js";
 import { rehypeStyledHrs } from "./src/plugins/rehype-styled-hrs.js";
+import { rehypeHeadlessTables } from "./src/plugins/rehype-headless-tables.js";
 import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.js";
 import { remarkStyledHrs } from "./src/plugins/remark-styled-hrs.js";
 import rehypeExternalLinks from "rehype-external-links";
@@ -73,6 +74,7 @@ export default defineConfig({
 					},
 				],
 				rehypeStyledHrs,
+				rehypeHeadlessTables,
 				rehypeTableScroll,
 			],
 		}),
