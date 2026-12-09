@@ -5,12 +5,14 @@ import { Picture } from "astro:assets";
 import { getLqip, type Lqip } from "$lib/get-image-as-buffer";
 import { hdrSource } from "$lib/hdr/sources";
 import HdrPicture from "$ui/HdrPicture.astro";
+import { originalLink } from "$lib/original-link";
 
 type Props = Pick<
 	ComponentProps<typeof Picture>,
 	"width" | "height" | "priority" | "class" | "alt"
 > & {
 	src: ImageMetadata;
+	original?: string;
 	banner?: boolean;
 	content?: boolean;
 	zoomable?: boolean;
@@ -23,6 +25,7 @@ let {
 	content,
 	zoomable,
 	sizes,
+	original,
 	...props
 } = Astro.props;
 
@@ -44,6 +47,13 @@ const lqipHeight =
 		: Number(props.height ?? lqip.height ?? props.src.height);
 
 const Element = zoomable ? "a" : "div";
+const zoomLink = zoomable
+	? {
+			...(original ? originalLink(original) : { href: props.src.src }),
+			target: "_blank",
+			rel: "noopener noreferrer",
+		}
+	: {};
 
 const hdr = await hdrSource(props.src, lqipWidth);
 const PictureElement = (hdr ? HdrPicture : Picture) as typeof Picture;
@@ -102,9 +112,7 @@ const srcsetProps =
 		},
 	]}
 	style={aspectRatio != null ? `aspect-ratio: ${aspectRatio};` : undefined}
-	{...zoomable
-		? { href: props.src.src, target: "_blank", rel: "noopener noreferrer" }
-		: {}}
+	{...zoomLink}
 	data-astro-prefetch={false}
 >
 	<PictureElement
