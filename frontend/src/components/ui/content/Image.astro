@@ -11,6 +11,12 @@
  * Beside the text column, tilted (rotate={0} keeps it straight):
  *
  * <Image src={testImage} alt="123" side="right" rotate={-6} />
+ *
+ * Zooming opens the untouched upload instead of the AVIF:
+ *
+ * import testOriginal from "./test-original.jpg?url&no-inline";
+ *
+ * <Image src={testImage} original={testOriginal} alt="123" />
  */
 
 import LazyImage from "$ui/LazyImage.astro";
@@ -32,6 +38,7 @@ type Props = Pick<
 	side?: "left" | "right";
 	rotate?: number;
 	src: ImageMetadata;
+	original?: string;
 };
 
 const { background, blur, side: sideProp, rotate, ...props } = Astro.props;
