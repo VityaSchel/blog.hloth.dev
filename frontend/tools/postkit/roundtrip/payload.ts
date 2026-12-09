@@ -7,7 +7,15 @@ type AttributeValue =
 	| null
 	| { type: string; value?: string; data?: { estree?: Program | null } };
 
-type JsxNode = { attributes?: { name?: string; value?: AttributeValue }[] };
+type Offset = { offset?: number };
+
+export type JsxAttributeNode = {
+	name?: string;
+	value?: AttributeValue;
+	position?: { start: Offset; end: Offset };
+};
+
+type JsxNode = { attributes?: JsxAttributeNode[] };
 
 const describeExpression = (estree: Program | null | undefined): string => {
 	const expression = estree?.body[0];
@@ -28,6 +36,12 @@ const describeAttribute = (value: AttributeValue): string => {
 	return describeExpression(value.data?.estree);
 };
 
+export const attributeEntries = (attributes: JsxAttributeNode[]) =>
+	attributes.map(
+		(attribute) =>
+			`${attribute.name ?? "…spread"}=${describeAttribute(attribute.value ?? null)}`,
+	);
+
 type Payload = { prose: string[]; attributes: string[] };
 
 export const payloadOf = (tree: Root): Payload => {
@@ -41,10 +55,7 @@ export const payloadOf = (tree: Root): Payload => {
 		)
 			prose.push(node.value);
 		else if (node.type.startsWith("mdxJsx"))
-			for (const attribute of (node as JsxNode).attributes ?? [])
-				attributes.push(
-					`${attribute.name ?? "…spread"}=${describeAttribute(attribute.value ?? null)}`,
-				);
+			attributes.push(...attributeEntries((node as JsxNode).attributes ?? []));
 	});
 	return { prose, attributes };
 };
