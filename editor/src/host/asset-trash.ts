@@ -22,7 +22,7 @@ export {
 
 const REFERENCE = /(?<![\w./-])\.\/([\w-][\w.-]*)/g;
 const IMPORT =
-	/^import\s+([A-Za-z_$][\w$]*)\s+from\s+["']\.\/([\w-][\w.-]*)["']/gm;
+	/^import\s+([A-Za-z_$][\w$]*)\s+from\s+["']\.\/([\w-][\w.-]*)(\?[\w&=-]+)?["']/gm;
 
 export const frontmatterOf = (source: string) =>
 	/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)?.[1] ?? "";
@@ -62,9 +62,10 @@ export const rememberedImports = (directory: string) =>
 	);
 
 const remember = (uploads: Upload[], source: string) => {
-	for (const [, identifier, file] of source.matchAll(IMPORT)) {
+	for (const [, identifier, file, query = ""] of source.matchAll(IMPORT)) {
 		const upload = uploads.find((entry) => entry.files.includes(file));
-		if (upload) upload.imports = { ...upload.imports, [identifier]: file };
+		if (upload)
+			upload.imports = { ...upload.imports, [identifier]: `${file}${query}` };
 	}
 };
 

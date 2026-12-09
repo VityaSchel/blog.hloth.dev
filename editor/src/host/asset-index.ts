@@ -25,6 +25,8 @@ export const restartRun = () => (run = randomUUID());
 
 export const PLAIN_NAME = /^[\w-][\w.-]*$/;
 
+const IMPORTED_FILE = /^[\w-][\w.-]*(\?[\w&=-]+)?$/;
+
 const INDEX = "index.json";
 const indexes = new Map<string, Upload[]>();
 
@@ -44,7 +46,7 @@ const isImports = (value: unknown) =>
 			([identifier, file]) =>
 				/^[A-Za-z_$][\w$]*$/.test(identifier) &&
 				typeof file === "string" &&
-				PLAIN_NAME.test(file),
+				IMPORTED_FILE.test(file),
 		));
 
 const isUpload = (value: unknown): value is Upload => {
