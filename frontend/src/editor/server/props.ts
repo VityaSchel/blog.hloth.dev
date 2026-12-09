@@ -15,11 +15,15 @@ export const loadAsset = async (
 	slug: string,
 	specifier: string,
 ): Promise<unknown | undefined> => {
-	const absolute = resolveAsset(assetDirectory(slug), specifier);
+	const [file, query] = specifier.split("?");
+	const absolute = resolveAsset(assetDirectory(slug), file);
 	if (!absolute) return undefined;
 	const key = assetModuleId(absolute);
-	const loaded = (await (assets[key]?.() ??
-		import(/* @vite-ignore */ key))) as { default: unknown };
+	const loaded = (await (query
+		? import(/* @vite-ignore */ `${key}?${query}`)
+		: (assets[key]?.() ?? import(/* @vite-ignore */ key)))) as {
+		default: unknown;
+	};
 	return loaded.default;
 };
 
