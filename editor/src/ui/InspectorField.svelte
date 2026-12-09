@@ -10,6 +10,7 @@
 	import EmojiGrid from "./EmojiGrid.svelte";
 	import AssetField from "./inspector/fields/AssetField.svelte";
 	import { numericText } from "./inspector/fields/field-copy";
+	import { companionsOf } from "../media/companions";
 
 	type Props = {
 		prop: PropSpec;
@@ -34,15 +35,10 @@
 	const replaceAsset = (identifiers: string[]) => {
 		if (prop.kind !== "asset") return;
 		const chosen = identifiers[prop.variant ?? 0] ?? identifiers[0];
-		const changes: FieldChange[] = [
+		onchange([
 			[prop.name, { kind: "expression", value: chosen }],
-		];
-		if (prop.companion && identifiers[1])
-			changes.push([
-				prop.companion,
-				{ kind: "expression", value: identifiers[1] },
-			]);
-		onchange(changes);
+			...companionsOf(prop, identifiers),
+		]);
 	};
 
 	const setNumber = (input: HTMLInputElement) => {

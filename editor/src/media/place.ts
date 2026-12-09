@@ -7,7 +7,9 @@ import { closeHistory } from "prosemirror-history";
 import { Fragment, Slice, type Node as PmNode } from "prosemirror-model";
 import { dropPoint } from "prosemirror-transform";
 import { componentNodeName, schema } from "../mdx-doc/schema";
+import { componentSpec } from "blog.hloth.dev-shared/src/component-specs";
 import { withAttribute, type JsxAttribute } from "../mdx-doc/attributes";
+import { withCompanions } from "./companions";
 import { albumAround, albumNode, isBlankItem, itemPositions } from "./carousel";
 import type { AlbumBlock } from "./batch-outcome";
 import type { UploadSuccess } from "./protocol";
@@ -20,16 +22,16 @@ export const assetAttributes = (
 	result: Pick<UploadSuccess, "files" | "identifiers">,
 	base: JsxAttribute[] = [],
 ): JsxAttribute[] => {
-	const [src, hvc1] = result.identifiers;
-	let attributes = withAttribute(base, "src", {
-		kind: "expression",
-		value: src,
-	});
-	if (hvc1 && assetKind(result.files) === "Video")
-		attributes = withAttribute(attributes, "srcHvc1", {
+	const props = componentSpec(assetKind(result.files))?.props ?? [];
+	let attributes = withCompanions(
+		withAttribute(base, "src", {
 			kind: "expression",
-			value: hvc1,
-		});
+			value: result.identifiers[0],
+		}),
+		props.find((prop) => prop.name === "src"),
+		result.identifiers,
+		props.map((prop) => prop.name),
+	);
 	if (
 		!attributes.some(
 			(attribute) => "name" in attribute && attribute.name === "alt",

@@ -23,6 +23,7 @@ import { forgetUpload, startUpload } from "./uploads.svelte";
 import type { UploadSuccess } from "./protocol";
 import { markLanding } from "./landing";
 import { replaceInlineImage } from "./inline-upload";
+import { withCompanions } from "./companions";
 
 export type AssetRequest = { files: File[]; propName: string };
 
@@ -55,23 +56,20 @@ const replacedAttributes = (
 	result: UploadSuccess,
 ) => {
 	const node = view.state.doc.nodeAt(pos);
-	const prop =
-		node &&
-		specForNode(node.type.name)?.props.find(
-			(candidate) => candidate.name === propName,
-		);
+	const props = (node && specForNode(node.type.name)?.props) ?? [];
+	const prop = props.find((candidate) => candidate.name === propName);
 	if (!node || prop?.kind !== "asset") return null;
 	const { identifiers } = result;
-	let attributes = assetFirst(
-		jsxAttributes(node),
-		prop.name,
-		identifiers[prop.variant ?? 0] ?? identifiers[0],
+	const attributes = withCompanions(
+		assetFirst(
+			jsxAttributes(node),
+			prop.name,
+			identifiers[prop.variant ?? 0] ?? identifiers[0],
+		),
+		prop,
+		identifiers,
+		props.map((candidate) => candidate.name),
 	);
-	if (prop.companion && identifiers[1])
-		attributes = withAttribute(attributes, prop.companion, {
-			kind: "expression",
-			value: identifiers[1],
-		});
 	return { node, attributes };
 };
 
