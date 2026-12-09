@@ -4,6 +4,8 @@ import type { Probe } from "../probe";
 import {
 	CICP,
 	colorSpaceOf,
+	convertsToDisplayP3,
+	DISPLAY_P3_ICC,
 	profileArgs,
 	type EncodeSettings,
 	type StillPlan,
@@ -49,6 +51,7 @@ export const stillPlan = (
 				"magick",
 				probe.path,
 				"-auto-orient",
+				...(convertsToDisplayP3(probe) ? ["-profile", DISPLAY_P3_ICC] : []),
 				"-define",
 				"png:exclude-chunk=all",
 				decoded,

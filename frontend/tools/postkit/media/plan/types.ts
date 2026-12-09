@@ -72,5 +72,14 @@ export const DISPLAY_P3_ICC = fileURLToPath(
 export const profileArgs = (cicp: string): string[] =>
 	cicp === CICP["display-p3"] ? ["--icc", DISPLAY_P3_ICC] : [];
 
+const profileOf = (probe: Probe) => probe.iccDescription?.toLowerCase() ?? "";
+
+export const convertsToDisplayP3 = (probe: Probe): boolean => {
+	const profile = profileOf(probe);
+	return profile !== "" && !profile.includes("p3") && !profile.includes("srgb");
+};
+
 export const colorSpaceOf = (probe: Probe): ColorSpace =>
-	probe.iccDescription?.toLowerCase().includes("p3") ? "display-p3" : "srgb";
+	profileOf(probe).includes("p3") || convertsToDisplayP3(probe)
+		? "display-p3"
+		: "srgb";

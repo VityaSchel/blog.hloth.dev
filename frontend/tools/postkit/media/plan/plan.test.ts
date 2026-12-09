@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { colorSpaceOf, DISPLAY_P3_ICC, plan, type Plan } from "../plan";
+import {
+	colorSpaceOf,
+	convertsToDisplayP3,
+	DISPLAY_P3_ICC,
+	plan,
+	type Plan,
+} from "../plan";
 import { snippetFor } from "../snippet";
 import type { Probe } from "../probe";
 
@@ -33,6 +39,21 @@ describe("colour space detection", () => {
 	test("falls back to sRGB when there is no profile", () => {
 		expect(colorSpaceOf(still())).toBe("srgb");
 	});
+
+	test("converts any other profile into Display P3", () => {
+		for (const iccDescription of [
+			"Generic RGB Profile",
+			"Adobe RGB (1998)",
+			"Color LCD",
+			"uRGB",
+		]) {
+			const probe = still({ iccDescription });
+			expect(convertsToDisplayP3(probe)).toBe(true);
+			expect(colorSpaceOf(probe)).toBe("display-p3");
+		}
+		for (const iccDescription of [undefined, "sRGB IEC61966-2.1", "Display P3"])
+			expect(convertsToDisplayP3(still({ iccDescription }))).toBe(false);
+	});
 });
 
 describe("still plans", () => {
@@ -56,6 +77,28 @@ describe("still plans", () => {
 		expect(encode[encode.indexOf("--cicp") + 1]).toBe("12/13/6");
 		expect(encode[encode.indexOf("--icc") + 1]).toBe(DISPLAY_P3_ICC);
 		expect(encode.at(-1)).toBe("/out/a.avif");
+	});
+
+	test("convert foreign profiles while decoding, then tag the result P3", () => {
+		const result = plan(
+			still({ iccDescription: "Generic RGB Profile" }),
+			"/out",
+			"a.avif",
+		);
+		const [decode, encode] = commandsOf(result);
+		expect(decode.slice(2, 5)).toEqual([
+			"-auto-orient",
+			"-profile",
+			DISPLAY_P3_ICC,
+		]);
+		expect(encode[encode.indexOf("--cicp") + 1]).toBe("12/13/6");
+		expect(encode[encode.indexOf("--icc") + 1]).toBe(DISPLAY_P3_ICC);
+		for (const iccDescription of [undefined, "sRGB", "Display P3"]) {
+			const [plain] = commandsOf(
+				plan(still({ iccDescription }), "/o", "a.avif"),
+			);
+			expect(plain).not.toContain("-profile");
+		}
 	});
 
 	test("ship the 480-byte Display P3 profile", async () => {
