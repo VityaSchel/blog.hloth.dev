@@ -12,17 +12,17 @@ import {
 	expectedFile,
 	expectSource,
 	field,
+	historySteps,
 	LINK,
 	MENU,
 	openPicture,
 	overlay,
 	PANEL,
+	pauseUntilDrawn,
 	selectPicture,
 	typeCaption,
 	undoTo,
 } from "./page";
-
-const PAUSE = 500;
 
 const drawn = (page: Page, index: number) =>
 	overlay(page, index).evaluate((caption) => {
@@ -130,14 +130,19 @@ export const clearWritesBack = async (context: ContractContext) => {
 export const oneSessionOneUndo = async (context: ContractContext) => {
 	const { page, readDisk, before } = context;
 	await openPicture(page);
+	const steps = await historySteps(page);
+	await page.clock.install();
 	await typeCaption(page, "Seen");
-	await page.waitForTimeout(PAUSE);
+	await pauseUntilDrawn(page, "Seen");
 	await page.keyboard.press("ControlOrMeta+a");
 	await page.keyboard.press("Backspace");
-	await page.waitForTimeout(PAUSE);
+	await pauseUntilDrawn(page, null);
 	await page.keyboard.type(LINK);
-	await page.waitForTimeout(PAUSE);
+	await pauseUntilDrawn(page, "Seen at the market");
 	await commitCaption(page);
+	expect(await historySteps(page), "the session is one history step").toBe(
+		steps + 1,
+	);
 	await expectDisk(page, readDisk, "link");
 	await undoTo(context, before, "one ⌘Z undoes the whole session");
 	await expect(overlay(page, 1)).toHaveCount(0);

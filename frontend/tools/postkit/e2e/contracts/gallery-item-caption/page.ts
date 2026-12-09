@@ -126,3 +126,23 @@ export const caretOutOfGrid = (page: Page) =>
 			parent: selection.$from.parent.type.name,
 		};
 	});
+
+export const historySteps = (page: Page) =>
+	page.evaluate(() => {
+		const { state } = window.__postkit!.view;
+		const plugin = state.plugins.find((entry) =>
+			(entry as unknown as { key: string }).key.startsWith("history$"),
+		)!;
+		const history = plugin.getState(state) as { done: { eventCount: number } };
+		return history.done.eventCount;
+	});
+
+const PAST_GROUP_DELAY = 600;
+
+export const pauseUntilDrawn = async (page: Page, text: string | null) => {
+	await page.clock.fastForward(PAST_GROUP_DELAY);
+	const caption = overlay(page, 1);
+	if (text === null) await expect(caption).toHaveCount(0);
+	else await expect(caption).toHaveText(text);
+	await waitForSaved(page);
+};
