@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { openEditor, resetFixture, waitForSaved } from "../helpers/editor";
 import { fixtureSlug, fixtureSource, writeFixture } from "../helpers/server";
 import { typeAtFixtureEnd, waitForDisk } from "../helpers/disk";
@@ -65,13 +65,42 @@ test("9 · an external edit is adopted without a reload", async ({ page }) => {
 	expect(loads).toBe(0);
 });
 
-test("the editor page runs without the client router", async ({ page }) => {
+const ROUTER_META = 'meta[name="astro-view-transitions-enabled"]';
+
+const optsIntoViewTransitions = (page: Page) =>
+	page.evaluate(() =>
+		[...document.querySelectorAll("style")].some((style) =>
+			style.textContent?.includes("@view-transition"),
+		),
+	);
+
+const documentPath = (page: Page) =>
+	page.evaluate(() => {
+		const [entry] = performance.getEntriesByType("navigation");
+		return new URL(entry!.name).pathname;
+	});
+
+test("the editor page runs without a router or view transitions", async ({
+	page,
+}) => {
 	await openEditor(page);
-	await expect(
-		page.locator('meta[name="astro-view-transitions-enabled"]'),
-	).toHaveCount(0);
+	await expect(page.locator(ROUTER_META)).toHaveCount(0);
+	expect(await optsIntoViewTransitions(page)).toBe(false);
+	await typeAtFixtureEnd(page, " Still editing.");
+	await waitForSaved(page);
+	await waitForDisk((source) => source.includes("Still editing."));
+});
+
+test("a post page opts into view transitions and loads links as documents", async ({
+	page,
+}) => {
 	await page.goto(`/${fixtureSlug}`);
-	await expect(
-		page.locator('meta[name="astro-view-transitions-enabled"]'),
-	).toHaveCount(1);
+	await expect(page.locator(ROUTER_META)).toHaveCount(0);
+	expect(await optsIntoViewTransitions(page)).toBe(true);
+	await page.locator('header nav a[href="/"]').click();
+	await page.waitForURL((url) => url.pathname === "/", {
+		waitUntil: "domcontentloaded",
+	});
+	expect(await documentPath(page)).toBe("/");
+	await expect(page.locator(ROUTER_META)).toHaveCount(0);
 });
