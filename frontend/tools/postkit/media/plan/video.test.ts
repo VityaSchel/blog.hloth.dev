@@ -152,10 +152,12 @@ describe("retries for an encode that comes out larger than its source", () => {
 });
 
 describe("HDR clips", () => {
-	const hdr = clip(
-		{ video: 44_201_485, audio: 256_199, hasAudio: true },
-		{ hdr: { width: 1080, height: 1920, headroom: 4 } },
-	);
+	const hdr = clip({
+		video: 44_201_485,
+		audio: 256_199,
+		hasAudio: true,
+		transfer: "pq",
+	});
 	const result = videoPlanOf(hdr);
 	const all = [
 		...result.commands,

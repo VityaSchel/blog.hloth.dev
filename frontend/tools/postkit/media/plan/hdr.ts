@@ -11,7 +11,7 @@ import {
 	type ToolCapabilities,
 } from "./types";
 
-const HDR_WIDTHS = [680, 1360] as const;
+export const HDR_WIDTHS = [680, 1360] as const;
 
 type HdrProbe = Probe & { hdr: HdrReport };
 
@@ -51,7 +51,7 @@ export const variantWidths = (originalWidth: number): (number | null)[] => [
 export const headroomStops = (headroom: number) =>
 	Math.max(Math.log2(headroom), 0).toFixed(4);
 
-const combine = (
+export const combine = (
 	base: string,
 	alternate: string,
 	output: string,

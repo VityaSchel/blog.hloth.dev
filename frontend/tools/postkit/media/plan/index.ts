@@ -21,7 +21,8 @@ export const plan = (
 	const output = path.join(outputDirectory, fileName);
 	const scratch = path.join(outputDirectory, "scratch");
 	const decision = probe.decision;
-	if (probe.kind === "video") return videoPlan(probe, output, settings);
+	if (probe.kind === "video")
+		return videoPlan(probe, output, settings, scratch, capabilities);
 	if (probe.hdr)
 		return hdrPlan(
 			{ ...probe, hdr: probe.hdr },

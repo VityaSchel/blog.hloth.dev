@@ -1,5 +1,12 @@
 import type { Probe } from "../probe";
-import type { EncodeSettings, ShrinkSteps, VideoPlan } from "./types";
+import {
+	baselineCapabilities,
+	type EncodeSettings,
+	type ShrinkSteps,
+	type ToolCapabilities,
+	type VideoPlan,
+} from "./types";
+import { hdrPosterPlan } from "./poster";
 import { audioBitrateOf, videoCapOf } from "./video-rates";
 
 const STRIP_METADATA = [
@@ -69,6 +76,8 @@ export const videoPlan = (
 	probe: Probe,
 	output: string,
 	settings: EncodeSettings,
+	scratch?: string,
+	capabilities: ToolCapabilities = baselineCapabilities,
 ): VideoPlan => {
 	const base = output.replace(/\.webm$/, "");
 	const hevcOutput = `${base}-hvc1.mp4`;
@@ -84,6 +93,18 @@ export const videoPlan = (
 		source: probe.path,
 		commands,
 	});
+	const transfer = probe.streams?.transfer;
+	const hdrPoster =
+		transfer && scratch
+			? hdrPosterPlan(
+					probe.path,
+					posterOutput,
+					transfer,
+					settings,
+					scratch,
+					capabilities,
+				)
+			: undefined;
 	return {
 		kind: "video",
 		output,
@@ -116,5 +137,6 @@ export const videoPlan = (
 				),
 			),
 		},
+		...(hdrPoster ? { hdrPoster } : {}),
 	};
 };

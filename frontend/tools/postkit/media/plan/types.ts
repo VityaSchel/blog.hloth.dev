@@ -32,6 +32,8 @@ export type StillPlan = {
 	shrink?: ShrinkSteps;
 };
 
+export type HdrPoster = { scratch: string; commands: string[][] };
+
 export type VideoPlan = {
 	kind: "video";
 	output: string;
@@ -40,6 +42,7 @@ export type VideoPlan = {
 	commands: string[][];
 	duration?: number;
 	shrink?: Record<string, ShrinkSteps>;
+	hdrPoster?: HdrPoster;
 };
 
 export type HdrPlan = {
