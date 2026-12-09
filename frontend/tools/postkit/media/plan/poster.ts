@@ -49,7 +49,7 @@ const toneMap = (frame: string, sdr: string) => [
 	"--replace",
 ];
 
-const still = (input: string, filter: string, format: string, png: string) => [
+const still = (input: string, format: string, png: string, filter?: string) => [
 	"ffmpeg",
 	"-y",
 	"-i",
@@ -58,8 +58,7 @@ const still = (input: string, filter: string, format: string, png: string) => [
 	"1",
 	"-update",
 	"1",
-	"-vf",
-	filter,
+	...(filter ? ["-vf", filter] : []),
 	"-pix_fmt",
 	format,
 	png,
@@ -85,17 +84,12 @@ export const hdrPosterPlan = (
 		commands: [
 			frameOf(source, frame),
 			toneMap(frame, sdr),
-			still(
-				sdr,
-				"colorspace=all=bt709:trc=srgb:format=yuv444p12",
-				"rgb24",
-				base,
-			),
+			still(sdr, "rgb24", base),
 			still(
 				frame,
-				"scale=out_primaries=bt709:out_transfer=smpte2084",
 				"rgb48be",
 				alternate,
+				"scale=out_primaries=bt709:out_transfer=smpte2084",
 			),
 			combine(
 				base,

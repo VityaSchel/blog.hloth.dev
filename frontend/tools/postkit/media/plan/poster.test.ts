@@ -89,11 +89,20 @@ describe.each([
 		]);
 	});
 
-	test("re-encodes the BT.709 base as sRGB and the alternate as BT.709 PQ", () => {
-		expect(after(base, "-vf")).toBe(
-			"colorspace=all=bt709:trc=srgb:format=yuv444p12",
-		);
-		expect(after(base, "-pix_fmt")).toBe("rgb24");
+	test("keeps the tone-mapped values as the base and makes the alternate BT.709 PQ", () => {
+		expect(base).toEqual([
+			"ffmpeg",
+			"-y",
+			"-i",
+			"/out/scratch/a-poster-sdr.mp4",
+			"-frames:v",
+			"1",
+			"-update",
+			"1",
+			"-pix_fmt",
+			"rgb24",
+			"/out/scratch/a-poster-base.png",
+		]);
 		expect(after(alternate, "-i")).toBe("/out/scratch/a-poster-frame.mov");
 		expect(after(alternate, "-vf")).toBe(
 			"scale=out_primaries=bt709:out_transfer=smpte2084",
