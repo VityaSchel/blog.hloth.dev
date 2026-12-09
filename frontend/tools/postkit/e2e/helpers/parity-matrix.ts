@@ -87,6 +87,8 @@ const valueCases = (prop: PropSpec): [string, ParityStep[]][] => {
 			return [
 				["upload", [{ kind: "asset", label: prop.label, file: prop.accept }]],
 			];
+		case "original":
+			return [];
 	}
 };
 

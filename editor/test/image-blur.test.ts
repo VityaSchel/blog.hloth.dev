@@ -80,6 +80,7 @@ describe("the Image spec has a Blur until clicked switch", () => {
 			"background",
 			"forceAlt",
 			"blur",
+			"original",
 		]);
 	});
 

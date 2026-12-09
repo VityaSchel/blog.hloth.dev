@@ -17,6 +17,7 @@ export type PropSpec = BasePropSpec &
 		| { kind: "boolean"; requires?: string; fallback?: BooleanFallback }
 		| { kind: "emoji"; excludes?: string }
 		| ({ kind: "asset"; accept: "image" | "video" } & AssetFlags)
+		| { kind: "original" }
 	);
 
 export type ComponentSpec = {
@@ -56,6 +57,7 @@ export const componentSpecs = [
 				requires: "background",
 			},
 			{ kind: "boolean", name: "blur", label: "Blur until clicked" },
+			{ kind: "original", name: "original", label: "Open original on click" },
 		],
 	},
 	{

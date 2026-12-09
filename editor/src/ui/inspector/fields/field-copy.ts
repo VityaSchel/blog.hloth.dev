@@ -43,6 +43,10 @@ const SHARED: Record<string, Copy> = {
 	"Image.blur": {
 		description: "Blurred on the page until a reader clicks it.",
 	},
+	"Image.original": {
+		description:
+			"Clicking the image opens the untouched upload, without location or camera details.",
+	},
 	"Video.src": { description: "MP4, WebM or MOV, played as is." },
 	"Video.srcHvc1": {
 		description: "Optional HEVC copy that Safari plays instead.",
