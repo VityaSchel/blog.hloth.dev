@@ -16,6 +16,8 @@ export const POSTER_WIDTH = Math.max(...HDR_WIDTHS);
 
 export const POSTER_CICP: [string, string] = [CICP.srgb, "1/16/6"];
 
+export const POSTER_QUALITY = { quality: 60, gainMapQuality: 60 };
+
 export const posterHeadroom = (transfer: HdrTransfer) =>
 	PEAK_NITS[transfer] / SDR_WHITE_NITS;
 
@@ -97,7 +99,7 @@ export const hdrPosterPlan = (
 				output,
 				posterHeadroom(transfer),
 				POSTER_CICP,
-				settings,
+				{ ...settings, ...POSTER_QUALITY },
 				capabilities,
 			),
 			["exiftool", "-all=", "-overwrite_original", output],

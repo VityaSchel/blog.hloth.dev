@@ -112,7 +112,7 @@ describe.each([
 		expect(after(alternate, "-pix_fmt")).toBe("rgb48be");
 	});
 
-	test("combines with the photo settings into the poster file", () => {
+	test("combines at the poster quality into the poster file", () => {
 		expect(combine.slice(0, 5)).toEqual([
 			"avifgainmaputil",
 			"combine",
@@ -123,8 +123,8 @@ describe.each([
 		expect(after(combine, "--cicp-base")).toBe("1/13/6");
 		expect(after(combine, "--cicp-alternate")).toBe("1/16/6");
 		expect(after(combine, "--max-headroom")).toBe(stops);
-		expect(after(combine, "-q")).toBe("82");
-		expect(after(combine, "--qgain-map")).toBe("90");
+		expect(after(combine, "-q")).toBe("60");
+		expect(after(combine, "--qgain-map")).toBe("60");
 		expect(after(combine, "-s")).toBe("4");
 		expect(after(combine, "--yuv-gain-map")).toBe("400");
 		expect(after(combine, "--downscaling")).toBe("2");
