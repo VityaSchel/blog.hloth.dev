@@ -68,7 +68,7 @@ export const spec: Contract = {
 			textAddCaption,
 		"the left side image's grip is reachable past the text beside it at 720 and 1280":
 			leftGripReachable,
-		"⌘/ on a selected side image opens its Block actions with Add caption":
+		"⌘/ on a selected side image opens its Block actions with Add caption at 720 and 1280":
 			hotkeyOnSide,
 	},
 };

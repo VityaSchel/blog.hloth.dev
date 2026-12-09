@@ -122,12 +122,17 @@ export const textAddCaption = async (context: ContractContext) => {
 export const hotkeyOnSide = async (context: ContractContext) => {
 	const { page } = context;
 	await openBeside(context, "right");
-	const figure = await reveal(page);
-	await figure.locator("img").first().click();
-	await expect(figure).toHaveClass(/is-selected/);
-	await page.keyboard.press("ControlOrMeta+/");
-	await expect(menu(page)).toBeVisible();
-	await expect(
-		menu(page).getByRole("menuitem", { name: ADD, exact: true }),
-	).toBeVisible();
+	for (const width of [720, 1280]) {
+		await page.setViewportSize({ width, height: 900 });
+		const figure = await reveal(page);
+		await figure.locator("img").first().click();
+		await expect(figure).toHaveClass(/is-selected/);
+		await page.keyboard.press("ControlOrMeta+/");
+		await expect(menu(page), `Block actions at ${width}`).toBeVisible();
+		await expect(
+			menu(page).getByRole("menuitem", { name: ADD, exact: true }),
+		).toBeVisible();
+		await page.keyboard.press("Escape");
+		await expect(menu(page)).toBeHidden();
+	}
 };
