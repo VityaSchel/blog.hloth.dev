@@ -11,6 +11,7 @@ const HANDLERS = {
 	onsettings: () => undefined,
 	onsource: () => undefined,
 	onaddmedia: () => undefined,
+	oncaption: () => undefined,
 };
 
 describe("the Header row switch in the table's block menu", () => {
