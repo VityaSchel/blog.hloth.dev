@@ -66,7 +66,7 @@ export const spec: Contract = {
 			settingsAddCaption,
 		"an image in the text gets its caption from its settings (bytes, ⌘Z)":
 			textAddCaption,
-		"the left side image's grip is reachable past the text beside it at 720 and 1280":
+		"the left side image's grip is reachable from the text and from the gutter at 720 and 1280":
 			leftGripReachable,
 		"⌘/ on a selected side image opens its Block actions with Add caption at 720 and 1280":
 			hotkeyOnSide,
