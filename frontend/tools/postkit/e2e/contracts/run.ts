@@ -8,6 +8,7 @@ import {
 	surfaceOf,
 } from "../helpers/contract-page";
 import { BODIES } from "../helpers/contract-checks";
+import { engineUse } from "../helpers/projects";
 import { quarantineEntries, quarantineTest } from "../helpers/quarantine";
 import {
 	holesOf,
@@ -37,6 +38,14 @@ const FIXTURES: Record<ContractFixture, FixtureName> = {
 	"real-post": "markdown",
 };
 
+const launchWith = (prefs: Contract["firefoxPrefs"]) => {
+	const base = engineUse("firefox")?.launchOptions;
+	return {
+		...base,
+		firefoxUserPrefs: { ...base?.firefoxUserPrefs, ...prefs },
+	};
+};
+
 const quarantined = (title: string) =>
 	quarantineEntries().find((entry) =>
 		entry.tests?.some((pattern) => new RegExp(pattern).test(title)),
@@ -46,6 +55,8 @@ const register = (spec: Contract) => {
 	const fixture = useFixture(FIXTURES[spec.fixture]);
 	let context: ContractContext | undefined;
 	test.use({ viewport: { width: 720, height: 900 } });
+	if (spec.firefoxPrefs)
+		test.use({ launchOptions: launchWith(spec.firefoxPrefs) });
 	test.beforeEach(async ({ page }) => {
 		await fixture.write();
 		const before = await fixture.source();

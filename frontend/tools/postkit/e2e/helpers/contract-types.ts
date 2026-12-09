@@ -88,6 +88,7 @@ export type Contract = {
 	actions?: ContractAction[];
 	disabled?: DisabledItem[];
 	widths?: ContractWidth[];
+	firefoxPrefs?: Record<string, string | number | boolean>;
 	reopen?: {
 		mouse: [string, string];
 		keyboard: string;
