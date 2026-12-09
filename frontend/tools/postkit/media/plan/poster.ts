@@ -84,7 +84,7 @@ export const hdrPosterPlan = (
 		commands: [
 			frameOf(source, frame),
 			toneMap(frame, sdr),
-			still(sdr, "rgb24", base),
+			still(sdr, "rgb24", base, "scale=flags=accurate_rnd+full_chroma_int"),
 			still(
 				frame,
 				"rgb48be",

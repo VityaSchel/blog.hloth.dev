@@ -99,6 +99,8 @@ describe.each([
 			"1",
 			"-update",
 			"1",
+			"-vf",
+			"scale=flags=accurate_rnd+full_chroma_int",
 			"-pix_fmt",
 			"rgb24",
 			"/out/scratch/a-poster-base.png",
