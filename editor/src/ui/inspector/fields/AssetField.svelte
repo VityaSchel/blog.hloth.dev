@@ -58,7 +58,7 @@
 	const upload = $derived(tracked ? uploadOf(tracked) : undefined);
 	const busy = $derived(upload && !isSettled(upload.state));
 	const rendered = $derived(
-		(void identifier, renderedMedia(selectedAssetElement())),
+		(void identifier, renderedMedia(selectedAssetElement(), accept)),
 	);
 	const session = $derived(sessionFacts(identifier));
 

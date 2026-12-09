@@ -132,4 +132,29 @@ describe("renderedMedia", () => {
 		expect(renderedMedia(figure).thumbnail).toContain("/thumb.avif");
 		expect(renderedMedia(null)).toMatchObject({ file: null, url: null });
 	});
+
+	test("an image field on a rendered video shows the poster file", async () => {
+		await import("./dom");
+		const { renderedMedia } = await import("../src/media/media-meta");
+		const poster =
+			"/@fs/tmp/post/b661752a21a53afe-poster.avif?origWidth=640&origHeight=360&origFormat=avif";
+		const figure = document.createElement("figure");
+		figure.innerHTML = `<video poster="${poster}" preload="none"><source src="/tmp/post/b661752a21a53afe.webm"></video>`;
+		expect(renderedMedia(figure, "image")).toEqual({
+			width: 640,
+			height: 360,
+			file: "b661752a21a53afe-poster.avif",
+			url: poster,
+			format: "AVIF",
+			thumbnail: poster,
+		});
+		expect(renderedMedia(figure).file).toBe("b661752a21a53afe.webm");
+		expect(renderedMedia(figure).thumbnail).toBe(poster);
+		figure.innerHTML = "<video><source src='/a.webm'></video>";
+		expect(renderedMedia(figure, "image")).toMatchObject({
+			file: null,
+			url: null,
+			thumbnail: null,
+		});
+	});
 });

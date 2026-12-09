@@ -69,7 +69,7 @@
 	const before = $derived(own.spec.props.filter((prop) => prop.name === "src"));
 	const after = $derived(
 		own.spec.props.filter(
-			(prop) => !["src", "srcHvc1", "alt"].includes(prop.name),
+			(prop) => !["src", "srcHvc1", "poster", "alt"].includes(prop.name),
 		),
 	);
 

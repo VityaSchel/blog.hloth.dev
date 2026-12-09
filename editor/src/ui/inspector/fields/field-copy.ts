@@ -47,6 +47,10 @@ const SHARED: Record<string, Copy> = {
 	"Video.srcHvc1": {
 		description: "Optional HEVC copy that Safari plays instead.",
 	},
+	"Video.poster": {
+		description:
+			"Shown until the video plays. Uploads make it from the first frame.",
+	},
 	"Video.alt": {
 		description: "Describe what the video shows.",
 		placeholder: "Describe what the video shows",

@@ -8,7 +8,7 @@ type Range = { min: number; max: number; step: number; fallback: number };
 
 type TextFlags = { required?: boolean; allowEmpty?: boolean; excludes?: string };
 
-type AssetFlags = { variant?: number; companion?: string };
+type AssetFlags = { variant?: number; companion?: string; poster?: string };
 
 export type PropSpec = BasePropSpec &
 	(
@@ -73,6 +73,7 @@ export const componentSpecs = [
 				label: "Source",
 				accept: "video",
 				companion: "srcHvc1",
+				poster: "poster",
 			},
 			{
 				kind: "asset",
@@ -81,6 +82,7 @@ export const componentSpecs = [
 				accept: "video",
 				variant: 1,
 			},
+			{ kind: "asset", name: "poster", label: "Poster", accept: "image" },
 			{ kind: "string", name: "alt", label: "Alt text" },
 			{ kind: "boolean", name: "autoplay", label: "Autoplay" },
 			{

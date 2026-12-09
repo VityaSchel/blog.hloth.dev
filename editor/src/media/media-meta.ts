@@ -106,17 +106,33 @@ const thumbnailOf = (element: Element) => {
 	return element.querySelector("video")?.getAttribute("poster") ?? null;
 };
 
-export const renderedMedia = (host: Element | null): RenderedMedia => {
+const posterOf = (video: HTMLVideoElement): RenderedMedia => {
+	const url = video.getAttribute("poster");
+	const file = fileFromUrl(url);
+	return {
+		...originalSize(url),
+		file,
+		url,
+		format: formatOf(file),
+		thumbnail: url,
+	};
+};
+
+export const renderedMedia = (
+	host: Element | null,
+	accept?: "image" | "video",
+): RenderedMedia => {
 	const element = cellMedia(host) ?? host;
+	const shown = element?.querySelector("video");
+	if (accept === "image" && shown) return posterOf(shown);
 	const url = element ? mediaUrl(element) : null;
 	const file = fileFromUrl(url);
-	const video = element?.querySelector("video");
-	const size = video?.videoWidth
-		? { width: video.videoWidth, height: video.videoHeight }
+	const size = shown?.videoWidth
+		? { width: shown.videoWidth, height: shown.videoHeight }
 		: originalSize(url);
 	return {
 		...size,
-		duration: video?.duration,
+		duration: shown?.duration,
 		file,
 		url,
 		format: formatOf(file),
