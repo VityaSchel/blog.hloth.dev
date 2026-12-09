@@ -45,6 +45,7 @@
     - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
     - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
     - switch "Blur until clicked" [checked]: Blur until clicked Blurred on the page until a reader clicks it.
+    - switch "Open original on click": Open original on click Links the uploaded JPEG · 4032 × 3024 · 3.4 MB, without location or camera details.
     - button "Add caption"
 # aria-keyshortcuts
 - "Close settings": Escape
