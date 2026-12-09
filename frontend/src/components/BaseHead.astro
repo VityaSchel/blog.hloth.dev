@@ -7,7 +7,6 @@ import FallbackImage from "$assets/banner.jpg";
 import LoadingIndicator from "astro-loading-indicator/component";
 import type { ImageMetadata } from "astro";
 import { SITE_TITLE } from "$consts";
-import { ClientRouter } from "astro:transitions";
 import { getImage } from "astro:assets";
 
 type Props = {
@@ -73,6 +72,14 @@ const banner = await getImage({
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{/* Inline: Chromium misses a linked opt-in on big pages */}
+<style is:inline>
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+		}
+	}
+</style>
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -139,7 +146,6 @@ const banner = await getImage({
 	)
 }
 
-<ClientRouter />
 <LoadingIndicator
 	color="var(--theme-switch-night)"
 	threshold={false}
