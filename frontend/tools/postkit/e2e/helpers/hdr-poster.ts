@@ -60,6 +60,21 @@ export const buildHdrClip = async () => {
 	return clip;
 };
 
+export const SDR_CLIP = "sdr-poster-clip.mp4";
+
+export const buildSdrClip = async () => {
+	const directory = path.join(inputsRoot, "sdr-poster");
+	await mkdir(directory, { recursive: true });
+	const clip = path.join(directory, SDR_CLIP);
+	await run("ffmpeg", [
+		...["-v", "error", "-y", "-f", "lavfi"],
+		...["-i", "testsrc2=s=640x360:d=1:r=10", "-c:v", "libx264"],
+		...["-threads", "1", "-pix_fmt", "yuv420p"],
+		...["-fflags", "+bitexact", "-flags:v", "+bitexact", clip],
+	]);
+	return clip;
+};
+
 export const pickVideo = async (page: Page, file: string, anchor: string) => {
 	await caretAtParagraphEnd(page, anchor);
 	await page.keyboard.type("/vid");
