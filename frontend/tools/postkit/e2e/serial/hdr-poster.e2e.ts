@@ -18,7 +18,7 @@ import {
 	posterDecodes,
 	posterTags,
 	shownMean,
-	withPoster,
+	expectPosterForm,
 } from "../helpers/hdr-poster";
 
 holdMediaQueue();
@@ -53,7 +53,7 @@ test.afterEach(async ({ page }) => {
 	await removeFiles(realDirectory, created);
 });
 
-test("v · an HDR clip through /video gets a gain-map poster that Firefox shows unclipped", async ({
+test("v · an HDR clip through /video gets a gain-map poster on its Video that Firefox shows unclipped", async ({
 	page,
 }) => {
 	const result = await pickVideo(page, clip, "Xerum, quo qui aut");
@@ -77,10 +77,7 @@ test("v · an HDR clip through /video gets a gain-map poster that Firefox shows 
 	expect(facts.gainMapBytes).toBeGreaterThan(0);
 
 	await waitForSaved(page);
-	const source = withPoster(await readRealPost(), result.identifiers, poster);
-	await releaseEditor(page);
-	await writeRealPost(source);
-	await openRealPost(page);
+	expectPosterForm(await readRealPost(), result.identifiers, result.files);
 	const video = page.locator(
 		`.postkit-content video[poster*="${path.basename(poster, ".avif")}"]`,
 	);

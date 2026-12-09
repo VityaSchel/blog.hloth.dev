@@ -111,22 +111,23 @@ export const posterTags = async (file: string) => {
 	};
 };
 
-export const withPoster = (
+export const expectPosterForm = (
 	source: string,
-	[video, hvc1]: string[],
-	poster: string,
+	[video, hvc1, poster]: string[],
+	[webm, mp4, avif]: string[],
 ) => {
-	const name = `${video}Poster`;
-	const hvc1Import = new RegExp(`^import ${hvc1} from .*$`, "m");
-	const attribute = `srcHvc1={${hvc1}}`;
-	expect(source).toMatch(hvc1Import);
-	expect(source).toContain(`<Video src={${video}} ${attribute}`);
-	return source
-		.replace(
-			hvc1Import,
-			(line) => `${line}\nimport ${name} from "./${poster}";`,
-		)
-		.replace(attribute, `${attribute} poster={${name}}`);
+	expect(poster, "the poster import is named after the video").toBe(
+		`${video}Poster`,
+	);
+	expect(source).toContain(
+		[
+			`import ${video} from "./${webm}";`,
+			`import ${hvc1} from "./${mp4}";`,
+			`import ${poster} from "./${avif}";`,
+			"",
+			`<Video src={${video}} srcHvc1={${hvc1}} poster={${poster}} alt="" />`,
+		].join("\n"),
+	);
 };
 
 const cornerMean = async (image: Sharp): Promise<number[]> => {
