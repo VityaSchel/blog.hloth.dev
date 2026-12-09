@@ -13,6 +13,7 @@
 	import { fieldConsequences, type FieldChange } from "../field-consequences";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
 	import PropField from "./fields/PropField.svelte";
+	import OriginalField from "./fields/OriginalField.svelte";
 	import {
 		fallbackFor,
 		headroomFor,
@@ -52,15 +53,26 @@
 </script>
 
 {#each shown as prop (prop.name)}
-	<PropField
-		component={target.spec.name}
-		{prop}
-		{slug}
-		history={() => view}
-		attribute={namedAttribute(attributes, prop.name)}
-		checked={isOn(attributes, specProps, prop.name)}
-		fallback={fallbackFor(attributes, specProps, prop)}
-		headroom={headroom(prop)}
-		onchange={commit}
-	/>
+	{#if prop.kind === "original"}
+		<OriginalField
+			id="postkit-field-{prop.name}"
+			label={prop.label}
+			{slug}
+			source={namedAttribute(attributes, "src")}
+			attribute={namedAttribute(attributes, prop.name)}
+			onchange={commit}
+		/>
+	{:else}
+		<PropField
+			component={target.spec.name}
+			{prop}
+			{slug}
+			history={() => view}
+			attribute={namedAttribute(attributes, prop.name)}
+			checked={isOn(attributes, specProps, prop.name)}
+			fallback={fallbackFor(attributes, specProps, prop)}
+			headroom={headroom(prop)}
+			onchange={commit}
+		/>
+	{/if}
 {/each}
