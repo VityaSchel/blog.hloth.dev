@@ -54,7 +54,11 @@ let {
 					</div>
 				</main>
 			</div>
-			<Footer {activeCategory} />
+			<div class="relative z-[-1] grid overflow-y-clip">
+				<div class="flex h-[200%] flex-col justify-end self-end">
+					<Footer {activeCategory} />
+				</div>
+			</div>
 		</div>
 	</body>
 </html>
