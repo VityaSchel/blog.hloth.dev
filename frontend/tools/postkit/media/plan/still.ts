@@ -4,6 +4,7 @@ import type { Probe } from "../probe";
 import {
 	CICP,
 	colorSpaceOf,
+	profileArgs,
 	type EncodeSettings,
 	type StillPlan,
 } from "./types";
@@ -24,6 +25,7 @@ const avifenc = (
 	chroma,
 	"--cicp",
 	cicp,
+	...profileArgs(cicp),
 	output,
 ];
 

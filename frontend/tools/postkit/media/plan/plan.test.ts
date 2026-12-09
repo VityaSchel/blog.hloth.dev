@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { colorSpaceOf, plan, type Plan } from "../plan";
+import { colorSpaceOf, DISPLAY_P3_ICC, plan, type Plan } from "../plan";
 import { snippetFor } from "../snippet";
 import type { Probe } from "../probe";
 
@@ -44,6 +44,24 @@ describe("still plans", () => {
 		expect(encode[encode.indexOf("-d") + 1]).toBe("8");
 		expect(encode[encode.indexOf("--cicp") + 1]).toBe("1/13/6");
 		expect(encode).not.toContain("--icc");
+	});
+
+	test("embed the Display P3 profile beside the P3 nclx tag", () => {
+		const result = plan(
+			still({ iccDescription: "Display P3" }),
+			"/out",
+			"a.avif",
+		);
+		const [, encode] = commandsOf(result);
+		expect(encode[encode.indexOf("--cicp") + 1]).toBe("12/13/6");
+		expect(encode[encode.indexOf("--icc") + 1]).toBe(DISPLAY_P3_ICC);
+		expect(encode.at(-1)).toBe("/out/a.avif");
+	});
+
+	test("ship the 480-byte Display P3 profile", async () => {
+		const icc = await Bun.file(DISPLAY_P3_ICC).bytes();
+		expect(icc.length).toBe(480);
+		expect(Buffer.from(icc.subarray(36, 40)).toString("latin1")).toBe("acsp");
 	});
 
 	test("use 4:2:0 for subsampled photos and 4:4:4 for screenshots", () => {

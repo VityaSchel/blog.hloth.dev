@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { plan } from ".";
+import { DISPLAY_P3_ICC, plan } from ".";
 import type { Probe } from "../probe";
 import { HDR_PAIR } from "../hdr/pair";
 import { stepsOf } from "../run-plan";
@@ -30,6 +30,7 @@ describe("plans follow the format decision", () => {
 		const encode = result.commands[1];
 		expect(encode[0]).toBe("avifenc");
 		expect(encode[encode.indexOf("--cicp") + 1]).toBe("12/13/6");
+		expect(encode[encode.indexOf("--icc") + 1]).toBe(DISPLAY_P3_ICC);
 		expect(encode.at(-1)).toBe("/out/a.avif");
 	});
 
@@ -115,6 +116,8 @@ describe("plans follow the format decision", () => {
 			(command) => command[command.indexOf("-q") + 1],
 		);
 		expect(qualities).toEqual(["72", "62", "52"]);
+		for (const command of avif.shrink!.commands)
+			expect(command[command.indexOf("--icc") + 1]).toBe(DISPLAY_P3_ICC);
 		expect(
 			avif.shrink!.commands.every(
 				(command) => command.at(-1) === "/out/a.avif",
