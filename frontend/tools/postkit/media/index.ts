@@ -80,7 +80,7 @@ export const ingest = async (
 		return {
 			plan: encodePlan,
 			outputs,
-			snippet: snippetFor(encodePlan),
+			snippet: snippetFor(encodePlan, outputs),
 			...(headroom === undefined ? {} : { headroom }),
 		};
 	} finally {
