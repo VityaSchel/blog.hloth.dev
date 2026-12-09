@@ -28,7 +28,10 @@ const buildCacheDir = astroBuildCacheDir();
 // https://astro.build/config
 /** @type { import("astro").AstroUserConfig } */
 export default defineConfig({
-	prefetch: true,
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: "hover",
+	},
 	compressHTML: true,
 	site: "https://blog.hloth.dev",
 	experimental: {
