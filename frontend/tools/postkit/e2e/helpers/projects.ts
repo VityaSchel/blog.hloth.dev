@@ -22,7 +22,7 @@ const PROBE_SPEC = /(^|\/)worker-probe\.e2e\.ts$/;
 
 const SYSTEM_CHROMIUM = "/Applications/Chromium.app/Contents/MacOS/Chromium";
 
-export const engineUse = (engine: Engine): Project["use"] =>
+export const engineUse = (engine: Engine): PlaywrightTestConfig["use"] =>
 	engine === "firefox"
 		? {
 				browserName: "firefox",
