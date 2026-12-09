@@ -117,13 +117,16 @@ export const setFrontmatter = async (
 	});
 };
 
-export const registerImport = async (
+export const registerImport = (slug: string, stem: string, file: string) =>
+	registerNamedImport(slug, stem.replace(/\W/g, "").slice(0, 12), file);
+
+export const registerNamedImport = async (
 	slug: string,
-	stem: string,
+	name: string,
 	file: string,
 ): Promise<string> => {
 	const session = await getSession(slug);
-	const base = stem.replace(/\W/g, "").slice(0, 12) || "asset";
+	const base = name.replace(/\W/g, "") || "asset";
 	let identifier = base;
 	let counter = 2;
 	while (session.declarations.imports.has(identifier))

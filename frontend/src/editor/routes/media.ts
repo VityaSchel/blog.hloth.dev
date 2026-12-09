@@ -3,7 +3,7 @@ import path from "node:path";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { ingest, quarantineRoot } from "../../../tools/postkit/media";
-import { importName } from "../../../tools/postkit/media/snippet";
+import { importName, landedPoster } from "../../../tools/postkit/media/snippet";
 import {
 	createJobs,
 	JOB_ID,
@@ -16,6 +16,7 @@ import { documentDirectory } from "blog.hloth.dev-editor/src/host/documents";
 import {
 	getSession,
 	registerImport,
+	registerNamedImport,
 } from "blog.hloth.dev-editor/src/host/session";
 import { trackUpload } from "blog.hloth.dev-editor/src/host/asset-trash";
 import {
@@ -76,6 +77,11 @@ const convert = async (slug: string, file: File, job: string) => {
 		if (result.plan.kind === "video")
 			identifiers.push(
 				await registerImport(slug, `${identifier}Hvc1`, files[1]),
+			);
+		const poster = landedPoster(result.plan, result.outputs);
+		if (poster)
+			identifiers.push(
+				await registerNamedImport(slug, `${identifier}Poster`, poster),
 			);
 		const body: UploadResponse = {
 			status: "ok",
