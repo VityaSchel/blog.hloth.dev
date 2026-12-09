@@ -49,6 +49,21 @@ describe("stream rates from ffprobe", () => {
 	test("nothing known is reported as nothing known", () => {
 		expect(ratesOf({})).toEqual({ hasAudio: false });
 	});
+
+	test.each([
+		["smpte2084", "pq"],
+		["arib-std-b67", "hlg"],
+		["bt709", undefined],
+		["unknown", undefined],
+	])("a video transfer of %s reads as %s", (color_transfer, transfer) => {
+		const rates = ratesOf({
+			streams: [
+				{ codec_type: "audio", color_transfer: "smpte2084" },
+				{ codec_type: "video", color_transfer },
+			],
+		});
+		expect(rates.transfer).toBe(transfer as "pq" | "hlg" | undefined);
+	});
 });
 
 const workspace = await mkdtemp(path.join(tmpdir(), "postkit-streams-"));
@@ -84,6 +99,33 @@ describe.skipIf(!tools.every(locate))("ffprobe", () => {
 		expect(streams?.hasAudio).toBe(true);
 		expect(streams?.video).toBeGreaterThan(0);
 		expect(streams?.audio).toBeGreaterThan(0);
+	});
+
+	test.each([
+		["smpte2084", "pq"],
+		["arib-std-b67", "hlg"],
+		["bt709", undefined],
+	])("a clip tagged %s probes as %s", async (trc, transfer) => {
+		const clip = path.join(workspace, `${trc}.mp4`);
+		await runOrThrow([
+			"ffmpeg",
+			"-v",
+			"error",
+			"-f",
+			"lavfi",
+			"-i",
+			"testsrc=duration=1:size=64x48:rate=10",
+			"-vf",
+			`setparams=color_trc=${trc}`,
+			"-c:v",
+			"libx265",
+			"-x265-params",
+			"log-level=error",
+			clip,
+		]);
+		expect((await probe(clip)).streams?.transfer).toBe(
+			transfer as "pq" | "hlg" | undefined,
+		);
 	});
 
 	test("a file ffprobe cannot read gives no rates instead of failing", async () => {
