@@ -137,3 +137,14 @@ export const registerNamedImport = async (
 	);
 	return identifier;
 };
+
+export const registerSharedImport = async (
+	slug: string,
+	name: string,
+	file: string,
+): Promise<string> => {
+	const session = await getSession(slug);
+	for (const [identifier, line] of session.declarations.imports)
+		if (line === importStatement(identifier, `./${file}`)) return identifier;
+	return registerNamedImport(slug, name, file);
+};
