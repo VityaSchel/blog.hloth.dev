@@ -60,6 +60,7 @@
 	};
 
 	const toggle = (next: boolean) => {
+		if (busy) return;
 		error = null;
 		if (next) void ship();
 		else onchange([["original", null]]);
@@ -77,7 +78,7 @@
 			{id}
 			{label}
 			checked={on || busy}
-			disabled={busy || missing}
+			disabled={missing && !busy}
 			{description}
 			onchange={toggle}
 		/>
