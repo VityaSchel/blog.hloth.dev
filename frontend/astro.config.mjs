@@ -22,6 +22,7 @@ import {
 	astroBuildCache,
 	astroBuildCacheDir,
 } from "./src/lib/cache/astro-build-cache";
+import { astroBrotli } from "./src/lib/precompress/astro-brotli";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url)) + "/";
 const buildCacheDir = astroBuildCacheDir();
@@ -47,6 +48,7 @@ export default defineConfig({
 		}),
 		editor(),
 		buildCacheDir ? astroBuildCache() : null,
+		astroBrotli(),
 	],
 	outDir: "dist-new",
 	cacheDir: buildCacheDir ?? "./node_modules/.astro",
