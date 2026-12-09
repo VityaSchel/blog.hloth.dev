@@ -1,4 +1,12 @@
-import { copyFile, mkdir, mkdtemp, rename, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import {
+	copyFile,
+	mkdir,
+	mkdtemp,
+	readFile,
+	rename,
+	rm,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { verify } from "../verify";
@@ -72,7 +80,14 @@ export const proveCopy = async (source: string, copy: string) => {
 	return { before, after };
 };
 
+const sameBytes = async (a: string, b: string) => {
+	if (!existsSync(b)) return false;
+	const [left, right] = await Promise.all([readFile(a), readFile(b)]);
+	return left.equals(right);
+};
+
 const moveInto = async (file: string, target: string) => {
+	if (await sameBytes(file, target)) return;
 	try {
 		await rename(file, target);
 	} catch (error) {

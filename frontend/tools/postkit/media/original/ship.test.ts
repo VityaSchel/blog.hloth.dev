@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
@@ -120,6 +120,13 @@ describe.skipIf(!ready)("shipOriginal", () => {
 		expect(after.hdr).toEqual(before.hdr!);
 		expect(result.facts).toMatchObject({ format: "HEIC", downloads: true });
 		expect(Object.keys(kept).filter((key) => /GPS/.test(key))).toEqual([]);
+	});
+
+	test("shipping the same upload again leaves the landed file alone", async () => {
+		const { target } = await ship("webp");
+		const before = (await stat(target)).ino;
+		await ship("webp");
+		expect((await stat(target)).ino).toBe(before);
 	});
 
 	test("an unsupported format is refused and nothing lands", async () => {
