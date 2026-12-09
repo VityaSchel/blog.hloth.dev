@@ -47,7 +47,9 @@ export const ingest = async (
 		);
 	const extension = probed.kind === "video" ? "webm" : "avif";
 	const fileName = await contentName(source, settings, extension);
-	const combineJobs = probed.hdr !== undefined && (await combineSupportsJobs());
+	const combines =
+		probed.hdr !== undefined || probed.streams?.transfer !== undefined;
+	const combineJobs = combines && (await combineSupportsJobs());
 	const staging = await mkdtemp(path.join(tmpdir(), "postkit-encode-"));
 	try {
 		const encodePlan = plan(probed, staging, fileName, settings, {

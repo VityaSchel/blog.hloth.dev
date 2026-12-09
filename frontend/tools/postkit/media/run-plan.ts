@@ -3,6 +3,7 @@ import { runOrThrow } from "./toolchain";
 import { throwIfAborted } from "./cancel";
 import { HDR_PAIR, hdrPairBinary } from "./hdr/pair";
 import { stepCeiling, withinCeiling, type CeilingOf } from "./step-ceiling";
+import { runPoster, type PosterFallback } from "./run-poster";
 import type { HdrPlan, Plan, ShrinkSteps } from "./plan";
 
 export type StepReport = (done: number, total: number, step: string) => void;
@@ -11,6 +12,7 @@ export type RunOptions = {
 	signal?: AbortSignal;
 	onStep?: StepReport;
 	ceiling?: CeilingOf;
+	onPosterFallback?: PosterFallback;
 };
 
 type Step = (
@@ -92,7 +94,7 @@ const shrink = async (
 
 const runSequence = async (
 	plan: Exclude<Plan, HdrPlan>,
-	{ signal, onStep, ceiling = stepCeiling }: RunOptions,
+	{ signal, onStep, ceiling = stepCeiling, onPosterFallback }: RunOptions,
 ) => {
 	const resolve = await resolver(plan.commands);
 	const steps = stepsOf(plan);
@@ -107,7 +109,15 @@ const runSequence = async (
 		for (const [index, command] of plan.commands.entries()) {
 			const runCommand = (argv: string[]) =>
 				runStep(argv, steps[index] ?? "encoding", signal);
-			await runCommand(command);
+			if (plan.kind === "video" && command.at(-1) === plan.posterOutput)
+				await runPoster({
+					hdrPoster: plan.hdrPoster,
+					fallback: command,
+					runCommand,
+					signal,
+					onFallback: onPosterFallback,
+				});
+			else await runCommand(command);
 			if (plan.kind === "video") {
 				const output = command.at(-1) ?? "";
 				await shrink(output, plan.shrink?.[output], runCommand);
