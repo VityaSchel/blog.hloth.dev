@@ -74,6 +74,10 @@ export const standaloneRoundTrip = async (context: ContractContext) => {
 	const report = await expectStripped(seeded.standalone, file);
 	expect(report.isoGainMap, "the Ultra HDR gain map survives").toBeTruthy();
 	await expect(toggle).toHaveAttribute("aria-checked", "true");
+	await expect(
+		toggle,
+		"focus stays on the switch while it copies",
+	).toBeFocused();
 	await expect(note(page)).toContainText("Opens JPEG · 320 × 240");
 	const sha = await expectServed(page, STANDALONE.stem, file);
 	const published = await pageLink(
