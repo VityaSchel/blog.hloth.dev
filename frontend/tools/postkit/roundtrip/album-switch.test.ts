@@ -51,9 +51,8 @@ describe("switching every album of every post changes only its tags; a carousel 
 		const baseline = createBaseline(source);
 		const doc = docFromBaseline(baseline);
 		const albums = albumsOf(doc);
-		if (!albums.length) continue;
-		test(`${slug}: ${albums.length} albums, there and back`, () => {
-			albums.forEach(({ node }, index) => {
+		albums.forEach(({ node }, index) => {
+			test(`${slug}: album ${index + 1} of ${albums.length}, there and back`, () => {
 				const tag = node.attrs.name as Tag;
 				const start = node.attrs.sourceStart as number;
 				const there = switched(doc, index, OTHER[tag]);
@@ -70,7 +69,7 @@ describe("switching every album of every post changes only its tags; a carousel 
 				const saved = createBaseline(file);
 				const back = switched(docFromBaseline(saved), index, tag);
 				expect(serializeDoc(back, saved)).toBe(kept);
-			});
-		}, 120_000);
+			}, 30_000);
+		});
 	}
 });
