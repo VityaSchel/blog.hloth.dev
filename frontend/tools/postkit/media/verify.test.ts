@@ -33,3 +33,45 @@ describe.skipIf(!Bun.which("exiftool"))("colour profiles", () => {
 		);
 	});
 });
+
+describe.skipIf(!Bun.which("exiftool"))("rules for shipped originals", () => {
+	test("a kept camera profile is not a finding, but its own tags still are", async () => {
+		const profile = new Uint8Array(await Bun.file(DISPLAY_P3_ICC).bytes());
+		profile[84] ^= 0xff;
+		const icc = path.join(dir, "camera.icc");
+		await Bun.write(icc, profile);
+		const jpeg = path.join(dir, "camera.jpg");
+		const proc = Bun.spawn([
+			"magick",
+			"-size",
+			"8x8",
+			"xc:#808080",
+			"-profile",
+			icc,
+			jpeg,
+		]);
+		await proc.exited;
+		expect((await verify(jpeg)).clean).toBe(false);
+		expect(await verify(jpeg, { anyProfile: true })).toMatchObject({
+			clean: true,
+		});
+		const tagged = Bun.spawn([
+			"exiftool",
+			"-q",
+			"-overwrite_original",
+			"-GPSLatitude=1",
+			"-XMP-dc:Title=kept",
+			jpeg,
+		]);
+		await tagged.exited;
+		const kept = await verify(jpeg, { anyProfile: true, xmpByTag: true });
+		const tags = kept.findings.map(({ tag }) => tag);
+		expect(tags).toContain("GPS:GPSLatitude");
+		expect(tags.filter((tag) => /^(ICC|embedded|XMP)/.test(tag))).toEqual([]);
+	});
+
+	test("xmpByTag skips only the XMP marker, and embedded reads every document", async () => {
+		const plain = await verify(TAGGED_AVIF, { embedded: true });
+		expect(plain).toMatchObject({ clean: true, findings: [] });
+	});
+});

@@ -39,7 +39,9 @@ const encode = async (
 		await run(["xattr", "-c", ...outputs]);
 		if (plan.kind === "hdr") await gainMaps(outputs, plan.headroom);
 		await decodes(outputs, plan.kind !== "still");
-		const verifications = await Promise.all(outputs.map(verify));
+		const verifications = await Promise.all(
+			outputs.map((output) => verify(output)),
+		);
 		if (verifications.some((result) => !result.clean)) {
 			const leaks = verifications
 				.flatMap((result) => result.findings.map((finding) => finding.tag))
