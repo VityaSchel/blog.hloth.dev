@@ -1,5 +1,6 @@
 import type { DocumentResult, SaveResult } from "../api";
 import { MEDIA_ENDPOINT } from "../media/protocol";
+import { ORIGINAL_ENDPOINT, type OriginalInfo } from "../media/original-client";
 import { createFakeMedia, windowClock, type Clock } from "./fake-media";
 import { galleryXhr, urlOf } from "./fake-xhr";
 
@@ -14,6 +15,18 @@ const json = (body: unknown, status = 200) =>
 
 const pathOf = (input: RequestInfo | URL) =>
 	urlOf(input instanceof Request ? input.url : input);
+
+const STORED: OriginalInfo = {
+	stored: {
+		name: "upload.jpg",
+		format: "JPEG",
+		bytes: 3_565_158,
+		width: 4032,
+		height: 3024,
+		downloads: false,
+	},
+	shipped: null,
+};
 
 const EMPTY: DocumentResult = {
 	doc: { type: "doc", content: [{ type: "paragraph" }] },
@@ -76,6 +89,8 @@ export const createFakeHost = ({
 				return json({ ...document, version });
 			case MEDIA_ENDPOINT:
 				return answerMedia(url, method);
+			case ORIGINAL_ENDPOINT:
+				return json(STORED);
 		}
 		return null;
 	};
