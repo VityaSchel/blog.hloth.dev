@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import type { Probe } from "../probe";
 import type { Decoder } from "../formats";
 import type { HeadroomCheck } from "../hdr/gain-map";
@@ -63,6 +64,13 @@ export const CICP: Record<ColorSpace, string> = {
 };
 
 export const CICP_PQ_P3 = "12/16/6";
+
+export const DISPLAY_P3_ICC = fileURLToPath(
+	new URL("./display-p3.icc", import.meta.url),
+);
+
+export const profileArgs = (cicp: string): string[] =>
+	cicp === CICP["display-p3"] ? ["--icc", DISPLAY_P3_ICC] : [];
 
 export const colorSpaceOf = (probe: Probe): ColorSpace =>
 	probe.iccDescription?.toLowerCase().includes("p3") ? "display-p3" : "srgb";
