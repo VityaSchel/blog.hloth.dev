@@ -49,6 +49,7 @@ export default {
 		`${STRIP} [data-upload-slot] img`,
 		`${OPEN} [data-slot=item-media]`,
 		`${OPEN} [aria-hidden=true][style*=background-image]`,
+		`${OPEN} [data-original-field]`,
 	],
 	states: {
 		default: {

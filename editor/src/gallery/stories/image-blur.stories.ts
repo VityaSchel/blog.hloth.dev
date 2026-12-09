@@ -11,6 +11,7 @@ const flatten = [`${IMAGE} img`, `${GRID} img`];
 const media = [
 	`${OPEN} [data-slot=item-media]`,
 	`${OPEN} [aria-hidden=true][style*=background-image]`,
+	`${OPEN} [data-original-field]`,
 ];
 const imageFields = [
 	`${OPEN} [role=radiogroup][aria-labelledby=postkit-field-display-as-label]`,

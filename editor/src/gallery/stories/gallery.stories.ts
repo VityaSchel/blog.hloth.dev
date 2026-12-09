@@ -14,6 +14,12 @@ const ADD = `${OPEN} button:has-text("Add images or videos")`;
 const DISPLAY = "#postkit-field-display-as";
 const LAYOUT = "#postkit-field-layout";
 const flatten = [`${GRID} img`];
+const MASKS = [
+	`${OPEN} [data-slot=item-media]`,
+	`${OPEN} [aria-hidden=true][style*=background-image]`,
+	`${OPEN} [data-original-field]`,
+];
+const SPACERS = '.ProseMirror > p:text-matches("^Spacer")';
 const FILE = { name: "IMG_4514.avif", from: "real-post/f0a77f269fae089b.avif" };
 
 const atRest: Action[] = [
@@ -42,10 +48,7 @@ export default {
 	group: "content",
 	fixture: "album",
 	capture: [GRID, SHOWN],
-	masks: [
-		`${OPEN} [data-slot=item-media]`,
-		`${OPEN} [aria-hidden=true][style*=background-image]`,
-	],
+	masks: MASKS,
 	states: {
 		default: {
 			widths: [720, 1280],
@@ -71,6 +74,7 @@ export default {
 				{ click: ROW(1) },
 				{ wait: `${OPEN} #postkit-field-alt` },
 			],
+			masks: [...MASKS, SPACERS],
 			flatten,
 		},
 		"layout-featured": {
