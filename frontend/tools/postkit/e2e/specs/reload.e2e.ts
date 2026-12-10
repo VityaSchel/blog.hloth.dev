@@ -104,3 +104,27 @@ test("a post page opts into view transitions and loads links as documents", asyn
 	expect(await documentPath(page)).toBe("/");
 	await expect(page.locator(ROUTER_META)).toHaveCount(0);
 });
+
+test("Back into the editor opens the saved text and keeps saving", async ({
+	page,
+}) => {
+	await openEditor(page);
+	await typeAtFixtureEnd(page, " Before leaving.");
+	await waitForSaved(page);
+	await waitForDisk((source) => source.includes("Before leaving."));
+	await page.goto(`/${fixtureSlug}`);
+	await page.goBack();
+	await page.waitForFunction(() => Boolean(window.__postkit));
+	await expect(page.locator(".postkit-content")).toContainText(
+		"Before leaving.",
+	);
+	await typeAtFixtureEnd(page, " After coming back.");
+	await waitForSaved(page);
+	const source = await waitForDisk((text) =>
+		text.includes(" After coming back."),
+	);
+	expect(source.replace(" After coming back.", "")).toContain(
+		"along the river. Before leaving.",
+	);
+	await expect(page.getByRole("alertdialog")).toHaveCount(0);
+});
