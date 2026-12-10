@@ -44,9 +44,8 @@ const check = async <T>(args: string[]): Promise<T> => {
 };
 
 export type Proof = {
-	personal: string[];
-	storedPersonal: string[];
-	findings: { tag: string }[];
+	stored: string[];
+	residue: string[];
 	differences: string[];
 	after: PixelReport;
 };

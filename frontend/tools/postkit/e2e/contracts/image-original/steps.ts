@@ -29,12 +29,10 @@ const note = (page: Page) => page.locator("#postkit-field-original-note");
 
 const expectStripped = async (stored: string, file: string) => {
 	const proof = await proveShipped(stored, file);
-	expect(
-		proof.storedPersonal.length,
-		"the seeded upload has GPS and names",
-	).toBeGreaterThan(5);
-	expect(proof.personal, "no location or identity").toEqual([]);
-	expect(proof.findings, "verify() finds nothing").toEqual([]);
+	expect(proof.stored, "the seeded upload has GPS and camera tags").toEqual(
+		expect.arrayContaining(["GPS:GPSLatitude", "IFD0:Make"]),
+	);
+	expect(proof.residue, "no metadata is left").toEqual([]);
 	expect(proof.differences, "decoded pixels and gain map").toEqual([]);
 	return proof.after;
 };
@@ -105,7 +103,7 @@ export const galleryPicture = async (context: ContractContext) => {
 	await openVariant(context, variant);
 	await openPicture(page, 1);
 	const toggle = originalSwitch(page);
-	await expect(note(page)).toContainText("Links the uploaded HEIC · 240 × 320");
+	await expect(note(page)).toContainText("Links the uploaded HEIC · 320 × 240");
 	await expect(note(page)).toContainText("Most browsers download this format.");
 	await toggle.click();
 	const on = await expectedFile("gallery");

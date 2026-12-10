@@ -29,7 +29,7 @@ export const spec: Contract = {
 		C14: "the original is bytes on disk (C9) and a file next to the post",
 	},
 	steps: {
-		"Open original on click ships the standalone image's upload without GPS, with its pixels and gain map, linked and served byte for byte; off trashes it, ⌘Z brings it back (bytes)":
+		"Open original on click ships the standalone image's upload without metadata, with its pixels and gain map, linked and served byte for byte; off trashes it, ⌘Z brings it back (bytes)":
 			standaloneRoundTrip,
 		"a gallery picture's HEIC original ships the same way and is linked as image/heic on the page (bytes)":
 			galleryPicture,
