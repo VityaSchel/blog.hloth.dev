@@ -12,6 +12,8 @@ export type TaggedOriginals = {
 	heic: string;
 	webp: string;
 	avif: string;
+	tiff: string;
+	gif: string;
 	ultraHdr: string;
 	appleHeic: string;
 };
@@ -86,6 +88,8 @@ export const buildTaggedOriginals = async (
 		heic: at("phone.heic"),
 		webp: at("photo.webp"),
 		avif: at("photo.avif"),
+		tiff: at("scan.tiff"),
+		gif: at("still.gif"),
 		ultraHdr: at("ultra-hdr.jpg"),
 		appleHeic: at("apple.heic"),
 	};
@@ -96,6 +100,8 @@ export const buildTaggedOriginals = async (
 		.jpeg({ quality: 90 })
 		.toFile(files.jpeg);
 	await sharp(sdr, raw).png().toFile(files.png);
+	await sharp(sdr, raw).removeAlpha().tiff().toFile(files.tiff);
+	await sharp(sdr, raw).gif().toFile(files.gif);
 	await sharp(sdr, raw).webp({ quality: 90 }).toFile(files.webp);
 	await runOrThrow([
 		"sips",
@@ -109,11 +115,18 @@ export const buildTaggedOriginals = async (
 	await runOrThrow(["avifenc", "-s", "8", "-q", "80", files.jpeg, files.avif]);
 	const appleHeic = await buildSwift(appleHeicSource);
 	await runOrThrow([appleHeic, files.ultraHdr, files.appleHeic]);
-	for (const file of [files.jpeg, files.heic, files.webp, files.avif])
+	for (const file of [
+		files.jpeg,
+		files.heic,
+		files.webp,
+		files.avif,
+		files.tiff,
+	])
 		await tag(file, [...PERSONAL_TAGS, ...CAPTURE_TAGS]);
 	for (const file of [files.ultraHdr, files.appleHeic])
 		await tag(file, PERSONAL_TAGS);
 	await tag(files.png, PNG_TAGS);
-	await tag(files.jpeg, ["-Comment=Photo by Private Person"]);
+	for (const file of [files.jpeg, files.gif])
+		await tag(file, ["-Comment=Photo by Private Person"]);
 	return files;
 };

@@ -1,32 +1,6 @@
 import { buildTaggedOriginals } from "../fixtures/tagged-originals";
-import { run } from "../toolchain";
-import { verify } from "../verify";
-import { ORIGINAL_RULES } from "./formats";
 import { differences, pixelReport } from "./pixels";
-
-const PERSONAL =
-	/GPS|Serial|Owner|Artist|Copyright|Make|Model|DateTime|Creator|City|Location|Author|Comment|Software/;
-
-const EMBEDDED_ENCODER = /^Doc[\d-]+:File:Comment$/;
-
-export const personalTags = async (file: string) => {
-	const { stdout } = await run([
-		"exiftool",
-		"-j",
-		"-ee",
-		"-G3:1",
-		"-a",
-		"-u",
-		file,
-	]);
-	const record = JSON.parse(stdout)[0] as Record<string, unknown>;
-	return Object.keys(record).filter(
-		(key) =>
-			PERSONAL.test(key) &&
-			!/^(Doc[\d-]+:)?ICC[-_]/.test(key) &&
-			!EMBEDDED_ENCODER.test(key),
-	);
-};
+import { residueOf } from "./residue";
 
 export const proveShipped = async (stored: string, copy: string) => {
 	const [before, after] = await Promise.all([
@@ -34,9 +8,8 @@ export const proveShipped = async (stored: string, copy: string) => {
 		pixelReport(copy),
 	]);
 	return {
-		personal: await personalTags(copy),
-		storedPersonal: await personalTags(stored),
-		findings: (await verify(copy, ORIGINAL_RULES)).findings,
+		stored: await residueOf(stored),
+		residue: await residueOf(copy),
 		differences: differences(before, after),
 		after,
 	};

@@ -6,31 +6,22 @@ import {
 	readFile,
 	rename,
 	rm,
+	writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { verify } from "../verify";
-import {
-	formatOf,
-	isOriginalFormat,
-	ORIGINAL_RULES,
-	originalName,
-} from "./formats";
+import { formatOf, isOriginalFormat, originalName } from "./formats";
 import { differences, pixelReport, type PixelReport } from "./pixels";
-import { OriginalRefused, stripCopy } from "./strip";
+import { residueOf } from "./residue";
+import { stripBytes } from "./strip";
+import { OriginalRefused } from "./strip/refused";
 import { originalFacts, type OriginalFacts } from "./store";
 
-export { OriginalRefused } from "./strip";
+export { OriginalRefused } from "./strip/refused";
 export { originalFacts, storedOriginal, type OriginalFacts } from "./store";
-export {
-	ORIGINAL_NAME,
-	ORIGINAL_QUERY,
-	ORIGINAL_RULES,
-	stemOf,
-} from "./formats";
+export { ORIGINAL_QUERY, stemOf } from "./formats";
 
 export type OriginalProof = {
-	removed: string[];
 	before: PixelReport;
 	after: PixelReport;
 };
@@ -45,7 +36,7 @@ const formatName = (file: string) => formatOf(file)?.name ?? "this format";
 
 const PARTS: [RegExp, string][] = [
 	[/^image\.pixels|^sharp/, "pixels"],
-	[/^streams/, "embedded gain-map bytes"],
+	[/^streams/, "compressed picture data"],
 	[/GainMap/, "gain map"],
 	[/^hdr\./, "HDR rendering"],
 	[/icc/, "colour profile"],
@@ -72,10 +63,10 @@ export const proveCopy = async (source: string, copy: string) => {
 		throw new OriginalRefused(
 			`Removing the metadata would change this ${formatName(source)} file's ${changedParts(changed).join(", ")}, so Postkit won't ship it.`,
 		);
-	const verification = await verify(copy, ORIGINAL_RULES);
-	if (!verification.clean)
+	const residue = await residueOf(copy);
+	if (residue.length)
 		throw new OriginalRefused(
-			`The ${formatName(source)} copy still carries ${verification.findings.map((finding) => finding.tag).join(", ")}, so Postkit won't ship it.`,
+			`The ${formatName(source)} copy still carries ${residue.join(", ")}, so Postkit won't ship it.`,
 		);
 	return { before, after };
 };
@@ -101,15 +92,19 @@ export const shipOriginal = async (
 	directory: string,
 	stem: string,
 ): Promise<ShippedOriginal> => {
+	if (path.extname(source).toLowerCase() === ".dng")
+		throw new OriginalRefused(
+			"A DNG needs its camera tags to be developed, so Postkit can't ship it without metadata. Export it as HEIC, JPEG or TIFF.",
+		);
 	if (!isOriginalFormat(source))
 		throw new OriginalRefused(
-			`Postkit can't ship ${path.extname(source) || "this file"} as an original: pick a JPEG, PNG, HEIC, HEIF, WebP, AVIF, GIF, TIFF or DNG.`,
+			`Postkit can't ship ${path.extname(source) || "this file"} as an original: pick a JPEG, PNG, HEIC, HEIF, WebP, AVIF, GIF or TIFF.`,
 		);
 	const name = originalName(stem, source);
 	const staging = await mkdtemp(path.join(tmpdir(), "postkit-original-"));
 	try {
 		const copy = path.join(staging, name);
-		const { removed } = await stripCopy(source, copy);
+		await writeFile(copy, stripBytes(await Bun.file(source).bytes()));
 		const { before, after } = await proveCopy(source, copy);
 		await mkdir(directory, { recursive: true });
 		const target = path.join(directory, name);
@@ -117,7 +112,7 @@ export const shipOriginal = async (
 		return {
 			file: name,
 			facts: await originalFacts(target),
-			proof: { removed, before, after },
+			proof: { before, after },
 		};
 	} finally {
 		await rm(staging, { recursive: true, force: true });

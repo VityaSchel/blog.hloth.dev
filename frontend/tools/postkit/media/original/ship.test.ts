@@ -1,16 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { createHash } from "node:crypto";
 import { mkdtemp, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import sharp from "sharp";
 import {
 	buildTaggedOriginals,
 	type TaggedOriginals,
 } from "../fixtures/tagged-originals";
-import { locate, run } from "../toolchain";
-import { verify } from "../verify";
-import { OriginalRefused, ORIGINAL_RULES, shipOriginal } from "./index";
+import { locate } from "../toolchain";
+import { OriginalRefused, shipOriginal } from "./index";
+import { residueOf } from "./residue";
 
 const TOOLS = ["exiftool", "swiftc", "ultrahdr_app", "avifenc", "sips"];
 const ready = TOOLS.every((tool) => locate(tool) !== null);
@@ -26,100 +24,85 @@ beforeAll(async () => {
 
 afterAll(() => (root ? rm(root, { recursive: true, force: true }) : undefined));
 
-const sha256 = async (file: string) =>
-	createHash("sha256")
-		.update(await Bun.file(file).bytes())
-		.digest("hex");
+const read = async (file: string) => Buffer.from(await Bun.file(file).bytes());
 
-const tags = async (file: string) => {
-	const { stdout } = await run([
-		"exiftool",
-		"-j",
-		"-ee",
-		"-G1",
-		"-a",
-		"-u",
-		file,
-	]);
-	return JSON.parse(stdout)[0] as Record<string, unknown>;
+const PLANTED = ["Private", "PK-SERIAL", "PK-LENS", "Postkit Test Camera"];
+
+const planted = async (file: string) => {
+	const bytes = await read(file);
+	return PLANTED.filter((secret) => bytes.includes(secret));
 };
-
-const PERSONAL =
-	/GPS|SerialNumber|OwnerName|Artist|Copyright|Make|Model|DateTimeOriginal|Creator|City|Location|Author|Comment|Software/;
-
-const personal = (kept: Record<string, unknown>) =>
-	Object.keys(kept).filter(
-		(key) => PERSONAL.test(key) && !/^ICC[-_]/.test(key),
-	);
 
 const ship = async (name: keyof TaggedOriginals) => {
 	const source = files[name];
-	const before = await sha256(source);
+	const before = await read(source);
 	const result = await shipOriginal(source, path.join(root, "post"), name);
-	expect(await sha256(source), "the stored original is never touched").toBe(
-		before,
-	);
-	const target = path.join(root, "post", result.file);
-	return { result, target, kept: await tags(target) };
+	expect(
+		before.equals(await read(source)),
+		"the stored original is never touched",
+	).toBe(true);
+	return { result, target: path.join(root, "post", result.file) };
 };
 
+const FORMATS = [
+	"jpeg",
+	"png",
+	"heic",
+	"webp",
+	"avif",
+	"tiff",
+	"gif",
+	"ultraHdr",
+	"appleHeic",
+] as const;
+
 describe.skipIf(!ready)("shipOriginal", () => {
-	test.each(["jpeg", "png", "heic", "webp", "avif"] as const)(
-		"a %s copy drops location and identity and keeps its pixels",
+	test.each(FORMATS)(
+		"a %s copy keeps its pixels and nothing else",
 		async (name) => {
-			const { result, target, kept } = await ship(name);
+			const { result, target } = await ship(name);
+			const { before, after } = result.proof;
 			expect(result.file).toBe(
 				`${name}-original${path.extname(files[name]).toLowerCase()}`,
 			);
-			expect(personal(kept)).toEqual([]);
-			expect((await verify(target, ORIGINAL_RULES)).findings).toEqual([]);
-			expect(result.proof.after.image.pixels).toBe(
-				result.proof.before.image.pixels,
+			expect(await planted(files[name]), "the fixture is tagged").not.toEqual(
+				[],
 			);
-			if (result.proof.before.sharp)
-				expect(
-					createHash("sha256")
-						.update(await sharp(target).raw().toBuffer())
-						.digest("hex"),
-				).toBe(result.proof.before.sharp);
+			expect(await planted(target), "no planted text in the bytes").toEqual([]);
+			expect(await residueOf(target), "exiftool agrees").toEqual([]);
+			expect(after).toEqual(before);
 		},
 		60_000,
 	);
 
-	test("a JPEG keeps orientation, the ICC profile and capture settings", async () => {
-		const { kept, result } = await ship("jpeg");
-		expect(kept).toMatchObject({
-			"IFD0:Orientation": "Rotate 90 CW",
-			"ExifIFD:FNumber": 1.8,
-			"ExifIFD:ISO": 250,
-			"ICC_Profile:ProfileDescription": "Display P3",
-		});
+	test("a turned JPEG stays turned and loses even its capture settings", async () => {
+		const { result, target } = await ship("jpeg");
+		expect(await residueOf(files.jpeg)).toEqual(
+			expect.arrayContaining([
+				"ExifIFD:FNumber",
+				"ExifIFD:ISO",
+				"File:Comment",
+			]),
+		);
+		expect(result.proof.after.orientation).toBe(6);
 		expect(result.facts).toMatchObject({
 			format: "JPEG",
 			width: 240,
 			height: 320,
 			downloads: false,
 		});
+		expect(await residueOf(target)).toEqual([]);
 	});
 
-	test("an Ultra HDR JPEG keeps its gain map byte for byte", async () => {
-		const { result } = await ship("ultraHdr");
-		const { before, after } = result.proof;
-		expect(after.isoGainMap).toEqual(before.isoGainMap!);
-		expect(after.streams).toEqual(before.streams);
-		expect(after.streams.length).toBeGreaterThan(0);
-		expect(after.hdr?.headroom).toBeGreaterThan(1);
-		expect(after.hdr).toEqual(before.hdr!);
-	});
-
-	test("an Apple HEIC keeps its HDR gain map and headroom", async () => {
-		const { result, kept } = await ship("appleHeic");
-		const { before, after } = result.proof;
-		expect(after.appleGainMap).toEqual(before.appleGainMap!);
-		expect(after.hdr?.headroom).toBeGreaterThan(1);
-		expect(after.hdr).toEqual(before.hdr!);
+	test("gain maps keep their headroom in JPEG and HEIC", async () => {
+		const ultra = (await ship("ultraHdr")).result.proof.after;
+		expect(ultra.isoGainMap).toBeTruthy();
+		expect(ultra.streams).toHaveLength(2);
+		expect(ultra.hdr?.headroom).toBeGreaterThan(1);
+		const { result } = await ship("appleHeic");
+		expect(result.proof.after.appleGainMap).toBeTruthy();
+		expect(result.proof.after.hdr?.headroom).toBeGreaterThan(1);
 		expect(result.facts).toMatchObject({ format: "HEIC", downloads: true });
-		expect(Object.keys(kept).filter((key) => /GPS/.test(key))).toEqual([]);
 	});
 
 	test("shipping the same upload again leaves the landed file alone", async () => {
@@ -129,23 +112,22 @@ describe.skipIf(!ready)("shipOriginal", () => {
 		expect((await stat(target)).ino).toBe(before);
 	});
 
-	test("an unsupported format is refused and nothing lands", async () => {
-		const bitmap = path.join(root, "sources", "drawing.bmp");
-		await Bun.write(bitmap, "BM");
+	test.each([
+		["drawing.bmp", "BM", /can't ship \.bmp/],
+		["raw.dng", "II*\0", /needs its camera tags/],
+		["broken.jpg", "not a jpeg at all, really", /isn't a picture file/],
+		[
+			"cut.jpg",
+			"\xff\xd8\xff\xe0\0\x10JFIF\0\x01\x01\0\0\x01\0\x01\0\0\xff\xdb",
+			/damaged|can't be read/,
+		],
+	])("%s is refused and nothing lands", async (name, body, reason) => {
+		const source = path.join(root, "sources", name);
+		await Bun.write(source, Buffer.from(body, "latin1"));
 		const post = path.join(root, "refused");
-		expect(shipOriginal(bitmap, post, "drawing")).rejects.toBeInstanceOf(
-			OriginalRefused,
-		);
-		expect(await readdir(post).catch(() => [])).toEqual([]);
-	});
-
-	test("a file macOS can't decode is refused", async () => {
-		const broken = path.join(root, "sources", "broken.jpg");
-		await Bun.write(broken, "not a jpeg");
-		const post = path.join(root, "refused");
-		expect(shipOriginal(broken, post, "broken")).rejects.toThrow(
-			/can't decode this JPEG/,
-		);
+		const shipping = shipOriginal(source, post, "refused");
+		await expect(shipping).rejects.toBeInstanceOf(OriginalRefused);
+		await expect(shipping).rejects.toThrow(reason);
 		expect(await readdir(post).catch(() => [])).toEqual([]);
 	});
 });
