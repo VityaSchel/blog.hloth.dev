@@ -15,8 +15,10 @@ func digest(_ data: Data?) -> String {
 	return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
 }
 
-func pixels(_ image: CGImage) -> String {
-	digest(image.dataProvider?.data as Data?)
+func undated(_ profile: Data?) -> Data? {
+	guard var bytes = profile.map({ [UInt8]($0) }), bytes.count >= 128 else { return profile }
+	for index in Array(24..<36) + Array(84..<100) { bytes[index] = 0 }
+	return Data(bytes)
 }
 
 func describe(_ image: CGImage) -> [String: Any] {
@@ -24,20 +26,38 @@ func describe(_ image: CGImage) -> [String: Any] {
 		"width": image.width,
 		"height": image.height,
 		"bits": image.bitsPerPixel,
-		"pixels": pixels(image),
-		"icc": digest(image.colorSpace?.copyICCData() as Data?),
+		"pixels": digest(image.dataProvider?.data as Data?),
+		"icc": digest(undated(image.colorSpace?.copyICCData() as Data?)),
 	]
+}
+
+func plain(_ value: Any?) -> Any {
+	guard let value else { return "" }
+	if CFGetTypeID(value as CFTypeRef) == CGImageMetadataTagGetTypeID() {
+		return plain(CGImageMetadataTagCopyValue(value as! CGImageMetadataTag))
+	}
+	if let list = value as? [Any] { return list.map { plain($0) } }
+	if let fields = value as? [String: Any] { return fields.mapValues { plain($0) } }
+	return value as? String ?? "\(value)"
+}
+
+func tags(_ metadata: CGImageMetadata) -> [String: Any] {
+	var found: [String: Any] = [:]
+	CGImageMetadataEnumerateTagsUsingBlock(metadata, nil, nil) { path, tag in
+		let space = CGImageMetadataTagCopyNamespace(tag) as String? ?? ""
+		let name = CGImageMetadataTagCopyName(tag) as String? ?? path as String
+		found[space + name] = plain(tag)
+		return true
+	}
+	return found
 }
 
 func gainMap(_ source: CGImageSource, _ type: CFString) -> [String: Any]? {
 	guard let info = CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, type) as? [CFString: Any]
 	else { return nil }
 	let data = info[kCGImageAuxiliaryDataInfoData] as? Data
-	var xmp: Data?
-	if let value = info[kCGImageAuxiliaryDataInfoMetadata] {
-		xmp = CGImageMetadataCreateXMPData(value as! CGImageMetadata, nil) as Data?
-	}
-	return ["data": digest(data), "bytes": data?.count ?? 0, "metadata": digest(xmp)]
+	let metadata = info[kCGImageAuxiliaryDataInfoMetadata].map { tags($0 as! CGImageMetadata) }
+	return ["data": digest(data), "bytes": data?.count ?? 0, "metadata": metadata ?? [:]]
 }
 
 guard CommandLine.arguments.count == 2 else { fail(usage, code: 64) }

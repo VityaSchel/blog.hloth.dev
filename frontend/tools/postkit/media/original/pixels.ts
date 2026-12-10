@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { buildSwift } from "../hdr/build";
 import { run } from "../toolchain";
+import { concat } from "./strip/bytes";
+import { gainMapsIn } from "./strip/jpeg";
+import { parseJpeg, pixelsOf } from "./strip/jpeg-segments";
 
 const pixelsSource = fileURLToPath(new URL("./pixels.swift", import.meta.url));
 
@@ -15,7 +18,11 @@ export type Rendition = {
 	headroom?: number;
 };
 
-export type GainMap = { data: string; bytes: number; metadata: string };
+export type GainMap = {
+	data: string;
+	bytes: number;
+	metadata: Record<string, unknown>;
+};
 
 export type PixelReport = {
 	type: string;
@@ -48,40 +55,18 @@ const sharpPixels = async (file: string) => {
 	}
 };
 
-const MP_IMAGE = /^MPImage\d+$/;
-
-const embeddedStreams = async (file: string) => {
-	const { stdout } = await run([
-		"exiftool",
-		"-j",
-		"-G1",
-		"-n",
-		"-MPF:all",
-		file,
-	]);
-	const record = (JSON.parse(stdout || "[{}]")[0] ?? {}) as Record<
-		string,
-		unknown
-	>;
-	const names = Object.keys(record)
-		.map((key) => key.slice(key.indexOf(":") + 1))
-		.filter((name) => MP_IMAGE.test(name));
-	const streams: string[] = [];
-	for (const name of names) {
-		const child = Bun.spawn(["exiftool", "-b", `-${name}`, file]);
-		const bytes = new Uint8Array(
-			await new Response(child.stdout).arrayBuffer(),
-		);
-		await child.exited;
-		streams.push(`${name}:${sha256(bytes)}`);
-	}
-	return streams;
+const jpegStreams = (bytes: Uint8Array) => {
+	if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return [];
+	const primary = parseJpeg(bytes);
+	return [primary, ...gainMapsIn(bytes, primary).map(({ image }) => image)].map(
+		(image) => sha256(concat(...pixelsOf(image))),
+	);
 };
 
 export const pixelReport = async (file: string): Promise<PixelReport> => ({
 	...(await imageIo(file)),
 	sharp: await sharpPixels(file),
-	streams: await embeddedStreams(file),
+	streams: jpegStreams(await Bun.file(file).bytes()),
 });
 
 const flatten = (value: unknown, prefix = ""): [string, string][] =>
