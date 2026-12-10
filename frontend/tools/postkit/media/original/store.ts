@@ -38,13 +38,18 @@ const dimensions = async (file: string) => {
 		"-ImageWidth",
 		"-ImageHeight",
 		"-Orientation",
+		"-Rotation",
 		file,
 	]);
 	if (code !== 0) return { width: null, height: null };
-	const { ImageWidth, ImageHeight, Orientation } = (JSON.parse(stdout)[0] ??
-		{}) as Record<string, number | undefined>;
+	const { ImageWidth, ImageHeight, Orientation, Rotation } = (JSON.parse(
+		stdout,
+	)[0] ?? {}) as Record<string, number | undefined>;
 	if (!ImageWidth || !ImageHeight) return { width: null, height: null };
-	return (Orientation ?? 1) >= 5
+	const turned = /\.(heic|heif|avif)$/i.test(file)
+		? (Rotation ?? 0) % 2 === 1
+		: (Orientation ?? 1) >= 5;
+	return turned
 		? { width: ImageHeight, height: ImageWidth }
 		: { width: ImageWidth, height: ImageHeight };
 };
