@@ -184,4 +184,19 @@ describe("renderedMedia", () => {
 			thumbnail: null,
 		});
 	});
+
+	test("each video field shows its own file", async () => {
+		await import("./dom");
+		const { renderedMedia } = await import("../src/media/media-meta");
+		const figure = document.createElement("figure");
+		figure.innerHTML = VIDEO;
+		expect(renderedMedia(figure, "video", "src").file).toBe("clip.webm");
+		expect(renderedMedia(figure, "video", "srcHvc1")).toMatchObject({
+			file: "clip-hvc1.mp4",
+			format: "MP4",
+			thumbnail: "/poster.avif",
+		});
+		figure.querySelector("source[type]")?.remove();
+		expect(renderedMedia(figure, "video", "srcHvc1").file).toBeNull();
+	});
 });

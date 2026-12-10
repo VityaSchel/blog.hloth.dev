@@ -102,12 +102,22 @@ const outsideCaption = <T extends Element>(
 		(found) => !found.closest(CAPTION),
 	);
 
-const mediaUrl = (element: Element) => {
+const VIDEO_SOURCES: Record<string, string> = {
+	src: "source:not([type])",
+	srcHvc1: 'source[type*="hvc1"]',
+};
+
+const videoUrl = (video: HTMLVideoElement, prop?: string) => {
+	if (prop && prop in VIDEO_SOURCES)
+		return video.querySelector(VIDEO_SOURCES[prop])?.getAttribute("src");
+	return video.currentSrc || video.querySelector("source")?.getAttribute("src");
+};
+
+const mediaUrl = (element: Element, prop?: string) => {
 	const anchor = outsideCaption<HTMLElement>(element, "[data-href]");
 	if (anchor?.dataset.href) return anchor.dataset.href;
 	const video = element.querySelector("video");
-	const source = video?.querySelector("source")?.getAttribute("src");
-	return video?.currentSrc || source || null;
+	return (video && videoUrl(video, prop)) || null;
 };
 
 const thumbnailOf = (element: Element) => {
@@ -131,11 +141,12 @@ const posterOf = (video: HTMLVideoElement): RenderedMedia => {
 export const renderedMedia = (
 	host: Element | null,
 	accept?: "image" | "video",
+	prop?: string,
 ): RenderedMedia => {
 	const element = cellMedia(host) ?? host;
 	const shown = element?.querySelector("video");
 	if (accept === "image" && shown) return posterOf(shown);
-	const url = element ? mediaUrl(element) : null;
+	const url = element ? mediaUrl(element, prop) : null;
 	const file = fileFromUrl(url);
 	const size = shown?.videoWidth
 		? { width: shown.videoWidth, height: shown.videoHeight }

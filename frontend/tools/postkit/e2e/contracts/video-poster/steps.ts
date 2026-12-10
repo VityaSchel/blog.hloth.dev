@@ -41,14 +41,17 @@ export const sdrUpload = async ({
 	await menu.getByRole("menuitem", { name: "Settings" }).click();
 	const dialog = page.getByRole("dialog", { name: "Video settings" });
 	await expect(dialog).toBeVisible();
-	const field = dialog.locator(
-		'[data-asset-field][aria-labelledby="postkit-field-poster-label"]',
-	);
-	await expect(field).toContainText(path.basename(result.files[2], ".avif"));
-	await expect(field.locator("img")).toHaveAttribute(
-		"src",
-		await video.getAttribute("poster").then(String),
-	);
+	const poster = String(await video.getAttribute("poster"));
+	for (const [prop, file] of [
+		["srcHvc1", result.files[1]],
+		["poster", result.files[2]],
+	]) {
+		const field = dialog.locator(
+			`[data-asset-field][aria-labelledby="postkit-field-${prop}-label"]`,
+		);
+		await expect(field).toContainText(path.parse(file).name);
+		await expect(field.locator("img")).toHaveAttribute("src", poster);
+	}
 	await settleFrames(page);
 	await page.keyboard.press("Escape");
 	await page.evaluate(() => window.__postkit!.view.focus());
