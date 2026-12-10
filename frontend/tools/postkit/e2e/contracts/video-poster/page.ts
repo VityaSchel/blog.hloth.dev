@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import type { UploadResponse } from "blog.hloth.dev-editor/src/media/protocol";
 import { CONTRACTS_EXPECTED } from "../../helpers/contract-approval";
 import { waitForSaved } from "../../helpers/editor";
@@ -10,6 +10,7 @@ import {
 	expectPosterForm,
 	shownMean,
 } from "../../helpers/hdr-poster";
+import { blockMenu } from "../video-forms/page";
 
 export const ANCHOR = "Xerum, quo qui aut";
 export const CLIPS = {
@@ -17,7 +18,7 @@ export const CLIPS = {
 	pq: { hash: "7bbc69fc62a1eb42", size: [640, 360] },
 } as const;
 export type Clip = keyof typeof CLIPS;
-type Uploaded = Extract<UploadResponse, { status: "ok" }>;
+export type Uploaded = Extract<UploadResponse, { status: "ok" }>;
 
 export const canonicalOf = (disk: string, clip: Clip, result: Uploaded) => {
 	const hash = path.basename(result.files[0], ".webm");
@@ -115,4 +116,15 @@ export const expectPosterShown = async (
 		)
 		.toBeLessThanOrEqual(4);
 	return video;
+};
+
+export const videoSettings = async (page: Page, video: Locator) => {
+	const figure = page.locator(".postkit-content > figure", {
+		has: page.locator(`video[poster="${await video.getAttribute("poster")}"]`),
+	});
+	const menu = await blockMenu(page, figure);
+	await menu.getByRole("menuitem", { name: "Settings" }).click();
+	const dialog = page.getByRole("dialog", { name: "Video settings" });
+	await expect(dialog).toBeVisible();
+	return dialog;
 };

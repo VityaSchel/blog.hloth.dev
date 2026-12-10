@@ -1,5 +1,6 @@
 import type { Contract } from "../../helpers/contract-types";
 import { pqUpload, sdrUpload } from "./steps";
+import { captionPictures } from "./steps-caption";
 
 const UPLOAD = "the steps upload real clips through /video";
 const PALETTE =
@@ -35,5 +36,7 @@ export const spec: Contract = {
 			sdrUpload,
 		"a PQ clip through /video lands the same way with a gain-map poster that Firefox shows as its base (bytes)":
 			pqUpload,
+		"an emoji or an inline picture in a video caption never becomes a thumbnail: Source, Safari HEVC and Poster each name their own file beside the poster":
+			captionPictures,
 	},
 };

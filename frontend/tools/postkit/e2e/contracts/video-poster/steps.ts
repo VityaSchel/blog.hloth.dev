@@ -12,8 +12,12 @@ import {
 	posterTags,
 } from "../../helpers/hdr-poster";
 import { diskBecomes } from "../upload-multi/page";
-import { blockMenu } from "../video-forms/page";
-import { ANCHOR, expectPosterShown, expectUploadBytes } from "./page";
+import {
+	ANCHOR,
+	expectPosterShown,
+	expectUploadBytes,
+	videoSettings,
+} from "./page";
 
 const UPLOAD_TIMEOUT = 300_000;
 
@@ -34,13 +38,7 @@ export const sdrUpload = async ({
 		metadataTags: [],
 	});
 	const video = await expectPosterShown(page, "sdr", result, directory);
-	const figure = page.locator(".postkit-content > figure", {
-		has: page.locator(`video[poster="${await video.getAttribute("poster")}"]`),
-	});
-	const menu = await blockMenu(page, figure);
-	await menu.getByRole("menuitem", { name: "Settings" }).click();
-	const dialog = page.getByRole("dialog", { name: "Video settings" });
-	await expect(dialog).toBeVisible();
+	const dialog = await videoSettings(page, video);
 	const poster = String(await video.getAttribute("poster"));
 	for (const [prop, file] of [
 		["srcHvc1", result.files[1]],
