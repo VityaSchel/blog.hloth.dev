@@ -19,6 +19,7 @@ const entry = await getEntry(collection, id);
 if (!entry) return new Response("Unknown post", { status: 404 });
 
 const state = sessionState(await getSession(slug));
+Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
 <PostPageLayout mb editable id={entry.id} {...entry.data}>
