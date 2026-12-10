@@ -35,7 +35,7 @@ describe("the Image spec offers its original", () => {
 
 	test("with copy that says what the reader gets", () => {
 		expect(fieldCopy("Image", original).description).toBe(
-			"Clicking the image opens the untouched upload, without location or camera details.",
+			"Clicking the image opens the upload at full quality, without its metadata.",
 		);
 	});
 });
@@ -56,7 +56,7 @@ describe("the switch's hint", () => {
 				info: { stored: JPEG, shipped: null },
 			}),
 		).toBe(
-			"Links the uploaded JPEG · 4032 × 3024 · 3.4 MB, without location or camera details.",
+			"Links the uploaded JPEG · 4032 × 3024 · 3.4 MB, without its metadata.",
 		);
 	});
 
@@ -84,7 +84,7 @@ describe("the switch's hint", () => {
 
 	test("while copying says so", () => {
 		expect(originalDescription({ on: false, busy: true, info: null })).toBe(
-			"Copying the original without location or camera details…",
+			"Copying the original without its metadata…",
 		);
 	});
 });

@@ -4,7 +4,7 @@ import { NETWORK_MESSAGE } from "./protocol";
 export const ORIGINAL_ENDPOINT = "/_editor/original";
 
 export const ACCEPT_ORIGINAL =
-	"image/*,.heic,.heif,.avif,.dng,.tif,.tiff,.jpg,.jpeg,.png,.webp,.gif";
+	"image/*,.heic,.heif,.avif,.tif,.tiff,.jpg,.jpeg,.png,.webp,.gif";
 
 export type OriginalFacts = {
 	name: string;
@@ -78,14 +78,14 @@ export type OriginalState = {
 };
 
 export const originalDescription = ({ on, busy, info }: OriginalState) => {
-	if (busy) return "Copying the original without location or camera details…";
+	if (busy) return "Copying the original without its metadata…";
 	const shipped = info?.shipped;
 	if (on && shipped)
 		return `Opens ${factsLine(shipped)}.${downloadNote(shipped)}`;
 	if (on) return "Opens the original copied next to the post.";
 	const stored = info?.stored;
 	if (stored)
-		return `Links the uploaded ${factsLine(stored)}, without location or camera details.${downloadNote(stored)}`;
+		return `Links the uploaded ${factsLine(stored)}, without its metadata.${downloadNote(stored)}`;
 	if (info) return "No stored upload for this image. Choose the original file.";
-	return "Clicking the image opens the untouched upload.";
+	return "Clicking the image opens the upload at full quality.";
 };

@@ -45,7 +45,7 @@ const SHARED: Record<string, Copy> = {
 	},
 	"Image.original": {
 		description:
-			"Clicking the image opens the untouched upload, without location or camera details.",
+			"Clicking the image opens the upload at full quality, without its metadata.",
 	},
 	"Video.src": { description: "MP4, WebM or MOV, played as is." },
 	"Video.srcHvc1": {
