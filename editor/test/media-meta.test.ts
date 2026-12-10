@@ -157,4 +157,31 @@ describe("renderedMedia", () => {
 			thumbnail: null,
 		});
 	});
+
+	const VIDEO = `<video poster="/poster.avif" preload="none"><source src="/post/clip-hvc1.mp4" type="video/mp4; codecs=hvc1"><source src="/post/clip.webm"></video>`;
+	const EMOJI = `<span class="postkit-inline" data-component="Emoji"><img src="/smile.webp"></span>`;
+	const INLINE_IMAGE = `<span class="postkit-inline postkit-inline-image"><img src="/tiny.avif" data-href="/post/tiny.avif"></span>`;
+
+	test("pictures in a video's caption are not its thumbnail or file", async () => {
+		await import("./dom");
+		const { renderedMedia } = await import("../src/media/media-meta");
+		for (const caption of [EMOJI, INLINE_IMAGE]) {
+			const figure = document.createElement("figure");
+			figure.innerHTML = `${VIDEO}<figcaption>Cooking ${caption}</figcaption>`;
+			const media = renderedMedia(figure);
+			expect(media.thumbnail).toBe("/poster.avif");
+			expect(media.file).toStartWith("clip");
+		}
+	});
+
+	test("a caption's picture never stands in for a missing one", async () => {
+		await import("./dom");
+		const { renderedMedia } = await import("../src/media/media-meta");
+		const figure = document.createElement("figure");
+		figure.innerHTML = `<figcaption>${INLINE_IMAGE}</figcaption>`;
+		expect(renderedMedia(figure)).toMatchObject({
+			file: null,
+			thumbnail: null,
+		});
+	});
 });

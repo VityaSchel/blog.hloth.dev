@@ -92,8 +92,18 @@ export const originalSize = (url: string | null | undefined) => {
 	return width > 0 && height > 0 ? { width, height } : {};
 };
 
+const CAPTION = "figcaption, .postkit-inline";
+
+const outsideCaption = <T extends Element>(
+	element: Element,
+	selector: string,
+) =>
+	Array.from(element.querySelectorAll<T>(selector)).find(
+		(found) => !found.closest(CAPTION),
+	);
+
 const mediaUrl = (element: Element) => {
-	const anchor = element.querySelector<HTMLElement>("[data-href]");
+	const anchor = outsideCaption<HTMLElement>(element, "[data-href]");
 	if (anchor?.dataset.href) return anchor.dataset.href;
 	const video = element.querySelector("video");
 	const source = video?.querySelector("source")?.getAttribute("src");
@@ -101,7 +111,7 @@ const mediaUrl = (element: Element) => {
 };
 
 const thumbnailOf = (element: Element) => {
-	const image = element.querySelector("img");
+	const image = outsideCaption<HTMLImageElement>(element, "img");
 	if (image) return image.currentSrc || image.src || null;
 	return element.querySelector("video")?.getAttribute("poster") ?? null;
 };
