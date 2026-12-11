@@ -42,4 +42,16 @@ describe("renderedMedia on a captioned video", () => {
 		figure.querySelector("source[type]")?.remove();
 		expect(renderedMedia(figure, "video", "srcHvc1").file).toBeNull();
 	});
+
+	test("an inline image is its own file, in a caption or not", async () => {
+		await import("./dom");
+		const { renderedMedia } = await import("../src/media/media-meta");
+		for (const tag of ["p", "figcaption"]) {
+			const parent = document.createElement(tag);
+			parent.innerHTML = INLINE_IMAGE;
+			const media = renderedMedia(parent.firstElementChild);
+			expect(media.file).toBe("tiny.avif");
+			expect(media.thumbnail).toContain("/tiny.avif");
+		}
+	});
 });

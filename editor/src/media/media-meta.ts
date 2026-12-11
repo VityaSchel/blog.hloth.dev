@@ -98,9 +98,10 @@ const outsideCaption = <T extends Element>(
 	element: Element,
 	selector: string,
 ) =>
-	Array.from(element.querySelectorAll<T>(selector)).find(
-		(found) => !found.closest(CAPTION),
-	);
+	Array.from(element.querySelectorAll<T>(selector)).find((found) => {
+		const caption = found.closest(CAPTION);
+		return !caption || caption.contains(element);
+	});
 
 const VIDEO_SOURCES: Record<string, string> = {
 	src: "source:not([type])",
