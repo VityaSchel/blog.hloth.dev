@@ -34,9 +34,19 @@ const rowGeometry = (dialog: Locator) =>
 		}),
 	);
 
+const SWITCHES = [
+	"Padded background",
+	"Show alt as caption",
+	"Blur until clicked",
+	"Open original on click",
+];
+
 const expectRowsFit = async (dialog: Locator, where: string) => {
 	const rows = await rowGeometry(dialog);
-	expect(rows.length, `${where}: three switch rows`).toBe(3);
+	expect(
+		rows.map((row) => row.label?.trim()),
+		`${where}: every switch row`,
+	).toEqual(SWITCHES);
 	for (const row of rows)
 		expect(row, `${where}: ${row.label}`).toMatchObject({
 			noteInside: true,
