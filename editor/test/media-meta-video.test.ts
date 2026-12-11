@@ -54,4 +54,24 @@ describe("renderedMedia on a captioned video", () => {
 			expect(media.thumbnail).toContain("/tiny.avif");
 		}
 	});
+
+	test("a file rendered after its field opened is noticed", async () => {
+		await import("./dom");
+		const { renderedMedia, watchMedia } =
+			await import("../src/media/media-meta");
+		const figure = document.createElement("figure");
+		figure.innerHTML = `<video><source src="/post/clip.webm"></video>`;
+		const seen: (string | null)[] = [];
+		const stop = watchMedia(figure, () =>
+			seen.push(renderedMedia(figure, "video", "srcHvc1").file),
+		);
+		figure.innerHTML = VIDEO;
+		await Bun.sleep(0);
+		expect(seen).toEqual(["clip-hvc1.mp4"]);
+		stop?.();
+		figure.innerHTML = "";
+		await Bun.sleep(0);
+		expect(seen).toHaveLength(1);
+		expect(watchMedia(null, () => {})).toBeUndefined();
+	});
 });

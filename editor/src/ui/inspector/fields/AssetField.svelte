@@ -21,6 +21,7 @@
 		routeNote,
 		sessionFacts,
 		storedSize,
+		watchMedia,
 	} from "../../../media/media-meta";
 	import {
 		fieldKey,
@@ -57,8 +58,14 @@
 
 	const upload = $derived(tracked ? uploadOf(tracked) : undefined);
 	const busy = $derived(upload && !isSettled(upload.state));
+	let renders = $state(0);
+	$effect(() => {
+		void identifier;
+		return watchMedia(selectedAssetElement(), () => renders++);
+	});
 	const rendered = $derived(
 		(void identifier,
+		void renders,
 		renderedMedia(selectedAssetElement(), accept, propNameOf(id))),
 	);
 	const session = $derived(sessionFacts(identifier));

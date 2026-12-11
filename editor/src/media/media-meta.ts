@@ -162,6 +162,16 @@ export const renderedMedia = (
 	};
 };
 
+export const watchMedia = (host: Element | null, onchange: () => void) => {
+	if (!host) return;
+	const observer = new MutationObserver(onchange);
+	observer.observe(host.closest('[data-component="Gallery"]') ?? host, {
+		childList: true,
+		subtree: true,
+	});
+	return () => observer.disconnect();
+};
+
 export const timedSize = (url: string) => {
 	const absolute = new URL(url, location.href).href;
 	const entry = performance
