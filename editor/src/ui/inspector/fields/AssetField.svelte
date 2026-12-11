@@ -17,12 +17,11 @@
 	import { errorCause } from "../../../media/error-causes";
 	import {
 		factLine,
-		renderedMedia,
 		routeNote,
 		sessionFacts,
 		storedSize,
-		watchMedia,
 	} from "../../../media/media-meta";
+	import { renderedMedia, watchMedia } from "../../../media/rendered-media";
 	import {
 		fieldKey,
 		fieldUpload,

@@ -6,7 +6,7 @@
 	import type { ComponentAnchor } from "../../chrome/anchors";
 	import { targetAttributes, targetElement } from "../../chrome/mark-anchor";
 	import { requestChrome } from "../../plugins/chrome";
-	import { renderedMedia } from "../../media/media-meta";
+	import { renderedMedia } from "../../media/rendered-media";
 	import { flushDrafts } from "./fields/field-draft.svelte";
 	import { regionHint } from "../regions/region-hint";
 	import InlineStatus from "../feedback/InlineStatus.svelte";

@@ -119,7 +119,7 @@ describe("rendered element URLs", () => {
 describe("renderedMedia", () => {
 	test("reads the file, size and thumbnail from a rendered Image", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		const figure = document.createElement("figure");
 		figure.innerHTML = `<a class="img-container" data-href="${FS}"><picture><img src="/thumb.avif" alt=""></picture></a>`;
 		expect(renderedMedia(figure)).toMatchObject({
@@ -135,7 +135,7 @@ describe("renderedMedia", () => {
 
 	test("an image field on a rendered video shows the poster file", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		const poster =
 			"/@fs/tmp/post/b661752a21a53afe-poster.avif?origWidth=640&origHeight=360&origFormat=avif";
 		const figure = document.createElement("figure");

@@ -7,7 +7,7 @@ const INLINE_IMAGE = `<span class="postkit-inline postkit-inline-image"><img src
 describe("renderedMedia on a captioned video", () => {
 	test("pictures in a video's caption are not its thumbnail or file", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		for (const caption of [EMOJI, INLINE_IMAGE]) {
 			const figure = document.createElement("figure");
 			figure.innerHTML = `${VIDEO}<figcaption>Cooking ${caption}</figcaption>`;
@@ -19,7 +19,7 @@ describe("renderedMedia on a captioned video", () => {
 
 	test("a caption's picture never stands in for a missing one", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		const figure = document.createElement("figure");
 		figure.innerHTML = `<figcaption>${INLINE_IMAGE}</figcaption>`;
 		expect(renderedMedia(figure)).toMatchObject({
@@ -30,7 +30,7 @@ describe("renderedMedia on a captioned video", () => {
 
 	test("each video field shows its own file", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		const figure = document.createElement("figure");
 		figure.innerHTML = VIDEO;
 		expect(renderedMedia(figure, "video", "src").file).toBe("clip.webm");
@@ -45,7 +45,7 @@ describe("renderedMedia on a captioned video", () => {
 
 	test("an inline image is its own file, in a caption or not", async () => {
 		await import("./dom");
-		const { renderedMedia } = await import("../src/media/media-meta");
+		const { renderedMedia } = await import("../src/media/rendered-media");
 		for (const tag of ["p", "figcaption"]) {
 			const parent = document.createElement(tag);
 			parent.innerHTML = INLINE_IMAGE;
@@ -58,7 +58,7 @@ describe("renderedMedia on a captioned video", () => {
 	test("a file rendered after its field opened is noticed", async () => {
 		await import("./dom");
 		const { renderedMedia, watchMedia } =
-			await import("../src/media/media-meta");
+			await import("../src/media/rendered-media");
 		const figure = document.createElement("figure");
 		figure.innerHTML = `<video><source src="/post/clip.webm"></video>`;
 		const seen: (string | null)[] = [];

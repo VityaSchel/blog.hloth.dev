@@ -20,7 +20,7 @@
 	import { targetAttributes } from "../../chrome/mark-anchor";
 	import type { HistoryHost } from "./fields/field-draft.svelte";
 	import { albumAround, albumLabel, GALLERY } from "../../media/carousel";
-	import { renderedMedia } from "../../media/media-meta";
+	import { renderedMedia } from "../../media/rendered-media";
 	import { uploadedName } from "../../media/client";
 	import { matchesEntry } from "../../commands/run";
 	import {

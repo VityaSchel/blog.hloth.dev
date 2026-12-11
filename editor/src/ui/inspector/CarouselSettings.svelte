@@ -14,7 +14,8 @@
 		uploadedName,
 		uploadedThumbnail,
 	} from "../../media/client";
-	import { formatDuration, renderedMedia } from "../../media/media-meta";
+	import { formatDuration } from "../../media/media-meta";
+	import { renderedMedia } from "../../media/rendered-media";
 	import { sayUpload } from "../../media/live-regions";
 	import {
 		countText,
