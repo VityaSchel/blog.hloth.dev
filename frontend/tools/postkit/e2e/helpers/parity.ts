@@ -29,6 +29,10 @@ export const shapes = (
 	properties = LAYOUT_PROPERTIES,
 ) => page.evaluate(collect, { ...surface, properties });
 
+const EDITOR_ONLY: Record<string, Record<string, string>> = {
+	details: { inert: "" },
+};
+
 const describe = (node: Shape | string) =>
 	typeof node === "string" ? JSON.stringify(node.trim()) : node.tag;
 
@@ -61,6 +65,17 @@ const diffNode = (
 		...Object.keys(editor.attributes),
 		...Object.keys(rendered.attributes),
 	]);
+	const editorOnly = EDITOR_ONLY[editor.tag] ?? {};
+	for (const [name, value] of Object.entries(editorOnly)) {
+		names.delete(name);
+		if (
+			editor.attributes[name] !== value ||
+			rendered.attributes[name] !== undefined
+		)
+			out.push(
+				`${here} @${name}: ${editor.attributes[name]} in the editor, ${rendered.attributes[name]} on the page`,
+			);
+	}
 	for (const name of names)
 		if (
 			unscope(editor.attributes[name]) !==
