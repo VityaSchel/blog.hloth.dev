@@ -33,7 +33,15 @@ import {
 } from "../helpers/real-openers";
 
 const RULES = /^---$/gm;
-const ALIGNED_LABELS = { uppercase: [12, 12, 12], inline: [20, 20] };
+const ALIGNED_LABELS = {
+	uppercase: { "Display as": 12, Position: 12, Source: 12, "Alt text": 12 },
+	inline: {
+		"Padded background": 20,
+		"Show alt as caption": 20,
+		"Blur until clicked": 20,
+		"Open original on click": 20,
+	},
+};
 
 test.describe("real post · pixel geometry at every corner", () => {
 	test.use({ deviceScaleFactor: 2 });

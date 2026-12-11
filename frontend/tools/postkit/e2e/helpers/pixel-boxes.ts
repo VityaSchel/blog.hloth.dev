@@ -92,6 +92,7 @@ export const labelStarts = async (panel: Locator) => {
 				const range = document.createRange();
 				range.selectNodeContents(label);
 				return {
+					name: label.textContent?.trim() ?? "",
 					inline: Boolean(label.closest(".is-inline")),
 					x:
 						Math.round((range.getBoundingClientRect().left - inner) * 100) /
@@ -101,6 +102,10 @@ export const labelStarts = async (panel: Locator) => {
 		);
 	});
 	const starts = (inline: boolean) =>
-		labels.filter((label) => label.inline === inline).map(({ x }) => x);
+		Object.fromEntries(
+			labels
+				.filter((label) => label.inline === inline)
+				.map(({ name, x }) => [name, x]),
+		);
 	return { uppercase: starts(false), inline: starts(true) };
 };
