@@ -1,6 +1,7 @@
 import type { Contract } from "../../helpers/contract-types";
 import { pqUpload, sdrUpload } from "./steps";
 import { captionPictures } from "./steps-caption";
+import { hevcRowLeavesNoOrphans } from "./steps-variant";
 
 const UPLOAD = "the steps upload real clips through /video";
 const PALETTE =
@@ -38,5 +39,7 @@ export const spec: Contract = {
 			pqUpload,
 		"an emoji or an inline picture in a video caption never becomes a thumbnail: Source, Safari HEVC and Poster each name their own file beside the poster":
 			captionPictures,
+		"a clip uploaded into the Safari HEVC row imports its -hvc1.mp4 only; its unused WebM and poster and the replaced HEVC leave the post folder, and ⌘Z and ⇧⌘Z swap the two HEVC files":
+			hevcRowLeavesNoOrphans,
 	},
 };

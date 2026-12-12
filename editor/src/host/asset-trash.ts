@@ -86,6 +86,18 @@ export const assetModuleId = (absolute: string, root = process.cwd()) => {
 		: `/${relative}`;
 };
 
+const importedAlone = (upload: Upload, file: string) =>
+	Object.values(upload.imports ?? {}).some(
+		(entry) => entry.split("?")[0] === file,
+	);
+
+const keptFiles = (upload: Upload, referenced: Set<string>) => {
+	const carried = referenced.has(upload.files[0]);
+	return upload.files.filter(
+		(file) => referenced.has(file) || (carried && !importedAlone(upload, file)),
+	);
+};
+
 const keepsUntilNextRun = (upload: Upload) => {
 	if (!upload.sticky || (upload.deferred && upload.deferred !== currentRun()))
 		return false;
@@ -104,9 +116,9 @@ export const reconcileAssets = async (
 	const trash = trashDirectory(directory);
 	const referenced = referencedFiles(source);
 	const inFront = referencedFiles(frontmatterOf(source));
-	const live = (upload: Upload) =>
-		upload.files.some((file) => referenced.has(file));
 	remember(uploads, source);
+	const kept = (upload: Upload) => keptFiles(upload, referenced);
+	const live = (upload: Upload) => kept(upload).length > 0;
 	for (const upload of uploads.filter(live)) {
 		upload.acknowledged = true;
 		if (upload.files.some((file) => inFront.has(file))) upload.sticky = true;
@@ -115,26 +127,26 @@ export const reconcileAssets = async (
 	for (const upload of uploads)
 		upload.acknowledged ||= acknowledged.includes(upload.files[0]);
 	const wanted = new Set(
-		[
-			...referenced,
-			...uploads.filter(live).flatMap((upload) => upload.files),
-		].filter((file) => PLAIN_NAME.test(file)),
+		[...referenced, ...uploads.flatMap(kept)].filter((file) =>
+			PLAIN_NAME.test(file),
+		),
 	);
 	for (const file of wanted)
 		await restore(path.join(trash, file), path.join(directory, file));
 	await write();
 	for (const upload of uploads.filter((entry) => entry.acknowledged)) {
-		if (live(upload) || keepsUntilNextRun(upload)) continue;
-		delete upload.deferred;
-		for (const file of upload.files)
+		const keep = kept(upload);
+		if (!keep.length && keepsUntilNextRun(upload)) continue;
+		if (!keep.length) delete upload.deferred;
+		for (const file of upload.files.filter((each) => !keep.includes(each)))
 			await discard(path.join(directory, file), path.join(trash, file));
 	}
-	const kept = uploads.filter((upload) =>
+	const known = uploads.filter((upload) =>
 		upload.files.some(
 			(file) =>
 				existsSync(path.join(directory, file)) ||
 				existsSync(path.join(trash, file)),
 		),
 	);
-	if (JSON.stringify(kept) !== before) saveUploads(directory, kept);
+	if (JSON.stringify(known) !== before) saveUploads(directory, known);
 };

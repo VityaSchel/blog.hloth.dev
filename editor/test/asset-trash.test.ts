@@ -143,7 +143,7 @@ describe("references and groups", () => {
 		expect(has(FILES)).toEqual(FILES);
 	});
 
-	test("HDR widths and a video's Hvc1 companion move with their primary", async () => {
+	test("HDR widths move with their primary, an imported Hvc1 file with its import", async () => {
 		await seed(FILES);
 		await seed(VIDEO);
 		const video = `import v from "./clip.mp4";\nimport vHvc1 from "./clip-hvc1.mp4";\n`;
@@ -158,6 +158,8 @@ describe("references and groups", () => {
 		forgetUploads(own);
 		await save(`import a from "./abc.avif";\nimport v from "./clip.mp4";\n`);
 		expect(has(FILES)).toEqual(FILES);
+		expect(has(VIDEO)).toEqual(["clip.mp4", "clip-poster.avif"]);
+		await save(`import a from "./abc.avif";\n${video}`);
 		expect(has(VIDEO)).toEqual(VIDEO);
 	});
 
