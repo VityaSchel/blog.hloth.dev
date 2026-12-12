@@ -9,10 +9,16 @@ const commit = () => formatKeys("Mod-Enter");
 export const altHint = (description: string | undefined) =>
 	sentence(description, `${enter()} adds a line, ${commit()} moves on.`);
 
-export const itemAltHint = (others: number, description: string | undefined) =>
-	others
-		? `${others} more without alt. ${commit()} goes to the next item.`
+export const itemAltHint = (
+	others: number,
+	description: string | undefined,
+	last: boolean,
+) => {
+	const next = last ? "" : `${commit()} goes to the next item.`;
+	return others
+		? sentence(`${others} more without alt.`, next)
 		: sentence(
 				description,
-				`${enter()} adds a line, ${commit()} goes to the next item.`,
+				`${enter()} adds a line${last ? "." : `, ${next}`}`,
 			);
+};

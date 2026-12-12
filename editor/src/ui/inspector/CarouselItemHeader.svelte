@@ -155,7 +155,9 @@
 			value={alt.value}
 			disabled={alt.code}
 			multiline
-			description={alt.code ? CODE_NOTE : itemAltHint(others, copy.description)}
+			description={alt.code
+				? CODE_NOTE
+				: itemAltHint(others, copy.description, index === count - 1)}
 			placeholder={copy.placeholder}
 			history={() => view}
 			onfocus={writer.open}
