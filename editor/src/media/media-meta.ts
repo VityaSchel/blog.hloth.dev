@@ -12,10 +12,15 @@ export type MediaFacts = {
 const KB = 1024;
 const MB = KB * KB;
 
+const NBSP = "\u00a0";
+
 export const formatBytes = (bytes: number) =>
 	bytes < MB
-		? `${Math.max(1, Math.round(bytes / KB))} KB`
-		: `${(bytes / MB).toFixed(1)} MB`;
+		? `${Math.max(1, Math.round(bytes / KB))}${NBSP}KB`
+		: `${(bytes / MB).toFixed(1)}${NBSP}MB`;
+
+export const formatSize = (width: number, height: number) =>
+	`${width}${NBSP}×${NBSP}${height}`;
 
 export const formatDuration = (seconds: number) => {
 	const whole = Math.max(0, Math.round(seconds));
@@ -51,7 +56,7 @@ export const routeNote = ({ format, storedBytes, sourceBytes }: MediaFacts) => {
 export const factLine = (facts: MediaFacts) => {
 	const parts: string[] = [];
 	if (facts.width && facts.height)
-		parts.push(`${facts.width} × ${facts.height}`);
+		parts.push(formatSize(facts.width, facts.height));
 	if (sized(facts.duration)) parts.push(formatDuration(facts.duration));
 	if (!routeNote(facts)) {
 		if (sized(facts.storedBytes)) parts.push(formatBytes(facts.storedBytes));

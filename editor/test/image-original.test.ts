@@ -42,9 +42,9 @@ describe("the Image spec offers its original", () => {
 
 describe("the switch's hint", () => {
 	test("names the format, size and dimensions", () => {
-		expect(factsLine(JPEG)).toBe("JPEG · 4032 × 3024 · 3.4 MB");
+		expect(factsLine(JPEG)).toBe("JPEG · 4032\u00a0×\u00a03024 · 3.4\u00a0MB");
 		expect(factsLine({ ...JPEG, width: null, height: null })).toBe(
-			"JPEG · 3.4 MB",
+			"JPEG · 3.4\u00a0MB",
 		);
 	});
 
@@ -56,7 +56,7 @@ describe("the switch's hint", () => {
 				info: { stored: JPEG, shipped: null },
 			}),
 		).toBe(
-			"Links the uploaded JPEG · 4032 × 3024 · 3.4 MB, without its metadata.",
+			"Links the uploaded JPEG · 4032\u00a0×\u00a03024 · 3.4\u00a0MB, without its metadata.",
 		);
 	});
 
@@ -68,7 +68,7 @@ describe("the switch's hint", () => {
 				info: { stored: JPEG, shipped: HEIC },
 			}),
 		).toBe(
-			"Opens HEIC · 4032 × 3024 · 3.4 MB. Most browsers download this format.",
+			"Opens HEIC · 4032\u00a0×\u00a03024 · 3.4\u00a0MB. Most browsers download this format.",
 		);
 	});
 

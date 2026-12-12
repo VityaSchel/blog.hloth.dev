@@ -52,7 +52,7 @@ test.afterEach(async ({ page }) => {
 	await resetRealPostMedia(page, await created());
 });
 
-const ROUTE_NOTE = /^Re-encoded · [\d.]+ (KB|MB) → [\d.]+ (KB|MB)$/;
+const ROUTE_NOTE = /^Re-encoded · [\d.]+ (KB|MB) → [\d.]+ (KB|MB)$/;
 
 for (const name of [AUTHOR_AVIF, AUTHOR_HEIC])
 	test(`r · ${name} through the palette's picker converts without an error`, async ({

@@ -27,7 +27,7 @@ describe("media meta line (D5)", () => {
 				sourceBytes: SOURCE,
 				storedBytes: STORED,
 			}),
-		).toBe("Re-encoded · 18.2 MB → 1.1 MB · 1600 × 1000");
+		).toBe("Re-encoded · 18.2\u00a0MB → 1.1\u00a0MB · 1600\u00a0×\u00a01000");
 	});
 
 	test("the fact line leaves the route note to its own span", () => {
@@ -38,19 +38,19 @@ describe("media meta line (D5)", () => {
 			sourceBytes: SOURCE,
 			storedBytes: STORED,
 		};
-		expect(factLine(facts)).toBe("1600 × 1000");
-		expect(routeNote(facts)).toBe("Re-encoded · 18.2 MB → 1.1 MB");
+		expect(factLine(facts)).toBe("1600\u00a0×\u00a01000");
+		expect(routeNote(facts)).toBe("Re-encoded · 18.2\u00a0MB → 1.1\u00a0MB");
 		expect(factLine({ ...facts, sourceBytes: undefined })).toBe(
-			"1600 × 1000 · 1.1 MB · AVIF",
+			"1600\u00a0×\u00a01000 · 1.1\u00a0MB · AVIF",
 		);
 	});
 
 	test("stored size unknown: re-encoded as AVIF from the source size", () => {
 		expect(metaLine({ format: "AVIF", sourceBytes: SOURCE })).toBe(
-			"Re-encoded as AVIF · from 18.2 MB",
+			"Re-encoded as AVIF · from 18.2\u00a0MB",
 		);
 		expect(routeNote({ sourceBytes: SOURCE, storedBytes: 0 })).toBe(
-			"Re-encoded as AVIF · from 18.2 MB",
+			"Re-encoded as AVIF · from 18.2\u00a0MB",
 		);
 	});
 
@@ -62,7 +62,7 @@ describe("media meta line (D5)", () => {
 				format: "AVIF",
 				storedBytes: 412 * 1024,
 			}),
-		).toBe("1600 × 1000 · 412 KB · AVIF");
+		).toBe("1600\u00a0×\u00a01000 · 412\u00a0KB · AVIF");
 		expect(metaLine({ format: "AVIF" })).toBe("AVIF");
 		expect(routeNote({ storedBytes: STORED })).toBeNull();
 	});
@@ -70,7 +70,7 @@ describe("media meta line (D5)", () => {
 	test("videos show their duration", () => {
 		expect(
 			metaLine({ width: 1920, height: 1080, duration: 14.2, format: "WebM" }),
-		).toBe("1920 × 1080 · 0:14 · WebM");
+		).toBe("1920\u00a0×\u00a01080 · 0:14 · WebM");
 	});
 
 	test("nothing known gives an empty line", () => {
@@ -81,9 +81,9 @@ describe("media meta line (D5)", () => {
 
 describe("media meta formatting", () => {
 	test("bytes use KB under a megabyte and one decimal above", () => {
-		expect(formatBytes(100)).toBe("1 KB");
-		expect(formatBytes(412 * 1024)).toBe("412 KB");
-		expect(formatBytes(SOURCE)).toBe("18.2 MB");
+		expect(formatBytes(100)).toBe("1\u00a0KB");
+		expect(formatBytes(412 * 1024)).toBe("412\u00a0KB");
+		expect(formatBytes(SOURCE)).toBe("18.2\u00a0MB");
 	});
 
 	test("durations read m:ss", () => {

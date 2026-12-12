@@ -1,4 +1,4 @@
-import { formatBytes } from "./media-meta";
+import { formatBytes, formatSize } from "./media-meta";
 import { NETWORK_MESSAGE } from "./protocol";
 
 export const ORIGINAL_ENDPOINT = "/_editor/original";
@@ -62,7 +62,7 @@ export const shipOriginal = async (
 export const factsLine = (facts: OriginalFacts) =>
 	[
 		facts.format,
-		facts.width && facts.height ? `${facts.width} × ${facts.height}` : null,
+		facts.width && facts.height ? formatSize(facts.width, facts.height) : null,
 		formatBytes(facts.bytes),
 	]
 		.filter(Boolean)
