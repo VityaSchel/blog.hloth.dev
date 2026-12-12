@@ -26,8 +26,11 @@ import {
 	REASON,
 	toGap,
 } from "./actions";
+import { pickStaysInView } from "./steps-view";
 
 export const albumItemSteps = (kind: AlbumKind) => ({
+	inView: pickStaysInView(kind),
+
 	oneOut: async (context: ContractContext) => {
 		const variant = await open(context, kind);
 		const { page } = variant;

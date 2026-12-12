@@ -115,6 +115,8 @@ export const spec: Contract = {
 			items.oneOut,
 		"items: ⇧-click and ⌘-click pick several; dragged out they keep their order (bytes, ⌘Z, ⇧⌘Z)":
 			items.severalOut,
+		"items: ⇧→, ⇧←, ⌘-click and ⇧-click keep the newly picked item in view with the least scroll, at 720 and 1280":
+			items.inView,
 		"items: ⇧→, ⇧← and ⌘A pick by keyboard, Esc selects the gallery, ⌫ removes the picked ones (bytes, ⌘Z, ⇧⌘Z)":
 			items.keys,
 		"items: one dragged onto the carousel moves in at the line (bytes, ⌘Z, ⇧⌘Z)":

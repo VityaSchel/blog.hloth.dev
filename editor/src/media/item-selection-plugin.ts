@@ -27,6 +27,20 @@ const reveal = (view: EditorView, positions: number[]) => {
 	}
 };
 
+const headItem = (view: EditorView) => {
+	const { selection } = view.state;
+	if (!isItemSelection(selection)) return null;
+	const at = selection.indices.indexOf(selection.headIndex);
+	const dom = view.nodeDOM(selection.positions[at]);
+	return dom instanceof Element ? dom : null;
+};
+
+const scrollToHead = (view: EditorView) => {
+	const head = headItem(view);
+	head?.scrollIntoView({ block: "nearest", inline: "nearest" });
+	return head !== null;
+};
+
 export const itemSelectionPlugin = () =>
 	new Plugin({
 		props: {
@@ -50,6 +64,7 @@ export const itemSelectionPlugin = () =>
 			},
 			handleTextInput: (view) => isItemSelection(view.state.selection),
 			handlePaste: (view) => isItemSelection(view.state.selection),
+			handleScrollToSelection: scrollToHead,
 		},
 		view: () => ({
 			update: (view, previous) => {
