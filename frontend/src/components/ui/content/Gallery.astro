@@ -131,7 +131,8 @@ const { ratio, band, fitsScreen, html, rest } = buildGallery(slot, layout);
 		border-radius: 0;
 	}
 
-	.gallery-album :global(.gallery-cell :is(picture, img, video)) {
+	.gallery-album
+		:global(.gallery-cell :is(picture, img, video):not(figcaption *)) {
 		display: block;
 		width: 100% !important;
 		height: 100% !important;
@@ -165,7 +166,8 @@ const { ratio, band, fitsScreen, html, rest } = buildGallery(slot, layout);
 		pointer-events: none;
 	}
 
-	.gallery-album :global(.gallery-cell figcaption > *) {
+	.gallery-album
+		:global(.gallery-cell figcaption > :is(p, ul, ol, blockquote, div)) {
 		display: -webkit-box;
 		margin: 0;
 		overflow: hidden;
