@@ -13,7 +13,10 @@ export const frameStage = (
 ): AssetStage | null =>
 	job && !isSettled(job.state)
 		? {
-				label: statusText(job.state),
+				label:
+					job.state.phase === "probing"
+						? "Reading the video"
+						: statusText(job.state),
 				percent: percentOf(job.state),
 				elapsedMs: Math.max(0, now - job.since),
 			}
