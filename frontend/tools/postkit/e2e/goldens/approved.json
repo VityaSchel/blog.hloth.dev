@@ -4659,6 +4659,24 @@
 			"date": "2026-11-11",
 			"passes": 5
 		},
+		"carousel-item-caption.enter.mdx": {
+			"sha256": "09452c127cbd7e75ece3b212640dd1278b517eec4d9e87691a887ed9e0ff1629",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
+		"carousel-item-caption.standalone.mdx": {
+			"sha256": "ee2ee0d7282fe7dfbf37cfee0496cbdfc01f04dbdaec95b543d4523082d51db0",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
+		"carousel-item-caption.typed.mdx": {
+			"sha256": "c5994b77468f9b8a70bdab78e37ebf136d272a8b5c2757d7918bfc045b43b721",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
 		"carousel.alts.mdx": {
 			"sha256": "fc5c92d71a3b03fada49523ab7a271e92d2179a62304a2628284cd77c6d5a67e",
 			"approvedBy": "integrate-phase-d",
@@ -4699,6 +4717,30 @@
 			"sha256": "34877005f35d99fa5c7c61f84ab85536f0bb9f175d26cc902e22d218e1aa3b43",
 			"approvedBy": "integrate-phase-d",
 			"date": "2026-11-11",
+			"passes": 5
+		},
+		"gallery-item-caption.existing.mdx": {
+			"sha256": "bcedc679da10d7469007e00b94ee8c17663213fadeb0afa5c92698008004f76d",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
+		"gallery-item-caption.lines.mdx": {
+			"sha256": "21a3d1d66045c95618dc919f6e050396d4b94c79830b41a3a619200e6a55bca8",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
+		"gallery-item-caption.link.mdx": {
+			"sha256": "dacfd8959e63e6f9adcedaf559b6ed8ba01f8c1cdc62ec3ae556496efa65ab5a",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
+			"passes": 5
+		},
+		"gallery-item-caption.menu.mdx": {
+			"sha256": "efcbb36eaab0dd24a898d51303e2924d7722a60a35c8c129847650254068d461",
+			"approvedBy": "verifier",
+			"date": "2026-12-13",
 			"passes": 5
 		},
 		"gallery.alt.mdx": {
