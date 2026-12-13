@@ -79,8 +79,11 @@ export const hevcRowLeavesNoOrphans = async ({
 	await expect(dialog).toBeVisible();
 	const second = await uploadInto(page, "srcHvc1", await buildHevcClip());
 	const uploads: [Uploaded, Uploaded] = [first, second];
+	await waitForSaved(page);
+	await expect
+		.poll(readDisk, { message: "the HEVC row imports its -hvc1.mp4" })
+		.toContain(`./${second.files[1]}"`);
 	const imported = await readDisk();
-	expect(imported).toContain(`./${second.files[1]}"`);
 	for (const file of [second.files[0], second.files[2], first.files[1]])
 		expect(imported, `${file} is not imported`).not.toContain(file);
 	await expectFolder(
