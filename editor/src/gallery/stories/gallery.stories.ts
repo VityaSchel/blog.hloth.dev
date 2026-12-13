@@ -19,7 +19,8 @@ const MASKS = [
 	`${OPEN} [aria-hidden=true][style*=background-image]`,
 	`${OPEN} [data-original-field]`,
 ];
-const SPACERS = '.ProseMirror > p:text-matches("^Spacer")';
+const BESIDE = "body:not(:has([data-postkit-inspector=sheet]))";
+const SPACERS = `${BESIDE} .ProseMirror > p:text-matches("^Spacer")`;
 const FILE = { name: "IMG_4514.avif", from: "real-post/f0a77f269fae089b.avif" };
 
 const atRest: Action[] = [
