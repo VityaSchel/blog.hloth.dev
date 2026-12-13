@@ -1,6 +1,12 @@
 <script lang="ts">
 	import AssetItem from "./AssetItem.svelte";
-	import type { AssetDrag } from "../../../media/asset-view";
+	import PosterFrame from "./PosterFrame.svelte";
+	import { forgetFramePoster, frameWork } from "../../../media/frame-view";
+	import {
+		dragKindOf,
+		failureOf,
+		type AssetDrag,
+	} from "../../../media/asset-view";
 	import { ACCEPT, headroomLabel, pickFiles } from "../../../media/client";
 	import {
 		requestAssetUpload,
@@ -14,7 +20,6 @@
 		uploadOf,
 	} from "../../../media/uploads.svelte";
 	import { isSettled, percentOf, statusText } from "../../../media/machine";
-	import { errorCause } from "../../../media/error-causes";
 	import {
 		factLine,
 		routeNote,
@@ -36,6 +41,7 @@
 		identifier: string | undefined;
 		headroom?: number | null;
 		labelId?: string;
+		video?: string;
 		onreplace: (identifiers: string[]) => void;
 	};
 	const {
@@ -45,6 +51,7 @@
 		identifier,
 		headroom = null,
 		labelId = `${id}-label`,
+		video,
 		onreplace,
 	}: Props = $props();
 
@@ -57,6 +64,7 @@
 
 	const upload = $derived(tracked ? uploadOf(tracked) : undefined);
 	const busy = $derived(upload && !isSettled(upload.state));
+	const job = $derived(frameWork(key, now));
 	let renders = $state(0);
 	$effect(() => {
 		void identifier;
@@ -78,7 +86,7 @@
 	});
 
 	$effect(() => {
-		if (!busy) return;
+		if (!busy && !job?.busy) return;
 		const timer = setInterval(() => (now = Date.now()), 1000);
 		return () => clearInterval(timer);
 	});
@@ -90,18 +98,17 @@
 					percent: percentOf(upload.state),
 					elapsedMs: Math.max(0, now - started),
 				}
-			: null,
+			: (job?.stage ?? null),
 	);
-	const failure = $derived.by(() => {
-		const state = upload?.state;
-		if (state?.phase !== "failed" || !upload) return null;
-		return {
-			...errorCause(state, upload.name),
-			log: [state.message, state.detail].filter(Boolean).join("\n\n"),
-		};
-	});
+	const failure = $derived(
+		(upload && failureOf(upload.state, upload.name)) || (job?.failure ?? null),
+	);
 	const name = $derived(
-		busy ? upload!.name : (session.name ?? rendered.file ?? null),
+		busy
+			? upload!.name
+			: job?.busy
+				? job.name
+				: (session.name ?? rendered.file ?? null),
 	);
 	const facts = $derived({
 		...rendered,
@@ -113,6 +120,7 @@
 
 	const begin = (files: File[]) => {
 		if (!files.length) return;
+		forgetFramePoster(key);
 		const next =
 			requestAssetUpload({ files, propName: propNameOf(id) }) ??
 			startUpload(slug, files[0], (result) => onreplace(result.identifiers)).id;
@@ -127,25 +135,18 @@
 	const dismiss = () => {
 		if (tracked) forgetUpload(tracked);
 		tracked = undefined;
+		forgetFramePoster(key);
 	};
 
-	const accepts = (type: string) =>
-		!type || type.startsWith(accept === "video" ? "video/" : "image/");
-	const dragKind = (event: DragEvent): AssetDrag => {
-		const items = Array.from(event.dataTransfer?.items ?? []);
-		const files = items.filter((item) => item.kind === "file");
-		if (!files.length) return null;
-		return files.every((item) => accepts(item.type)) ? "valid" : "invalid";
-	};
 	const over = (event: DragEvent) => {
-		dragover = dragKind(event);
+		dragover = dragKindOf(event, accept);
 		if (!dragover) return;
 		event.preventDefault();
 		if (event.dataTransfer)
 			event.dataTransfer.dropEffect = dragover === "valid" ? "copy" : "none";
 	};
 	const drop = (event: DragEvent) => {
-		const kind = dragKind(event);
+		const kind = dragKindOf(event, accept);
 		dragover = null;
 		if (!kind) return;
 		event.preventDefault();
@@ -154,7 +155,7 @@
 </script>
 
 <div
-	class="flex w-full min-w-0"
+	class="flex w-full min-w-0 flex-col gap-1.5"
 	role="presentation"
 	ondragover={over}
 	ondragleave={() => (dragover = null)}
@@ -170,14 +171,29 @@
 		{note}
 		thumbnail={busy
 			? (upload!.preview ?? null)
-			: (rendered.thumbnail ?? session.thumbnail)}
+			: job?.busy
+				? job.preview
+				: (rendered.thumbnail ?? session.thumbnail)}
 		hdr={headroom !== null ? headroomLabel(headroom) : null}
 		{stage}
 		{failure}
 		{dragover}
 		onchoose={choose}
-		oncancel={tracked && busy ? () => cancelUpload(tracked!) : undefined}
-		onretry={tracked ? () => retryUpload(tracked!) : undefined}
+		oncancel={tracked && busy
+			? () => cancelUpload(tracked!)
+			: job?.busy
+				? job.cancel
+				: undefined}
+		onretry={tracked ? () => retryUpload(tracked!) : job?.retry}
 		ondismiss={dismiss}
 	/>
+	{#if video && accept === "image"}
+		<PosterFrame
+			{slug}
+			{video}
+			poster={identifier}
+			fieldKey={key}
+			onstart={dismiss}
+		/>
+	{/if}
 </div>

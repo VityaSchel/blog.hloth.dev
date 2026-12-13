@@ -22,6 +22,7 @@
 		fallback: boolean;
 		slug: string;
 		headroom?: number | null;
+		video?: string;
 		history?: () => HistoryHost | undefined;
 		onchange: (changes: FieldChange[], host?: HistoryHost) => void;
 	};
@@ -33,6 +34,7 @@
 		fallback,
 		slug,
 		headroom = null,
+		video,
 		history,
 		onchange,
 	}: Props = $props();
@@ -120,6 +122,7 @@
 		{attribute}
 		{slug}
 		{headroom}
+		{video}
 		onchange={(changes) => onchange(changes)}
 	/>
 {/if}

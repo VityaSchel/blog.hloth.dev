@@ -37,6 +37,8 @@ export const selectedAssetElement = () => {
 	return dom instanceof Element ? dom : null;
 };
 
+export const assetView = () => hosted;
+
 export const requestAssetUpload = (request: AssetRequest) =>
 	host?.(request) ?? null;
 

@@ -45,6 +45,12 @@
 		commitAttributes(host as EditorView, target, next);
 	};
 
+	const source = $derived(namedAttribute(attributes, "src"));
+	const video = (prop: PropSpec) =>
+		prop.name === "poster" && source?.kind === "expression"
+			? source.value
+			: undefined;
+
 	const headroom = (prop: PropSpec) =>
 		headroomFor(attributes, specProps, prop, {
 			stops: uploadedStops,
@@ -72,6 +78,7 @@
 			checked={isOn(attributes, specProps, prop.name)}
 			fallback={fallbackFor(attributes, specProps, prop)}
 			headroom={headroom(prop)}
+			video={video(prop)}
 			onchange={commit}
 		/>
 	{/if}

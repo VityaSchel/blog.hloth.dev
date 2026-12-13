@@ -17,9 +17,17 @@
 		attribute: JsxAttribute | undefined;
 		slug: string;
 		headroom?: number | null;
+		video?: string;
 		onchange: (changes: FieldChange[]) => void;
 	};
-	const { prop, attribute, slug, headroom = null, onchange }: Props = $props();
+	const {
+		prop,
+		attribute,
+		slug,
+		headroom = null,
+		video,
+		onchange,
+	}: Props = $props();
 
 	let emojiOpen = $state(false);
 	const text = $derived(
@@ -65,6 +73,7 @@
 			{slug}
 			accept={prop.accept}
 			{headroom}
+			{video}
 			identifier={attribute?.kind === "expression"
 				? attribute.value
 				: undefined}
