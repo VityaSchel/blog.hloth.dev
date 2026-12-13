@@ -20,6 +20,16 @@ const STRIP_METADATA = [
 	"+bitexact",
 ];
 
+export const plainPoster = (input: string[], output: string) => [
+	"ffmpeg",
+	"-y",
+	...input,
+	"-frames:v",
+	"1",
+	...STRIP_METADATA,
+	output,
+];
+
 const AV1_RETRY_CRF = [36, 42, 48];
 
 const HEVC_RETRIES = [
@@ -97,7 +107,7 @@ export const videoPlan = (
 	const hdrPoster =
 		transfer && scratch
 			? hdrPosterPlan(
-					probe.path,
+					["-i", probe.path],
 					posterOutput,
 					transfer,
 					settings,
@@ -114,16 +124,7 @@ export const videoPlan = (
 		commands: [
 			av1(encode(output, settings.crf)),
 			hevc(encode(hevcOutput, settings.crf)),
-			[
-				"ffmpeg",
-				"-y",
-				"-i",
-				probe.path,
-				"-frames:v",
-				"1",
-				...STRIP_METADATA,
-				posterOutput,
-			],
+			plainPoster(["-i", probe.path], posterOutput),
 		],
 		shrink: {
 			[output]: retries(

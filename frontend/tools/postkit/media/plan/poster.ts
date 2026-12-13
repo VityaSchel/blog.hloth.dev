@@ -21,11 +21,10 @@ export const POSTER_QUALITY = { quality: 60, gainMapQuality: 60 };
 export const posterHeadroom = (transfer: HdrTransfer) =>
 	PEAK_NITS[transfer] / SDR_WHITE_NITS;
 
-const frameOf = (source: string, frame: string) => [
+const frameOf = (input: string[], frame: string) => [
 	"ffmpeg",
 	"-y",
-	"-i",
-	source,
+	...input,
 	"-frames:v",
 	"1",
 	"-an",
@@ -67,7 +66,7 @@ const still = (input: string, format: string, png: string, filter?: string) => [
 ];
 
 export const hdrPosterPlan = (
-	source: string,
+	input: string[],
 	output: string,
 	transfer: HdrTransfer,
 	settings: EncodeSettings,
@@ -84,7 +83,7 @@ export const hdrPosterPlan = (
 	return {
 		scratch,
 		commands: [
-			frameOf(source, frame),
+			frameOf(input, frame),
 			toneMap(frame, sdr),
 			still(sdr, "rgb24", base, "scale=flags=accurate_rnd+full_chroma_int"),
 			still(
