@@ -29,6 +29,10 @@ const routes = [
 		pattern: "/_editor/original",
 		entrypoint: "./src/editor/routes/original.ts",
 	},
+	{
+		pattern: "/_editor/poster",
+		entrypoint: "./src/editor/routes/poster.ts",
+	},
 	{ pattern: "/_editor/render", entrypoint: "./src/editor/routes/render.ts" },
 	{ pattern: "/_editor/preview", entrypoint: "./src/editor/routes/preview.ts" },
 	{
