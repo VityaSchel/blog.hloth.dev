@@ -36,6 +36,8 @@ const frameOf = (input: string[], frame: string) => [
 	"4444",
 	"-pix_fmt",
 	"yuv444p10le",
+	"-avoid_negative_ts",
+	"make_zero",
 	frame,
 ];
 
