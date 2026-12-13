@@ -151,7 +151,7 @@ const caption = figcaptionAttributes(aspectRatio, background);
 
 	:global(.article-content)
 		> .image-side[data-side]
-		:global(:is(.image-blur, .img-container, picture, img)) {
+		:global(:is(.image-blur, .img-container, picture, img):not(figcaption *)) {
 		display: block;
 		width: 100%;
 		height: auto;
