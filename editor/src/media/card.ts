@@ -28,6 +28,7 @@ const CONVERTING: Record<
 	still: () => "Converting to AVIF",
 	hdr: (done, total) => `HDR · ${done} of ${total} sizes`,
 	video: (done, total) => `Encoding video · ${done} of ${total}`,
+	poster: (done) => (done ? "Encoding the poster" : "Matching the frame"),
 };
 
 type Phase = UploadState["phase"];

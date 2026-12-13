@@ -1,6 +1,6 @@
 export const MEDIA_ENDPOINT = "/_editor/media";
 
-export type ConversionRoute = "still" | "hdr" | "video";
+export type ConversionRoute = "still" | "hdr" | "video" | "poster";
 
 export type ConversionProgress =
 	| { phase: "probing" }

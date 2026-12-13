@@ -1,6 +1,6 @@
 import type { Plan } from "./plan";
 
-export type ConversionRoute = "still" | "hdr" | "video";
+export type ConversionRoute = "still" | "hdr" | "video" | "poster";
 
 export type IngestProgress =
 	| { phase: "probing" }
