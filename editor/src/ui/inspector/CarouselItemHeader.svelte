@@ -66,7 +66,9 @@
 			(src ? uploadedName(src) : null) ?? file.file ?? rows[index]?.name ?? null
 		);
 	});
-	const before = $derived(own.spec.props.filter((prop) => prop.name === "src"));
+	const before = $derived(
+		own.spec.props.filter((prop) => ["src", "poster"].includes(prop.name)),
+	);
 	const after = $derived(
 		own.spec.props.filter(
 			(prop) => !["src", "srcHvc1", "poster", "alt"].includes(prop.name),
