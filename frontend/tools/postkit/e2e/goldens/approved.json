@@ -4743,6 +4743,48 @@
 			"date": "2026-12-13",
 			"passes": 5
 		},
+		"gallery-layout.carousel.mdx": {
+			"sha256": "0ab18d0cd5ebd3ddd68855a3255bb860422ecbb248ac5b121fb3a44685ffe3c9",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.columns.mdx": {
+			"sha256": "edf1e692907c624832d0f05257d96729da770f52a8b37c45cd18b205d7deb7c5",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.featured.mdx": {
+			"sha256": "9eeffe9402f19eff136ba138b533b70bd60a021d032105fb63cec8b2653a4a5b",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.multi-columns.mdx": {
+			"sha256": "30835606d1fe783c4a44b2beb2793344666a454396da43e834995044764eefe9",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.multi-rows.mdx": {
+			"sha256": "7f8504b7ccb154ed9dc2bd3544911c26f95c7e01fe55448ce7cbb6cef5b0f97d",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.one-image.mdx": {
+			"sha256": "9f022ecd1b6a06fe6083b91497e33365e86819facdcf4dfbfcd28f64a24d89e2",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"gallery-layout.two-featured.mdx": {
+			"sha256": "66d2163eddc07f7d5fc9780ff739e8a13e57c12c792cc2b33f1c921b2801c609",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
 		"gallery.alt.mdx": {
 			"sha256": "b7298868a25e86b5189d57918ffe9abdbef29bedeb0ce69182562a3b7bc3bbcd",
 			"approvedBy": "verifier",
