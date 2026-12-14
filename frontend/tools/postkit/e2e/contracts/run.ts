@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { releaseEditor, waitForRenders } from "../helpers/editor";
 import { useFixture, type FixtureName } from "../helpers/fixture";
 import {
@@ -9,6 +9,7 @@ import {
 } from "../helpers/contract-page";
 import { BODIES } from "../helpers/contract-checks";
 import { engineUse } from "../helpers/projects";
+import { watchSvelteErrors } from "../helpers/svelte-errors";
 import { quarantineEntries, quarantineTest } from "../helpers/quarantine";
 import {
 	holesOf,
@@ -54,10 +55,12 @@ const quarantined = (title: string) =>
 const register = (spec: Contract) => {
 	const fixture = useFixture(FIXTURES[spec.fixture]);
 	let context: ContractContext | undefined;
+	let svelteErrors: string[] = [];
 	test.use({ viewport: { width: 720, height: 900 } });
 	if (spec.firefoxPrefs)
 		test.use({ launchOptions: launchWith(spec.firefoxPrefs) });
 	test.beforeEach(async ({ page }) => {
+		svelteErrors = watchSvelteErrors(page);
 		await fixture.write();
 		const before = await fixture.source();
 		await fixture.open(page);
@@ -74,7 +77,10 @@ const register = (spec: Contract) => {
 			caretAt: (text) => caretAt(page, text),
 		};
 	});
-	test.afterEach(({ page }) => releaseEditor(page));
+	test.afterEach(async ({ page }) => {
+		await releaseEditor(page);
+		expect(svelteErrors, "Svelte runtime errors").toEqual([]);
+	});
 	for (const check of holesOf(spec))
 		test(`${spec.component} · ${check} ${CHECKS[check]}`, () => {
 			throw new Error(
