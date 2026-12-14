@@ -11,8 +11,9 @@ import { placeholderCard } from "./pending-card";
 import { selectOnPointer } from "./component-pointer";
 import { applyVisualRadius } from "./visual-radius";
 import {
+	filledItems,
 	galleryRequest,
-	itemRequests,
+	renderItems,
 	renderSignature,
 } from "./gallery-render";
 import { placeCells, watchCells } from "./gallery-cells";
@@ -53,7 +54,7 @@ export class GalleryView implements NodeView {
 	};
 
 	private empty() {
-		const card = itemRequests(this.node).length
+		const card = filledItems(this.node).length
 			? [placeholderCard(this.node)]
 			: [];
 		this.dom.replaceChildren(...card, this.contentDOM);
@@ -61,18 +62,17 @@ export class GalleryView implements NodeView {
 
 	private async render(initial = false) {
 		const generation = ++this.generation;
-		const [first, ...rest] = itemRequests(this.node);
-		if (!first) {
+		if (!filledItems(this.node).length) {
 			this.dom.classList.remove("is-pending", "is-failed");
 			this.empty();
 			return this.place();
 		}
 		this.dom.classList.add("is-pending");
 		const ask = (request: RenderRequest) => this.queue.render(request);
-		const lead = initial
-			? await this.queue.whenVisible(this.dom, first)
-			: await ask(first);
-		const outcomes = [lead, ...(await Promise.all(rest.map(ask)))];
+		const gate = initial
+			? (request: RenderRequest) => this.queue.whenVisible(this.dom, request)
+			: undefined;
+		const outcomes = await renderItems(this.node, ask, gate);
 		const failed = failure(outcomes);
 		const outcome =
 			failed ??

@@ -22,13 +22,13 @@ const originalOf = (src: string) => {
 		: src;
 };
 
-const renderedImage = (html: string) => {
+export const renderedImage = (html: string) => {
 	const template = document.createElement("template");
 	template.innerHTML = html;
 	return template.content.querySelector("img");
 };
 
-const missingImage = (node: PmNode) => {
+export const missingImage = (node: PmNode) => {
 	const missing = document.createElement("span");
 	missing.className = "postkit-inline-image-missing";
 	missing.textContent = String(node.attrs.url);

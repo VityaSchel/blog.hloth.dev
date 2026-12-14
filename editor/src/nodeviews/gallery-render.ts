@@ -1,33 +1,55 @@
-import { DOMSerializer, type Node as PmNode } from "prosemirror-model";
+import type { Node as PmNode } from "prosemirror-model";
 import { jsxAttributes } from "../mdx-doc/attributes";
-import { schema } from "../mdx-doc/schema";
 import { isBlankItem } from "../media/carousel";
 import { SLOT_MARKER } from "./adopt";
 import { markItem } from "./gallery-cells";
-import type { RenderRequest } from "../api";
+import {
+	atomKey,
+	captionAtoms,
+	captionHtml,
+	type CaptionAtoms,
+} from "./gallery-caption";
+import type { RenderOutcome, RenderRequest } from "../api";
 
-let serializer: DOMSerializer | undefined;
-
-const captionHtml = (item: PmNode) => {
-	const caption = item.firstChild;
-	if (!caption) return undefined;
-	serializer ??= DOMSerializer.fromSchema(schema);
-	const paragraph = document.createElement("p");
-	paragraph.append(serializer.serializeFragment(caption.content));
-	return paragraph.outerHTML;
-};
+type Ask = (request: RenderRequest) => Promise<RenderOutcome>;
 
 export const filledItems = (gallery: PmNode) =>
 	gallery.children
 		.map((item, index) => ({ item, index }))
 		.filter(({ item }) => !isBlankItem(item));
 
-export const itemRequests = (gallery: PmNode): RenderRequest[] =>
+export const itemRequests = (
+	gallery: PmNode,
+	atoms?: CaptionAtoms,
+): RenderRequest[] =>
 	filledItems(gallery).map(({ item }) => ({
 		name: String(item.attrs.name),
 		attributes: jsxAttributes(item),
-		children: captionHtml(item),
+		children: captionHtml(item, atoms),
 	}));
+
+const atomRequests = (gallery: PmNode) =>
+	captionAtoms(filledItems(gallery).map(({ item }) => item));
+
+const askAll = async (requests: RenderRequest[], ask: Ask, gate?: Ask) => {
+	const [lead, ...rest] = requests;
+	if (!lead) return [];
+	const head = gate ? await gate(lead) : ask(lead);
+	return Promise.all([head, ...rest.map(ask)]);
+};
+
+export const renderItems = async (gallery: PmNode, ask: Ask, gate?: Ask) => {
+	const atoms = atomRequests(gallery);
+	const shown = await askAll(atoms, ask, gate);
+	const outcomes = new Map(
+		atoms.map((request, at) => [atomKey(request), shown[at]]),
+	);
+	return askAll(
+		itemRequests(gallery, outcomes),
+		ask,
+		atoms.length ? undefined : gate,
+	);
+};
 
 export const galleryRequest = (
 	gallery: PmNode,
@@ -46,4 +68,5 @@ export const renderSignature = (gallery: PmNode) =>
 		jsxAttributes(gallery),
 		filledItems(gallery).map(({ index }) => index),
 		itemRequests(gallery),
+		atomRequests(gallery),
 	]);
