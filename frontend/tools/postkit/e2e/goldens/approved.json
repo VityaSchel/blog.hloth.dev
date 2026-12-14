@@ -5313,6 +5313,24 @@
 			"date": "2026-12-13",
 			"passes": 5
 		},
+		"video-frame.carousel.mdx": {
+			"sha256": "b7cc5946094392a7e9931cb5df4772ee9022ec9ade83de4addf058b8e91fb05e",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"video-frame.pq.mdx": {
+			"sha256": "62186bdc99d1b7868845e1f367a3f9a5c3a7d140bb385a0e2610cbb5a731a93b",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"video-frame.sdr.mdx": {
+			"sha256": "e64a54c4101984229a3536276c3894742fd14af607f6a7265d6d185b96405449",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
 		"video-poster.pq.mdx": {
 			"sha256": "cbfa68d8b9a6ebd596cb7de91d19f23ea8b4b912614dc427b0da24a78926fa3b",
 			"approvedBy": "verifier",
