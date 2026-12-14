@@ -1,3 +1,4 @@
+import { on } from "svelte/events";
 import { physicalCode } from "./commands/key-codes";
 
 type Handlers = {
@@ -10,8 +11,6 @@ type Handlers = {
 export const bindEditorEvents = (dom: HTMLElement, handlers: Handlers) => {
 	const observer = new ResizeObserver(handlers.layout);
 	observer.observe(dom);
-	const onFocus = () => handlers.focus(true);
-	const onBlur = () => handlers.focus(false);
 	const onMouseDown = () => handlers.drag(true);
 	const onMouseUp = () => handlers.drag(false);
 	const onKeyDown = (event: KeyboardEvent) => {
@@ -24,15 +23,15 @@ export const bindEditorEvents = (dom: HTMLElement, handlers: Handlers) => {
 			handlers.save();
 		}
 	};
-	dom.addEventListener("focus", onFocus);
-	dom.addEventListener("blur", onBlur);
+	const offFocus = on(dom, "focus", () => handlers.focus(true));
+	const offBlur = on(dom, "blur", () => handlers.focus(false));
 	dom.addEventListener("mousedown", onMouseDown);
 	window.addEventListener("mouseup", onMouseUp);
 	window.addEventListener("keydown", onKeyDown);
 	return () => {
 		observer.disconnect();
-		dom.removeEventListener("focus", onFocus);
-		dom.removeEventListener("blur", onBlur);
+		offFocus();
+		offBlur();
 		dom.removeEventListener("mousedown", onMouseDown);
 		window.removeEventListener("mouseup", onMouseUp);
 		window.removeEventListener("keydown", onKeyDown);
