@@ -60,15 +60,15 @@
 		return () => controller.abort();
 	});
 
-	const use = () => {
-		const pick = player.pick();
-		if (!pick) return;
+	const use = async () => {
+		const pick = await player.pickShown();
+		if (!pick || !open) return;
 		onpick(pick);
 		open = false;
 	};
 
 	const move = (step: FrameStep) => {
-		if (step.kind === "apply") use();
+		if (step.kind === "apply") void use();
 		else if (step.kind === "toggle") void player.toggle();
 		else player.move(step);
 	};
@@ -167,6 +167,7 @@
 				class="ml-auto text-chrome-sm tabular-nums"
 				aria-hidden="true"
 				data-frame-readout
+				data-settled={player.settled ? "" : undefined}
 			>
 				{player.times ? frameText(player.times, player.index) : ""}
 			</span>

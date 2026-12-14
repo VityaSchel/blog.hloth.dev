@@ -17,9 +17,10 @@ const frameLength = (times: readonly number[], index: number) =>
 			? times[index] - times[index - 1]
 			: FALLBACK_FRAME;
 
-export const shownTime = (
+export const timeWithin = (
 	times: readonly number[],
 	index: number,
+	share: number,
 	duration = Infinity,
 ) => {
 	const start = times[index] ?? 0;
@@ -27,8 +28,14 @@ export const shownTime = (
 		frameLength(times, index),
 		Math.max(0, duration - start),
 	);
-	return start + length * LAST_SHARE;
+	return start + length * share;
 };
+
+export const shownTime = (
+	times: readonly number[],
+	index: number,
+	duration = Infinity,
+) => timeWithin(times, index, LAST_SHARE, duration);
 
 export const frameOf = (times: readonly number[], seconds: number) => {
 	let [low, high] = [0, times.length - 1];
