@@ -1449,5 +1449,41 @@
 				"wallS": 27.2
 			}
 		}
+	},
+	{
+		"label": "gate-2026-12-14",
+		"startedAt": "2026-12-14T12:03:13.598Z",
+		"status": "passed",
+		"workers": 1,
+		"wallS": 4908.5,
+		"guard": {
+			"available": 2.8763427734375,
+			"load": 23.333984375
+		},
+		"memory": {
+			"peakTotalMb": 2796,
+			"minAvailableGb": 1.88
+		},
+		"projects": {
+			"gallery": {
+				"engine": "chromium",
+				"tests": 174,
+				"statuses": {
+					"passed": 174
+				},
+				"sumS": 320.9,
+				"wallS": 322.3
+			},
+			"contracts": {
+				"engine": "firefox",
+				"tests": 458,
+				"statuses": {
+					"passed": 457,
+					"timedOut": 1
+				},
+				"sumS": 4492.5,
+				"wallS": 4561.5
+			}
+		}
 	}
 ]
