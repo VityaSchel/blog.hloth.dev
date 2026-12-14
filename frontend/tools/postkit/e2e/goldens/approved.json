@@ -1,6 +1,90 @@
 {
 	"version": 1,
 	"files": {
+		"album-items/carousel-picked.720.dark.png": {
+			"sha256": "d2dd1fc0d63be525ceb4aab296ebc9fc61f482cad416c3ad0af25496c81884e6",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/carousel-picked.720.light.png": {
+			"sha256": "54cb41babec6c40404fb32805e2d089569ae944ad5a8ed67de9f366fcf414dad",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/carousel-picked.aria.yml": {
+			"sha256": "b6dd43a851bffcbfa650f961c557f2317f9f295daf88b5c8042dd503bd51279f",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-into.720.dark.png": {
+			"sha256": "e2215bdc8dabf019a67cb9b53a9b8aaadeef09cc5a2698a7e9fc2852bcd07b25",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-into.720.light.png": {
+			"sha256": "3c7cecb0cdcb4dbf6b94b491b2071cdb49f157f5e4fd6f41248068a74a41b510",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-into.aria.yml": {
+			"sha256": "f2354e6e8a93afba80c40e0394ac62aee496ce4aef5fa04328f76befcb8fe2cb",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-out.720.dark.png": {
+			"sha256": "1104ed2fe2ed96c7cd07b83521dbbd8e65c74dce9410de57627204c29ff2309f",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-out.720.light.png": {
+			"sha256": "ac373140964c5eb048d2a01f7499eda50e9eca2015da36f4e9e26068b9c5705e",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/drag-out.aria.yml": {
+			"sha256": "68c4da19671dfcf8f049f969df2eab9ebe2c2980779a28ec7c68b101f59a178b",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/gallery-picked.1280.dark.png": {
+			"sha256": "e725193ec0a14f033b25722f1cc9565cb04535fcdbe06b20aeb2fa9bdffc7406",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/gallery-picked.1280.light.png": {
+			"sha256": "93fd78ee0c29205e6034f2cca10beac2d5361146611c5bb5b6df3283afbe4545",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/gallery-picked.720.dark.png": {
+			"sha256": "83b2de1d7eb4a107c326a009def48d9fb5f40f85f80e3f6e3a8aff065430af32",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/gallery-picked.720.light.png": {
+			"sha256": "dc06dfcf6698c21c8a9221911625ceb6ed8d87792eb0d04f058f4f4605e7b621",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
+		"album-items/gallery-picked.aria.yml": {
+			"sha256": "b6dd43a851bffcbfa650f961c557f2317f9f295daf88b5c8042dd503bd51279f",
+			"approvedBy": "verifier",
+			"date": "2026-12-14",
+			"passes": 5
+		},
 		"asset-field/canceled.aria.yml": {
 			"sha256": "910c49dd128420f940f3d1f5f253242deb171608db8b2b26f6461f9299ae6799",
 			"approvedBy": "e1-verifier",
