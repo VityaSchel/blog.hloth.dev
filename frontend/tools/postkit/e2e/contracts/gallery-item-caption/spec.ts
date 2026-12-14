@@ -8,6 +8,7 @@ import {
 	oneSessionOneUndo,
 } from "./steps";
 import { existingLoads } from "./steps-existing";
+import { picturesDrawnLikeThePage } from "./steps-inline";
 
 const SHELL =
 	"Esc and outside clicks in the settings sheet are the gallery contract's";
@@ -52,5 +53,7 @@ export const spec: Contract = {
 			menuFocusesField,
 		"an existing caption loads with its Markdown; unchanged writes nothing, an edit keeps the wrap (bytes)":
 			existingLoads,
+		"an inline picture and an emoji in a caption are 24 px tall and inline, in the boxes the page draws; the field keeps it as code":
+			picturesDrawnLikeThePage,
 	},
 };
