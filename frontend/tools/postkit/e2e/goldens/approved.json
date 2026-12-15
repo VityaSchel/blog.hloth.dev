@@ -5104,33 +5104,33 @@
 			"passes": 5
 		},
 		"inline-image.alt.mdx": {
-			"sha256": "3204dfd4f384afe5224b3386ad122a8ddc7300d902aaeefadb5252341f67ed76",
+			"sha256": "967580401e7d52a1ca595bdb392320716af67258738d9ef80ab537614e784e68",
 			"approvedBy": "verifier",
-			"date": "2026-12-14",
+			"date": "2026-12-15",
 			"passes": 5
 		},
 		"inline-image.deleted.mdx": {
-			"sha256": "2775b6553d79d0a35975b4d431b16864e80d713e6718ad3c8fbb990d46db4c3d",
+			"sha256": "0db85eb222ef57ab7c1bbc09f62a045d5e2b5c0cb417aafa7f4646a384ac747e",
 			"approvedBy": "verifier",
-			"date": "2026-12-14",
+			"date": "2026-12-15",
 			"passes": 5
 		},
 		"inline-image.inserted.mdx": {
-			"sha256": "eddfd247a2e94b2525fcab91f1e34813c311915e2f60325081e0996929a59be3",
+			"sha256": "afa97fe90d220a62bdbdb292513ed68560b7a172786d8c36dc95af0a9dec71e4",
 			"approvedBy": "verifier",
-			"date": "2026-12-14",
+			"date": "2026-12-15",
 			"passes": 5
 		},
 		"inline-image.replaced.mdx": {
-			"sha256": "2f287a6b1fab1566f7588ed689e7c7e39b84a1f1527a2f6838b9048bc060de9a",
+			"sha256": "1d2cdfc77a3adf2d823ec75c17d28022f81ca71f608c6869672e7e6a9d922fce",
 			"approvedBy": "verifier",
-			"date": "2026-12-14",
+			"date": "2026-12-15",
 			"passes": 5
 		},
 		"inline-image.typed.mdx": {
-			"sha256": "22a1c87991033008d42892e25bcdee05ba2e95ae4b25771e6a615619f227f66a",
+			"sha256": "a964d3dfc0afbbd41e8b4516d343f91f241e60529d33d3b62253e2c7064104f1",
 			"approvedBy": "verifier",
-			"date": "2026-12-14",
+			"date": "2026-12-15",
 			"passes": 5
 		},
 		"insert-palette.divider.mdx": {
