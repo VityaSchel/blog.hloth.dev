@@ -20,7 +20,7 @@ const imageOf = (name: string, alt: string) =>
 
 const ONE = importsOf("a47d9fb733594a52", "imga47d9fb73");
 const TWO = importsOf("f0a77f269fae089b", "imgf0a77f269");
-const FIRST = imageOf("imga47d9fb73", "A man leaning on a tree");
+const FIRST = imageOf("imga47d9fb73", "A tall test picture");
 const SECOND = imageOf("imgf0a77f269", "A square picture");
 const SOURCE = `${HEAD}Intro.\n\n${ONE}\n\n${FIRST}\n\nMiddle.\n\nOutro.\n`;
 
