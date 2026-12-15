@@ -13,13 +13,13 @@ import { ANCHOR, shownVideo, videoSettings, type Uploaded } from "./page";
 const CAPTIONS = [
 	{
 		kind: "an emoji",
-		text: "What is Claude cooking bro",
-		caption: `What is Claude cooking bro <Emoji icon="smile" />`,
+		text: "A few plain words here now",
+		caption: `A few plain words here now <Emoji icon="smile" />`,
 	},
 	{
 		kind: "an inline picture",
-		text: "its okey",
-		caption: "its okey ![a grinning face](./f0a77f269fae089b.avif), quiet",
+		text: "A sample",
+		caption: "A sample ![a grinning face](./f0a77f269fae089b.avif), quiet",
 	},
 ];
 type Caption = (typeof CAPTIONS)[number];

@@ -16,7 +16,7 @@ const images = (doc: PmNode) => {
 };
 
 const FORMS = [
-	["a bare image in text", "its okey ![](./a.avif), quiet.\n"],
+	["a bare image in text", "A sample ![](./a.avif), quiet.\n"],
 	["alt and title", 'A ![smile *face*](./a.avif "Title") here.\n'],
 	["an angle-bracket URL", "A ![x](<./a b.avif>) here.\n"],
 	["escaped alt", "A ![a \\*b\\* \\[c\\]](./a.avif) here.\n"],
@@ -67,7 +67,7 @@ describe("Markdown images inside text", () => {
 	});
 
 	test("an image is never an unknown placeholder any more", () => {
-		const { doc } = loaded("its okey ![](./a.avif), quiet.\n");
+		const { doc } = loaded("A sample ![](./a.avif), quiet.\n");
 		let unknown = 0;
 		doc.descendants((node) => {
 			if (node.type.name === "unknownInline") unknown += 1;
@@ -88,20 +88,17 @@ const DRAFT = new URL(
 	import.meta.url,
 );
 const draft = existsSync(DRAFT) ? readFileSync(DRAFT, "utf8") : "";
-const LINE = "its okey ![](./d659ef34f7992315.avif), quiet";
-const hasLine = draft.includes(LINE);
+const GLYPH = /!\[\]\((\.\/[0-9a-f]{16}\.avif)\)/.exec(draft)?.[1];
 
 describe("the spain-geek-trip draft, read only", () => {
-	test.skipIf(!hasLine)("round-trips byte for byte", () => {
+	test.skipIf(!GLYPH)("round-trips byte for byte", () => {
 		const { baseline, doc } = loaded(draft);
 		expect(serializeDoc(doc, baseline)).toBe(draft);
 	});
 
-	test.skipIf(!hasLine)("holds the glyph as an inline image", () => {
+	test.skipIf(!GLYPH)("holds the glyph as an inline image", () => {
 		const { doc } = loaded(draft);
-		const glyph = images(doc).find(
-			(node) => node.attrs.url === "./d659ef34f7992315.avif",
-		);
+		const glyph = images(doc).find((node) => node.attrs.url === GLYPH);
 		expect(glyph?.attrs.alt).toBe("");
 		expect(glyph?.attrs.title).toBeNull();
 	});

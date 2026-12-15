@@ -48,7 +48,7 @@ export const realReplace = async (context: ContractContext) => {
 	const { picked } = await armChooser(page);
 	await dialog.getByRole("button", { name: "Replace" }).click();
 	await (await picked).setFiles(PNG);
-	const line = /its okey !\[\]\(\.\/([\w-]+\.avif)\), quiet/;
+	const line = /A sample !\[\]\(\.\/([\w-]+\.avif)\), quiet/;
 	await waitForSaved(page);
 	await expect
 		.poll(async () => line.exec(await readDisk())?.[1] ?? null, {

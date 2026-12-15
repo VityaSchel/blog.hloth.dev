@@ -17,8 +17,8 @@ import type { ContractContext } from "../run";
 export const PANEL = "[data-postkit-inspector]";
 export const SETTINGS = "Inline image settings";
 export const GLYPH = "./f0a77f269fae089b.avif";
-export const BEFORE = "its okey ";
-export const LINE = `${BEFORE}![](${GLYPH}), quiet, big, cheap, couple ancient places to visit, cheap e-bikes`;
+export const BEFORE = "A sample ";
+export const LINE = `${BEFORE}![](${GLYPH}), quiet, then more plain words around the small picture`;
 export const ANCHOR = "Itatur? Quiatae cullecum ";
 
 const EMOJI = 'Bonked again <Emoji icon="bonk" /> mid-sentence.\n';
