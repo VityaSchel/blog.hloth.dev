@@ -1,0 +1,54 @@
+---
+title: "Gallery fixture"
+excerpt: "A small post the gallery contracts add images to and remove them from."
+category: "tutorial"
+readTime: 1
+banner: "./banner.avif"
+bannerAlt: "A placeholder banner"
+createdAt: "2026-01-01T00:00:00+00:00"
+---
+
+## Gallery
+
+Paragraph before the gallery.
+
+import galleryOne from "./gallery-one.avif";
+import galleryTwo from "./gallery-two.avif";
+import galleryThree from "./gallery-three.avif";
+
+<Gallery>
+	<Image alt="First picture" src={galleryOne} />
+	<Image alt="Second picture" src={galleryTwo} />
+	<Image
+		alt="Third picture"
+		src={galleryThree}
+		blur
+	>
+		A third *caption*
+	</Image>
+</Gallery>
+
+Paragraph after the album.
+
+import looseOne from "./gallery-one.avif";
+import looseTwo from "./gallery-two.avif";
+
+<Gallery>
+	<Image alt="Loose one" src={looseOne} />
+	<Image
+		alt="Loose two"
+		src={looseTwo}
+	/>
+</Gallery>
+
+import cellOne from "./gallery-two.avif";
+import cellTwo from "./gallery-one.avif";
+
+<Carousel caption="Two cells">
+	<Image alt="Cell one" src={cellOne} />
+	<Image alt="Cell two" src={cellTwo} />
+</Carousel>
+
+Closing paragraph.
+
+Last paragraph.

@@ -1,0 +1,40 @@
+- region "Items":
+    - text: 3 items · 2 without alt
+    - button "Next missing alt"
+    - grid "Carousel items":
+        - 'row "IMG_4512.avif, item 1 of 3, alt: A cat asleep on a radiator in the winter sun IMG_4512.avif actions"':
+            - 'gridcell "IMG_4512.avif, item 1 of 3, alt: A cat asleep on a radiator in the winter sun"':
+                - 'button "IMG_4512.avif, item 1 of 3, alt: A cat asleep on a radiator in the winter sun"'
+            - gridcell "IMG_4512.avif actions":
+                - button "IMG_4512.avif actions"
+        - row "banner-hdr.avif, item 2 of 3, no alt text banner-hdr.avif actions":
+            - gridcell "banner-hdr.avif, item 2 of 3, no alt text":
+                - button "banner-hdr.avif, item 2 of 3, no alt text"
+            - gridcell "banner-hdr.avif actions":
+                - button "banner-hdr.avif actions"
+        - row "IMG_4513.avif, item 3 of 3, no alt text IMG_4513.avif actions":
+            - gridcell "IMG_4513.avif, item 3 of 3, no alt text":
+                - button "IMG_4513.avif, item 3 of 3, no alt text"
+            - gridcell "IMG_4513.avif actions":
+                - button "IMG_4513.avif actions"
+        - row "IMG_4514.heic Converting to AVIF · 4 s Cancel upload of IMG_4514.heic":
+            - gridcell "IMG_4514.heic Converting to AVIF · 4 s":
+                - text: IMG_4514.heic
+                - progressbar "Upload progress for IMG_4514.heic"
+                - status: Converting to AVIF · 4 s
+            - gridcell "Cancel upload of IMG_4514.heic":
+                - button "Cancel upload of IMG_4514.heic"
+        - row "IMG_4515.jpg Uploading · 1.1 of 3.2 MB Cancel upload of IMG_4515.jpg":
+            - gridcell "IMG_4515.jpg Uploading · 1.1 of 3.2 MB":
+                - text: IMG_4515.jpg
+                - progressbar "Upload progress for IMG_4515.jpg"
+                - status: Uploading · 1.1 of 3.2 MB
+            - gridcell "Cancel upload of IMG_4515.jpg":
+                - button "Cancel upload of IMG_4515.jpg"
+    - button "Add images or videos…"
+    - button "Split into 3 images"
+    - text: or drop files here
+# aria-keyshortcuts
+- "IMG_4512.avif actions": Meta+Slash
+- "banner-hdr.avif actions": Meta+Slash
+- "IMG_4513.avif actions": Meta+Slash

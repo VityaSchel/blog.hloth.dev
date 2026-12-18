@@ -1,0 +1,7 @@
+- dialog "Insert":
+    - group:
+        - group
+        - combobox "Search blocks and media" [expanded]: a picture of the harbour at night
+    - listbox "Blocks":
+        - paragraph: No blocks match “a picture of the harbour at night”
+    - text: Esc Close

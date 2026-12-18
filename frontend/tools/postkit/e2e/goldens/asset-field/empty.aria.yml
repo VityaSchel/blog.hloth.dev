@@ -1,0 +1,4 @@
+- group "Image file":
+    - text: No image yet
+    - button "Choose file…"
+    - text: or drop a file here

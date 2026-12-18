@@ -1,0 +1,8 @@
+# [data-sonner-toast]
+- listitem:
+    - button "Close toast"
+    - text: Couldn't read IMG_4512.heic macOS couldn't read this file. Export it as JPEG and try again.
+    - button "Show"
+    - button "Details"
+# .postkit-status
+- text: Saved

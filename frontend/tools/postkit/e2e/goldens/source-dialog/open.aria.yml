@@ -1,0 +1,7 @@
+- dialog "Block source":
+    - banner:
+        - text: Source
+        - button "Close source"
+    - textbox "Block source": "{/* An MDX comment the editor keeps as source */}"
+    - text: ⌘↵ applies
+    - button "Apply"

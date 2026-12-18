@@ -1,0 +1,5 @@
+- group "Rich link, empty":
+    - text: Rich link Paste a link to show its preview card.
+    - textbox "Rich link link":
+        - /placeholder: https://example.com/article
+    - button "Add link" [disabled]

@@ -1,0 +1,146 @@
+{
+	"editor/src/styles/content.css": {
+		"color --shiki-dark-bg: #1e1e1e": 1,
+		"color --shiki-dark: #d4d4d4": 1,
+		"color background-color: #ffffff": 1,
+		"color color: #24292e": 1
+	},
+	"editor/src/styles/editor.css": {
+		"color background: rgb(0 0 0 / 0.04)": 1,
+		"color color: rgb(0 0 0 / 0.6)": 2,
+		"radius border-radius: 12px": 1,
+		"z-index z-index: 3": 1,
+		"color border: red": 1,
+		"color background: rgb(255 255 255 / 0.7)": 1,
+		"spacing padding: 0.6rem": 1,
+		"spacing padding: 0.85rem": 1,
+		"color border: rgb(0 0 0 / 0.25)": 1,
+		"spacing padding: 3px": 1
+	},
+	"editor/src/styles/placeholder.css": {
+		"color --postkit-blank-border: rgb(from hsl(30 3.3% 11.8%)": 1,
+		"radius border-radius: 12px": 1,
+		"color background-color: rgb(0 0 0 / 0.03)": 1,
+		"spacing padding-left: 22px": 1,
+		"color color: rgb(0 0 0 / 0.78)": 1,
+		"color color: rgb(0 0 0 / 0.55)": 1
+	},
+	"editor/src/styles/header.css": {
+		"radius border-radius: 12px": 2,
+		"color color: #a3a3a3": 1,
+		"color background: rgb(0 0 0 / 0.04)": 1,
+		"radius border-radius: 3px": 1
+	},
+	"editor/src/styles/chrome.css": {
+		"color --postkit-ink: #111111": 1,
+		"color --postkit-selection: rgb(0 0 0 / 0.14)": 1,
+		"color --postkit-target: rgb(0 0 0 / 0.05)": 1,
+		"spacing padding: 20px": 1,
+		"color border: rgb(0 0 0 / 0.12)": 1,
+		"color color: rgb(0 0 0 / 0.55)": 1,
+		"spacing padding: 5px": 1,
+		"radius border-radius: 1px": 1,
+		"z-index z-index: 1": 1
+	},
+	"editor/src/lib/components/ui/tabs/tabs-list.svelte": {
+		"spacing p-[3px]": 1
+	},
+	"editor/src/lib/components/ui/tooltip/tooltip-content.svelte": {
+		"radius rounded-[2px]": 1
+	},
+	"editor/src/lib/components/ui/calendar/calendar-head-cell.svelte": {
+		"type text-[0.8rem]": 1
+	},
+	"editor/src/lib/components/ui/empty/empty-content.svelte": {
+		"spacing gap-2.5": 1
+	},
+	"editor/src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte": {
+		"color bg-black/10": 1
+	},
+	"editor/src/lib/components/ui/alert-dialog/alert-dialog-header.svelte": {
+		"spacing px-2.5": 1,
+		"spacing pt-2.5": 1
+	},
+	"editor/src/lib/components/ui/input/input.svelte": {
+		"spacing px-2.5": 2,
+		"type md:text-sm": 2
+	},
+	"editor/src/lib/components/ui/alert/alert.svelte": {
+		"spacing px-2.5": 1,
+		"spacing pr-18": 1
+	},
+	"editor/src/lib/components/ui/hover-card/hover-card-content.svelte": {
+		"spacing p-2.5": 1
+	},
+	"editor/src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte": {
+		"spacing pl-7": 1
+	},
+	"editor/src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte": {
+		"spacing pl-7": 1
+	},
+	"editor/src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte": {
+		"spacing pl-7": 1
+	},
+	"editor/src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte": {
+		"spacing pl-7": 1
+	},
+	"editor/src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte": {
+		"spacing pl-7": 1
+	},
+	"editor/src/lib/components/ui/field/field-group.svelte": {
+		"spacing gap-5": 1
+	},
+	"editor/src/lib/components/ui/field/field-label.svelte": {
+		"spacing p-2.5": 1
+	},
+	"editor/src/lib/components/ui/field/field.svelte": {
+		"spacing mt-px": 2
+	},
+	"editor/src/lib/components/ui/toggle-group/toggle-group.svelte": {
+		"spacing gap-[--spacing(var(--gap))]": 1
+	},
+	"editor/src/lib/components/ui/dialog/dialog-overlay.svelte": {
+		"color bg-black/10": 1
+	},
+	"editor/src/lib/components/ui/input-group/input-group-button.svelte": {
+		"radius rounded-[calc(var(--radius)-3px)]": 2
+	},
+	"editor/src/lib/components/ui/input-group/input-group-addon.svelte": {
+		"radius rounded-[calc(var(--radius)-5px)]": 1,
+		"spacing ml-[-0.3rem]": 1,
+		"spacing ml-[-0.15rem]": 1,
+		"spacing mr-[-0.3rem]": 1,
+		"spacing mr-[-0.15rem]": 1,
+		"spacing px-2.5": 2
+	},
+	"editor/src/lib/components/ui/textarea/textarea.svelte": {
+		"spacing px-2.5": 1,
+		"type md:text-sm": 1
+	},
+	"editor/src/lib/components/ui/button/button.svelte": {
+		"spacing px-2.5": 3,
+		"radius rounded-[min(var(--radius-md),10px)]": 2,
+		"radius rounded-[min(var(--radius-md),12px)]": 2,
+		"type text-[0.8rem]": 1
+	},
+	"editor/src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte": {
+		"spacing p-px": 1
+	},
+	"editor/src/lib/components/ui/select/select-trigger.svelte": {
+		"spacing pl-2.5": 1,
+		"radius rounded-[min(var(--radius-md),10px)]": 1
+	},
+	"editor/src/lib/components/ui/button-group/button-group-separator.svelte": {
+		"spacing mx-px": 1,
+		"spacing my-px": 1
+	},
+	"editor/src/lib/components/ui/button-group/button-group-text.svelte": {
+		"spacing px-2.5": 1
+	},
+	"editor/src/lib/components/ui/badge/badge.svelte": {
+		"radius rounded-4xl": 1
+	},
+	"editor/src/header/TitleEditor.svelte": {
+		"type md:text-6xl": 1
+	}
+}

@@ -1,0 +1,10 @@
+- group "Video file":
+    - text: clip.webm 1920 × 1080 · 0:14 · WebM
+    - button "Replace"
+    - text: Drop a file here to replace it.
+    - button "Advanced" [expanded]
+    - group "Safari version":
+        - text: clip-hvc1.mp4 1920 × 1080 · 0:14 · HEVC
+        - button "Replace"
+        - text: Drop a file here to replace it.
+    - text: Generated with the WebM.

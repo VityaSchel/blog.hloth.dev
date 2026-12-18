@@ -1,0 +1,4 @@
+- region "Upload IMG_4513.heic":
+    - text: IMG_4513.heic Canceling…
+    - progressbar "Upload progress for IMG_4513.heic"
+    - img "Canceling"

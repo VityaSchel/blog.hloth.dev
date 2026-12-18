@@ -1,0 +1,7 @@
+- dialog "Insert":
+    - group:
+        - group
+        - combobox "Search blocks and media" [expanded]: taz
+    - listbox "Blocks":
+        - paragraph: No blocks match “taz”
+    - text: Esc Close

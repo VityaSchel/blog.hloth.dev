@@ -1,0 +1,4 @@
+- region "Upload IMG_4512 from the long weekend.jpeg":
+    - text: IMG_4512 from the long weekend.jpeg Converting to AVIF
+    - progressbar "Upload progress for IMG_4512 from the long weekend.jpeg"
+    - button "Cancel upload of IMG_4512 from the long weekend.jpeg": Cancel

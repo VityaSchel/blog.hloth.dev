@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "Viktor Shchelochkov <hi@hloth.dev> (https://hloth.dev)",
   "license": "MIT",
-  "workspaces": ["frontend", "shared"],
+  "workspaces": ["frontend", "editor", "shared"],
   "scripts": {
     "prepare": "command -v lefthook >/dev/null && lefthook install || true"
   },

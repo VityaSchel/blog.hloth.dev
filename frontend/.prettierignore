@@ -5,3 +5,7 @@ bun.lock
 /public/
 
 src/components/ui/content/ForcedImgAlt.astro
+tools/postkit/e2e/fixtures/*.mdx
+tools/postkit/e2e/contracts/expected/
+tools/postkit/e2e/fixtures/real-post/
+tools/postkit/e2e/specs/tmp-*

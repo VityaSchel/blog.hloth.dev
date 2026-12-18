@@ -1,0 +1,46 @@
+# .ProseMirror > [data-component=Gallery]
+- figure "Three pictures, one link":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: Three pictures, one link
+# [data-postkit-peek], [data-postkit-inspector]
+- dialog "Image settings":
+    - banner:
+        - button "Gallery"
+        - heading "Item 2 of 3 f0a77f269fae089b.avif" [level=2]
+        - button "Previous item"
+        - button "Next item"
+        - text: Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - group "Source":
+        - text: Source
+        - group "Source":
+            - text: f0a77f269fae089b.avif 256 × 284 · 11 KB · AVIF
+            - button "Replace"
+            - text: Drop a file here to replace it.
+    - group:
+        - text: Alt text
+        - textbox "Alt text":
+            - /placeholder: Describe what the image shows
+            - text: Gallery two
+        - paragraph: Describe what the image shows. Leave empty only for decorative images. ↵ adds a line, ⌘↵ goes to the next item.
+    - group:
+        - text: Caption
+        - textbox "Caption":
+            - /placeholder: Optional caption
+        - paragraph: Shown over the picture.
+    - switch "Padded background": Padded background Adds the site's padded backdrop behind the image.
+    - switch "Show alt as caption": Show alt as caption Prints the alt text under the image. Turns on Padded background.
+    - switch "Blur until clicked": Blur until clicked Blurred on the page until a reader clicks it.
+    - switch "Open original on click": Open original on click Links the uploaded JPEG · 4032 × 3024 · 3.4 MB, without its metadata.
+    - button "Move out of gallery"
+    - button "Remove from gallery"
+# aria-keyshortcuts
+- "Previous item": Alt+Meta+ArrowUp
+- "Next item": Alt+Meta+ArrowDown
+- "Close settings": Escape

@@ -1,0 +1,122 @@
+.postkit-inspector-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	height: 32px;
+	padding-left: 4px;
+	font-weight: 600;
+}
+
+.postkit-field:not([data-field]) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--postkit-gap-label);
+}
+
+.postkit-field-label {
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	color: var(--muted-foreground);
+}
+
+[data-field="switch"] .postkit-field-label {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--postkit-ink);
+}
+
+.postkit-status {
+	position: fixed;
+	right: 16px;
+	bottom: 16px;
+	z-index: var(--postkit-z-bar);
+	font-family: var(--font-text);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 200ms;
+}
+
+.postkit-status.is-visible {
+	opacity: 1;
+}
+
+.postkit-status.is-visible.is-quiet {
+	opacity: 0.6;
+}
+
+:root[data-postkit-sheet] .postkit-status {
+	display: none;
+}
+
+[data-sonner-toaster].toaster li[data-sonner-toast][data-styled="true"] {
+	flex-wrap: wrap;
+	row-gap: 8px;
+}
+
+[data-sonner-toaster].toaster li[data-sonner-toast] [data-content] {
+	padding-inline-end: 24px;
+}
+
+[data-sonner-toaster].toaster [data-postkit-toast-actions] {
+	padding-inline-start: 24px;
+}
+
+[data-sonner-toaster].toaster
+	li[data-sonner-toast][data-styled="true"]
+	[data-close-button] {
+	top: 8px;
+	right: 8px;
+	left: auto;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--muted-foreground);
+	opacity: 0;
+	transform: none;
+}
+
+[data-sonner-toaster].toaster
+	li[data-sonner-toast][data-styled="true"]:is(
+		:hover,
+		:focus-within,
+		[data-type="error"],
+		[data-type="warning"]
+	)
+	[data-close-button] {
+	opacity: 1;
+}
+
+[data-sonner-toaster].toaster
+	li[data-sonner-toast][data-styled="true"]
+	[data-close-button]:hover {
+	background: var(--accent);
+	color: var(--postkit-ink);
+}
+
+[data-sonner-toaster].toaster li[data-type="success"] [data-icon] {
+	color: var(--postkit-success);
+}
+
+[data-sonner-toaster].toaster li[data-type="warning"] [data-icon] {
+	color: var(--postkit-warning);
+}
+
+[data-sonner-toaster].toaster li[data-type="error"] [data-icon] {
+	color: var(--destructive);
+}
+
+[data-sonner-toaster].toaster
+	li[data-sonner-toast][data-expanded="false"][data-front="false"]
+	> * {
+	visibility: hidden;
+}
+
+[data-sonner-toaster].toaster
+	li[data-sonner-toast][data-styled="true"]
+	[data-close-button]:focus-visible {
+	box-shadow: 0 0 0 2px var(--ring);
+}

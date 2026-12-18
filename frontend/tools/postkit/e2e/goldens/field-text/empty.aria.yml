@@ -1,0 +1,5 @@
+- group:
+    - text: Service
+    - textbox "Service":
+        - /placeholder: Detected from the URL
+    - paragraph: Shown on the load button. Detected from the URL when empty.

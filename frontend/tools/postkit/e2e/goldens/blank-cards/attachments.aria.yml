@@ -1,0 +1,5 @@
+- group "Attachments, empty":
+    - text: Attachments Add links to files, repos or downloads.
+    - button "Add link"
+# aria-keyshortcuts
+- "Add link": Enter Meta+Enter

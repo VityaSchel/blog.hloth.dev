@@ -1,0 +1,34 @@
+---
+import { getEntry } from "astro:content";
+import PostPageLayout from "$layouts/PostPageLayout.astro";
+import Editor from "blog.hloth.dev-editor/src/Editor.svelte";
+import {
+	getSession,
+	sessionState,
+} from "blog.hloth.dev-editor/src/host/session";
+import "$ui/content";
+
+export const prerender = false;
+
+const slug = Astro.params.slug ?? "";
+const [collection, id, ...rest] = slug.split("/");
+if (rest.length || (collection !== "blog" && collection !== "drafts"))
+	return new Response("Unknown collection", { status: 404 });
+
+const entry = await getEntry(collection, id);
+if (!entry) return new Response("Unknown post", { status: 404 });
+
+const state = sessionState(await getSession(slug));
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+
+<PostPageLayout mb editable id={entry.id} {...entry.data}>
+	<Editor
+		client:only="svelte"
+		slot="content"
+		{slug}
+		doc={state.doc}
+		frontmatter={state.frontmatter}
+		version={state.version}
+	/>
+</PostPageLayout>

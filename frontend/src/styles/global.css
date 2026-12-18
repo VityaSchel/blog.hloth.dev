@@ -455,7 +455,7 @@ hr {
 	}
 }
 
-li[data-sonner-toast] {
+li[data-sonner-toast]:not(.cn-toast) {
 	--border-radius: 100px;
 
 	&[data-styled="true"] {

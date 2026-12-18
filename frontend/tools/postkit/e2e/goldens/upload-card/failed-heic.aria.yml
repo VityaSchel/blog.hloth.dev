@@ -1,0 +1,6 @@
+- region "Upload IMG_4513.heic":
+    - group "Couldn't read IMG_4513.heic":
+        - text: Couldn't read IMG_4513.heic macOS couldn't read this file. Export it as JPEG and try again. This card isn't saved, so a reload removes it.
+        - button "Choose another file"
+        - button "Remove IMG_4513.heic": Remove
+        - button "Details"

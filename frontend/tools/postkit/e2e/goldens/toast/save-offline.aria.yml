@@ -1,0 +1,6 @@
+# [data-sonner-toast]
+- listitem:
+    - button "Close toast"
+    - text: Server offline, retrying The dev server isn't answering. Your edits are kept in this tab.
+# .postkit-status
+- text: Server offline

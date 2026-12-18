@@ -1,0 +1,19 @@
+# .ProseMirror > p:first-of-type
+- paragraph:
+    - text: The opening paragraph links to
+    - link "the blog":
+        - /url: https://blog.hloth.dev
+    - text: and has a few
+    - strong: bold words
+    - text: to select.
+# [role=toolbar]:not([aria-label='Block handle'])
+- toolbar "Formatting":
+    - button "Text style": Paragraph
+    - separator
+    - group:
+        - button "Bold"
+        - button "Italic"
+        - button "Strikethrough"
+    - button "Inline style"
+    - button "Link" [pressed]
+    - button "Footnote"

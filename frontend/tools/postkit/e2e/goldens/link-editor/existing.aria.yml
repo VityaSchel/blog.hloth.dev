@@ -1,0 +1,15 @@
+# .ProseMirror > p:first-of-type
+- paragraph:
+    - text: The opening paragraph links to
+    - link "the blog":
+        - /url: https://blog.hloth.dev
+    - text: and has a few
+    - strong: bold words
+    - text: to select.
+# [role=dialog][aria-label=Link]
+- dialog "Link":
+    - textbox "Link URL":
+        - /placeholder: "https:// or #section"
+        - text: https://blog.hloth.dev
+    - button "Apply link"
+    - button "Remove link"

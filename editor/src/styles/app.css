@@ -1,0 +1,177 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "blog.hloth.dev-shared/src/styles/variants.css";
+@import "blog.hloth.dev-shared/src/styles/theme.css";
+@import "tw-animate-css";
+
+@source "../";
+@source "../../../frontend/src/components";
+
+:root {
+	--postkit-ink: light-dark(#111111, #f3f1e6);
+	--background: var(--bg);
+	--foreground: var(--text);
+	--popover: light-dark(#ffffff, #262626);
+	--popover-foreground: var(--postkit-ink);
+	--muted-foreground: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.55));
+	--postkit-muted-on-background: light-dark(
+		rgb(0 0 0 / 0.6),
+		rgb(255 255 255 / 0.6)
+	);
+	--postkit-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+	--accent: var(--postkit-hover);
+	--accent-foreground: var(--postkit-ink);
+	--muted: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+	--secondary: var(--muted);
+	--secondary-foreground: var(--text);
+	--primary: var(--text);
+	--primary-foreground: var(--bg);
+	--ring: light-dark(#8e7a48, #f1c470);
+	--postkit-on: light-dark(rgb(142 122 72 / 0.18), rgb(241 196 112 / 0.22));
+	--postkit-block-preview: light-dark(
+		rgb(142 122 72 / 0.08),
+		rgb(241 196 112 / 0.12)
+	);
+	--postkit-block-selected: light-dark(
+		rgb(142 122 72 / 0.14),
+		rgb(241 196 112 / 0.2)
+	);
+	--postkit-block-selected-edge: light-dark(
+		rgb(142 122 72 / 0.4),
+		rgb(241 196 112 / 0.4)
+	);
+	--postkit-selection: light-dark(
+		rgb(142 122 72 / 0.28),
+		rgb(241 196 112 / 0.36)
+	);
+	--destructive: light-dark(#b42318, #f97066);
+	--destructive-tint: light-dark(rgb(180 35 24 / 0.1), rgb(249 112 102 / 0.16));
+	--postkit-success: light-dark(#2f7d32, #7bd389);
+	--postkit-warning: light-dark(#a15c07, #fdb022);
+	--border: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.12));
+	--input: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
+	--input-strong: light-dark(rgb(0 0 0 / 0.24), rgb(255 255 255 / 0.3));
+	--postkit-overlay: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.6));
+
+	--postkit-pad-list: 4px;
+	--postkit-pad-form: 12px;
+	--postkit-pad-dialog: 16px;
+	--postkit-row-inset: 8px;
+	--postkit-gap-icon: 8px;
+	--postkit-gap-toolbar: 2px;
+	--postkit-gap-group: 4px;
+	--postkit-gap-label: 6px;
+	--postkit-gap-field: 16px;
+	--postkit-gap-section: 24px;
+	--postkit-collision: 12px;
+	--postkit-offset-menu: 4px;
+	--postkit-offset-toolbar: 8px;
+
+	--radius: 0.5rem;
+
+	--postkit-icon-size-xs: 12px;
+	--postkit-icon-size-sm: 16px;
+	--postkit-icon-size-md: 20px;
+	--postkit-icon-size-lg: 24px;
+
+	--postkit-control: 32px;
+	--postkit-control-compact: 24px;
+	--postkit-hit: 24px;
+	--postkit-hit-wide: 32px;
+	--postkit-toolbar-height: 40px;
+	--postkit-grip: 24px;
+	--postkit-grip-gap: 6px;
+	--postkit-menu-min: 200px;
+	--postkit-menu-max: 320px;
+	--postkit-palette-width: 360px;
+	--postkit-form-width: 320px;
+	--postkit-inspector-width: 320px;
+	--postkit-inspector-min: 280px;
+	--postkit-peek-height: 40px;
+	--postkit-toast-width: min(360px, 100vw - 32px);
+	--postkit-tooltip-max: 240px;
+	--postkit-dialog-width: 480px;
+	--postkit-dialog-wide: 640px;
+	--postkit-list-max: 360px;
+
+	--postkit-elevation: 0 4px 16px
+		light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+	--postkit-elevation-dialog: 0 16px 48px
+		light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.6));
+
+	--postkit-focus-width: 2px;
+	--postkit-focus-offset: 2px;
+	--postkit-disabled-opacity: 50%;
+
+	--postkit-motion-instant: 0ms;
+	--postkit-motion-fast: 100ms;
+	--postkit-motion-fast-out: 75ms;
+	--postkit-motion-base: 150ms;
+	--postkit-motion-slow: 200ms;
+	--postkit-ease-slow: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	--postkit-z-content: 1;
+	--postkit-z-chrome: 10;
+	--postkit-z-toolbar: 20;
+	--postkit-z-panel: 30;
+	--postkit-z-bar: 40;
+	--postkit-z-popover: 50;
+	--postkit-z-dialog: 60;
+	--postkit-z-toast: 70;
+	--postkit-z-tooltip: 80;
+	--postkit-z-content-chip: var(--postkit-z-content);
+	--postkit-z-status: var(--postkit-z-bar);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-input-strong: var(--input-strong);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted-on-background: var(--postkit-muted-on-background);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-ring: var(--ring);
+	--color-destructive: var(--destructive);
+	--color-destructive-tint: var(--destructive-tint);
+	--color-postkit-ink: var(--postkit-ink);
+	--color-postkit-hover: var(--postkit-hover);
+	--color-postkit-on: var(--postkit-on);
+	--color-postkit-block-preview: var(--postkit-block-preview);
+	--color-postkit-block-selected: var(--postkit-block-selected);
+	--color-postkit-selection: var(--postkit-selection);
+	--color-postkit-success: var(--postkit-success);
+	--color-postkit-warning: var(--postkit-warning);
+	--color-postkit-overlay: var(--postkit-overlay);
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 10px;
+	--text-chrome-xs: 12px;
+	--text-chrome-xs--line-height: 16px;
+	--text-chrome-sm: 14px;
+	--text-chrome-sm--line-height: 20px;
+	--text-chrome-md: 16px;
+	--text-chrome-md--line-height: 24px;
+	--text-chrome-md--font-weight: 600;
+	--shadow-e1: var(--postkit-elevation);
+	--shadow-e2: var(--postkit-elevation-dialog);
+}
+
+@utility focus-ring {
+	&:focus-visible {
+		outline: var(--postkit-focus-width) solid var(--ring);
+		outline-offset: var(--postkit-focus-offset);
+	}
+}

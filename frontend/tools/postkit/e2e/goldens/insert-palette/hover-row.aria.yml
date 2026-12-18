@@ -1,0 +1,47 @@
+- dialog "Insert":
+    - group:
+        - group
+        - combobox "Search blocks and media" [expanded]
+    - listbox "Blocks":
+        - group "Media":
+            - text: Media
+            - option "Image": Any photo, re-encoded as AVIF
+            - option "Video" [selected]: Saved as AV1 and HEVC
+            - option "Carousel": Images or videos in a strip
+            - option "Gallery": Images or videos in a grid
+            - option "Panorama": One wide image, full bleed
+            - option "Inline image": Picture at text size, like an emoji
+        - group "Blocks":
+            - text: Blocks
+            - option "Callout": Note with an emoji
+            - option "Embed": YouTube, Spotify, X and more
+            - option "Rich link": Preview card for a URL
+            - option "Attachments": Links behind the paywall
+            - option "Emoji": Inline custom emoji, or type :name
+        - group "Text":
+            - text: Text
+            - option "Heading 1": "Section title, or type # and space"
+            - option "Heading 2": "Subsection title, or type ## and space"
+            - option "Heading 3": "Minor title, or type ### and space"
+            - option "Heading 4": "Small title, or type #### and space"
+            - option "Heading 5": "Smaller title, or type ##### and space"
+            - option "Heading 6": "Smallest title, or type ###### and space"
+            - option "Bulleted list": Unordered items, or type - and space
+            - option "Numbered list": 1. 2. 3., or type 1. and space
+            - option "Quote": Blockquote, or type > and space
+            - option "Code block": "Fenced code, or type ```"
+            - option "Table": 3 × 3, header row
+            - option "Divider": Horizontal rule, or type ---
+            - option "Footnote": Numbered note at the end
+    - text: ↑↓ Navigate ↵ Choose a video… Esc Close
+# aria-keyshortcuts
+- "Heading 1": Alt+Meta+1
+- "Heading 2": Alt+Meta+2
+- "Heading 3": Alt+Meta+3
+- "Heading 4": Alt+Meta+4
+- "Heading 5": Alt+Meta+5
+- "Heading 6": Alt+Meta+6
+- "Bulleted list": Shift+Meta+8
+- "Numbered list": Shift+Meta+7
+- "Quote": Shift+Meta+9
+- "Code block": Shift+Meta+E

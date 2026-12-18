@@ -1,0 +1,181 @@
+.postkit-frame {
+	container: postkit-frame / inline-size;
+	position: relative;
+	width: 100%;
+	overflow-x: clip;
+}
+
+.postkit-frame .postkit-content {
+	--m: 3rem;
+	--postkit-shift: 0px;
+	margin-left: var(--postkit-shift);
+}
+
+@container postkit-frame (width < 48rem) {
+	.postkit-frame .postkit-content {
+		--m: 1.5rem;
+		--postkit-shift: round(
+			up,
+			max(0px, 40px - max(var(--m), 50cqw - var(--w) / 2)),
+			1px
+		);
+	}
+
+	.postkit-frame .postkit-content > .full-bleed {
+		position: relative;
+		left: calc(-1 * var(--postkit-shift));
+	}
+}
+
+.postkit-chrome {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: var(--postkit-z-chrome);
+}
+
+.postkit-chrome > * {
+	pointer-events: auto;
+}
+
+.postkit-selection {
+	background: var(--postkit-selection);
+}
+
+.postkit-inline-preview.article-content > .postkit-inline-style {
+	margin-inline: 0 !important;
+}
+
+.ProseMirror .postkit-placeholder {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0.4em 0;
+	padding: 16px 20px;
+	border: 1px solid light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.16));
+	border-radius: 8px;
+	font: 15px/1.4 var(--font-text);
+	overflow-wrap: anywhere;
+}
+
+.ProseMirror .postkit-placeholder > span {
+	color: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.6));
+}
+
+.postkit-chrome > .postkit-block-target {
+	position: absolute;
+	border-radius: 6px;
+	background: var(--postkit-block-preview);
+	pointer-events: none;
+}
+
+.postkit-chrome > .postkit-block-target[data-dragging] {
+	background: var(--postkit-block-selected);
+}
+
+li[data-sonner-toast].cn-toast[data-styled="true"] {
+	box-sizing: border-box;
+	min-height: 32px;
+	padding: 5px 12px;
+}
+
+li[data-sonner-toast].cn-toast [data-content] {
+	flex: 1 1 0%;
+	min-width: 0;
+}
+
+.postkit-chrome > .postkit-drop-line {
+	position: absolute;
+	border-radius: 1px;
+	background: var(--ring);
+	pointer-events: none;
+}
+
+.postkit-chrome > .postkit-table-grip,
+.postkit-chrome > .postkit-table-extend {
+	position: absolute;
+	transition-property: opacity, color, background-color, border-color;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	color: var(--muted-foreground);
+}
+
+.postkit-chrome > .postkit-table-grip {
+	z-index: 1;
+	background: var(--background);
+}
+
+.postkit-chrome > :is(.postkit-table-grip, .postkit-table-extend)::before {
+	content: "";
+	position: absolute;
+}
+
+.postkit-chrome > .postkit-table-grip[data-axis="row"]::before {
+	inset: -2px -3px -2px -10px;
+}
+
+.postkit-chrome > .postkit-table-grip[data-axis="column"]::before {
+	inset: -10px -2px -2px;
+}
+
+.postkit-chrome > .postkit-table-extend[data-axis="row"]::before {
+	inset: calc(-1px - var(--postkit-hit-up, 2px)) -1px
+		calc(-1px - var(--postkit-hit-down, 6px));
+}
+
+.postkit-chrome > .postkit-table-extend[data-axis="column"]::before {
+	inset: -1px -6px -1px -5px;
+}
+
+.postkit-chrome > .postkit-table-extend[data-inside]::before {
+	inset: -1px calc(-1 * var(--postkit-hit-out, 0px)) -1px
+		calc(-1 * var(--postkit-hit-in, 0px));
+}
+
+.postkit-chrome > .postkit-table-extend[data-inside] svg {
+	position: absolute;
+	top: var(--postkit-plus-y, 50%);
+	left: 50%;
+	translate: -50% -50%;
+	width: min(12px, 100%);
+	height: auto;
+	aspect-ratio: 1;
+}
+
+.postkit-chrome > .postkit-table-extend {
+	opacity: 0.6;
+	background: var(--postkit-hover);
+	touch-action: none;
+	cursor: row-resize;
+}
+
+.postkit-chrome > .postkit-table-extend:hover,
+.postkit-chrome > .postkit-table-extend[data-extending] {
+	opacity: 1;
+}
+
+.postkit-chrome > .postkit-table-extend[data-axis="column"] {
+	cursor: col-resize;
+}
+
+.postkit-chrome > .postkit-table-extend[data-extending] {
+	cursor: grabbing;
+}
+
+.postkit-chrome > .postkit-table-ghost {
+	position: absolute;
+	box-sizing: border-box;
+	border: 1px dashed var(--ring);
+	background: var(--postkit-hover);
+	pointer-events: none;
+}
+
+.postkit-chrome > .postkit-table-ghost[data-remove] {
+	border-color: var(--destructive);
+	background: color-mix(in srgb, var(--destructive) 12%, transparent);
+}
+
+.postkit-content :is(td, th) > br.ProseMirror-trailingBreak:only-child {
+	display: none;
+}

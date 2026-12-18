@@ -1,0 +1,19 @@
+---
+title: "Blur fixture"
+---
+
+import wide from "./banner.avif";
+import square from "./f0a77f269fae089b.avif";
+import tall from "./a47d9fb733594a52-680w.avif";
+
+The paragraph before the blurred image.
+
+<Image src={square} alt="A blurred square" blur priority />
+
+<Gallery caption="One blurred picture">
+	<Image src={wide} alt="Gallery one" priority />
+	<Image src={square} alt="Gallery two" blur priority />
+	<Image src={tall} alt="Gallery three" priority />
+</Gallery>
+
+The closing paragraph.

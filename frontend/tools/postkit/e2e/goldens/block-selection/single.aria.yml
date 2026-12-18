@@ -1,0 +1,17 @@
+# .postkit-block-selection > .postkit-block-piece
+
+# .postkit-block-selection > .postkit-marquee-piece
+# (none)
+# [data-postkit-typing-hint]
+# (none)
+# [role=menu][aria-label='Block actions']
+# (none)
+# .postkit-drop-line
+# (none)
+# [data-postkit-handle]
+- button "Block actions"
+- text: / inserts a block below · ⇧-click selects through here
+# [data-postkit-announcer]
+- status: Paragraph selected
+# aria-keyshortcuts
+- "Block actions": Meta+/

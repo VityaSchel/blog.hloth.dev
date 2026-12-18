@@ -1,0 +1,11 @@
+# .ProseMirror > :has(> a[href^='https://'])
+- paragraph:
+    - link "https://example.org":
+        - /url: https://example.org
+# [data-postkit-paste-menu]
+- dialog "Paste as":
+    - listbox "Paste as":
+        - option "Link" [checked]: Keep it in the text
+        - option "Rich link": Preview card for example.org
+    - text: ↓ Choose Esc Close
+    - status: Pasted a link. Press down arrow for Rich link.

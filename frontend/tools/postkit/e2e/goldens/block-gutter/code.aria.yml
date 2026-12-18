@@ -1,0 +1,8 @@
+# [data-postkit-handle]
+- button "Block actions"
+- text: / inserts a block below · ⇧-click selects through here
+# .postkit-chrome > .postkit-block-target, .ProseMirror > :is(p, h1, h2, ul, ol, pre, [data-component=Callout], .postkit-code):hover, [data-postkit-handle], .postkit-drop-line
+- code: const grip = "one button";
+- combobox "Code block language": ts
+# aria-keyshortcuts
+- "Block actions": Meta+/

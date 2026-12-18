@@ -1,0 +1,8 @@
+# .ProseMirror > :has(> a[href^='https://'])
+- heading "A headinghttps://www.youtube.com/watch?v=SaXj8yW1Sps to hover" [level=2]:
+    - text: A heading
+    - link "https://www.youtube.com/watch?v=SaXj8yW1Sps":
+        - /url: https://www.youtube.com/watch?v=SaXj8yW1Sps
+    - text: to hover
+# [data-postkit-paste-menu]
+# (none)

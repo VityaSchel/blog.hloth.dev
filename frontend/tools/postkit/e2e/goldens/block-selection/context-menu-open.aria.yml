@@ -1,0 +1,33 @@
+# .postkit-block-selection > .postkit-block-piece
+
+# .postkit-block-selection > .postkit-marquee-piece
+# (none)
+# [data-postkit-typing-hint]
+# (none)
+# [role=menu][aria-label='Block actions']
+- menu "Block actions":
+    - text: 2 blocks
+    - menuitem "Insert below"
+    - separator
+    - menuitem "Turn into" [disabled]: Turn into Mixed
+    - text: Mixed blocks can't share a style
+    - separator
+    - menuitem "Duplicate"
+    - menuitem "Move up"
+    - menuitem "Move down"
+    - separator
+    - menuitem "Delete 2 blocks"
+# .postkit-drop-line
+# (none)
+# [data-postkit-handle]
+- button "Block actions, 2 blocks selected" [expanded]: "2"
+- text: / inserts a block below · ⇧-click selects through here
+# [data-postkit-announcer]
+- status: 2 blocks selected
+# aria-keyshortcuts
+- "Block actions, 2 blocks selected": Meta+/
+- "Insert below    /": /
+- "Duplicate    ⌘D": Meta+D
+- "Move up    ⇧⌘↑": Shift+Meta+ArrowUp
+- "Move down    ⇧⌘↓": Shift+Meta+ArrowDown
+- "Delete 2 blocks    ⌫": Backspace Delete

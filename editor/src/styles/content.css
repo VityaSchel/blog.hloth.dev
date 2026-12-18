@@ -1,0 +1,149 @@
+@import "./selection.css";
+@import "./gallery.css";
+@import "./blur.css";
+
+.postkit-content .postkit-code {
+	position: relative;
+}
+
+.postkit-content .postkit-code,
+.postkit-content .postkit-code *,
+.postkit-content .carousel-items,
+.postkit-content .carousel-items * {
+	overflow-anchor: none;
+}
+
+.postkit-content .postkit-code > pre:not([style]) {
+	--shiki-dark-bg: #1e1e1e;
+	--shiki-dark: #d4d4d4;
+	background-color: #ffffff;
+	color: #24292e;
+}
+
+.postkit-content .postkit-code > pre > code {
+	padding: 0 1rem;
+	white-space: pre;
+	tab-size: 4;
+}
+
+.postkit-content .postkit-code-line {
+	line-height: 25px;
+}
+
+.postkit-content .postkit-code-empty {
+	display: inline-block;
+	height: 21px;
+}
+
+.postkit-content blockquote p::before {
+	pointer-events: none;
+}
+
+.postkit-content blockquote p img.ProseMirror-separator,
+.postkit-content
+	blockquote
+	p:has(img.ProseMirror-separator)
+	> br.ProseMirror-trailingBreak:last-child {
+	display: none !important;
+}
+
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child):has(
+		> .postkit-footnote-ref:nth-last-child(2),
+		> :is(strong, em):nth-last-child(2) > .postkit-footnote-ref:last-child,
+		> :is(strong, em):nth-last-child(2)
+			> :is(strong, em):last-child
+			> .postkit-footnote-ref:last-child
+	)::after {
+	content: none;
+}
+
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> .postkit-footnote-ref:nth-last-child(2)::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> .postkit-footnote-ref:last-child::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> :is(strong, em):last-child
+	> .postkit-footnote-ref:last-child::after {
+	content: "”";
+	position: relative;
+	top: 11.625px;
+	margin-left: calc(1em / 12);
+	font-size: 36px;
+	line-height: 1.15;
+	vertical-align: bottom;
+	pointer-events: none;
+}
+
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> .postkit-footnote-ref:last-child::after,
+.postkit-content
+	blockquote
+	p:not(:has(cite)):has(> br.ProseMirror-trailingBreak:last-child)
+	> :is(strong, em):nth-last-child(2)
+	> :is(strong, em):last-child
+	> .postkit-footnote-ref:last-child::after {
+	font-style: italic;
+	font-weight: 500;
+}
+
+.postkit-content .postkit-paragraph-fragment,
+.postkit-content .postkit-component-inline[data-postkit-fragment] {
+	display: block;
+}
+
+.postkit-content .postkit-run-lead {
+	display: none;
+}
+
+.postkit-content
+	:is(h1, h2, h3, h4, h5, h6):is(
+		.group\/heading:not([contenteditable="false"]),
+		[data-postkit-anchor]
+	):not(:has(> .ProseMirror-trailingBreak))::after {
+	content: "#";
+	margin-left: 0.5rem;
+	visibility: hidden;
+	pointer-events: none;
+	user-select: none;
+}
+
+.postkit-content .postkit-heading-gap {
+	display: block;
+	visibility: hidden;
+	user-select: none;
+	pointer-events: none;
+}
+
+.postkit-content .table-scroll[data-postkit-scroll-gutter] {
+	max-width: calc(
+		min(100%, var(--content-width, 100%)) - var(--postkit-scroll-gutter)
+	);
+}
+
+:root[data-postkit-table-natural]
+	.postkit-content
+	.table-scroll[data-postkit-scroll-gutter] {
+	max-width: none;
+}
+
+.postkit-content .table-scroll[data-postkit-scrolled] {
+	--postkit-scroll-clear: 10px;
+	mask-image: linear-gradient(
+		to right,
+		transparent var(--postkit-scroll-clear),
+		#000 calc(var(--postkit-scroll-clear) + 8px)
+	);
+}

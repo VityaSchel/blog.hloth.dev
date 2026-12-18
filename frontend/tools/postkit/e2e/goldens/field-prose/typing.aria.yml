@@ -1,0 +1,6 @@
+- group:
+    - text: Alt text
+    - textbox "Alt text":
+        - /placeholder: Describe what the image shows
+        - text: A tabby cat asleep
+    - paragraph: Describe what the image shows. Leave empty only for decorative images.

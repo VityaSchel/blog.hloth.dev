@@ -1,0 +1,6 @@
+- group:
+    - text: Caption
+    - textbox "Caption":
+        - /placeholder: Add a caption
+        - text: First line Second line
+    - paragraph: Shown under the image. ⌘↵ commits.

@@ -1,0 +1,58 @@
+# .ProseMirror > [data-component=Gallery]
+- figure "Three pictures, one link":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: Three pictures, one link
+# [data-postkit-peek], [data-postkit-inspector]
+- dialog "Gallery settings":
+    - banner:
+        - heading "Gallery 3 items" [level=2]
+        - text: Saved
+        - button "Close settings"
+        - text: ⌃⌘J jumps to the text and back
+    - text: Display as
+    - group "Display as":
+        - radio "Carousel"
+        - radio "Gallery" [checked]
+    - text: Every item at once, in a grid. Layout
+    - group "Layout":
+        - radio "Rows" [checked]
+        - radio "Featured"
+        - radio "Columns"
+    - text: Pictures in rows that fill the column.
+    - region "Items":
+        - text: 3 items
+        - grid "Gallery items":
+            - 'row "banner.avif, item 1 of 3, alt: Gallery one banner.avif actions"':
+                - 'gridcell "banner.avif, item 1 of 3, alt: Gallery one"':
+                    - 'button "banner.avif, item 1 of 3, alt: Gallery one"'
+                - gridcell "banner.avif actions":
+                    - button "banner.avif actions"
+            - 'row "f0a77f269fae089b.avif, item 2 of 3, alt: Gallery two f0a77f269fae089b.avif actions"':
+                - 'gridcell "f0a77f269fae089b.avif, item 2 of 3, alt: Gallery two"':
+                    - 'button "f0a77f269fae089b.avif, item 2 of 3, alt: Gallery two"'
+                - gridcell "f0a77f269fae089b.avif actions":
+                    - button "f0a77f269fae089b.avif actions"
+            - 'row "a47d9fb733594a52-680w.avif, item 3 of 3, alt: Gallery three a47d9fb733594a52-680w.avif actions"':
+                - 'gridcell "a47d9fb733594a52-680w.avif, item 3 of 3, alt: Gallery three"':
+                    - 'button "a47d9fb733594a52-680w.avif, item 3 of 3, alt: Gallery three"'
+                - gridcell "a47d9fb733594a52-680w.avif actions":
+                    - button "a47d9fb733594a52-680w.avif actions"
+        - button "Add images or videos…"
+        - button "Split into 3 images"
+        - text: or drop files here
+    - group:
+        - text: Caption
+        - textbox "Caption":
+            - /placeholder: Optional caption
+            - text: Three pictures, one [link](https://example.org)
+        - paragraph: Shown under the gallery.
+# aria-keyshortcuts
+- "Close settings": Escape
+- "banner.avif actions": Meta+Slash
+- "f0a77f269fae089b.avif actions": Meta+Slash
+- "a47d9fb733594a52-680w.avif actions": Meta+Slash

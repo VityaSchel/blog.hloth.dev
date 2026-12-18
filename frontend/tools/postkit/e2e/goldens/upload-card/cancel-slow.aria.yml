@@ -1,0 +1,5 @@
+- region "Upload IMG_4513.heic":
+    - group "The converter may still be running":
+        - text: The converter may still be running No word that the job stopped within 10 s.
+        - button "Dismiss IMG_4513.heic": Dismiss
+        - button "Details"

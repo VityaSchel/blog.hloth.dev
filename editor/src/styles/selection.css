@@ -1,0 +1,134 @@
+.ProseMirror .postkit-component.is-selected,
+.ProseMirror .postkit-inline.is-selected,
+.ProseMirror .postkit-opaque.is-selected,
+.ProseMirror .postkit-component.is-picked {
+	outline: 2px solid var(--ring);
+	outline-offset: 4px;
+}
+
+.ProseMirror .postkit-strip {
+	position: relative;
+}
+
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank):has([data-postkit-visual]),
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-picked:not(.is-blank):has([data-postkit-visual]) {
+	outline: none;
+}
+
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *, .carousel-items *)
+	[data-postkit-visual],
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-picked:not(.is-blank, .panorama *, .carousel-items *)
+	[data-postkit-visual] {
+	outline: 2px solid var(--ring);
+	outline-offset: 4px;
+}
+
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *)
+	[data-postkit-visual],
+.ProseMirror
+	.postkit-strip.is-selected
+	> .postkit-component:not(.is-blank)
+	[data-postkit-visual],
+.ProseMirror
+	.postkit-strip.is-selected
+	> [data-postkit-slot]
+	> .postkit-component:not(.is-blank)
+	[data-postkit-visual],
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-picked:not(.is-blank, .panorama *)
+	[data-postkit-visual] {
+	position: relative;
+}
+
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-selected:not(.is-blank, .panorama *)
+	[data-postkit-visual]::after,
+.ProseMirror
+	.postkit-strip.is-selected
+	> .postkit-component:not(.is-blank)
+	[data-postkit-visual]::after,
+.ProseMirror
+	.postkit-strip.is-selected
+	> [data-postkit-slot]
+	> .postkit-component:not(.is-blank)
+	[data-postkit-visual]::after,
+.ProseMirror
+	.postkit-component:is(
+		[data-component="Image"],
+		[data-component="Embed"]
+	).is-picked:not(.is-blank, .panorama *)
+	[data-postkit-visual]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: var(--postkit-z-chrome);
+	border-radius: inherit;
+	background: var(--postkit-block-selected);
+	pointer-events: none;
+}
+
+.ProseMirror
+	.carousel-items
+	> .postkit-component.is-selected:not(.is-blank)
+	[data-postkit-visual]::after,
+.ProseMirror
+	.carousel-items
+	> .postkit-component.is-picked:not(.is-blank)
+	[data-postkit-visual]::after {
+	box-shadow:
+		inset 0 0 0 2px var(--ring),
+		inset 0 0 0 4px var(--background);
+}
+
+.ProseMirror
+	.carousel-items
+	> .postkit-component.is-selected:not(.is-blank):has(
+		[data-postkit-visual]
+	)::after,
+.ProseMirror
+	.carousel-items
+	> .postkit-component.is-picked:not(.is-blank):has(
+		[data-postkit-visual]
+	)::after {
+	content: none;
+}
+
+.ProseMirror
+	.postkit-component.postkit-strip.full-bleed.is-selected:not(.is-blank) {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 100vmax var(--postkit-block-selected);
+}
+
+.ProseMirror
+	.postkit-component.postkit-strip.full-bleed.is-selected:not(
+		.is-blank
+	)::after {
+	content: none;
+}

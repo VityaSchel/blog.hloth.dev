@@ -1,0 +1,4 @@
+- group "Video file":
+    - text: clip.webm 1920 × 1080 · 0:14 · WebM + HEVC for Safari
+    - button "Replace"
+    - text: Drop a file here to replace it.

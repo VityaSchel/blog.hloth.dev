@@ -1,0 +1,4 @@
+- region "Upload IMG_4513 a very long file name from the long weekend in the mountains.heic":
+    - text: IMG_4513 a very long file name from the long weekend in the mountains.heic Converting to AVIF
+    - progressbar "Upload progress for IMG_4513 a very long file name from the long weekend in the mountains.heic"
+    - button "Cancel upload of IMG_4513 a very long file name from the long weekend in the mountains.heic": Cancel

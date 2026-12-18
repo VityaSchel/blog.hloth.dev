@@ -1,0 +1,14 @@
+# .ProseMirror > :has(> a[href^='https://'])
+- paragraph:
+    - text: The first
+    - link "https://www.youtube.com/watch?v=SaXj8yW1Sps":
+        - /url: https://www.youtube.com/watch?v=SaXj8yW1Sps
+    - text: paragraph is short.
+# [data-postkit-paste-menu]
+- dialog "Paste as":
+    - listbox "Paste as":
+        - option "Link" [checked]: Keep it in the text
+        - option "Embed": YouTube player below the paragraph
+        - option "Rich link": Preview card below the paragraph
+    - text: ↓ Choose Esc Close
+    - status: Pasted a link. Press down arrow for Embed or Rich link.

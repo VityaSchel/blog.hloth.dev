@@ -17,6 +17,7 @@ const gitignorePath = fileURLToPath(new URL("./.gitignore", import.meta.url));
 /** @type { import("eslint").Linter.Config[] } */
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
+	{ ignores: ["tools/postkit/e2e/specs/tmp-*"] },
 	{
 		files: ["**/*.js", "**/*.mjs"],
 		...js.configs.recommended,
@@ -31,6 +32,10 @@ export default defineConfig(
 		...config,
 		files: config.files || ["**/*.astro"],
 	})),
+	{
+		files: ["src/editor/routes/**"],
+		rules: { "astro/no-prerender-export-outside-pages": "off" },
+	},
 	{
 		languageOptions: {
 			globals: { ...globals.browser, ...globals.node },

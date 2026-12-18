@@ -1,0 +1,12 @@
+- region "Items":
+    - text: 1 item
+    - grid "Carousel items":
+        - 'row "IMG_4512.avif, item 1 of 1, alt: A cat asleep on a radiator in the winter sun IMG_4512.avif actions"':
+            - 'gridcell "IMG_4512.avif, item 1 of 1, alt: A cat asleep on a radiator in the winter sun"':
+                - 'button "IMG_4512.avif, item 1 of 1, alt: A cat asleep on a radiator in the winter sun"'
+            - gridcell "IMG_4512.avif actions":
+                - button "IMG_4512.avif actions"
+    - button "Add images or videos…"
+    - text: or drop files here
+# aria-keyshortcuts
+- "IMG_4512.avif actions": Meta+Slash

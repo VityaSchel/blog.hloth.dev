@@ -1,0 +1,20 @@
+# .ProseMirror > [data-component=Image]
+- figure:
+    - group: Show image
+    - img "A blurred square"
+# .ProseMirror > [data-component=Gallery]
+- figure "One blurred picture":
+    - figure:
+        - img "Gallery one"
+    - figure:
+        - img "Gallery two"
+    - figure:
+        - img "Gallery three"
+    - paragraph: One blurred picture
+# [data-postkit-peek], [data-postkit-inspector]
+- region "Image f0a77f269fae089b.avif":
+    - heading "Image f0a77f269fae089b.avif" [level=2]
+    - button "Settings ↵"
+    - text: Saved
+# aria-keyshortcuts
+- "Settings ↵": Enter

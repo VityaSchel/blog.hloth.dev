@@ -1,0 +1,26 @@
+- region "Items":
+    - text: 3 items · 1 without alt
+    - button "Next missing alt"
+    - grid "Carousel items":
+        - 'row "IMG_4512 from the long weekend at the lake house, edited again.avif, item 1 of 3, alt: Lake at dawn IMG_4512 from the long weekend at the lake house, edited again.avif actions"':
+            - 'gridcell "IMG_4512 from the long weekend at the lake house, edited again.avif, item 1 of 3, alt: Lake at dawn"':
+                - 'button "IMG_4512 from the long weekend at the lake house, edited again.avif, item 1 of 3, alt: Lake at dawn"'
+            - gridcell "IMG_4512 from the long weekend at the lake house, edited again.avif actions":
+                - button "IMG_4512 from the long weekend at the lake house, edited again.avif actions"
+        - row "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif, item 2 of 3, no alt text Screenshot 2026-11-08 at 14.22.31 with a very long name.avif actions":
+            - gridcell "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif, item 2 of 3, no alt text":
+                - button "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif, item 2 of 3, no alt text"
+            - gridcell "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif actions":
+                - button "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif actions"
+        - 'row "IMG_4513.avif, item 3 of 3, alt: A heron IMG_4513.avif actions"':
+            - 'gridcell "IMG_4513.avif, item 3 of 3, alt: A heron"':
+                - 'button "IMG_4513.avif, item 3 of 3, alt: A heron"'
+            - gridcell "IMG_4513.avif actions":
+                - button "IMG_4513.avif actions"
+    - button "Add images or videos…"
+    - button "Split into 3 images"
+    - text: or drop files here
+# aria-keyshortcuts
+- "IMG_4512 from the long weekend at the lake house, edited again.avif actions": Meta+Slash
+- "Screenshot 2026-11-08 at 14.22.31 with a very long name.avif actions": Meta+Slash
+- "IMG_4513.avif actions": Meta+Slash

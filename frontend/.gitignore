@@ -6,3 +6,7 @@ dist-new/
 .astro/
 
 src/content
+
+# e2e
+test-results/
+playwright-report/

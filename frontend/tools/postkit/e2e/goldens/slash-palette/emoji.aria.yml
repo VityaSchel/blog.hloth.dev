@@ -1,0 +1,29 @@
+# .ProseMirror > p:nth-child(3)
+- paragraph
+# body:has([data-postkit-palette=slash]) [data-postkit-palette=slash], body:not(:has([data-postkit-palette=slash])) .ProseMirror > p:nth-child(3)
+- dialog "Insert":
+    - application:
+        - text: Emoji
+        - group:
+            - combobox "Emoji" [expanded]
+            - group
+        - listbox "Emoji":
+            - option "ahyj" [selected]
+            - option "blevota"
+            - option "bonk"
+            - option "clown"
+            - option "cool"
+            - option "eww"
+            - option "funny"
+            - option "giggity"
+            - option "gpl"
+            - option "handsome"
+            - option "jojo"
+            - option "sad"
+            - option "shock"
+            - option "silly"
+            - option "silly-ket"
+            - option "smarty"
+            - option "smile"
+            - option "tired"
+            - option "vietnam"

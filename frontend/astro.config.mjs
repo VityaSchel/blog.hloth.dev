@@ -16,6 +16,7 @@ import { rehypeTableScroll } from "./src/plugins/rehype-table-scroll.js";
 import { remarkStyledHrs } from "./src/plugins/remark-styled-hrs.js";
 import rehypeExternalLinks from "rehype-external-links";
 import serviceWorker from "./src/plugins/astro-sw.js";
+import { editor } from "./src/editor/integration.ts";
 import { CODE_THEMES } from "blog.hloth.dev-shared/src/code-themes";
 import {
 	astroBuildCache,
@@ -34,6 +35,7 @@ export default defineConfig({
 		defaultStrategy: "hover",
 	},
 	compressHTML: true,
+	devToolbar: { enabled: !process.env.POSTKIT_E2E },
 	site: "https://blog.hloth.dev",
 	experimental: {
 		contentIntellisense: true,
@@ -44,6 +46,7 @@ export default defineConfig({
 		serviceWorker({
 			path: path.resolve(path.join(__dirname, "src/sw.ts")),
 		}),
+		editor(),
 		buildCacheDir ? astroBuildCache() : null,
 		astroBrotli(),
 	],

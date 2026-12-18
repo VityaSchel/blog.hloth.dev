@@ -1,0 +1,5 @@
+- group "Carousel, empty":
+    - text: Carousel Drop images or videos here, or choose several at once.
+    - button "Choose files…"
+# aria-keyshortcuts
+- "Choose files…": Enter Meta+Enter

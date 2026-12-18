@@ -1,0 +1,56 @@
+- region "Items":
+    - text: 8 items · 3 without alt
+    - button "Next missing alt"
+    - grid "Carousel items":
+        - row "IMG_4510.avif, item 1 of 8, no alt text IMG_4510.avif actions":
+            - gridcell "IMG_4510.avif, item 1 of 8, no alt text":
+                - button "IMG_4510.avif, item 1 of 8, no alt text"
+            - gridcell "IMG_4510.avif actions":
+                - button "IMG_4510.avif actions"
+        - 'row "IMG_4511.avif, item 2 of 8, alt: Photo 2 IMG_4511.avif actions"':
+            - 'gridcell "IMG_4511.avif, item 2 of 8, alt: Photo 2"':
+                - 'button "IMG_4511.avif, item 2 of 8, alt: Photo 2"'
+            - gridcell "IMG_4511.avif actions":
+                - button "IMG_4511.avif actions"
+        - 'row "IMG_4512.avif, item 3 of 8, alt: Photo 3 IMG_4512.avif actions"':
+            - 'gridcell "IMG_4512.avif, item 3 of 8, alt: Photo 3"':
+                - 'button "IMG_4512.avif, item 3 of 8, alt: Photo 3"'
+            - gridcell "IMG_4512.avif actions":
+                - button "IMG_4512.avif actions"
+        - row "IMG_4513.avif, item 4 of 8, no alt text IMG_4513.avif actions":
+            - gridcell "IMG_4513.avif, item 4 of 8, no alt text":
+                - button "IMG_4513.avif, item 4 of 8, no alt text"
+            - gridcell "IMG_4513.avif actions":
+                - button "IMG_4513.avif actions"
+        - 'row "IMG_4514.avif, item 5 of 8, alt: Photo 5 IMG_4514.avif actions"':
+            - 'gridcell "IMG_4514.avif, item 5 of 8, alt: Photo 5"':
+                - 'button "IMG_4514.avif, item 5 of 8, alt: Photo 5"'
+            - gridcell "IMG_4514.avif actions":
+                - button "IMG_4514.avif actions"
+        - 'row "IMG_4515.avif, item 6 of 8, alt: Photo 6 IMG_4515.avif actions"':
+            - 'gridcell "IMG_4515.avif, item 6 of 8, alt: Photo 6"':
+                - 'button "IMG_4515.avif, item 6 of 8, alt: Photo 6"'
+            - gridcell "IMG_4515.avif actions":
+                - button "IMG_4515.avif actions"
+        - row "IMG_4516.avif, item 7 of 8, no alt text IMG_4516.avif actions":
+            - gridcell "IMG_4516.avif, item 7 of 8, no alt text":
+                - button "IMG_4516.avif, item 7 of 8, no alt text"
+            - gridcell "IMG_4516.avif actions":
+                - button "IMG_4516.avif actions"
+        - 'row "IMG_4517.avif, item 8 of 8, alt: Photo 8 IMG_4517.avif actions"':
+            - 'gridcell "IMG_4517.avif, item 8 of 8, alt: Photo 8"':
+                - 'button "IMG_4517.avif, item 8 of 8, alt: Photo 8"'
+            - gridcell "IMG_4517.avif actions":
+                - button "IMG_4517.avif actions"
+    - button "Add images or videos…"
+    - button "Split into 8 images"
+    - text: or drop files here
+# aria-keyshortcuts
+- "IMG_4510.avif actions": Meta+Slash
+- "IMG_4511.avif actions": Meta+Slash
+- "IMG_4512.avif actions": Meta+Slash
+- "IMG_4513.avif actions": Meta+Slash
+- "IMG_4514.avif actions": Meta+Slash
+- "IMG_4515.avif actions": Meta+Slash
+- "IMG_4516.avif actions": Meta+Slash
+- "IMG_4517.avif actions": Meta+Slash

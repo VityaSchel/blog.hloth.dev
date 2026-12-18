@@ -1,0 +1,14 @@
+# .postkit-block-selection > .postkit-block-piece
+
+# .postkit-block-selection > .postkit-marquee-piece
+
+# [data-postkit-typing-hint]
+# (none)
+# [role=menu][aria-label='Block actions']
+# (none)
+# .postkit-drop-line
+# (none)
+# [data-postkit-handle]
+# (none)
+# [data-postkit-announcer]
+- status: 3 blocks selected

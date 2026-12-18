@@ -1,0 +1,17 @@
+# .postkit-block-selection > .postkit-block-piece
+
+# .postkit-block-selection > .postkit-marquee-piece
+# (none)
+# [data-postkit-typing-hint]
+# (none)
+# [role=menu][aria-label='Block actions']
+# (none)
+# .postkit-drop-line
+# (none)
+# [data-postkit-handle]
+- button "Block actions, 3 blocks selected": "3"
+- text: / inserts a block below · ⇧-click selects through here
+# [data-postkit-announcer]
+- status: 3 blocks selected
+# aria-keyshortcuts
+- "Block actions, 3 blocks selected": Meta+/

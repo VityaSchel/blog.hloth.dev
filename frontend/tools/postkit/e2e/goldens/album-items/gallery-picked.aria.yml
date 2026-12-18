@@ -1,0 +1,21 @@
+# .ProseMirror > [data-component=Carousel]
+- figure:
+    - img "Slide one"
+- figure:
+    - img "Slide two"
+- figure:
+    - img "Slide three"
+# .ProseMirror > [data-component=Gallery]
+- figure:
+    - figure:
+        - img "Cell one"
+    - figure:
+        - img "Cell two"
+    - figure:
+        - img "Cell three"
+# [data-postkit-item-preview]
+# (none)
+# .postkit-drop-line
+# (none)
+# .postkit-carousel-marker
+# (none)

@@ -1,0 +1,5 @@
+- region "Upload IMG_4513.heic":
+    - text: IMG_4513.heic No word from the dev server for 20 s
+    - progressbar "Upload progress for IMG_4513.heic"
+    - button "Retry"
+    - button "Cancel upload of IMG_4513.heic": Cancel

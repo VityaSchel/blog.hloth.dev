@@ -1,0 +1,5 @@
+- group "Panorama, empty":
+    - text: Panorama Drop a wide image here. It spans the full window.
+    - button "Choose image…"
+# aria-keyshortcuts
+- "Choose image…": Enter Meta+Enter

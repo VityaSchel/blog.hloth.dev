@@ -1,0 +1,4 @@
+- button "Inline code" [disabled]
+- text: Not available inside a code block
+# aria-keyshortcuts
+- "Inline code": Meta+E

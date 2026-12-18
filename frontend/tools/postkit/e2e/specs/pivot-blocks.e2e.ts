@@ -1,0 +1,96 @@
+import { expect, test } from "@playwright/test";
+import {
+	hoverBlock,
+	openEditor,
+	resetFixture,
+	settleFrames,
+	waitForRenders,
+} from "../helpers/editor";
+import { appendParagraph, fox, second } from "../helpers/surfaces";
+import {
+	BOTTOM_GAP,
+	expectKeepsPlace,
+	parkNearBottom,
+} from "../helpers/bounds";
+import { centerOf, liftGrip } from "../helpers/drag";
+
+test.describe("pivot · block chrome", () => {
+	test.beforeEach(async ({ page }) => {
+		await openEditor(page);
+		await waitForRenders(page);
+	});
+
+	test.afterEach(async ({ page }) => {
+		await resetFixture(page);
+	});
+
+	test("h · turn into survives a diagonal walk into the submenu", async ({
+		page,
+	}) => {
+		await hoverBlock(page, second(page));
+		await page.getByRole("button", { name: "Block actions" }).click();
+		const trigger = page.getByRole("menuitem", { name: "Turn into" });
+		await trigger.hover();
+		const submenu = page.getByRole("menu", { name: "Turn into" });
+		const heading = submenu.getByRole("menuitemradio", { name: "Heading 2" });
+		await expect(heading).toBeVisible();
+		const end = await centerOf(heading);
+		await page.mouse.move(end.x, end.y, { steps: 6 });
+		await expect(submenu).toBeVisible();
+		await heading.click();
+		await expect(
+			page.locator(".postkit-content h2", { hasText: "Second paragraph" }),
+		).toHaveCount(1);
+	});
+
+	test("the grip drags a block above its neighbour", async ({ page }) => {
+		await hoverBlock(page, second(page));
+		const grip = (await page
+			.getByRole("button", { name: "Block actions" })
+			.boundingBox())!;
+		const above = (await fox(page).boundingBox())!;
+		await liftGrip(page, grip);
+		await page.mouse.move(above.x + 8, above.y + 4, { steps: 12 });
+		await settleFrames(page);
+		await page.mouse.up();
+		await expect(page.locator(".postkit-content > p").first()).toContainText(
+			"Second paragraph",
+		);
+	});
+
+	test("b · palette, block menu and slash menu open at the viewport bottom without scrolling", async ({
+		page,
+	}) => {
+		const palette = page.getByRole("dialog", { name: "Insert" });
+		const last = () => page.locator(".postkit-content p").last();
+		expect(await parkNearBottom(last())).toBeLessThanOrEqual(BOTTOM_GAP);
+		await hoverBlock(page, last());
+		await expectKeepsPlace(
+			page,
+			"Insert",
+			async () => {
+				await page.getByRole("button", { name: "Block actions" }).click();
+				await page.getByRole("menuitem", { name: "Insert below" }).click();
+			},
+			palette,
+		);
+
+		expect(await parkNearBottom(last())).toBeLessThanOrEqual(BOTTOM_GAP);
+		await hoverBlock(page, last());
+		await expectKeepsPlace(
+			page,
+			"Block actions",
+			() => page.getByRole("button", { name: "Block actions" }).click(),
+			page.getByRole("menu", { name: "Block actions" }),
+		);
+
+		await appendParagraph(page);
+		expect(await parkNearBottom(last())).toBeLessThanOrEqual(BOTTOM_GAP);
+		await expectKeepsPlace(
+			page,
+			"Slash",
+			() => page.keyboard.type("/"),
+			palette,
+		);
+	});
+});

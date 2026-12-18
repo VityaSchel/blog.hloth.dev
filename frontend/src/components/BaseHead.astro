@@ -9,6 +9,7 @@ import { SITE_TITLE } from "$consts";
 import { getImage } from "astro:assets";
 
 type Props = {
+	viewTransitions?: boolean;
 	title: string;
 	description: string;
 	image?: {
@@ -26,6 +27,7 @@ type Props = {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const {
+	viewTransitions = true,
 	title,
 	description,
 	locale,
@@ -59,6 +61,12 @@ const articleJsonLd = article && {
 	},
 };
 
+const viewTransitionOptIn = `@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}`;
+
 const banner = await getImage({
 	src: image.src,
 	width: 1625,
@@ -72,13 +80,7 @@ const banner = await getImage({
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 {/* Inline: Chromium misses a linked opt-in on big pages */}
-<style is:inline>
-	@media (prefers-reduced-motion: no-preference) {
-		@view-transition {
-			navigation: auto;
-		}
-	}
-</style>
+{viewTransitions && <style is:inline set:html={viewTransitionOptIn} />}
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
