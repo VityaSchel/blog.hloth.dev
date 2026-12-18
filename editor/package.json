@@ -6,7 +6,7 @@
 	"license": "MIT",
 	"scripts": {
 		"check": "svelte-check --tsconfig ./tsconfig.json",
-		"test": "bun test",
+		"test": "bun test --preload ./test/cleanup.ts",
 		"lint": "eslint . && prettier --check .",
 		"verify": "bun run lint && bun run check && bun run test"
 	},
