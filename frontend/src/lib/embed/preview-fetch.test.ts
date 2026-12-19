@@ -2,7 +2,12 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { previewFetcher, type PreviewFetch } from "./preview-fetch";
+import {
+	MAX_JSON_BYTES,
+	MAX_PAGE_BYTES,
+	previewFetcher,
+	type PreviewFetch,
+} from "./preview-fetch";
 import { linkKey } from "./preview-keys";
 
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
@@ -83,40 +88,68 @@ describe("previewFetcher", () => {
 		});
 	});
 
-	test("a page over the size limit fails and writes nothing", async () => {
-		const big = "x".repeat(1_000_001);
-		const jobs = previewFetcher(
-			out,
-			site({
-				"example.com/big": () =>
-					new Response(new Blob([big]).stream(), {
-						headers: { "content-type": "text/html" },
-					}),
-			}),
+	const HEAD = "<title>Big</title>";
+	const html = (body: BodyInit, headers = {}) =>
+		new Response(body, {
+			headers: { "content-type": "text/html", ...headers },
+		});
+	const linkTitle = async (answer: () => Response) => {
+		const url = "https://example.com/big";
+		const job = previewFetcher(out, site({ "example.com/big": answer })).link(
+			url,
 		);
-		await expect(jobs.link("https://example.com/big").run()).rejects.toThrow(
-			"is over 1000000 bytes",
-		);
-		expect(await readdir(out)).toEqual([]);
+		await job.run();
+		return (await entry(job.name)).title as string;
+	};
+
+	test("a page of several megabytes is read whole", async () => {
+		const padding = "x".repeat(MAX_PAGE_BYTES - HEAD.length);
+		expect(await linkTitle(() => html(padding + HEAD))).toBe("Big");
 	});
 
-	test("a declared length over the limit fails before reading", async () => {
-		const jobs = previewFetcher(
-			out,
-			site({
-				"example.com/huge": () =>
-					new Response("<title>x</title>", {
-						headers: {
-							"content-type": "text/html",
-							"content-length": "2000000",
-						},
-					}),
-			}),
-		);
-		await expect(jobs.link("https://example.com/huge").run()).rejects.toThrow(
-			"is over 1000000 bytes",
-		);
+	test("a page over the limit is read up to it, whatever length it declares", async () => {
+		let sent = 0;
+		const endless = () =>
+			new ReadableStream<Uint8Array>({
+				start: (controller) =>
+					controller.enqueue(new TextEncoder().encode(HEAD)),
+				pull: (controller) => {
+					const chunk = new Uint8Array(1_000_000).fill(120);
+					sent += chunk.length;
+					controller.enqueue(chunk);
+				},
+			});
+		const declared = { "content-length": "900000000" };
+		expect(await linkTitle(() => html(endless(), declared))).toBe("Big");
+		expect(sent).toBeLessThan(MAX_PAGE_BYTES + 3_000_000);
 	});
+
+	test("nothing past the limit counts", async () => {
+		const padding = "x".repeat(MAX_PAGE_BYTES);
+		expect(await linkTitle(() => html(padding + HEAD))).toBe("example.com");
+	});
+
+	test.each([
+		["sent", {}],
+		["declared", { "content-length": String(MAX_JSON_BYTES + 1) }],
+	])(
+		"an oembed answer %s over its limit fails and writes nothing",
+		async (kind, headers) => {
+			const title = kind === "sent" ? "x".repeat(MAX_JSON_BYTES) : "x";
+			const jobs = previewFetcher(
+				out,
+				site({
+					"www.youtube.com/oembed": () =>
+						new Response(JSON.stringify({ title }), { headers }),
+				}),
+			);
+			const url = `https://youtu.be/${VIDEO}`;
+			await expect(
+				jobs.embed({ kind: "youtube", id: VIDEO }, url, url).run(),
+			).rejects.toThrow(`is over ${MAX_JSON_BYTES} bytes`);
+			expect(await readdir(out)).toEqual([]);
+		},
+	);
 
 	test("an error status names the status", async () => {
 		const jobs = previewFetcher(out, site({}));

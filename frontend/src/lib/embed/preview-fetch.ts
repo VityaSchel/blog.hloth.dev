@@ -10,9 +10,10 @@ import {
 	type YouTubePreview,
 } from "./preview-keys";
 import { meta, pageTitle } from "./preview-html";
-import { readLimited } from "./preview-body";
+import { readLimited, readStart } from "./preview-body";
 
-export const MAX_PAGE_BYTES = 1_000_000;
+export const MAX_JSON_BYTES = 1_000_000;
+export const MAX_PAGE_BYTES = 5_000_000;
 export const MAX_IMAGE_BYTES = 5_000_000;
 export const REQUEST_TIMEOUT_MS = 20_000;
 const USER_AGENT = "Mozilla/5.0 (compatible; blog-previews/1.0)";
@@ -67,7 +68,7 @@ export const previewFetcher = (out: string, fetcher: PreviewFetch = fetch) => {
 
 	const json = async <Shape>(url: string) => {
 		const { response, url: final } = await get(url, "application/json");
-		const body = await readLimited(response, final, MAX_PAGE_BYTES);
+		const body = await readLimited(response, final, MAX_JSON_BYTES);
 		return JSON.parse(new TextDecoder().decode(body)) as Shape;
 	};
 
@@ -89,7 +90,7 @@ export const previewFetcher = (out: string, fetcher: PreviewFetch = fetch) => {
 		const { response, url: final } = await get(url, "text/html");
 		if (!(response.headers.get("content-type") ?? "").includes("text/html"))
 			throw new Error(`${url} is not an HTML page`);
-		const body = await readLimited(response, final, MAX_PAGE_BYTES);
+		const body = await readStart(response, MAX_PAGE_BYTES);
 		return { url: final, html: new TextDecoder().decode(body) };
 	};
 
